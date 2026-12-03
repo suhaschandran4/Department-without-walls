@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Paper Atlas</title>
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.statline{display:flex;flex-wrap:wrap;gap:6px 24px;margin:8px 0 14px;color:var(--muted);font-weight:600}
+.statline b{color:var(--ink);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;margin-right:4px}
+.atlas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;cursor:pointer;width:100%;border:0;background:none;text-align:left;font-weight:500;min-height:40px}
+.bar:hover{background:var(--soft)}
+.bar[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.bar .lab{font-size:15px;line-height:1.2}
+.bar .trk{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar .trk i{display:block;height:100%;background:var(--plan2)}
+.bar[aria-pressed=true] .trk i{background:var(--accent)}
+.bar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.heat{display:grid;gap:3px;font-size:13px}
+.heat .c{height:26px;border-radius:4px;display:grid;place-items:center;font-weight:700}
+.heat .lab{font-size:13.5px;line-height:1.15;align-self:center;padding-right:6px}
+.heat .yr{text-align:center;color:var(--muted);font-weight:700}
+.qlist li{padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+.qlist ul{margin:0;padding:0}
+.paper{border:1.5px solid var(--ink);border-radius:4px;padding:24px;background:var(--panel);font-family:"Times New Roman",Times,serif;font-size:17px}
+.paper h3{font-family:"Times New Roman",Times,serif;text-align:center;margin:0 0 4px}
+.paper .sub{text-align:center;margin-bottom:14px}
+.paper ol li{margin-bottom:10px}
+.bulk td{vertical-align:top}
+.bulk textarea{min-height:60px;font-size:14.5px}
+.bulk select,.bulk input{font-size:14.5px;min-height:40px;padding:6px 8px}
+@media(max-width:820px){.atlas{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .trk{grid-column:1/-1;grid-row:2}}
+.bars .rowb{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0}
+.bars .rowb .meter{height:12px}
+@media(max-width:760px){.bars .rowb{grid-template-columns:minmax(0,1fr) 3em}.bars .rowb .meter{grid-column:1/-1;grid-row:2}}
+.wclock{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:30px;color:var(--plan2);min-width:4ch}
+.wclock.over{color:var(--bad)}
+.wsk{border-left:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:6px 0 12px}
+.wsk h4{margin:0 0 4px}.wsk ol{margin:4px 0 0;padding-left:20px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
+.wr .opts{display:flex;gap:4px}
+.wr .opts button{min-height:36px;min-width:40px;padding:4px 8px;font-size:14px}
+.wr .opts button[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+.checks{display:grid;gap:6px}
+.wcmd{padding:8px 0;border-top:1px solid var(--line)}.wcmd:first-child{border-top:0}
+@media(max-width:700px){.wr{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="postings.html">Postings</a><a href="atlas.html" aria-current="page">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Archive</div>
+<h1>Past Paper Atlas</h1>
+<p class="lead">MD Psychiatry question papers, tagged to the 53 NMC syllabus topics, so you can see which topics keep coming back in your university and across India.</p>
+</div>
+
+<div class="note warn" id="sampleBar" hidden style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><p style="margin:0">Showing sample questions written to demonstrate the charts. They are not from any university. Add your university's papers, or load the IToP master file, to see real patterns.</p><button type="button" id="hideSamples">Remove the samples</button></div>
+
+<nav class="tabs" id="tabs" aria-label="Atlas sections" style="margin-top:14px">
+<a href="#atlas">Atlas</a><a href="#add">Add questions</a><a href="#mock">Mock paper</a><a href="#writing">Answer writing</a><a href="#contribute">Share and import</a>
+</nav>
+
+<section id="atlas">
+<div class="fields" style="margin-top:10px">
+<div class="field"><label for="fUni">University</label><select id="fUni"></select></div>
+<div class="field"><label for="fPaper">Paper</label><select id="fPaper"><option value="">All papers</option><option value="I">Paper I</option><option value="II">Paper II</option><option value="III">Paper III</option><option value="IV">Paper IV</option></select></div>
+<div class="field"><label for="fFrom">From year</label><select id="fFrom"></select></div>
+<div class="field"><label for="fCount">Count by</label><select id="fCount"><option value="q">Number of questions</option><option value="m">Marks</option></select></div>
+</div>
+<div class="statline" id="stats"></div>
+<div class="atlas">
+<div>
+<h2 style="font-size:24px">Topics that come up most</h2>
+<div id="bars" role="group" aria-label="Topics by frequency"></div>
+</div>
+<div>
+<div class="panel" id="topicBox" aria-live="polite"></div>
+<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Year by year</h3><div class="scroll"><div class="heat" id="heat"></div></div></div>
+<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Asked before, but not recently</h3><p class="small muted" style="margin-top:0">Topics with questions in this bank, none in the last three years shown.</p><div id="due"></div></div>
+</div>
+</div>
+</section>
+
+<section id="add" hidden>
+<h2 style="margin-top:12px">Add questions</h2>
+<p class="muted" style="max-width:72ch">Type one question, or paste a whole paper and tag each line. Questions stay on this device until you export them for IToP.</p>
+<div class="panel">
+<div class="fields">
+<div class="field"><label for="aUni">University</label><input id="aUni" list="uniList" placeholder="Start typing"></div>
+<div class="field"><label for="aYear">Year</label><input id="aYear" type="number" min="1990" max="2100" inputmode="numeric"></div>
+<div class="field"><label for="aSess">Session</label><select id="aSess"><option>Main</option><option>Supplementary</option></select></div>
+<div class="field"><label for="aPaper">Paper</label><select id="aPaper"><option>I</option><option selected>II</option><option>III</option><option>IV</option></select></div>
+</div>
+<datalist id="uniList"></datalist>
+<div class="field"><label for="aBulk">Questions, one per line<span class="hint">Paste a whole paper. Question numbers and marks in brackets, such as (10), are picked up automatically.</span></label><textarea id="aBulk" style="min-height:160px"></textarea></div>
+<div class="row"><button type="button" class="primary" id="aParse">Tag these questions</button><span class="small muted" id="aMsg" role="status"></span></div>
+</div>
+<div id="bulkBox" style="margin-top:14px"></div>
+</section>
+
+<section id="mock" hidden>
+<h2 style="margin-top:12px">Make a mock paper</h2>
+<p class="muted" style="max-width:72ch">Draws questions from the bank in your university's pattern. When the bank is thin, it adds practice questions from Seminar in a Box, marked as such. If your paper has a different pattern, enter it once under <a href="planner.html#details">Your details</a> in My 36 Months and it appears here.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel">
+<div class="fields">
+<div class="field"><label for="mPaper">Paper</label><select id="mPaper"><option value="I">Paper I</option><option value="II" selected>Paper II</option><option value="III">Paper III</option><option value="IV">Paper IV</option></select></div>
+<div class="field"><label for="mUni">Questions from</label><select id="mUni"></select></div>
+<div class="field"><label for="mPattern">Pattern</label><select id="mPattern"><option value="10x10">10 questions of 10 marks</option><option value="2x20+6x10">2 long (20 marks) and 6 short (10 marks)</option><option value="1x20+8x10">1 long (20 marks) and 8 short (10 marks)</option></select></div>
+<div class="field"><label for="mWeight">Choose questions</label><select id="mWeight"><option value="freq">Favour topics asked often</option><option value="due">Favour topics not asked recently</option><option value="weak">Favour topics I have not covered yet</option><option value="even">Any topic, evenly</option></select></div>
+</div>
+<button type="button" class="primary" id="mMake">Make the paper</button>
+</div>
+<div id="mOut"></div>
+</div>
+</section>
+
+<section id="writing" hidden>
+<h2 style="margin-top:14px">Answer-writing practice</h2>
+<p class="muted" style="max-width:76ch">Write answers the way the exam marks them. Pick a question, plan it in two minutes, write it on paper against the clock, then mark it against the checklist and note why you lost marks. Your error notebook shows what to fix first.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel">
+<div class="field"><label for="wQ">Question</label><textarea id="wQ" style="min-height:70px" placeholder="Type or paste a question, or pick one from the bank"></textarea></div>
+<div class="row" style="margin-bottom:10px"><button type="button" class="small" id="wPick">Pick a question from the bank</button></div>
+<div class="fields">
+<div class="field"><label for="wMk">Marks</label><select id="wMk"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+<div class="field"><label for="wPaperMin">Minutes in the paper<span class="hint">For 100 marks</span></label><input id="wPaperMin" type="number" value="180" min="60" max="240" inputmode="numeric"></div>
+</div>
+<div id="wGuide"></div>
+<div class="field"><label for="wPlan">Your two-minute plan: the headings</label><textarea id="wPlan" style="min-height:80px"></textarea></div>
+<div class="row"><button type="button" class="primary" id="wGo">Start the clock</button><span class="wclock" id="wClock" role="timer" aria-live="off"></span></div>
+<p class="small muted">Write on paper, as you will in the exam. Then mark it here.</p>
+<h3>Mark your answer</h3>
+<div id="wRub"></div>
+<p id="wScore" class="small" aria-live="polite"></p>
+<h4 style="margin:14px 0 4px">Why did I lose marks?</h4>
+<div id="wErr" class="checks"></div>
+<div class="field" style="margin-top:10px"><label for="wNote">One thing to do differently next time</label><input id="wNote"></div>
+<div class="row"><button type="button" class="primary" id="wSave">Save to my error notebook</button><button type="button" id="wReset">Clear</button></div>
+</div>
+<div class="stack">
+<div class="panel"><h3 style="margin-top:0">What examiners look for</h3><ul>
+<li>Answer only what is asked, with depth in proportion to the marks.</li>
+<li>Give each question time by its marks, and leave none unanswered.</li>
+<li>Plan before an essay answer; use headings, bullet points, tables and flowcharts.</li>
+<li>Write legibly and answer in the order of the paper.</li>
+<li>Bring in recent literature and current Indian practice.</li>
+</ul><p class="small muted" style="margin:0">Paraphrased from Subramanyam and Kamath, chapter 10, in <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2021/04/Prespective_of_psychiatry_trainning.pdf" target="_blank" rel="noopener">Perspectives in Psychiatry Training</a>.</p></div>
+<div class="panel" id="wNotebook"></div>
+<details class="panel"><summary><b>Every command word, with a skeleton</b></summary><div id="wCmds"></div></details>
+</div>
+</div>
+</section>
+
+<section id="contribute" hidden>
+<h2 style="margin-top:12px">Share and import</h2>
+<div class="grid2" style="align-items:start">
+<div class="panel kit">
+<h3>How IToP builds the national atlas</h3>
+<ol>
+<li>Members add their university's papers here, or in the spreadsheet template.</li>
+<li>Each member exports a spreadsheet and sends it to the IToP coordinator.</li>
+<li>The coordinator merges them into one master file and checks the tags.</li>
+<li>Residents load the master file here. Nothing is uploaded from this page.</li>
+</ol>
+<h3>Rules</h3>
+<ul>
+<li>Share only papers that your university gave to candidates or published.</li>
+<li>Copy the question exactly, without examiners' names or seal numbers.</li>
+<li>Tag the main topic only. Add a subtopic if it helps, for example "clozapine".</li>
+</ul>
+<div class="row"><button type="button" id="cTemplate">Download the spreadsheet template</button></div>
+</div>
+<div class="panel stack">
+<h3 style="margin:0">Export your questions</h3>
+<p style="margin:0" id="cCount"></p>
+<div class="row"><button type="button" class="primary" id="cExport">Download as spreadsheet (CSV)</button><button type="button" id="cCopy">Copy as text</button></div>
+<h3 style="margin:10px 0 0">Import a file</h3>
+<p class="small muted" style="margin:0">A CSV in the template's columns, or the IToP master file. Duplicates are skipped.</p>
+<input type="file" id="cFile" accept=".csv,text/csv">
+<p class="small" id="cMsg" role="status"></p>
+<button type="button" id="cClear">Delete all questions on this device</button>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script src="learn.js"></script>
+<script src="curriculum.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

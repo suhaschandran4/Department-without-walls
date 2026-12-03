@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Department Without Walls</title>
+<meta name="description" content="A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).">
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.hero h2.planh{color:#fff;margin:0 0 14px}
+.hero .lead{font-size:clamp(17px,1.8vw,20px);max-width:64ch;color:var(--heroText);margin:0 0 22px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 50px auto 50px auto;border:2px dashed #ffffffa6;border-radius:4px;position:relative;padding:4px}
+.room{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px 24px;text-decoration:none;color:#fff;border:2px dashed #ffffff80;margin:10px;border-radius:3px;min-height:220px;transition:background .15s}
+.room:hover,.room:focus-visible{background:#ffffff17}
+.room svg.ico{width:84px;height:62px;flex:none;margin-bottom:4px}
+.room .rn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:27px;line-height:1.02}
+.room .tool{align-self:flex-start;background:var(--accent);color:var(--accentInk);font-weight:700;font-size:15px;padding:3px 10px;border-radius:999px}
+.room .what{font-size:15.5px;line-height:1.45;color:var(--heroText)}
+.door{position:absolute;width:40px;height:40px;right:30px;pointer-events:none}
+.r1{padding-bottom:50px}.r2,.r3{padding-top:48px}
+.r1 .door{bottom:-3px}
+.r2 .door,.r3 .door{top:-3px;transform:scaleY(-1)}
+.corridor{grid-column:1/-1;position:relative;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px}
+.corridor::before{content:"";position:absolute;left:30px;right:16px;top:50%;border-top:2px dotted #ffffff59}
+.corridor .lbl{position:relative;background:var(--plan);padding:0 10px}
+.you{position:absolute;left:-12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#fff}
+.you i{width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px #f8ee4a40}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-top:16px}
+.titleblock{display:grid;grid-template-columns:auto minmax(0,1fr);border:1.5px solid var(--gold);font-size:14px;min-width:min(100%,380px)}
+.titleblock div{padding:5px 10px;border-top:1px solid #cfb76666}
+.titleblock div:nth-child(-n+2){border-top:0}
+.titleblock div:nth-child(odd){color:var(--gold);border-right:1px solid #cfb76666}
+.tblogos{display:flex;align-items:center;gap:10px;border:1.5px solid var(--gold);border-bottom:0;padding:8px 10px;font-size:13.5px;line-height:1.35;color:var(--heroText)}
+.tblogos img{display:block;flex:none}
+.tblogos span{margin-left:4px}
+.mine{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.bigk{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,72px);line-height:.95;color:var(--accent)}
+.stat{border-top:3px solid var(--gold);padding-top:12px}
+.stat .n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--plan2)}
+.stat p{margin:.4em 0 0}
+.card{border:2px dashed var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}
+.card .meta{font-size:14.5px;color:var(--muted)}
+.card a{margin-top:auto;font-weight:700}
+.rules li{margin-bottom:10px}
+.today h3{margin:18px 0 6px}
+.today .ticks a{font-weight:600}
+.today .why{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.qs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:14px 0 6px}
+.qs .field{margin:0;min-width:200px;flex:1}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
+.book{display:flex;border:1px solid var(--line);border-left:6px solid var(--c-cl);border-radius:8px;padding:14px 16px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.book:hover{background:var(--soft)}
+.book .k{font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.book .t{font-weight:700;font-size:16.5px;line-height:1.3;margin:3px 0 5px}
+.book .d{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.book .u{font-size:13.5px;font-weight:600;margin-top:8px;color:var(--plan2)}
+@media(max-width:760px){.r1,.r2,.r3{padding:16px 18px 20px}.plan{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-left:26px}.plan::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;border-left:2px dotted #ffffff59}.corridor{display:none}.room{min-height:0;margin:8px 4px}.door{display:none}.you{display:none}.sheet{grid-template-columns:minmax(0,1fr)}.mine{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main>
+<section class="hero band">
+<div class="wrap">
+<h1>Department Without Walls</h1>
+<p class="tagline">No resident left behind. No resident held back.</p>
+<p class="lead">Everything a good psychiatry department does around the lectures: the plan, the deadlines, the thesis, case practice and the exam. Free for every psychiatry resident in India, MD or DNB, wherever you train.</p>
+
+<form class="desk" id="deskForm" role="search" novalidate>
+<span class="dk"><i></i>Front desk: start here</span>
+<label for="deskQ">What did you see today?</label>
+<input id="deskQ" name="t" type="search" list="deskList" autocomplete="off" placeholder="Catatonia, delirium, a first episode of psychosis">
+<datalist id="deskList"></datalist>
+<button class="primary" type="submit">Open the loop</button>
+</form>
+<p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. Or do the <a href="seen.html#debrief">two-question debrief</a>. Feeling lost? <a href="seen.html#restart">Start again</a>.</p>
+
+<div class="needs" id="needs">
+<h2>Or say what you need right now</h2>
+<div class="chips" id="needChips" role="group" aria-label="What do you need right now?"></div>
+<div class="needout" id="needOut" hidden aria-live="polite"></div>
+</div>
+
+<div id="planWrap">
+<h2 class="planh" id="planH" hidden>The department, room by room</h2>
+<div class="plan" aria-label="The department, room by room">
+<a class="room r1" href="planner.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="26" width="38" height="16" rx="2"/><rect x="17" y="45" width="14" height="8" rx="2"/><rect x="49" y="5" width="19" height="19"/><path d="M55.3 5v19M61.6 5v19M49 11.3h19M49 17.6h19"/><circle cx="55" cy="38" r="0" /></svg>
+<span class="rn">Planning office</span><span class="tool">My 36 Months</span>
+<span class="what">Every deadline worked back from your exam date, a plan for the weeks ahead, and a way back when you fall behind.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<a class="room r1" href="academics.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M8 5h56" stroke-width="3"/><g id="chairs"><rect x="10" y="15" width="8" height="7" rx="1.5"/><rect x="21" y="15" width="8" height="7" rx="1.5"/><rect x="32" y="15" width="8" height="7" rx="1.5"/><rect x="43" y="15" width="8" height="7" rx="1.5"/><rect x="54" y="15" width="8" height="7" rx="1.5"/></g><use href="#chairs" y="12"/><use href="#chairs" y="24"/></svg>
+<span class="rn">Seminar hall</span><span class="tool">Seminar in a Box</span>
+<span class="what">A three-year academic calendar with a ready kit for every session. It runs with or without a teacher.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<a class="room r1" href="thesis.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="6" width="62" height="12" rx="2"/><circle cx="16" cy="29" r="5"/><circle cx="36" cy="29" r="5"/><circle cx="56" cy="29" r="5"/><rect x="44" y="39" width="20" height="14" rx="1"/><path d="M48 44h12M48 48h9"/></svg>
+<span class="rn">Research room</span><span class="tool">Thesis Navigator</span>
+<span class="what">From choosing a design to an accepted thesis and a first-author paper, with the sums done and help when you are stuck.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<div class="corridor" aria-hidden="true"><span class="you"><i></i>You are here</span><span class="lbl">Corridor</span></div>
+<a class="room r2" href="cases.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="7" y="16" width="20" height="20" rx="6"/><path d="M7 22h20" /><rect x="45" y="16" width="20" height="20" rx="6"/><path d="M45 30h20"/><circle cx="36" cy="26" r="5"/><path d="M14 46h44" stroke-dasharray="3 3"/></svg>
+<span class="rn">Case room</span><span class="tool">Case Studio</span>
+<span class="what">Case records, formulation, reasoning cases, a phenomenology lab, daily viva cards and your psychotherapy file.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<a class="room r2" href="postings.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="6" y="26" width="60" height="13" rx="2"/><path d="M6 39v9M66 39v9M6 26V12"/><rect x="12" y="18" width="17" height="8" rx="3"/><path d="M50 6v12M44 12h12"/></svg>
+<span class="rn">Wards</span><span class="tool">Posting guides</span>
+<span class="what">What to see, do and finish in each posting, from general adult psychiatry to the district residency.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<a class="room r2" href="atlas.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="62" height="7"/><rect x="5" y="18" width="62" height="7"/><rect x="5" y="31" width="62" height="7"/><rect x="5" y="44" width="62" height="7"/><path d="M14 5v7M26 18v7M40 31v7M20 44v7M52 5v7M58 31v7"/></svg>
+<span class="rn">Archive</span><span class="tool">Past Paper Atlas</span>
+<span class="what">University question papers pooled by IToP members, mock papers, and timed practice at writing answers.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<div class="corridor" aria-hidden="true"><span class="lbl">Back corridor</span></div>
+<a class="room r3" href="record.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="15" y="5" width="42" height="46" rx="2"/><path d="M15 20h42M15 36h42M30 12.500h12M30 28h12M30 43.500h12"/></svg>
+<span class="rn">Record room</span><span class="tool">My record</span>
+<span class="what">Everything you do here, gathered for your quarterly appraisal, with a map of the syllabus you have covered.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<a class="room r3" href="#programme">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="36" cy="28" r="12"/><circle cx="56" cy="28" r="3.5"/><circle cx="50.1" cy="42.1" r="3.5"/><circle cx="36" cy="48" r="3.5"/><circle cx="21.9" cy="42.1" r="3.5"/><circle cx="16" cy="28" r="3.5"/><circle cx="21.9" cy="13.9" r="3.5"/><circle cx="36" cy="8" r="3.5"/><circle cx="50.1" cy="13.9" r="3.5"/></svg>
+<span class="rn">Meeting room</span><span class="tool">Circles and clinics</span>
+<span class="what">Where residents and IToP teachers meet across colleges: Batch Circles, Thesis Clinic, Mock Exam Days and supervision.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+<a class="room r3" href="teachers.html">
+<svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="19" cy="14" r="6"/><path d="M7 42c0-10 5-15 12-15s12 5 12 15"/><rect x="40" y="9" width="26" height="19" rx="2"/><path d="M46 16h14M46 21.500h9M53 28v13M44 41h18"/></svg>
+<span class="rn">Faculty room</span><span class="tool">For teachers</span>
+<span class="what">Appraisal, thesis supervision, mentoring and feedback for those who teach, even with two teachers and six residents.</span>
+<svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+</a>
+</div>
+
+<div class="sheet">
+<p class="small" style="color:var(--heroMuted);margin:0">Tap a room to open its tool. Nothing you type leaves your phone or computer.</p>
+<div class="tb">
+<div class="tblogos"><img src="stjohns.png" alt="St. John's Medical College logo" width="50" height="50"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="50" height="50"><span>Department of Psychiatry, St. John's Medical College, Bengaluru<br>Indian Teachers of Psychiatry (IToP)</span></div>
+<div class="titleblock" aria-label="Drawing details">
+<div>Drawing</div><div>A psychiatry department, ground floor</div>
+<div>Drawn for</div><div>Psychiatry residents in India, MD and DNB</div>
+<div>Scale</div><div>36 months to the page</div>
+<div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
+<div>Revision</div><div>0.5, draft for review</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap mine" id="mine">
+<div>
+<h2>Start with your joining date</h2>
+<p>Enter the day you joined, MD or DNB, and your exam month in My 36 Months. The toolkit works out every deadline from there: the year-one certificates, your district residency, the thesis stages, the conference work and the exam. Then it shows you this week's seminar topic and where your thesis should be.</p>
+<form class="qs" id="qsForm" novalidate><div class="field"><label for="qsJoin">The day you joined your residency</label><input type="date" id="qsJoin"></div><div class="field" style="min-width:120px;flex:0 1 150px"><label for="qsCourse">Course</label><select id="qsCourse"><option value="md">MD</option><option value="dnb">DNB</option></select></div><button class="primary" type="submit">Build my 36 months</button></form>
+<p class="small muted" id="qsMsg" style="margin:0 0 10px">It takes ten seconds. You can change every date later.</p>
+<div class="row"><a class="btn" href="planner.html">See an example plan</a><a class="btn" href="academics.html">See this week's sessions</a></div>
+</div>
+<ol class="dates" aria-label="Three steps">
+<li><time>Step 1</time><div><div class="t">Set up your 36 months</div><div class="s">Two minutes. Your joining date, exam month and district residency slot.</div></div></li>
+<li><time>Step 2</time><div><div class="t">Mark your thesis stage</div><div class="s">The Thesis Navigator tells you what comes next and whether your recruitment will finish in time.</div></div></li>
+<li><time>Step 3</time><div><div class="t">Find your people</div><div class="s">Join a Batch Circle, or start one with residents from other colleges using the guide in Seminar in a Box.</div></div></li>
+</ol>
+</div>
+</section>
+
+<section class="band soft">
+<div class="wrap">
+<h2>Why a department without walls</h2>
+<p style="max-width:74ch"><b>A low floor and a high ceiling.</b> Every loop and every seminar kit has a Support view for the day nothing makes sense, and a Challenge view for the day it is all too easy. Which one you open is your own business: nothing here ranks you, and nothing is sent to anyone.</p>
+<p style="max-width:74ch"><b>Residents fall behind for four different reasons:</b> nobody to teach, too little to see, no time, and no direction. The kits and the Open Clinic are for the first. The posting guides and their Plan B lists are for the second. The five-minute loops and the heavy week are for the third, and My 36 Months is for the fourth.</p>
+<div class="grid3">
+<div class="stat"><div class="n">1,595</div><p>MD Psychiatry seats in India for 2025-26 in the NMC seat matrix. Three batches in training means several thousand residents at any time, in colleges with very different teaching.</p></div>
+<div class="stat"><div class="n">About 1 in 3</div><p>Indian postgraduate theses that go on to be published, in studies from Delhi, NIMHANS and the National Board. A paper is now one of the routes to exam eligibility, so this matters more than it used to.</p></div>
+<div class="stat"><div class="n">Over half</div><p>of psychiatrists in a 2024 national survey had no separate psychotherapy posting, evaluation or logbook during residency.</p></div>
+</div>
+<p class="small muted" style="margin-top:14px">Sources are listed on the <a href="about.html#sources">About page</a>.</p>
+</div>
+</section>
+
+<section class="band" id="programme">
+<div class="wrap">
+<h2>How the department meets</h2>
+<p class="muted" style="max-width:68ch">The tools work on their own. These five meetings bring in the people: residents from different colleges and IToP teachers who give a little time each month. They are proposals in this draft. IToP will announce dates and how to join. Until then, any group of residents can start a Batch Circle with the guide.</p>
+<div class="grid3" style="margin-top:18px">
+<div class="card"><h3>Batch Circles</h3><p>Eight to ten residents of the same year from different colleges. One hour a week online, a rotating presenter, the Seminar in a Box calendar, and one IToP mentor who joins once a month.</p><div class="meta">Weekly</div><a href="academics.html#circles">Circle guide</a></div>
+<div class="card"><h3>Thesis Clinic</h3><p>Four residents present their protocol or progress. Two IToP faculty give structured feedback and one change to make before next month.</p><div class="meta">Monthly</div><a href="thesis.html#clinic">Clinic feedback form</a></div>
+<div class="card"><h3>Open Clinic</h3><p>Once a month on video. Two residents bring a case without identifiers and one brings a thesis problem. Three teachers think aloud about each, and anyone can listen. If your department has few teachers, this is where you ask.</p><div class="meta">Monthly</div><a href="academics.html#openclinic">How to bring a case</a></div>
+<div class="card"><h3>Mock Exam Days</h3><p>An online long case and viva with examiners from another state, scored on a shared rubric, with written feedback.</p><div class="meta">Twice a year</div><a href="cases.html#mock">Mock exam rubric</a></div>
+<div class="card"><h3>Psychotherapy supervision circles</h3><p>Residents bring a de-identified therapy case to an experienced therapist from another college, as the IPS and IToP consensus suggests where a department has none. Hours count towards the NMC minimum of 100.</p><div class="meta">Fortnightly</div><a href="cases.html#therapy">Psychotherapy log</a></div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="shelf">
+<div class="wrap">
+<h2>From the IToP shelf</h2>
+<p class="muted" style="max-width:70ch">The Indian Psychiatric Society and IToP have agreed national formats for the history, the mental state examination, psychotherapy training and mentoring. The toolkit follows them. Read the originals here.</p>
+<div class="shelf"><a class="book" style="border-left-color:var(--c-cl)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/01/Consensus-on-Psychiatry-History-and-Diagnostic-Formulation-endorsed-by-IPS-IToP.pdf" target="_blank" rel="noopener"><div><div class="k">IPS and IToP consensus, 2025</div><div class="t">Psychiatry history format and diagnostic formulation</div><div class="d">The national order for the history, and what a formulation puts in and leaves out.</div><div class="u">Used in Case Studio</div></div></a>
+<a class="book" style="border-left-color:var(--c-cl)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2026/04/ITop-IPS-Consensus.pdf" target="_blank" rel="noopener"><div><div class="k">IPS and IToP consensus, 2023</div><div class="t">Mental state examination</div><div class="d">A seven-day MSE written in three layers: the heading, the patient's words and your interpretation.</div><div class="u">Used in Case Studio</div></div></a>
+<a class="book" style="border-left-color:var(--c-cl)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/11/IPS-IToP-Consensus-on-Psychotherapy-Training-in-Undergraduate-and-Postgraduate-Psychiatry-Education-1.pdf" target="_blank" rel="noopener"><div><div class="k">IPS and IToP consensus, 2025</div><div class="t">Psychotherapy training</div><div class="d">Start in the first months, take up 6 to 10 cases with written formulations, and keep each supervisor to 6 to 8 residents.</div><div class="u">Used in the psychotherapy log</div></div></a>
+<a class="book" style="border-left-color:var(--c-cl)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2026/04/IPS-IToP-Consensus-on-Faculty-mentorship-for-PGs.pdf" target="_blank" rel="noopener"><div><div class="k">IPS and IToP consensus, 2026</div><div class="t">Faculty mentorship for postgraduates</div><div class="d">A mentor from the first 8 to 12 weeks, the same one for three years, with protected time.</div><div class="u">Used in My 36 Months and Batch Circles</div></div></a>
+<a class="book" style="border-left-color:var(--plan2)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/02/2013-IPS-PG-Training-GUIDELINES-.pdf.pdf" target="_blank" rel="noopener"><div><div class="k">IPS Task Force, 2013</div><div class="t">Guidelines for PG psychiatry training</div><div class="d">Academic activities, supervised psychotherapy and an exam pattern that many universities still use.</div><div class="u">Used in Seminar in a Box and the long-case timer</div></div></a>
+<a class="book" style="border-left-color:var(--c-cap)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2021/04/Prespective_of_psychiatry_trainning.pdf" target="_blank" rel="noopener"><div><div class="k">E-book, edited by Suhas Chandran and Kishor M</div><div class="t">Perspectives in Psychiatry Training: What Every Postgraduate Must Know</div><div class="d">Twenty-seven chapters by Indian teachers on the thesis, exams, mentorship, burnout and careers.</div><div class="u">Used in the Thesis Navigator</div></div></a>
+<a class="book" style="border-left-color:var(--c-cap)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2026/06/Clinical-Methods-in-Psychiatry-1st-Ed-2024-AIIMS-Publication.pdf" target="_blank" rel="noopener"><div><div class="k">AIIMS New Delhi, 2024</div><div class="t">Clinical methods in psychiatry</div><div class="d">A residents' handbook of clinical methods, first edition.</div><div class="u">Read alongside Case Studio</div></div></a>
+<a class="book" style="border-left-color:var(--c-cap)" href="https://indianteachersofpsychiatry.com/wp-content/uploads/2022/09/Dr-Anil-Kakunje-MCQ-2022-sept-9.pdf" target="_blank" rel="noopener"><div><div class="k">E-book by Dr Anil Kakunje, 2022</div><div class="t">MCQs in psychiatry, psychology and psychiatric social work</div><div class="d">Short self-tests for revision.</div><div class="u">Alongside the Past Paper Atlas</div></div></a>
+<a class="book" style="border-left-color:var(--accent)" href="https://www.youtube.com/@indianteachersofpsychiatry9505" target="_blank" rel="noopener"><div><div class="k">IToP</div><div class="t">YouTube channel</div><div class="d">Recorded talks on psychiatry training and teaching.</div><div class="u">For Batch Circles and self-study</div></div></a></div>
+<p class="small" style="margin-top:16px">More for postgraduates on the <a href="https://indianteachersofpsychiatry.com/post-graduate/" target="_blank" rel="noopener">IToP PG Psychiatry Section</a>. Teachers, see <a href="about.html#teachers">how to take part</a>.</p>
+</div>
+</section>
+
+<section class="band" id="teachers">
+<div class="wrap grid2" style="align-items:center">
+<div>
+<h2>For teachers</h2>
+<p>A department with two teachers and six residents can run a full PG programme with this toolkit from the first week. The faculty room has the set-up order, the NMC quarterly appraisal form, a thesis supervision checklist, a feedback guide, help for a resident who is struggling and a private department self-check.</p>
+<a class="btn primary" href="teachers.html">Open the faculty room</a>
+</div>
+<ul class="dates" aria-label="What teachers will find">
+<li><time>Quarterly</time><div><div class="t">The NMC appraisal, ready to fill</div><div class="s">Fifteen rows, a summary and a Word file to sign.</div></div></li>
+<li><time>Monthly</time><div><div class="t">Thesis supervision by stage</div><div class="s">What to check, warning signs and a meeting record.</div></div></li>
+<li><time>Weekly</time><div><div class="t">Feedback that residents can use</div><div class="s">A four-step conversation and an observed encounter card.</div></div></li>
+</ul>
+</div>
+</section>
+
+<section class="band soft">
+<div class="wrap grid2">
+<div>
+<h2>Ground rules</h2>
+<ul class="rules">
+<li><b>Your guide and your university come first.</b> This toolkit follows the NMC curriculum and PGMER-2023, but universities add their own rules. Where they differ, follow your university.</li>
+<li><b>It does not replace teachers.</b> It gives structure where teaching is thin, and it works best when a teacher chairs, checks and signs.</li>
+<li><b>No patient identifiers, anywhere.</b> Not in case records, not in AI prompts, not in shared files.</li>
+<li><b>It gives structure and questions, not notes.</b> There are no chapter summaries here, and very few answers: 62 cards carry key points, and everything else sends you to a textbook, a patient or a teacher. The reading and the thinking are still yours.</li>
+<li><b>It is not clinical advice.</b> Treat patients by your consultant's decisions and your institution's protocols.</li>
+</ul>
+</div>
+<div>
+<h2>Your data</h2>
+<p>There is no login and no server. What you type is saved in this browser on this device only. Clearing your browser data erases it, so save a backup file every month and keep it somewhere safe.</p>
+<div class="row"><a class="btn" href="about.html#data">Back up or restore</a><a class="btn" href="about.html">About and sources</a></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script src="learn.js"></script>
+<script src="curriculum.js"></script>
+<script src="clinical.js"></script>
+<script>
+{
+  const D = window.DWW, X = window.DWW_DATA;
+  const box = document.getElementById('mine');
+  const qf = document.getElementById('qsForm');
+  if (qf) qf.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = D.parseD(document.getElementById('qsJoin').value);
+    if (!d || d > D.addDays(D.today(), 60) || d < D.addMonths(D.today(), -60)) { document.getElementById('qsMsg').textContent = 'Enter the date you joined.'; document.getElementById('qsJoin').focus(); return; }
+    if (!D.store.set('profile', D.profileDefaults(d, document.getElementById('qsCourse').value))) { document.getElementById('qsMsg').textContent = 'This browser is not saving data. Open My 36 Months instead.'; return; }
+    render(); arrange(); D.toast('Your 36 months are ready'); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  /* front desk */
+  const C0 = window.DWW_CLIN;
+  if (C0) document.getElementById('deskList').innerHTML = C0.ENC.map((e) => '<option value="' + D.esc(e.t) + '">').join('');
+  document.getElementById('deskForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = document.getElementById('deskQ').value.trim();
+    if (!v) { location.href = 'seen.html'; return; }
+    const hit = C0 && C0.ENC.find((x) => x.t.toLowerCase() === v.toLowerCase());
+    location.href = hit ? 'seen.html#today:' + hit.id : 'seen.html#today:t=' + encodeURIComponent(v);
+  });
+  /* what do you need right now? */
+  const HELP = 'If you feel hopeless or cannot cope, speak to someone today: a consultant you trust, or Tele MANAS on 14416, free and open at all hours.';
+  const NEEDS = [
+    ['round', 'I have ward rounds', 'Two minutes a patient, and one question ready.', [['cases.html#present', 'Ward round card'], ['seen.html#first:round', 'Rehearse a ward round'], ['cases.html#timer', 'Two-minute timer']]],
+    ['case', 'I have a case presentation', 'The order first, then the timing, then the formulation.', [['cases.html#present', 'Presentation ladder'], ['cases.html#formulation', 'Formulation'], ['academics.html#prepare', 'Preparation countdown'], ['seen.html#first:grand', 'Rehearse grand rounds']]],
+    ['study', 'I need to study', 'This week\'s kit and five cards. Not the whole syllabus.', [['academics.html#reading', 'How to study, in ten minutes'], ['academics.html', 'This week\'s kit'], ['cases.html#viva', 'Five viva cards']]],
+    ['log', 'My logbook is behind', 'Rebuild it from what you really did, using your records. Never invent an entry.', [['seen.html#log', 'What I have seen, as a file'], ['record.html#log', 'Log an activity'], ['record.html', 'Quarterly summary']]],
+    ['thesis', 'My thesis is stuck', 'Name the stage, and the one thing that is blocking it.', [['thesis.html#stuck', 'Find what is holding it up'], ['thesis.html#recruitment', 'Will recruitment finish in time?'], ['seen.html#feedback:meet', 'Meeting sheet for your guide']]],
+    ['exam', 'My examination is approaching', 'A plan from the days you have, and practice against the clock.', [['planner.html#catchup', 'Final 100 days plan'], ['atlas.html#mock', 'Mock theory paper'], ['cases.html#timer', 'Long-case timer'], ['seen.html#first:exam', 'Rehearse the practical']]],
+    ['struggle', 'I am struggling', 'Five small steps for one week, and one person to tell.', [['seen.html#restart', 'Start again'], ['seen.html#debrief:basic', 'No question is too basic'], ['academics.html#openclinic', 'Open Clinic']], HELP],
+    ['stretch', 'I want a challenge', 'Open any loop or kit in Challenge view, or make something other residents will use.', [['cases.html#reasoning', 'Reasoning cases'], ['seen.html', 'A loop in Challenge view'], ['academics.html#formats', 'Write an evidence brief'], ['teachers.html#contribute', 'Contribute and be credited']]],
+    ['mentor', 'I need a mentor', 'Ask in your own department first. If there is nobody, ask outside it.', [['seen.html#feedback:meet', 'Prepare for the meeting'], ['planner.html#gaps', 'What my college offers'], ['academics.html#circles', 'Batch Circles'], ['academics.html#openclinic', 'Open Clinic']]],
+    ['over', 'I feel overwhelmed', 'See only what cannot wait this week. The rest will keep.', [['seen.html#restart', 'Start again, one small week'], ['seen.html#debrief', 'Two questions, two minutes']], HELP]
+  ];
+  const nc = document.getElementById('needChips'), no = document.getElementById('needOut');
+  nc.innerHTML = NEEDS.map((n) => '<button type="button" data-need="' + n[0] + '" aria-pressed="false">' + D.esc(n[1]) + '</button>').join('');
+  nc.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-need]'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') === 'true';
+    nc.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    if (on) { no.hidden = true; return; }
+    b.setAttribute('aria-pressed', 'true');
+    const n = NEEDS.find((x) => x[0] === b.dataset.need), p = D.getProfile(), has = !!(p && p.join);
+    const first = n[0] !== 'over' ? '' : (has ? '<button type="button" class="primary small" data-hvask="1">Switch to a heavy week</button>' : '<a class="btn small" href="#mine">Set my joining date first</a>');
+    no.innerHTML = '<p>' + D.esc(n[2]) + '</p><div class="row">' + first + n[3].map(([h, l]) => '<a class="btn small" href="' + h + '">' + D.esc(l) + '</a>').join('') + '</div>' + (n[4] ? '<small>' + D.esc(n[4]) + '</small>' : '');
+    no.hidden = false;
+  });
+  function nudgeHTML() {
+    if ((D.learn.heavy() || {}).active) return '';
+    const b = D.backupDue(); if (!b) return '';
+    return '<div class="nudge" style="grid-column:1/-1"><p><b>Your work is saved only on this device.</b> ' + (b.never ? 'You have not saved a backup yet.' : 'Your last backup was ' + b.days + ' days ago.') + ' One file keeps your plan, logs and notes safe if the phone is lost or the browser is cleared.</p><div class="row"><button type="button" class="primary small" id="nBackup">Save a backup file</button><button type="button" class="small" id="nLater">Remind me next week</button></div></div>';
+  }
+  function seenLine() {
+    const sr = D.store.get('seenSR', null) || {}, t = D.today();
+    const due = Object.keys(sr).filter((id) => sr[id].r < 4 && D.parseD(sr[id].n) <= t);
+    const open = (D.store.get('debrief', null) || []).filter((x) => x.q && x.st !== 'done').length;
+    return { due: due, open: open };
+  }
+  function render() {
+    const p = D.getProfile(); if (!(p && p.join)) { const nb = nudgeHTML(); if (nb) { box.insertAdjacentHTML('afterbegin', nb); } return; }
+    const t = D.today(); const k = D.monthOf(p, t); const kc = Math.min(Math.max(k, 1), 36);
+    const post = D.postingAt(p, kc);
+    const ms = D.milestones(p).filter((m) => D.msStatus(m, p, t) !== 'done');
+    const late = ms.filter((m) => m.d < t && !m.opt), next = ms.filter((m) => m.d >= t).slice(0, 3);
+    const hard = late.filter((m) => m.ty === 'rule' || m.ty === 'uni' || m.ty === 'con');
+    const th = D.store.get('thesis', null); const stage = th && th.stage !== undefined && !th.example ? D.THESIS_STAGES[th.stage] : '';
+    const exam = D.examDate(p); const dEx = D.days(t, exam);
+    const kk = k < 1 ? 'Not started' : (k > 36 ? 'Completed' : 'Month ' + k);
+    const syl = D.syl.all(); const cov = X ? X.seminars.filter((x) => syl[x.id]).length : 0;
+    const tp = D.store.get('therapy', null) || []; const hrs = tp.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const vToday = D.vsr.doneToday();
+    // this week: an active plan, or the next best steps
+    const cu = D.store.get('catchup', null); let wk = null, wi = -1;
+    if (cu && cu.weeks) cu.weeks.forEach((w, i) => { if (D.parseD(w.ws) <= t && t <= D.parseD(w.we)) { wk = w; wi = i; } });
+    let list = '';
+    if (wk) {
+      list = '<h3>This week, from your plan <small class="muted" style="font-weight:500;font-size:.65em">week ' + wk.w + ' of ' + cu.weeks.length + '</small></h3><ul class="ticks">' + wk.items.map((it, ii) => '<li class="' + (it.done ? 'done' : '') + '"><input type="checkbox" data-ci="' + ii + '" aria-label="Done: ' + D.esc(it.t) + '"' + (it.done ? ' checked' : '') + '><span>' + (it.link ? '<a href="' + it.link + '">' + D.esc(it.t) + '</a>' : D.esc(it.t)) + '</span></li>').join('') + '</ul><p class="small"><a href="planner.html#catchup">Open the whole plan</a> · <a href="#" data-hvask="1">A heavy week?</a></p>';
+    } else {
+      const steps = [];
+      if (late.length >= 4 && !Object.keys(p.done || {}).length) steps.push(['planner.html#all', 'Tick off what you have already done', late.length + ' dates have passed. Mark the ones you finished, and the plan will show what is truly overdue.']);
+      else if (hard.length) steps.push(['planner.html#all', hard.length === 1 ? 'Overdue: ' + hard[0].t : hard.length + ' required deadlines are overdue', 'Deal with what the rules require first.']);
+      else if (late.length) steps.push(['planner.html#all', 'Behind the suggested pace: ' + late[0].t, 'A suggested date has passed. Catch up, or tick it off if it is done.']);
+      const sl0 = seenLine();
+      if (sl0.due.length && C0) { const e1 = C0.ENC.find((x) => x.id === sl0.due[0]); steps.push(['seen.html#today:' + encodeURIComponent(sl0.due[0]) + ':test', 'Back today: ' + (e1 ? e1.t : 'a topic you logged'), sl0.due.length > 1 ? 'And ' + (sl0.due.length - 1) + ' more. Two minutes each.' : 'You saw it on the ward. Answer its questions before you look.']); }
+      if (X && k >= 1 && k <= 32) { const ks = X.seminars.filter((x) => x.m === kc); const i = Math.min(ks.length - 1, Math.floor((t.getDate() - 1) / 7)); const kit = ks[i]; if (kit && !syl[kit.id]) steps.push(['academics.html#' + kit.id, 'Read this week\'s kit: ' + kit.t, 'It keeps you in step with the three-year calendar.']); }
+      const due = D.syl.due(); if (due.length && X) { const s1 = X.seminars.find((x) => x.id === due[0]); if (s1) steps.push(['academics.html#' + s1.id, 'Revisit: ' + s1.t, due.length > 1 ? 'And ' + (due.length - 1) + ' more due on your syllabus map.' : 'Answer its questions from memory, then mark it revised.']); }
+      if (vToday < 5) steps.push(['cases.html#viva', 'Five viva cards', 'Ten minutes. Cards you miss come back sooner.']);
+      if (hrs < 100 && k >= 3) steps.push(['cases.html#therapy', 'Log this week\'s supervised therapy', hrs.toFixed(0) + ' of 100 hours so far.']);
+      if (!stage) steps.push(['thesis.html', 'Set your thesis stage', 'The planner and your record use it.']);
+      const dbToday = (D.store.get('debrief', null) || []).some((x) => x.d === D.iso(t));
+      const shown = steps.slice(0, dbToday ? 5 : 4); if (!dbToday) shown.push(['seen.html#debrief', 'Two-question debrief', 'Two minutes before you leave: what you could not answer, and what you will do differently.']);
+      list = '<h3>Do next</h3><ul class="ticks">' + shown.map(([h, a, w]) => '<li><span><a href="' + h + '">' + D.esc(a) + '</a><span class="why">' + D.esc(w) + '</span></span></li>').join('') + '</ul><p class="small"><a href="planner.html#catchup">Make a week-by-week plan</a>' + (k <= 3 ? ' for your first 90 days' : '') + ' · <a href="#" data-hvask="1">A heavy week?</a></p>';
+    }
+    const hv = D.learn.heavy(), hvOn = !!(hv && hv.active);
+    if (hvOn) {
+      const away = hv.mode === 'away';
+      const must = (late.length >= 4 && !Object.keys(p.done || {}).length ? [] : hard).map((m) => ['planner.html#all', m.t, 'Was due on ' + D.fmt(m.d) + '. Ask for more time if you need it.'])
+        .concat(ms.filter((m) => m.d >= t && D.days(t, m.d) <= 7 && m.ty !== 'sug').map((m) => ['planner.html#all', m.t, 'Due on ' + D.fmt(m.d) + '.']),
+          (D.store.get('presentations', null) || []).filter((x) => { const d = D.parseD(x.d); return d && d >= t && D.days(t, d) <= 7; }).map((x) => ['academics.html#prepare', 'You present: ' + (x.title || 'untitled'), 'On ' + D.fmt(D.parseD(x.d)) + '.']));
+      const li = (k2, body) => '<li><span><span class="hk">' + k2 + '</span>' + body + '</span></li>';
+      list = '<div class="heavy"><h3>' + (away ? 'Away until ' : 'A heavy week, until ') + D.esc(D.fmt(hv.until)) + '</h3><p class="small muted" style="margin:0">' + (away ? 'Everything here is paused. Nothing is counted while you are away.' : 'The minimum only. Reminders and early signals are quiet, and nothing is counted.') + '</p><ul class="ticks">' +
+        (must.length ? must.slice(0, 4).map(([h, a, w]) => li('Cannot wait', '<a href="' + h + '">' + D.esc(a) + '</a><span class="why">' + D.esc(w) + '</span>')).join('') : li('Cannot wait', 'Nothing. No required date falls in the next seven days.')) +
+        (away ? '' : li('Five minutes, inside the work', '<a href="seen.html">One loop on a patient you are seeing anyway</a><span class="why">Or the two-question debrief. Skip it on the worst days.</span>')) +
+        li('Can wait', 'This week\'s kit, revision, viva cards and suggested dates.<span class="why">They will be here when the week is over.</span>') +
+        (must.length ? li('Needs a conversation', '<a href="seen.html#feedback:meet">If a date cannot be met, tell your guide before it passes</a><span class="why">The meeting sheet puts it in a few lines.</span>') : '') +
+        li('Rest', 'Sleep comes before reading this week.<span class="why">Rest is part of the plan, not what is left over.</span>') + '</ul>' +
+        '<div class="row"><button type="button" class="small" data-hvend="1">' + (away ? 'I am back' : 'End the heavy week') + '</button><button type="button" class="small" data-hvask="1">Change the dates</button></div></div>';
+    } else if (hv) {
+      list = '<div class="note" style="margin-top:14px"><p style="margin:0 0 8px"><b>Welcome back.</b> ' + (hv.mode === 'away' ? 'Your time away' : 'Your heavy week') + ' ended on ' + D.esc(D.fmt(hv.until)) + '. Nothing was counted. Reviews that fell due have waited for you: take two today, not all of them.</p><div class="row"><button type="button" class="small primary" data-hvend="1">Carry on</button><a class="btn small" href="planner.html#catchup">Replan the coming weeks</a></div></div>' + list;
+    }
+    const sl = seenLine(); const seen30 = (D.store.get('seen', null) || []).filter((x) => D.parseD(x.d) >= D.addDays(t, -30)).length;
+    if (wk && !hvOn && (sl.due.length || sl.open)) list += '<p class="small">' + (sl.due.length ? '<a href="seen.html">' + sl.due.length + ' topic' + (sl.due.length === 1 ? '' : 's') + ' back today</a>' : '') + (sl.due.length && sl.open ? ' · ' : '') + (sl.open ? '<a href="seen.html#debrief">' + sl.open + ' open question' + (sl.open === 1 ? '' : 's') + '</a>' : '') + '</p>';
+    const pres = (D.store.get('presentations', null) || []).filter((x) => D.parseD(x.d) >= t).sort((a, b) => (a.d < b.d ? -1 : 1))[0];
+    box.className = 'wrap mine today';
+    const rs = D.learn.restart(); let rsLine = '';
+    if (rs && !rs.review && !rs.paused) { const pl = D.learn.restartPlan(rs.k); if (pl) rsLine = '<p style="margin:8px 0 0"><a href="seen.html#restart"><b>Your week of starting again:</b> ' + pl[2].filter((_, i) => rs.done && rs.done[i]).length + ' of ' + pl[2].length + ' steps done</a></p>'; }
+    box.innerHTML = nudgeHTML() +
+      '<div><div class="muted" style="font-weight:600">' + D.esc(p.name ? p.name + ', you are in' : 'You are in') + '</div>' +
+      '<div class="bigk">' + D.esc(kk) + '<span style="font-size:.45em;color:var(--muted)"> of 36</span></div>' +
+      '<p style="margin-top:8px">' + (post ? 'Posting: <a href="postings.html#' + ({ other: 'gen' }[post.k] || post.k) + '"><b>' + D.esc(post.n) + '</b></a>. ' : '') + (stage ? 'Thesis: <b>' + D.esc(stage) + '</b>. ' : '') + (dEx > 0 ? 'Exam in about <b>' + (dEx > 120 ? Math.round(dEx / 30.4) + ' months' : dEx + ' days') + '</b>. ' : '') +
+      (late.length >= 4 && !Object.keys(p.done || {}).length ? '<span class="badge sug">' + late.length + ' dates to tick off</span>' : (hard.length ? '<span class="badge bad">' + hard.length + ' overdue</span>' : (hvOn ? '' : (late.length ? '<span class="badge warn">' + late.length + ' behind pace</span>' : '<span class="badge ok">Nothing overdue</span>')))) + '</p>' + rsLine + D.learn.signalsHTML() + list + '</div>' +
+      '<div><div class="tiles">' +
+      '<div class="tile"><div class="n">' + cov + '<small style="font-size:.5em;color:var(--muted)"> of ' + (X ? X.seminars.length : 96) + '</small></div><div class="l">syllabus kits covered</div><a href="record.html#syllabus">Syllabus map</a></div>' +
+      '<div class="tile"><div class="n">' + hrs.toFixed(0) + '<small style="font-size:.5em;color:var(--muted)"> of 100</small></div><div class="l">supervised therapy hours</div><a href="cases.html#therapy">Log</a></div>' +
+      '<div class="tile"><div class="n">' + Math.min(vToday, 5) + '<small style="font-size:.5em;color:var(--muted)"> of 5</small></div><div class="l">viva cards today</div><a href="cases.html#viva">Daily five</a></div>' +
+      '<div class="tile"><div class="n">' + seen30 + '</div><div class="l">topics logged from the ward, 30 days</div><a href="seen.html">Seen today</a></div>' +
+      '</div><h3>Coming up</h3><ul class="dates">' + (pres ? '<li><time>' + D.esc(D.fmt(D.parseD(pres.d))) + '</time><div><div class="t">You present: ' + D.esc(pres.title || 'untitled') + '</div><div class="s"><a href="academics.html#prepare">Preparation plan</a></div></div><span></span></li>' : '') +
+      (next.length ? next.map((m) => '<li><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div></div><span></span></li>').join('') : '<li><time>Done</time><div class="t">No upcoming deadlines</div><span></span></li>') + '</ul>' +
+      '<div class="row" style="margin-top:12px"><a class="btn primary" href="planner.html">My 36 Months</a><a class="btn" href="record.html">My record</a></div></div>';
+  }
+  box.addEventListener('click', (e) => {
+    if (e.target.id === 'nBackup') { D.saveBackup(); const n = e.target.closest('.nudge'); if (n) n.remove(); }
+    if (e.target.id === 'nLater') { const m = D.meta(); m.snooze = D.iso(D.addDays(D.today(), 7)); D.store.set('meta', m); const n = e.target.closest('.nudge'); if (n) n.remove(); }
+  });
+  /* returning residents see Today before the floor plan */
+  function arrange() {
+    const p = D.getProfile(); if (!(p && p.join)) return;
+    const mineSec = box.closest('section'), hero = document.querySelector('section.hero'), pw = document.getElementById('planWrap');
+    if (!mineSec || !hero || !pw || document.getElementById('planBand')) return;
+    const band = document.createElement('section'); band.className = 'hero band'; band.id = 'planBand';
+    const w = document.createElement('div'); w.className = 'wrap'; band.appendChild(w);
+    const nd = document.getElementById('needs'); if (nd) w.appendChild(nd);   // Today comes first for a returning resident
+    w.appendChild(pw);
+    mineSec.after(band); document.getElementById('planH').hidden = false;
+    hero.style.paddingBottom = '8px'; const ld = hero.querySelector('.lead'); if (ld) ld.hidden = true;
+  }
+  box.addEventListener('change', (e) => {
+    const c = e.target.closest('[data-ci]'); if (!c) return;
+    const cu = D.store.get('catchup', null); if (!cu) return; const t = D.today();
+    cu.weeks.forEach((w) => { if (D.parseD(w.ws) <= t && t <= D.parseD(w.we)) { w.items[+c.dataset.ci].done = c.checked; } });
+    D.store.set('catchup', cu); c.closest('li').classList.toggle('done', c.checked);
+  });
+  D.learn.onHeavy = () => { render(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  render(); arrange();
+}
+</script>
+</body>
+</html>

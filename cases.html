@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Studio</title>
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
+.caselist{position:sticky;top:80px}
+.caselist ul{list-style:none;margin:8px 0;padding:0}
+.caselist li button{width:100%;justify-content:flex-start;text-align:left;border-color:var(--line);margin-bottom:6px;font-weight:600}
+.caselist li button[aria-current=true]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.sec{border-top:1px solid var(--line);padding:12px 0}
+.sec h3{font-size:19px;margin:0 0 2px}
+.sec h3 label{font:inherit;margin:0}
+.sec .g{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+.grid4p{display:grid;grid-template-columns:8.5em repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.grid4p .h{font-weight:700;font-size:14px;color:var(--muted);align-self:end}
+.grid4p .r{font-weight:700;font-size:15px;align-self:center}
+.grid4p textarea{min-height:70px;font-size:15px;padding:8px}
+.flag{border-left:4px solid var(--bad);background:var(--soft);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.ring{position:relative;width:min(340px,80vw,100%);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .t{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(56px,12vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.ring .ph{font-weight:700;font-size:18px}
+.ring .nx{font-size:14px;color:var(--muted)}
+.phases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.phases span{padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14.5px}
+.phases span.on{background:var(--plan);border-color:var(--plan);color:#fff}
+.phases span.done{color:var(--muted);text-decoration:line-through}
+.card{border:2px solid var(--line);border-radius:14px;padding:22px;min-height:220px;display:flex;flex-direction:column;gap:12px;background:var(--panel)}
+.card .q{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(24px,3vw,30px);line-height:1.15}
+.card .kp{border-top:1px dashed var(--line);padding-top:12px}
+.bars .rowb{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:6px 0}
+.bars .rowb .meter{height:14px}
+.score td{vertical-align:middle}
+.score select{min-width:6em}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.caselist{position:static}.grid4p{grid-template-columns:minmax(0,1fr)}.grid4p .h{display:none}.grid4p .r{margin-top:8px}.bars .rowb{grid-template-columns:minmax(0,1fr) 4em}.bars .rowb .meter{grid-column:1/-1;grid-row:2}}
+.rcase{max-width:860px}
+.rinfo{border-left:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.ropts{display:grid;gap:8px}
+.ropt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:400;margin:0}
+.ropt .rt{display:block;font-weight:600}
+.ropt .rfb{display:block;font-size:14.5px;color:var(--muted);margin-top:4px}
+.ropt.good{border-color:var(--ok)}
+.ropt.poor{border-color:var(--line);opacity:.92}
+.ropt.picked.good{background:color-mix(in srgb,var(--ok) 12%,var(--panel))}
+.ropt.picked.poor{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--panel))}
+.phA{border-top:4px solid var(--plan2)}.phB{border-top:4px solid var(--accent)}
+.phq{font-size:18px;font-weight:600;margin:0 0 10px}
+ul.pl{list-style:none;margin:0;padding:0}
+ul.pl li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+ul.pl li:first-child{border-top:0}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html" aria-current="page">Cases</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Case room</div>
+<h1>Case Studio</h1>
+<p class="lead">Write up cases in the exam format, build a formulation, practise the long case against the clock, rehearse the viva, score mock exams and log your psychotherapy hours.</p>
+</div>
+
+<div class="note warn" style="margin-top:12px"><p><b>No patient identifiers.</b> No names, initials, addresses, phone numbers, hospital numbers or photographs. Change any detail that could identify the patient. Everything stays on this device.</p></div>
+
+<nav class="tabs" id="tabs" aria-label="Case Studio sections" style="margin-top:14px">
+<a href="#record">Case record</a><a href="#formulation">Formulation</a><a href="#present">Presentations</a><a href="#reasoning">Reasoning cases</a><a href="#phenomenology">Phenomenology</a><a href="#timer">Long-case timer</a><a href="#viva">Viva practice</a><a href="#mock">Mock exam rubric</a><a href="#therapy">Psychotherapy log</a>
+</nav>
+
+<section id="record">
+<div class="split">
+<aside class="caselist panel">
+<h3 style="margin:0">My cases</h3>
+<ul id="cList"></ul>
+<div class="row"><button type="button" class="primary small" id="cNew">New case</button><button type="button" class="small" id="cDel">Delete</button></div>
+<p class="small muted" id="cNote" style="margin:10px 0 0"></p>
+</aside>
+<div>
+<p class="small muted" style="margin:0 0 12px">The sections follow the IPS and IToP consensus formats for the <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/01/Consensus-on-Psychiatry-History-and-Diagnostic-Formulation-endorsed-by-IPS-IToP.pdf" target="_blank" rel="noopener">psychiatry history and diagnostic formulation</a> (2025) and the <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2026/04/ITop-IPS-Consensus.pdf" target="_blank" rel="noopener">mental state examination</a> (2023). Your university may differ in small ways.</p>
+<div class="field"><label for="cLabel">Case label<span class="hint">Age, sex and the problem only. For example: 28M, first-episode psychosis</span></label><input id="cLabel"></div>
+<div id="idFlags"></div>
+<div id="cSecs"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="cWord">Download Word file</button><button type="button" id="cCheck">Check my case</button><button type="button" id="cCopy">Copy case</button><button type="button" id="cPrint">Print</button><a class="btn" href="#formulation">Go to formulation</a></div>
+</div>
+</div>
+</section>
+
+<section id="formulation" hidden>
+<h2 style="margin-top:14px">Diagnostic formulation</h2>
+<p class="muted" style="max-width:72ch">The diagnostic summary restates the facts. The formulation is your assessment of them: precise, brief and in technical terms. This structure follows Kuruvilla and Kuruvilla (Indian J Psychiatry 2010;52:78-82): an introduction of two or three lines, differential diagnoses with reasons, aetiology, management and prognosis.</p>
+<div class="note" style="max-width:80ch;margin:10px 0 14px"><p style="margin:0"><b>The IPS and IToP consensus (2025) in brief.</b> A formulation is not a summary. Put in the relevant phenomenology from the complaints to the MSE, a biopsychosocial explanation of how the illness developed, significant physical findings, psychometry if done, and a full provisional and differential diagnosis with any medical illness. Leave out the narrative, details that do not bear on the diagnosis, negative history and repetition. Aim for 10 to 20 sentences in precise, technical language. <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/01/Consensus-on-Psychiatry-History-and-Diagnostic-Formulation-endorsed-by-IPS-IToP.pdf" target="_blank" rel="noopener">Read the consensus</a>.</p></div>
+<p class="small" id="fFor"></p>
+<div class="sec"><h3><label for="f_intro">Introduction</label></h3><p class="g">Two or three lines: age, sex, background, the main problem, onset, course and duration.</p><textarea id="f_intro" data-f="intro" style="min-height:80px"></textarea></div>
+<div class="sec"><h3><label for="f_dd">Differential diagnoses</label></h3><p class="g">Most likely first, with the points for and against each and the codes you would use.</p><textarea id="f_dd" data-f="dd" style="min-height:160px"></textarea></div>
+<div class="sec"><h3>Aetiology</h3><p class="g">Predisposing, precipitating, perpetuating and protective factors. Leave a cell empty if nothing applies.</p>
+<div class="grid4p" id="pGrid"></div></div>
+<div class="sec"><h3><label for="f_mgmt">Management plan</label></h3><p class="g">Short term and long term; biological, psychological and social. Write each step as "We will..." and name the guideline in brackets.</p><textarea id="f_mgmt" data-f="mgmt" style="min-height:160px"></textarea></div>
+<div class="sec"><h3><label for="f_prog">Prognosis</label></h3><p class="g">Good and poor prognostic factors for this patient, short term and long term. Avoid a single word like "guarded".</p><textarea id="f_prog" data-f="prog" style="min-height:100px"></textarea></div>
+<div class="panel" style="margin-top:12px">
+<h3 style="margin-top:0">The two-minute version</h3>
+<p class="small muted">Examiners often ask for the formulation in two minutes, which is about 260 to 300 spoken words.</p>
+<div class="row"><button type="button" id="fBuild">Draft it from the sections above</button><span class="small" id="fWc"></span></div>
+<textarea id="f_two" data-f="two" style="margin-top:10px;min-height:140px"></textarea>
+</div>
+</section>
+
+<section id="present" hidden>
+<h2 style="margin-top:14px">Presenting a case</h2>
+<p class="muted" style="max-width:76ch">Taking a good history and presenting it well are different skills. Choose the format for the purpose, then practise cutting the same case to sixty seconds, five minutes and twenty.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Purpose</th><th>Time</th><th>What to stress</th><th>Shape</th></tr></thead><tbody>
+<tr><td data-l="Purpose"><b>OPD</b></td><td data-l="Time">1 to 2 minutes</td><td data-l="Stress">The main problem and the decision you need</td><td data-l="Shape">Who, main complaint and duration, the key findings for and against, the MSE in one line, risk, and your question</td></tr>
+<tr><td data-l="Purpose"><b>Ward round</b></td><td data-l="Time">2 minutes a patient</td><td data-l="Stress">What has changed since the last review</td><td data-l="Shape">The card below</td></tr>
+<tr><td data-l="Purpose"><b>Long case, exam</b></td><td data-l="Time">15 to 20 minutes</td><td data-l="Stress">A complete assessment and formulation</td><td data-l="Shape">History in the IPS and IToP order, MSE, physical examination, diagnostic summary, formulation, plan</td></tr>
+<tr><td data-l="Purpose"><b>Short case, exam</b></td><td data-l="Time">About 5 minutes</td><td data-l="Stress">Focused findings and differentials</td><td data-l="Shape">What you found, what it means, two or three differentials, what you would do next</td></tr>
+<tr><td data-l="Purpose"><b>Case conference</b></td><td data-l="Time">15 minutes</td><td data-l="Stress">Diagnostic reasoning</td><td data-l="Shape">The case, then the one question you want the group to answer</td></tr>
+<tr><td data-l="Purpose"><b>Grand rounds</b></td><td data-l="Time">20 to 30 minutes</td><td data-l="Stress">Teaching value and evidence</td><td data-l="Shape">Why this case matters, the case, the evidence, what we would do differently. <a href="academics.html#prepare">Plan it</a></td></tr>
+<tr><td data-l="Purpose"><b>Consultation-liaison</b></td><td data-l="Time">2 to 3 minutes, and a written note</td><td data-l="Stress">An answer the referring team can act on</td><td data-l="Shape">Their question, your findings, the diagnosis, clear recommendations, follow-up</td></tr>
+<tr><td data-l="Purpose"><b>Psychotherapy case</b></td><td data-l="Time">15 minutes</td><td data-l="Stress">Formulation, process and reflection</td><td data-l="Shape">Problem list, formulation, the work so far, one key session, what supervision taught you</td></tr>
+<tr><td data-l="Purpose"><b>Difficult case</b></td><td data-l="Time">15 minutes</td><td data-l="Stress">Uncertainty and the options</td><td data-l="Shape">What is known and not known, the choices, the risks of each</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:18px;align-items:start">
+<div class="panel"><h3 style="margin-top:0">Practise the ladder</h3><p>Present the same case three times: in sixty seconds, in five minutes and in twenty. The short version makes you choose what matters. The long one shows whether you can keep it in order. Use the example case if you have none of your own.</p><button type="button" class="primary" id="ladderGo">Open the timer for the ladder</button></div>
+<div class="panel"><h3 style="margin-top:0">Two-minute ward round</h3><ol>
+<li>Day of admission, and the working diagnosis</li>
+<li>Events overnight</li>
+<li>Symptoms and mental state now, compared with the last review</li>
+<li>Risk: to self, to others, of absconding</li>
+<li>Response to treatment, and side effects</li>
+<li>New results</li>
+<li>Physical health</li>
+<li>Family, and the discharge plan</li>
+<li>Your question for the consultant</li>
+</ol><div class="row"><button type="button" class="small" id="wardCopy">Copy as a card</button><button type="button" class="small" id="wardGo">Two-minute timer</button></div></div>
+</div>
+<h3 style="margin-top:26px">On call</h3>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">Before you call the consultant</h3><p>Use SBAR, so the call is short and nothing is missed.</p><ul>
+<li><b>Situation.</b> Who you are, which patient, and what is happening now.</li>
+<li><b>Background.</b> Diagnosis, admission status under the Mental Healthcare Act, current drugs and the last doses given.</li>
+<li><b>Assessment.</b> Vital signs, mental state, risk, and what you think is going on.</li>
+<li><b>Recommendation.</b> What you suggest or need: to come in, a drug, a transfer, advice.</li>
+</ul><p class="small muted">Write it down afterwards: the time, whom you informed, and what was advised.</p></div>
+<div class="panel cu-urgent"><h3 style="margin-top:0">Call a senior at once if</h3><ul>
+<li>a patient harms themselves or attempts suicide, or the risk rises sharply;</li>
+<li>a patient is violent, or you cannot calm them safely;</li>
+<li>restraint is being considered;</li>
+<li>there are signs of a medical emergency: confusion, falling consciousness, seizures, high fever with rigidity;</li>
+<li>you suspect drug toxicity, such as lithium, or a serious reaction;</li>
+<li>alcohol withdrawal is severe, or a patient with catatonia is not eating or drinking;</li>
+<li>a patient is missing from the ward;</li>
+<li>there is an allegation of abuse or assault, or a death.</li>
+</ul><p class="small">Restraint is lawful only as the sole way to prevent imminent harm, must be authorised by the psychiatrist in charge, and the nominated representative must be told within 24 hours (Mental Healthcare Act, 2017, section 97).</p></div>
+</div>
+<div class="grid2" style="margin-top:14px;align-items:start">
+<div class="panel"><h3 style="margin-top:0">Handing over</h3><p>I-PASS gives a handover a fixed order (Starmer and colleagues, 2014):</p><ul>
+<li><b>Illness severity:</b> stable, watch closely, or unstable.</li>
+<li><b>Patient summary:</b> diagnosis, status under the Act, events and treatment.</li>
+<li><b>Action list:</b> what must be done, by when.</li>
+<li><b>Situation awareness and contingencies:</b> if this happens, then do that.</li>
+<li><b>Synthesis by the receiver:</b> the incoming doctor repeats it back.</li>
+</ul></div>
+<div class="panel"><h3 style="margin-top:0">Your first on-call</h3><ul>
+<li>Know whom to call and how, and save the numbers before the shift.</li>
+<li>Know where the emergency drugs, the restraint policy and the Mental Healthcare Act forms are kept.</li>
+<li>Never see an agitated patient alone. Know the exits and the alarm.</li>
+<li>Ask early. Calling a senior is part of the job, not a failure.</li>
+<li>Document as you go: time, findings, who was told, what was done.</li>
+</ul></div>
+</div>
+<p class="small muted" style="margin-top:14px">These are learning formats. Real patient records and tasks stay in your hospital's own systems.</p>
+</section>
+
+<section id="reasoning" hidden>
+<h2 style="margin-top:14px">Reasoning cases</h2>
+<p class="muted" style="max-width:76ch">Cases that unfold in stages, as they do at work. At each stage you choose what to do, then see why each choice helps or harms. They train judgement under uncertainty, and each one is built around a common thinking error.</p>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These three are fictional draft cases for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
+<div id="rcOut"></div>
+</section>
+
+<section id="phenomenology" hidden>
+<h2 style="margin-top:14px">Phenomenology lab</h2>
+<p class="muted" style="max-width:76ch">Twelve pairs of symptoms that are often confused. Read the difference, learn the question that separates them, then test yourself on what patients say. Definitions follow Fish's Clinical Psychopathology and Sims' Symptoms in the Mind; check the detail there.</p>
+<div class="chips" id="phList" role="group" aria-label="Pairs" style="margin:12px 0 16px"></div>
+<div id="phOut"></div>
+</section>
+
+<section id="timer" hidden>
+<h2 style="margin-top:14px">Long-case timer</h2>
+<div class="grid2" style="align-items:start">
+<div>
+<div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+<div class="c"><div><div class="ph" id="tPh">Work-up</div><div class="t" id="tT" role="timer" aria-live="off">60:00</div><div class="nx" id="tNx"></div></div></div></div>
+<div class="phases" id="tPhases"></div>
+<div class="row" style="justify-content:center"><button type="button" class="primary" id="tGo">Start</button><button type="button" id="tSkip">Next phase</button><button type="button" id="tReset">Reset</button></div>
+<p class="small muted" style="text-align:center" id="tCue" aria-live="polite"></p>
+</div>
+<div class="panel">
+<div class="field"><label for="tPreset">Format</label><select id="tPreset"></select></div>
+<div id="tEdit"></div>
+<label class="check"><input type="checkbox" id="tSound" checked><span>Sound and vibration at each checkpoint</span></label>
+<p class="small muted">Timings vary between universities. Set them to match yours. The <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/02/2013-IPS-PG-Training-GUIDELINES-.pdf.pdf" target="_blank" rel="noopener">IPS Task Force guidelines (2013)</a> suggest 45 minutes for the history and examination, 15 to prepare and a viva of 30 to 40 minutes, with short cases of 15 to 20 minutes each. The screen stays awake while the timer runs, where your phone allows it.</p>
+</div>
+</div>
+</section>
+
+<section id="viva" hidden>
+<h2 style="margin-top:14px">Viva practice</h2>
+<div class="grid2" style="align-items:start">
+<div>
+<div class="row" style="margin-bottom:10px"><label for="vCat" style="margin:0">Topic</label><select id="vCat" style="width:auto;flex:1"></select></div>
+<div class="row" style="margin-bottom:10px"><button type="button" class="primary" id="vDaily">Daily five</button><span class="small muted" id="vDailyNote"></span></div>
+<div class="card" id="vCard" aria-live="polite"></div>
+<div class="row" style="margin-top:10px"><button type="button" id="vShow">Show key points</button><button type="button" class="primary" id="vGot">I knew it</button><button type="button" id="vAgain">Ask me again</button><button type="button" id="vNext">Skip</button></div>
+<div id="vWhy"></div>
+<p class="small muted" id="vScore"></p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Practise with an AI examiner</h3>
+<p class="small muted">Builds a prompt to paste into any AI chatbot. Describe the case without any identifying detail. Check what the AI says against a textbook.</p>
+<div class="field"><label for="aiSum">Case summary (de-identified)</label><textarea id="aiSum" style="min-height:110px" placeholder="For example: 28-year-old man, eight months of insidious psychosis with third-person hallucinations and persecutory delusions, no substance use"></textarea></div>
+<div class="fields"><div class="field"><label for="aiDx">Your diagnosis</label><input id="aiDx"></div><div class="field"><label for="aiYr">Your year</label><select id="aiYr"><option>first year</option><option>second year</option><option selected>third year</option></select></div><div class="field"><label for="aiFocus">Focus</label><select id="aiFocus"><option>long case discussion</option><option>short case</option><option>theory viva</option><option>drugs and dosing</option><option>Mental Healthcare Act and law</option></select></div></div>
+<button type="button" class="primary" id="aiBuild">Build the prompt</button>
+</div>
+</div>
+</section>
+
+<section id="mock" hidden>
+<h2 style="margin-top:14px">Mock exam rubric</h2>
+<p class="muted" style="max-width:72ch">For Mock Exam Days, department mocks or a friend with a stopwatch. Score each area from 1 to 5. The bands are for feedback only; they are not university pass marks.</p>
+<div class="grid2" style="align-items:start">
+<form class="panel" id="mForm" novalidate>
+<div class="fields"><div class="field"><label for="mCand">Candidate</label><input id="mCand"></div><div class="field"><label for="mDate">Date</label><input type="date" id="mDate"></div><div class="field"><label for="mEx">Examiners</label><input id="mEx"></div><div class="field"><label for="mCase">Case</label><input id="mCase" placeholder="For example: bipolar disorder, current episode mania"></div></div>
+<div class="scroll"><table class="score stack"><thead><tr><th>Area</th><th>Score</th></tr></thead><tbody id="mRows"></tbody></table></div>
+<div class="field" style="margin-top:10px"><label for="mGood">Strengths</label><textarea id="mGood" style="min-height:70px"></textarea></div>
+<div class="field"><label for="mFix">Two priorities before the exam</label><textarea id="mFix" style="min-height:70px"></textarea></div>
+<div class="row"><button type="button" class="primary" id="mSave">Save this attempt</button><button type="button" id="mCopy">Copy feedback</button><button type="button" id="mWord">Download Word file</button></div>
+</form>
+<div>
+<div class="out panel" id="mOut" aria-live="polite"></div>
+<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Attempts</h3><div id="mHist"></div></div>
+</div>
+</div>
+</section>
+
+<section id="therapy" hidden>
+<h2 style="margin-top:14px">Psychotherapy log</h2>
+<p class="muted" style="max-width:72ch">The NMC MD Psychiatry curriculum asks for at least 100 supervised hours of psychological interventions, individual and group. The <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/11/IPS-IToP-Consensus-on-Psychotherapy-Training-in-Undergraduate-and-Postgraduate-Psychiatry-Education-1.pdf" target="_blank" rel="noopener">IPS and IToP consensus on psychotherapy training</a> (2025) adds: start in your first few months, take up 6 to 10 cases, write a formulation for each that the external examiners can see, and have no more than 6 to 8 residents to a supervisor. If your department has no trained therapist, it suggests supervision from another institution.</p>
+<p class="small muted" style="max-width:72ch">Only therapy you deliver with a named supervisor counts towards the 100 hours. Log observed sessions, supervision meetings and workshops too; they are shown separately.</p>
+<div class="note ex" id="tpEx" hidden style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><p style="margin:0">These are example entries. Start your own log to clear them.</p><button type="button" class="primary" id="tpStart">Start my own log</button></div>
+<div class="grid2" style="align-items:start;margin-top:12px">
+<div class="panel">
+<div class="fields">
+<div class="field"><label for="tpDate">Date</label><input type="date" id="tpDate"></div>
+<div class="field"><label for="tpAct">Activity</label><select id="tpAct"><option>Delivered therapy</option><option>Observed a session</option><option>Supervision meeting</option><option>Workshop or role-play</option></select></div>
+<div class="field"><label for="tpMod">Therapy</label><select id="tpMod"><option>Supportive</option><option>CBT</option><option>Behaviour therapy</option><option>Family therapy or psychoeducation</option><option>Interpersonal therapy</option><option>Interpersonal and social rhythm therapy</option><option>Motivational interviewing</option><option>Motivational enhancement therapy</option><option>Social skills training</option><option>Dialectical behaviour therapy</option><option>Sensate focus or PLISSIT</option><option>Play therapy</option><option>Group therapy</option><option>Psychodynamic</option><option>Other</option></select></div>
+<div class="field"><label for="tpFmt">Format</label><select id="tpFmt"><option>Individual</option><option>Group</option><option>Family</option></select></div>
+<div class="field"><label for="tpMin">Minutes</label><input type="number" id="tpMin" min="5" step="5" value="45" inputmode="numeric"></div>
+<div class="field"><label for="tpCase">Case label (de-identified)</label><input id="tpCase" placeholder="For example: 24F, panic disorder"></div>
+<div class="field"><label for="tpSup">Supervisor initials<span class="hint">Leave empty if not supervised</span></label><input id="tpSup"></div>
+</div>
+<label class="check" style="margin:4px 0 10px"><input type="checkbox" id="tpFx"><span>I have written this case's formulation, and my supervisor has seen it</span></label>
+<div class="field"><label for="tpNote">One line of reflection<span class="hint">The consensus counts reflective writing as part of your assessment</span></label><input id="tpNote"></div>
+<button type="button" class="primary" id="tpAdd">Add session</button>
+</div>
+<div>
+<div class="panel" id="tpSum"></div>
+<div class="row" style="margin-top:10px"><button type="button" id="tpCsv">Download spreadsheet (CSV)</button><button type="button" id="tpCopy">Copy summary</button></div>
+</div>
+</div>
+<details style="margin-top:16px"><summary>All entries</summary><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Activity</th><th>Therapy</th><th>Format</th><th class="num">Minutes</th><th>Case</th><th>Supervisor</th><th></th></tr></thead><tbody id="tpList"></tbody></table></div></details>
+<div class="panel" style="margin-top:18px" id="tcForm">
+<h3 style="margin-top:0">Case formulations for the examiners</h3>
+<p class="small muted" style="max-width:80ch">The <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/11/IPS-IToP-Consensus-on-Psychotherapy-Training-in-Undergraduate-and-Postgraduate-Psychiatry-Education-1.pdf" target="_blank" rel="noopener">IPS and IToP consensus</a> asks that each therapy case has a written formulation the external examiners can see. Write one for each case here and download them as one file. No names or identifiers.</p>
+<div class="grid2" style="align-items:start">
+<div>
+<div class="fields">
+<div class="field"><label for="tc_label">Case label</label><input id="tc_label" list="tcCases" placeholder="For example: 24F, panic disorder"><datalist id="tcCases"></datalist></div>
+<div class="field"><label for="tc_model">Therapy</label><select id="tc_model"></select></div>
+</div>
+<div class="field"><label for="tc_prob">Presenting problems</label><textarea id="tc_prob" style="min-height:60px"></textarea></div>
+<div class="field"><label for="tc_form">Formulation<span class="hint" id="tcHint"></span></label><textarea id="tc_form" style="min-height:120px"></textarea></div>
+<div class="field"><label for="tc_goals">Goals agreed with the patient</label><textarea id="tc_goals" style="min-height:60px"></textarea></div>
+<div class="field"><label for="tc_work">Sessions, and what was done</label><textarea id="tc_work" style="min-height:80px"></textarea></div>
+<div class="field"><label for="tc_out">Outcome<span class="hint">Change in symptoms, functioning or a rating scale</span></label><textarea id="tc_out" style="min-height:60px"></textarea></div>
+<div class="field"><label for="tc_refl">Reflection<span class="hint">What you learnt, and what supervision changed</span></label><textarea id="tc_refl" style="min-height:60px"></textarea></div>
+<div class="fields">
+<div class="field"><label for="tc_sup">Supervisor</label><input id="tc_sup"></div>
+<div class="field"><label for="tc_seen">Seen by the supervisor on</label><input type="date" id="tc_seen"></div>
+</div>
+<div class="row"><button type="button" class="primary" id="tcSave">Save</button><button type="button" id="tcWord">Download this case</button><button type="button" id="tcNew">New case</button></div>
+</div>
+<div>
+<h4 style="margin:0 0 6px">Written so far</h4>
+<ul class="pl" id="tcList"></ul>
+<button type="button" id="tcAll" style="margin-top:10px">Download all as one Word file</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script src="learn.js"></script>
+<script src="clinical.js"></script>
+<script src="cases.js"></script>
+<script src="cases2.js"></script>
+</body>
+</html>

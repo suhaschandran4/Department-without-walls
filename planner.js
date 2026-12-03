@@ -1,0 +1,307 @@
+/* My 36 Months */
+{
+  const D = window.DWW;
+  const DATA = window.DWW_DATA || null;
+  const $ = (id) => document.getElementById(id);
+  let saved = D.getProfile();
+  let P = saved || D.exampleProfile();
+  let isExample = !saved;
+  let selK = null;
+  let filter = 'all';
+  let warnedExample = false;
+
+  const KIND = {
+    gen: ['General', '--c-gen'], cap: ['Child', '--c-cap'], add: ['Addiction', '--c-add'], cl: ['Liaison', '--c-cl'],
+    neuro: ['Neurology', '--c-neuro'], comm: ['Community', '--c-comm'], elect: ['Elective', '--c-elect'], med: ['Medicine', '--c-med'],
+    foren: ['Forensic', '--c-foren'], psy: ['Psychology', '--c-psy'], drp: ['District', '--c-drp'], other: ['Other', '--c-other']
+  };
+  const BADGE = { rule: '<span class="badge rule">Rule</span>', uni: '<span class="badge uni">Your university</span>', sug: '<span class="badge sug">Suggested</span>', con: '<span class="badge con">IPS-IToP</span>', own: '<span class="badge sug">Mine</span>' };
+
+  function save() {
+    if (isExample) { if (!warnedExample) { D.toast('This is the example. Save your details to keep changes.'); warnedExample = true; } return; }
+    if (!D.store.set('profile', P)) D.toast('This browser is not saving data. Use Backup before you leave.');
+  }
+  function protoDefault(join, course) { return course === 'dnb' ? D.iso(D.addDays(D.parseD(join), 180)) : D.iso(D.addDays(D.addMonths(D.parseD(join), 6), -1)); }
+  function thesisDefault(p) { if (p.course === 'dnb') return D.iso(D.addMonths(D.parseD(p.join), 26)); const e = D.examDate(p); return D.iso(D.addMonths(new Date(e.getFullYear(), e.getMonth(), 1), -6)); }
+  function uniNote() {
+    const c = $('dCourse').value, u = $('dUniType').value; let t = '';
+    if (c === 'dnb') t = '<b>DNB.</b> The plan uses NBEMS timelines for the thesis: the protocol within 180 days of joining and the thesis within 26 months (NBEMS notice, November 2023). The other required dates come from NMC rules for MD and are marked for you to check. NBEMS revises its notices, so read the latest one and change any date here.';
+    else if (u === 'deemed' || u === 'ini') t = '<b>Your institution sets its own pattern and dates.</b> Enter your exam month, your synopsis and thesis deadlines, your internal examinations and your theory paper above. The planner, the mock papers and the answer clock then follow them, not the defaults.';
+    else if (u === 'state') t = 'State universities differ in synopsis dates and paper patterns. Ask your department office, and enter them above.';
+    $('uniNote').hidden = !t; $('uniNote').innerHTML = t;
+  }
+  function syncDrp(p) {
+    if (!p.rota) p.rota = [];
+    const w = D.drpWindow(p); const k = Math.max(1, Math.min(34, D.monthOf(p, w.start)));
+    let row = p.rota.find((r) => r.k === 'drp');
+    if (!row) { row = { n: 'District Residency Programme', k: 'drp', s: k, d: 3 }; p.rota.push(row); }
+    row.s = k; row.d = 3;
+  }
+
+  /* ---------- status line ---------- */
+  function renderStatus() {
+    const t = D.today(); const k = D.monthOf(P, t); const kEl = $('kNow');
+    if (k < 1) kEl.textContent = 'Starts in ' + D.days(t, D.parseD(P.join)) + ' days';
+    else if (k > 36) kEl.textContent = 'Residency complete';
+    else kEl.innerHTML = 'Month ' + k + ' <small>of 36</small>';
+    const ms = D.milestones(P); const st = ms.map((m) => [m, D.msStatus(m, P, t)]);
+    const lateHard = st.filter(([m, s]) => s === 'late' && !m.opt && (m.ty === 'rule' || m.ty === 'uni')).length;
+    const late = st.filter(([, s]) => s === 'late').length;
+    const soon = st.filter(([, s]) => s === 'soon').length;
+    const done = st.filter(([, s]) => s === 'done').length;
+    const L = $('light');
+    if (lateHard) { L.className = 'light r'; L.textContent = 'Behind on ' + lateHard + ' required item' + (lateHard > 1 ? 's' : ''); }
+    else if (late) { L.className = 'light a'; L.textContent = late + ' suggested item' + (late > 1 ? 's' : '') + ' overdue'; }
+    else if (soon) { L.className = 'light a'; L.textContent = soon + ' due in the next 30 days'; }
+    else { L.className = 'light g'; L.textContent = 'On track'; }
+    $('counts').innerHTML = '<span><b>' + done + '</b> done</span><span><b>' + late + '</b> overdue</span><span><b>' + soon + '</b> due in 30 days</span><span><b>' + (ms.length - done - late - soon) + '</b> later</span>';
+  }
+
+  /* ---------- the 36-month ribbon ---------- */
+  function renderRibbon() {
+    const t = D.today(); const now = D.monthOf(P, t); const ms = D.milestones(P); const byK = {};
+    ms.forEach((m) => { const k = D.monthOf(P, m.d); (byK[k] = byK[k] || []).push(m); });
+    let html = '';
+    for (let y = 0; y < 3; y++) {
+      html += '<div class="yr"><b>Year ' + (y + 1) + '</b>';
+      for (let i = 1; i <= 12; i++) {
+        const k = y * 12 + i; const s = D.monthStart(P, k); const post = D.postingAt(P, k);
+        const kind = post ? (KIND[post.k] || KIND.other) : null; const list = byK[k] || [];
+        const dots = list.slice(0, 4).map((m) => { const st = D.msStatus(m, P, t); const c = st === 'done' ? 'done' : (st === 'late' ? 'late' : m.ty); return '<i class="dia ' + c + '"></i>'; }).join('') + (list.length > 4 ? '<span class="more">+' + (list.length - 4) + '</span>' : '');
+        const cls = 'cell' + (k < now ? ' past' : '') + (k === now ? ' now' : '');
+        const label = 'Month ' + k + ', ' + D.fmtMY(s) + (post ? ', ' + post.n : '') + ', ' + list.length + ' deadline' + (list.length === 1 ? '' : 's');
+        html += '<button type="button" class="' + cls + '" data-k="' + k + '" aria-pressed="' + (selK === k) + '"' + (kind ? ' style="--pc:var(' + kind[1] + ')"' : '') + ' aria-label="' + D.esc(label) + '"><span class="ml">' + D.esc(D.fmtM(s)) + '</span><span class="mn">M' + k + '</span><span class="pn">' + (kind ? D.esc(kind[0]) : '') + '</span><span class="dots">' + dots + '</span></button>';
+      }
+      html += '</div>';
+    }
+    $('ribbon').innerHTML = html;
+    const used = Array.from(new Set((P.rota || []).map((r) => r.k)));
+    $('legend').innerHTML = used.map((k) => { const kd = KIND[k] || KIND.other; return '<span><i style="background:var(' + kd[1] + ')"></i>' + D.esc(kd[0]) + '</span>'; }).join('') +
+      '<span><i class="dia rule" style="width:10px;height:10px"></i>Rule</span><span><i class="dia uni" style="width:10px;height:10px"></i>University</span><span><i class="dia con" style="width:10px;height:10px"></i>IPS-IToP consensus</span><span><i class="dia sug" style="width:10px;height:10px"></i>Suggested</span><span><i class="dia late" style="width:10px;height:10px"></i>Overdue</span><span><i class="dia done" style="width:10px;height:10px"></i>Done</span>';
+  }
+
+  /* ---------- what to focus on, by stage ---------- */
+  const FOCUS = [
+    [6, 'Year 1, foundations: psychopathology, history taking and the mental status examination; agree your thesis topic; start your first supervised psychotherapy case.'],
+    [12, 'Year 1, foundations: the protocol through the ethics committee; the research methodology, ethics and life support certificates; present cases in the IPS and IToP formats.'],
+    [18, 'Year 2, integration: steady data collection, specialty postings and your first conference poster.'],
+    [24, 'Year 2, integration: half your sample recruited, a paper from a case or an audit, and supervised therapy cases with written formulations.'],
+    [30, 'Year 3, consolidation: finish data collection, analyse and write; submit the thesis at least six months before the exam.'],
+    [36, 'Year 3, consolidation: revision by paper, mock exams, and your psychotherapy formulations ready for the examiners.']
+  ];
+  function focusFor(k) { const f = FOCUS.find(([m]) => k <= m); return f ? f[1] : FOCUS[FOCUS.length - 1][1]; }
+
+  /* ---------- selected month ---------- */
+  function renderMonth() {
+    const t = D.today(); const now = D.monthOf(P, t);
+    const k = selK || Math.min(Math.max(now, 1), 36);
+    const s = D.monthStart(P, k), e = D.monthEnd(P, k), post = D.postingAt(P, k);
+    const ms = D.milestones(P).filter((m) => D.monthOf(P, m.d) === k);
+    const topics = DATA ? DATA.seminars.filter((x) => x.m === k) : [];
+    const th = D.store.get('thesis', null);
+    const tp = D.store.get('therapy', []) || [];
+    const hrs = tp.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    let thesis = '<a href="thesis.html">Set your thesis stage</a>';
+    if (th && th.stage !== undefined) {
+      thesis = 'Stage: ' + D.esc(D.THESIS_STAGES[th.stage] || '');
+      if (th.rec && +th.rec.target) { const got = (th.rec.log || []).reduce((a, x) => a + (+x.n || 0), 0); thesis += '. Recruited ' + got + ' of ' + th.rec.target; }
+    }
+    $('monthPanel').innerHTML =
+      '<h3>' + (k === now ? 'This month' : 'Month ' + k) + ': ' + D.esc(D.fmt(s)) + ' to ' + D.esc(D.fmt(e)) + '</h3>' +
+      '<dl class="kv"><dt>Focus</dt><dd>' + D.esc(focusFor(k)) + '</dd><dt>Posting</dt><dd>' + (post ? D.esc(post.n) + '. <a href="postings.html#' + ({ other: 'gen' }[post.k] || post.k) + '">Guide</a>' : 'Not set') + '</dd>' + (k % 3 === 0 ? '<dt>Appraisal</dt><dd>A quarterly appraisal is due about now. <a href="record.html">Take your summary</a></dd>' : '') + '<dt>Thesis</dt><dd>' + thesis + '</dd><dt>Psychotherapy</dt><dd>' + hrs.toFixed(1) + ' of 100 supervised hours. <a href="cases.html#therapy">Log</a></dd></dl>' +
+      '<h4 style="margin:12px 0 4px">Deadlines in this month</h4>' + (ms.length ? '<ul class="dates">' + ms.map((m) => item(m)).join('') + '</ul>' : '<p class="muted">None.</p>') +
+      (topics.length ? '<h4 style="margin:12px 0 4px">Seminars this month</h4><ul>' + topics.map((x) => '<li><a href="academics.html#' + D.esc(x.id) + '">' + D.esc(x.t) + '</a></li>').join('') + '</ul>' : '') +
+      (selK && selK !== now ? '<button type="button" class="small" id="backNow">Back to this month</button>' : '');
+    const b = $('backNow'); if (b) b.addEventListener('click', () => { selK = null; renderRibbon(); renderMonth(); });
+  }
+
+  function item(m) {
+    const t = D.today(); const st = D.msStatus(m, P, t);
+    const stb = st === 'late' ? '<span class="badge bad">Overdue</span>' : (st === 'soon' ? '<span class="badge warn">Soon</span>' : '');
+    return '<li class="' + st + '"><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div><div class="s">' + (BADGE[m.ty] || '') + stb +
+      (m.n ? D.esc(m.n) + ' ' : '') + '<a href="' + D.esc(D.gcal(m.t, m.d, m.n || '')) + '" target="_blank" rel="noopener">Google Calendar</a></div></div>' +
+      '<label class="check" style="padding:2px 0"><input type="checkbox" data-done="' + D.esc(m.id) + '"' + (st === 'done' ? ' checked' : '') + ' aria-label="Done: ' + D.esc(m.t) + '"><span class="small">Done</span></label></li>';
+  }
+
+  /* ---------- busy weeks ahead ---------- */
+  function renderClash() {
+    const el = $('clash'); if (!el) return;
+    const t = D.today(); const mon = D.addDays(t, -((t.getDay() + 6) % 7));
+    const ev = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done' && m.id !== 'elog' && m.d >= mon).map((m) => ({ d: m.d, t: m.t, w: m.ty === 'rule' || m.ty === 'uni' ? 2 : 1 }));
+    (D.store.get('presentations', null) || []).forEach((p) => { const d = D.parseD(p.d); if (d && d >= mon && !(P.custom || []).some((c) => c.id === p.id + 'x')) ev.push({ d: d, t: ({ seminar: 'Seminar', journal: 'Journal club', case: 'Case conference', grand: 'Grand rounds' }[p.k] || 'Presentation') + ': ' + (p.title || 'untitled'), w: 2 }); });
+    const drp = D.drpWindow(P);
+    const busy = [];
+    for (let i = 0; i < 8; i++) {
+      const ws = D.addDays(mon, i * 7), we = D.addDays(ws, 6);
+      const items = ev.filter((x) => x.d >= ws && x.d <= we);
+      const inDrp = ws <= drp.end && we >= drp.start;
+      const load = items.reduce((a, x) => a + x.w, 0) + (inDrp ? 1 : 0);
+      if (items.length >= 2 && load >= 4) busy.push({ ws: ws, items: items, drp: inDrp });
+    }
+    el.innerHTML = busy.length ? '<div class="note warn" style="margin-top:12px"><p style="margin:0 0 6px"><b>Busy week' + (busy.length > 1 ? 's' : '') + ' ahead.</b> Start preparing a week early, drop optional work that week, and tell your guide.</p><ul style="margin:0;padding-left:20px">' +
+      busy.slice(0, 3).map((b) => '<li>Week of ' + D.esc(D.fmt(b.ws)) + ': ' + D.esc(b.items.map((x) => x.t).join('; ')) + (b.drp ? '; during your district residency' : '') + '</li>').join('') + '</ul></div>' : '';
+  }
+
+  function renderNext() {
+    renderClash();
+    const t = D.today();
+    const open = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done');
+    const list = open.filter((m) => m.d < t).concat(open.filter((m) => m.d >= t)).slice(0, 6);
+    $('nextList').innerHTML = list.length ? list.map((m) => item(m)).join('') : '<li><time>All done</time><div class="t">Nothing left. Well done.</div><span></span></li>';
+  }
+
+  function renderAll() {
+    const t = D.today();
+    let ms = D.milestones(P);
+    if (filter === 'open') ms = ms.filter((m) => D.msStatus(m, P, t) !== 'done');
+    else if (filter !== 'all') ms = ms.filter((m) => m.ty === filter);
+    const groups = {};
+    ms.forEach((m) => { const k = D.monthOf(P, m.d); const g = k < 1 ? 'Before you start' : (k > 36 ? 'After month 36' : 'Year ' + Math.ceil(k / 12)); (groups[g] = groups[g] || []).push(m); });
+    const order = ['Before you start', 'Year 1', 'Year 2', 'Year 3', 'After month 36'];
+    $('allList').innerHTML = order.filter((g) => groups[g]).map((g) => '<h3 class="yearh">' + g + '</h3><ul class="dates">' + groups[g].map((m) => item(m)).join('') + '</ul>').join('') || '<p class="muted">Nothing here.</p>';
+  }
+
+  /* ---------- details form ---------- */
+  function fillForm() {
+    $('dName').value = isExample ? '' : (P.name || '');
+    $('dUni').value = P.university || ''; $('dCollege').value = P.college || '';
+    $('dCourse').value = P.course === 'dnb' ? 'dnb' : 'md'; $('dUniType').value = isExample ? '' : (P.uniType || ''); $('dInternal').value = isExample ? '' : (P.internal || '');
+    const pt = (!isExample && P.pat) || {}; $('dLn').value = pt.ln || ''; $('dLm').value = pt.lm || ''; $('dSn').value = pt.sn || ''; $('dSm').value = pt.sm || '';
+    uniNote(); BADGE.uni = '<span class="badge uni">' + (P.course === 'dnb' ? 'NBEMS: check' : 'Your university') + '</span>';
+    $('dJoin').value = isExample ? '' : P.join; $('dExam').value = isExample ? '' : (P.exam || '');
+    $('dDrpSem').value = P.drpSem || ''; $('dDrpStart').value = P.drpStart || '';
+    $('dProto').value = isExample ? '' : (P.protocolDue || ''); $('dThesis').value = isExample ? '' : (P.thesisDue || '');
+  }
+  $('dCourse').addEventListener('change', () => { if ($('dCourse').value === 'dnb') $('dUniType').value = 'nbems'; else if ($('dUniType').value === 'nbems') $('dUniType').value = ''; uniNote(); });
+  $('dUniType').addEventListener('change', uniNote);
+  $('dProto').addEventListener('input', () => { P.protoCustom = true; });
+  $('dThesis').addEventListener('input', () => { P.thesisCustom = true; });
+  $('resetDates').addEventListener('click', () => {
+    const j = $('dJoin').value; if (!j) { $('formMsg').textContent = 'Enter your joining date first.'; return; }
+    const tmp = { join: j, exam: $('dExam').value || D.ym(D.addMonths(D.parseD(j), 35)), course: $('dCourse').value };
+    $('dExam').value = tmp.exam; $('dProto').value = protoDefault(j, tmp.course); $('dThesis').value = thesisDefault(tmp);
+    P.protoCustom = false; P.thesisCustom = false; $('formMsg').textContent = 'Defaults filled in. Save to keep them.';
+  });
+  $('fDetails').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const join = $('dJoin').value;
+    if (!join) { $('formMsg').textContent = 'Enter the date you joined. Everything is worked out from it.'; $('dJoin').focus(); return; }
+    const base = isExample ? D.profileDefaults(D.parseD(join)) : P;
+    const np = JSON.parse(JSON.stringify(base));
+    if (isExample) { np.done = {}; np.custom = []; np.protoCustom = !!$('dProto').value; np.thesisCustom = !!$('dThesis').value; }
+    else { np.protoCustom = !!P.protoCustom; np.thesisCustom = !!P.thesisCustom; }
+    np.name = $('dName').value.trim(); np.university = $('dUni').value.trim(); np.college = $('dCollege').value.trim();
+    np.join = join; np.exam = $('dExam').value || D.ym(D.addMonths(D.parseD(join), 35));
+    const wasCourse = base.course === 'dnb' ? 'dnb' : 'md';
+    np.course = $('dCourse').value; np.uniType = $('dUniType').value; np.internal = $('dInternal').value;
+    if (np.course !== wasCourse) { np.protoCustom = false; np.thesisCustom = false; }
+    const n4 = ['dLn', 'dLm', 'dSn', 'dSm'].map((k) => Math.max(0, Math.round(+$(k).value || 0)));
+    np.pat = (n4[0] && n4[1]) || (n4[2] && n4[3]) ? { ln: n4[0] && n4[1] ? n4[0] : 0, lm: n4[0] && n4[1] ? n4[1] : 0, sn: n4[2] && n4[3] ? n4[2] : 0, sm: n4[2] && n4[3] ? n4[3] : 0 } : null;
+    np.drpSem = $('dDrpSem').value; np.drpStart = $('dDrpStart').value;
+    np.protocolDue = np.protoCustom && $('dProto').value ? $('dProto').value : protoDefault(join, np.course);
+    np.thesisDue = np.thesisCustom && $('dThesis').value ? $('dThesis').value : thesisDefault(np);
+    delete np.example;
+    syncDrp(np);
+    P = np; isExample = false; save(); selK = null;
+    renderAll2(); $('formMsg').textContent = 'Saved. Your plan is updated.'; D.toast('Saved');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- postings ---------- */
+  function renderRota() {
+    const opts = D.POSTING_KINDS.map((k) => '<option value="' + k[0] + '">' + D.esc(k[1]) + '</option>').join('');
+    const rows = (P.rota || []).map((r, i) => '<tr data-i="' + i + '"><td><input aria-label="Posting name" data-f="n" value="' + D.esc(r.n) + '"></td><td><select aria-label="Type" data-f="k">' + opts.replace('value="' + r.k + '"', 'value="' + r.k + '" selected') + '</select></td><td class="num n"><input aria-label="From month" data-f="s" type="number" min="1" max="36" value="' + (+r.s) + '"></td><td class="num n"><input aria-label="Months" data-f="d" type="number" min="1" max="36" value="' + (+r.d) + '"></td><td><button type="button" class="small" data-del="' + i + '" aria-label="Remove ' + D.esc(r.n) + '">Remove</button></td></tr>').join('');
+    document.querySelector('#rota tbody').innerHTML = rows;
+    checkRota();
+  }
+  function checkRota() {
+    const cover = new Array(37).fill(0);
+    (P.rota || []).forEach((r) => { for (let k = +r.s; k < +r.s + +r.d && k <= 36; k++) if (k >= 1) cover[k]++; });
+    const twice = [], none = [];
+    for (let k = 1; k <= 36; k++) { if (cover[k] > 1) twice.push(k); if (!cover[k]) none.push(k); }
+    const msg = [];
+    if (twice.length) msg.push('Two postings overlap in month' + (twice.length > 1 ? 's ' : ' ') + twice.join(', ') + '.');
+    if (none.length) msg.push('No posting in month' + (none.length > 1 ? 's ' : ' ') + none.join(', ') + '.');
+    $('rotaMsg').textContent = msg.join(' ') || 'All 36 months have one posting.';
+    $('rotaMsg').style.color = msg.length ? 'var(--warn)' : 'var(--ok)';
+  }
+  document.querySelector('#rota tbody').addEventListener('change', (e) => {
+    const tr = e.target.closest('tr'); if (!tr) return; const r = P.rota[+tr.dataset.i]; const f = e.target.dataset.f; if (!r || !f) return;
+    r[f] = (f === 's' || f === 'd') ? Math.max(1, Math.min(36, parseInt(e.target.value, 10) || 1)) : e.target.value;
+    save(); renderRibbon(); renderMonth(); checkRota();
+  });
+  document.querySelector('#rota tbody').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del]'); if (!b) return; P.rota.splice(+b.dataset.del, 1); save(); renderRota(); renderRibbon(); renderMonth();
+  });
+  $('addRow').addEventListener('click', () => { P.rota = P.rota || []; P.rota.push({ n: 'New posting', k: 'other', s: 1, d: 1 }); save(); renderRota(); renderRibbon(); });
+  $('exampleRota').addEventListener('click', async () => {
+    if (await D.confirmBox('Replace your postings?', 'This replaces your posting list with the example rota based on NMC durations.', 'Replace')) {
+      P.rota = D.ROTA.map((r) => Object.assign({}, r)); syncDrp(P); save(); renderRota(); renderRibbon(); renderMonth();
+    }
+  });
+
+  /* ---------- custom deadlines ---------- */
+  function renderCustom() {
+    $('customList').innerHTML = (P.custom || []).map((c) => '<li><time>' + D.esc(D.fmt(D.parseD(c.d))) + '</time><div class="t">' + D.esc(c.t) + '</div><button type="button" class="small" data-cdel="' + D.esc(c.id) + '">Remove</button></li>').join('');
+  }
+  $('addCustom').addEventListener('click', () => {
+    const t = $('cTitle').value.trim(), d = $('cDate').value;
+    if (!t || !d) { D.toast('Add what and when'); return; }
+    P.custom = P.custom || []; P.custom.push({ id: Date.now().toString(36), t: t, d: d });
+    $('cTitle').value = ''; $('cDate').value = ''; save(); renderAll2();
+  });
+  $('customList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cdel]'); if (!b) return;
+    P.custom = (P.custom || []).filter((c) => c.id !== b.dataset.cdel); save(); renderAll2();
+  });
+
+  /* ---------- events ---------- */
+  $('ribbon').addEventListener('click', (e) => {
+    const c = e.target.closest('.cell'); if (!c) return; const k = +c.dataset.k;
+    selK = selK === k ? null : k; renderRibbon(); renderMonth();
+    if (window.innerWidth < 820) $('monthPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('change', (e) => {
+    const cb = e.target.closest('input[data-done]'); if (!cb) return;
+    P.done = P.done || {};
+    if (cb.checked) P.done[cb.dataset.done] = D.iso(D.today()); else delete P.done[cb.dataset.done];
+    save(); renderStatus(); renderRibbon(); renderMonth(); renderNext(); renderAll();
+  });
+  document.querySelector('.filters').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f;
+    document.querySelectorAll('.filters [data-f]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    renderAll();
+  });
+  $('makeMine').addEventListener('click', () => { if (location.hash && location.hash !== '#plan') location.hash = '#plan'; setTimeout(() => { $('details').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('dJoin').focus(), 400); }, 60); });
+
+  /* ---------- exports ---------- */
+  $('bIcs').addEventListener('click', () => {
+    const t = D.today();
+    const ev = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done').map((m) => ({ uid: m.id, date: m.d, title: m.t, desc: (m.n ? m.n + '\n' : '') + 'From My 36 Months, Department Without Walls', alarm: 7 }));
+    if ($('incTopics').checked && DATA) {
+      const seen = {};
+      DATA.seminars.forEach((s) => { const i = seen[s.m] = (seen[s.m] === undefined ? 0 : seen[s.m] + 1); ev.push({ uid: 'sem' + s.id, date: D.addDays(D.monthStart(P, s.m), i * 7), title: 'Seminar: ' + s.t, desc: 'Kit in Seminar in a Box' }); });
+    }
+    D.saveFile('My 36 Months.ics', D.ics(ev, 'My 36 Months'), 'text/calendar');
+  });
+  $('bSnap').addEventListener('click', () => {
+    const t = D.today(); const k = D.monthOf(P, t); const post = D.postingAt(P, Math.min(Math.max(k, 1), 36));
+    const ms = D.milestones(P); const late = ms.filter((m) => D.msStatus(m, P, t) === 'late'); const next = ms.filter((m) => D.msStatus(m, P, t) !== 'done' && m.d >= t).slice(0, 4);
+    const done = ms.filter((m) => D.msStatus(m, P, t) === 'done').length;
+    const th = D.store.get('thesis', null); const tp = D.store.get('therapy', []) || [];
+    const hrs = tp.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    let thesis = 'not set';
+    if (th && th.stage !== undefined) { thesis = D.THESIS_STAGES[th.stage]; if (th.rec && +th.rec.target) thesis += ', ' + (th.rec.log || []).reduce((a, x) => a + (+x.n || 0), 0) + ' of ' + th.rec.target + ' recruited'; }
+    const lines = ['Residency snapshot, ' + D.fmt(t), (P.name ? P.name + (P.university ? ', ' + P.university : '') : (P.university || '')),
+      (k >= 1 && k <= 36 ? 'Month ' + k + ' of 36' : '') + (post ? '. Posting: ' + post.n : ''), '',
+      'Overdue: ' + (late.length ? '' : 'nothing')].concat(late.map((m) => '- ' + m.t + ' (due ' + D.fmt(m.d) + ')'))
+      .concat(['', 'Next:']).concat(next.map((m) => '- ' + D.fmt(m.d) + ': ' + m.t))
+      .concat(['', 'Thesis: ' + thesis, 'Psychotherapy: ' + hrs.toFixed(1) + ' of 100 supervised hours', 'Deadlines done: ' + done + ' of ' + ms.length]);
+    D.copy(lines.filter((l, i) => l !== '' || i > 2).join('\n'));
+  });
+  $('bPrint').addEventListener('click', () => D.printPage());
+
+  function renderAll2() { BADGE.uni = '<span class="badge uni">' + (P.course === 'dnb' ? 'NBEMS: check' : 'Your university') + '</span>'; renderStatus(); renderRibbon(); renderMonth(); renderNext(); renderAll(); fillForm(); renderRota(); renderCustom(); $('exBar').hidden = !isExample; }
+  if (isExample) { P.rota = P.rota || D.ROTA.map((r) => Object.assign({}, r)); }
+  renderAll2();
+}

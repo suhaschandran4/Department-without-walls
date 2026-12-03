@@ -1,1 +1,56 @@
-# Department-without-walls
+# Department Without Walls
+
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review.
+
+Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
+
+## What is in it
+
+| File | Tool |
+| --- | --- |
+| index.html | Home: the front desk (What did you see today?), the Today dashboard, the nine-room floor plan, a quick start, the IToP programme and reading shelf |
+| seen.html | Seen today: a five-minute learning loop for 62 common presentations with Support, Core and Challenge views; a two-question debrief; a log of what has and has not been seen; Start again (eight one-week plans); Before your first (twelve rehearsals) |
+| planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, catch up, final 100 days, repeat exam) and what your college offers |
+| thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
+| academics.html | Seminar in a Box: a 36-month academic calendar with 96 seminar kits, 33 journal clubs, 30 case conference guides and 18 skills sessions; session plans including grand rounds; a presentation countdown |
+| cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log |
+| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an error notebook, CSV import and export |
+| postings.html | Posting guides: what to see, do and finish in each of 13 postings, with tick lists and a plan B when a college lacks the posting |
+| record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
+| teachers.html | For teachers: a facilitator guide for every kit, a roster with names, NMC quarterly appraisal, thesis supervision with a first-time guide pack, mentoring, feedback, a resident who is struggling, department self-check, and a contribution form |
+| about.html | Safeguards, data backup, questions and sources |
+| config.js | The one file to edit between releases: version, where error reports go, Open Clinic dates, and who drafted and reviewed each part |
+| styles.css, core.js | Shared design and helpers |
+| clinical.js | Viva cards, reasoning cases, phenomenology pairs and the list of clinical presentations (edit clinical content here) |
+| shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review |
+| learn.js | Why a question was missed, Support and Challenge views, Start again plans, a heavy week and the private early signals |
+| catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Stuck?; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet |
+| manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
+| stjohns.png, itop.png | The St. John's Medical College and IToP logos, shown on every page |
+| curriculum.js | The calendar and all session kits (edit content here) |
+
+## Putting it online with GitHub Pages
+
+1. Create a new public repository and upload every file in this folder, keeping the names as they are.
+2. In the repository, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", pick the main branch and the root folder, and save.
+3. The site appears at https://your-user-name.github.io/repository-name/ after a minute or two.
+
+## Data and privacy
+
+There is no server and no login. Everything a resident types is stored in their own browser (localStorage) on that device. The About page has backup and restore.
+
+## Recording a review
+
+Every kit, case and guide shows "Drafted by", "Reviewed by" and a date. Until a reviewer is recorded it shows "Awaiting faculty review". To record one, open config.js and add a line under credits, for example:
+
+    's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' },
+
+The keys are listed at the top of that file. To receive error reports by email or through an online form, fill in feedback in the same file. To announce the Open Clinic, fill in clinic.
+
+## Editing content
+
+Session kits live in curriculum.js. Each seminar has a month, a paper, NMC topic numbers, objectives, readings, discussion questions, viva questions and a practice question. Keep the structure and the tools will pick up changes.
+
+## Using it as an app
+
+On GitHub Pages the site can be installed: open it on a phone, open the browser menu and choose "Add to Home screen". It then works offline. When you upload new files, change the version name in the first line of sw.js (for example dww-v4 to dww-v5) so phones pick up the update.

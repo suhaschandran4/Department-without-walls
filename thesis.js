@@ -1,0 +1,510 @@
+/* Thesis Navigator */
+{
+  const D = window.DWW;
+  const $ = (id) => document.getElementById(id);
+
+  const STAGES = [
+    { n: 'Topic', why: 'A good thesis question comes from patients you have seen, can be answered in about 18 months, and sits in an area your guide knows.', ms: 'topic', tools: ['feasibility'],
+      tasks: ['Write down three questions that came from patients you have seen', 'Search PubMed and Indian journals for what is already known on each', 'Run each through the feasibility check', 'Agree one topic with your guide, and a co-guide if another department is involved'] },
+    { n: 'Feasibility', why: 'Most theses that run late were never feasible. Check the numbers before you write a word of protocol.', ms: 'topic', tools: ['feasibility', 'sample-size'],
+      tasks: ['Count eligible patients per week from OPD or ward registers', 'Calculate the sample size and get your guide to agree it', 'Confirm every tool exists in the local language, and get permission for copyrighted scales', 'Work out the costs and who pays for any investigations'] },
+    { n: 'Protocol', why: 'A protocol is the thesis in the future tense. Every objective needs a matching measure and a matching analysis.', ms: 'rc', tools: ['protocol', 'sample-size', 'tests'],
+      tasks: ['Draft every section in the protocol builder', 'Get your guide\'s corrections', 'Present it at the department research forum or a Thesis Clinic', 'Freeze version 1.0 with a date on every page'] },
+    { n: 'Committee and university', why: 'Many colleges ask for a research or scientific committee review before ethics. Universities set a synopsis deadline.', ms: 'protocol', tools: [],
+      tasks: ['Approval from the institutional research or scientific committee, if your college has one', 'Synopsis submitted to the university before its deadline', 'Acknowledgement and approval letters filed safely'] },
+    { n: 'Ethics approval', why: 'No participant can be recruited before written approval from the ethics committee.', ms: 'iec', tools: ['ethics'],
+      tasks: ['Complete the ethics checklist', 'Submit to the institutional ethics committee', 'Answer the committee\'s queries in writing', 'Approval letter received and filed', 'CTRI registration before the first participant, if your study is a clinical trial'] },
+    { n: 'Pilot', why: 'Five to ten participants show you what the proforma forgot.', ms: 'dcstart', tools: [],
+      tasks: ['Pilot the proforma and tools on five to ten participants', 'Fix the proforma, and agree with your guide whether pilot data count', 'Build the data sheet and codebook before real data arrive'] },
+    { n: 'Data collection', why: 'This is where theses slip. Watch your weekly recruitment against the plan.', ms: 'dcend', tools: ['recruitment'],
+      tasks: ['Log recruitment every week in the tracker', 'Enter data every week and keep two backups', 'Send your guide a short progress note every month'] },
+    { n: 'Analysis', why: 'Analyse by objective, in the order of your protocol. Check every number twice.', ms: 'analysis', tools: ['tests'],
+      tasks: ['Clean the data and check missing values', 'Run the analysis for each objective', 'Draft tables and figures, and check every number against the data sheet'] },
+    { n: 'Writing', why: 'Write the methods and results first. The introduction is easier once you know what you found.', ms: 'draft', tools: [],
+      tasks: ['Draft all chapters: introduction, aims, review, methods, results, discussion, summary, references, annexures', 'Make your guide\'s corrections', 'Run a similarity check if your university asks for a certificate'] },
+    { n: 'Submission', why: 'The thesis must reach the university at least six months before the exam, and it must be accepted before you can sit it.', ms: 'thesis', tools: [],
+      tasks: ['Format to your university\'s rules: margins, binding, number of copies and soft copy', 'Certificates signed by your guide, head of department and head of institution', 'Submitted on time, with a receipt'] },
+    { n: 'Paper', why: 'A first-author paper, published or accepted, is one of the routes to exam eligibility under PGMER-2023.', ms: 'papersub', tools: ['paper'],
+      tasks: ['Choose a journal and its reporting guideline', 'Cut the thesis into a paper with the converter', 'Submit as first author, and answer the reviewers point by point'] }
+  ];
+  const TOOLNAME = { feasibility: 'Feasibility check', 'sample-size': 'Sample size', protocol: 'Protocol builder', ethics: 'Ethics checklist', recruitment: 'Recruitment tracker', tests: 'Which test?', paper: 'Thesis to paper' };
+
+  function blank() { return { stage: 0, checks: {}, feas: { agree: 70, follow: 0, finer: {}, flags: {} }, ss: { type: 'prop', v: {} }, proto: {}, iec: {}, rec: { log: [] }, paper: {} }; }
+  function example() {
+    const t = D.today(); const start = D.addDays(t, -7 * 14);
+    const counts = [2, 3, 1, 3, 2, 4, 2, 3, 2, 3, 1, 3, 2, 3];
+    const log = counts.map((n, i) => ({ d: D.iso(D.addDays(start, 7 * (i + 1))), n: n }));
+    return {
+      example: true, stage: 6,
+      checks: { 0: [1, 1, 1, 1], 1: [1, 1, 1, 1], 2: [1, 1, 1, 1], 3: [1, 1, 1], 4: [1, 1, 1, 1, 1], 5: [1, 1, 1], 6: [1, 1, 0] },
+      feas: { n: 122, per: 6, agree: 70, follow: 0, win: 60, finer: { i: 'y', n: 'u', e: 'y', r: 'y' }, flags: { copyright: true } },
+      ss: { type: 'prop', v: { p: 50, d: 10, conf: 95, N: '', nr: 20 } },
+      proto: {
+        title: 'Medication adherence and its correlates in outpatients with bipolar disorder: a cross-sectional study at a tertiary hospital in South India',
+        question: 'Among adult outpatients with bipolar disorder in remission, what proportion are not adherent to their mood stabiliser, and which clinical and social factors are associated with non-adherence?',
+        aims: 'Aim: To study medication adherence and its correlates in outpatients with bipolar disorder.\n\nObjectives:\n1. To estimate the proportion of outpatients with bipolar disorder who are not adherent to their mood stabiliser.\n2. To compare clinical and sociodemographic factors between adherent and non-adherent patients.\n3. To study the association of insight and attitude to medication with adherence.'
+      },
+      iec: { protocol: 1, pis: 1, icf: 1, crf: 1, scales: 1, cv: 1, letters: 1, coi: 1, budget: 1, risk: 1, data: 1 },
+      rec: { target: 122, start: D.iso(start), end: D.iso(D.addDays(start, 7 * 60)), log: log },
+      paper: {}
+    };
+  }
+
+  let saved = D.store.get('thesis', null);
+  let T = saved || example();
+  let isExample = !saved;
+  let sel = T.stage || 0;
+  let warned = false;
+  const P = D.getProfile();
+
+  function save() {
+    if (isExample) { if (!warned) { D.toast('This is the example. Start your own thesis to keep changes.'); warned = true; } return; }
+    D.store.set('thesis', T);
+  }
+
+  /* ---------- route and stage ---------- */
+  function renderRoute() {
+    const cur = T.stage || 0;
+    let h = '<div class="prog" style="width:' + (cur / (STAGES.length - 1) * 91).toFixed(1) + '%"></div>';
+    STAGES.forEach((s, i) => {
+      const ch = (T.checks && T.checks[i]) || []; const done = ch.filter(Boolean).length;
+      const cls = 'stn' + (i < cur ? ' past' : '') + (i === cur ? ' cur' : '');
+      h += '<button type="button" class="' + cls + '" data-i="' + i + '" aria-pressed="' + (sel === i) + '"><span class="c">' + (i < cur ? '✓' : i + 1) + '</span><span><span class="lbl">' + D.esc(s.n) + '</span><br><span class="cnt">' + done + ' of ' + s.tasks.length + '</span></span></button>';
+    });
+    $('route').innerHTML = h;
+  }
+  function renderStage() {
+    const cur = T.stage || 0; const s = STAGES[sel]; const ch = (T.checks && T.checks[sel]) || [];
+    let target = '';
+    if (P && P.join) { const m = D.milestones(P).find((x) => x.id === s.ms); if (m) target = '<p class="small">Target in My 36 Months: <b>' + D.esc(D.fmt(m.d)) + '</b>' + (m.d < D.today() && sel >= cur ? ' <span class="badge bad">Overdue</span>' : '') + '</p>'; }
+    const head = sel === cur ? 'You are here' : (sel < cur ? 'Done' : 'Coming up');
+    $('stagebox').innerHTML =
+      '<div class="panel"><h3>Stage ' + (sel + 1) + ': ' + D.esc(s.n) + '</h3><p class="muted">' + D.esc(s.why) + '</p>' +
+      s.tasks.map((t, j) => '<label class="check"><input type="checkbox" data-task="' + j + '"' + (ch[j] ? ' checked' : '') + '><span>' + D.esc(t) + '</span></label>').join('') + '</div>' +
+      '<div class="panel"><h3>' + head + '</h3>' + target +
+      (s.tools.length ? '<p style="margin-bottom:6px"><b>Tools for this stage</b></p><div class="tl">' + s.tools.map((id) => '<a class="btn small" href="#' + id + '">' + D.esc(TOOLNAME[id]) + '</a>').join('') + '</div>' : '<p class="muted">No tool for this stage. The checklist is the work.</p>') +
+      '<div class="row" style="margin-top:16px">' + (sel !== cur ? '<button type="button" class="primary" id="setCur">Make this my current stage</button>' : (sel < STAGES.length - 1 ? '<button type="button" class="primary" id="nextStage">Stage done: move to ' + D.esc(STAGES[sel + 1].n) + '</button>' : '<span class="badge ok">Last stage</span>')) + '</div></div>';
+    const a = $('setCur'); if (a) a.addEventListener('click', () => { T.stage = sel; save(); renderRoute(); renderStage(); });
+    const b = $('nextStage'); if (b) b.addEventListener('click', () => { T.stage = sel + 1; sel = T.stage; save(); renderRoute(); renderStage(); D.toast('Moved to ' + STAGES[sel].n); });
+  }
+  $('route').addEventListener('click', (e) => { const b = e.target.closest('.stn'); if (!b) return; sel = +b.dataset.i; renderRoute(); renderStage(); });
+  $('stagebox').addEventListener('change', (e) => {
+    const c = e.target.closest('[data-task]'); if (!c) return;
+    T.checks = T.checks || {}; const arr = T.checks[sel] = T.checks[sel] || [];
+    arr[+c.dataset.task] = c.checked ? 1 : 0; save(); renderRoute();
+  });
+
+  /* ---------- feasibility ---------- */
+  const FINER = [['i', 'Interesting to you and your guide?'], ['n', 'Novel: does it add something, even if only Indian data?'], ['e', 'Ethical: will a committee approve it as designed?'], ['r', 'Relevant: could the answer change practice or understanding?']];
+  const FLAGS = [
+    ['kids', 'It includes children or adolescents', 'Get assent from the child and consent from a parent or guardian, as the ICMR 2017 guidelines describe, and write child-friendly information sheets.'],
+    ['capacity', 'It includes adults who may not be able to consent', 'Section 99 of the Mental Healthcare Act, 2017 needs free and informed consent from every person with mental illness for research that interviews them or involves a psychological, physical, chemical or medicinal intervention. For an intervention study that includes people who cannot consent but do not resist taking part, you also need permission from the State Mental Health Authority. It may let the study go ahead on the nominated representative\'s consent, only if, among other conditions, the research cannot be done with people who can consent and the ethics committee has approved it. Allow months for this, or include only people who can consent. A study of anonymised records involves neither interview nor intervention, but it still needs ethics committee approval, usually with a waiver of consent.'],
+    ['trial', 'It tests a drug or another intervention', 'Register on the Clinical Trials Registry, India before the first participant. Drug trials also come under the New Drugs and Clinical Trials Rules, 2019. Talk to your ethics committee early.'],
+    ['copyright', 'A scale needs permission or a licence', 'Write to the copyright holder now. If permission is slow or costly, choose a freely available validated alternative.'],
+    ['language', 'A tool has no validated version in the local language', 'Use a translation validated in a published study, or budget time for formal translation and back-translation.'],
+    ['dept', 'It needs another department or a lab', 'Get the other head of department to agree in writing, and consider a co-guide.'],
+    ['cost', 'Patients would bear extra costs', 'The ethics committee will ask who pays. Find funding, or drop the costly test.'],
+    ['tests', 'It needs investigations not done routinely', 'Confirm the lab can run them, how long results take and who pays.']
+  ];
+  function plannerWeeks() {
+    if (!P || !P.join) return null;
+    const ms = D.milestones(P); const a = ms.find((m) => m.id === 'dcstart'), b = ms.find((m) => m.id === 'dcend');
+    return a && b ? Math.max(1, Math.round(D.days(a.d, b.d) / 7)) : null;
+  }
+  function initFeas() {
+    const f = T.feas = T.feas || { agree: 70, follow: 0, finer: {}, flags: {} };
+    const pw = plannerWeeks();
+    if (!f.win && pw) f.win = pw;
+    $('fWinHint').textContent = pw ? 'My 36 Months gives you ' + pw + ' weeks' : 'Set your dates in My 36 Months to fill this in';
+    [['fN', 'n'], ['fPer', 'per'], ['fAgree', 'agree'], ['fFollow', 'follow'], ['fWin', 'win']].forEach(([id, k]) => {
+      const el = $(id); el.value = f[k] === undefined ? '' : f[k];
+      el.addEventListener('input', () => { f[k] = el.value; save(); feasOut(); });
+    });
+    $('finer').innerHTML = FINER.map(([k, q]) => '<div><div style="font-weight:600;margin-bottom:6px">' + D.esc(q) + '</div><div class="choice" data-finer="' + k + '">' +
+      [['y', 'Yes'], ['u', 'Not sure'], ['x', 'No']].map(([v, l]) => '<button type="button" class="small" data-v="' + v + '" aria-pressed="' + ((f.finer || {})[k] === v) + '">' + l + '</button>').join('') + '</div></div>').join('');
+    $('finer').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-v]'); if (!b) return; const k = b.parentElement.dataset.finer;
+      f.finer = f.finer || {}; f.finer[k] = b.dataset.v; b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); save(); feasOut();
+    });
+    $('flags').innerHTML = FLAGS.map(([k, l]) => '<label class="check"><input type="checkbox" data-flag="' + k + '"' + ((f.flags || {})[k] ? ' checked' : '') + '><span>' + D.esc(l) + '</span></label>').join('');
+    $('flags').addEventListener('change', (e) => { const c = e.target.closest('[data-flag]'); if (!c) return; f.flags = f.flags || {}; f.flags[c.dataset.flag] = c.checked; save(); feasOut(); });
+    feasOut();
+  }
+  function feasOut() {
+    const f = T.feas; const n = +f.n, per = +f.per, ag = (+f.agree || 0) / 100, fol = +f.follow || 0, win = +f.win;
+    let h = '';
+    if (n > 0 && per > 0 && ag > 0 && win > 0) {
+      const rate = per * ag, wRec = Math.ceil(n / rate), total = wRec + fol, share = total / win;
+      const v = share <= 0.7 ? ['g', 'Comfortable'] : (share <= 1 ? ['a', 'Tight: little room for delays'] : ['r', 'Not feasible as planned']);
+      h += '<div class="big">' + total + ' <small>weeks needed</small></div><div class="small muted">of ' + win + ' weeks available (' + Math.round(share * 100) + '%)</div>' +
+        '<div class="meter ' + (v[0] === 'g' ? '' : 'coral') + '" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(share * 100)) + '%"></i></div>' +
+        '<p class="verdict ' + v[0] + '">' + v[1] + '</p>' +
+        '<p>At ' + per + ' eligible a week with ' + Math.round(ag * 100) + '% taking part, you recruit about ' + rate.toFixed(1) + ' a week. ' + n + ' participants take about ' + wRec + ' weeks' + (fol ? ', plus ' + fol + ' weeks of follow-up for the last one' : '') + '.</p>' +
+        (v[0] !== 'g' ? '<p><b>Options:</b> widen the inclusion criteria, add an OPD day or a second site, shorten follow-up, or revisit the sample size with your guide.</p>' : '');
+    } else {
+      h += '<p class="verdict">Fill in the numbers to see if it fits.</p><p class="muted">You need the sample size, eligible patients a week, the share who take part and the weeks you have.</p>';
+    }
+    const fin = f.finer || {}; const no = FINER.filter(([k]) => fin[k] === 'x'), unsure = FINER.filter(([k]) => fin[k] === 'u');
+    if (no.length || unsure.length) h += '<p><b>FINER:</b> ' + (no.length ? no.length + ' no' : '') + (no.length && unsure.length ? ', ' : '') + (unsure.length ? unsure.length + ' not sure' : '') + '. Settle these with your guide before you write the protocol.</p>';
+    const fl = FLAGS.filter(([k]) => (f.flags || {})[k]);
+    if (fl.length) h += '<h4 style="margin:12px 0 6px">What to do about the flags</h4><ul>' + fl.map(([, l, a]) => '<li><b>' + D.esc(l) + '.</b> ' + D.esc(a) + '</li>').join('') + '</ul>';
+    $('feasOut').innerHTML = h;
+  }
+
+  /* ---------- sample size ---------- */
+  const ZC = { 90: 1.6449, 95: 1.96, 99: 2.5758 }, ZA = { '0.05': 1.96, '0.01': 2.5758 }, ZB = { 80: 0.8416, 90: 1.2816 };
+  const SEL_CONF = [90, 95, 99], SEL_A = ['0.05', '0.01'], SEL_POW = [80, 90];
+  const SS = {
+    prop: { f: [['p', 'Expected proportion (%)', 'From a published study in a similar population', 30], ['d', 'Absolute precision (%)', '5 means plus or minus 5 percentage points', 5], ['conf', 'Confidence level (%)', '', 95, SEL_CONF], ['N', 'Population size (optional)', 'Only if the whole population is small and known', ''], ['nr', 'Expected non-response (%)', '', 10]] },
+    mean: { f: [['sd', 'Expected standard deviation', 'From a published study, in the scale\'s units', 10], ['d', 'Precision (same units)', 'Half the width of the confidence interval you want', 2], ['conf', 'Confidence level (%)', '', 95, SEL_CONF], ['nr', 'Expected non-response (%)', '', 10]] },
+    twoprop: { f: [['p1', 'Proportion in group 1 (%)', '', 50], ['p2', 'Proportion in group 2 (%)', 'The smallest difference worth detecting', 30], ['a', 'Significance level (two-sided)', '', '0.05', SEL_A], ['pw', 'Power (%)', '', 80, SEL_POW], ['nr', 'Expected loss (%)', '', 10]] },
+    twomean: { f: [['sd', 'Common standard deviation', 'From a published study', 8], ['diff', 'Difference in means worth detecting', 'Same units', 5], ['a', 'Significance level (two-sided)', '', '0.05', SEL_A], ['pw', 'Power (%)', '', 80, SEL_POW], ['nr', 'Expected loss (%)', '', 10]] },
+    corr: { f: [['r', 'Expected correlation (r)', 'For example 0.3 for a modest correlation', 0.3], ['a', 'Significance level (two-sided)', '', '0.05', SEL_A], ['pw', 'Power (%)', '', 80, SEL_POW], ['nr', 'Expected loss (%)', '', 10]] },
+    diag: { f: [['se', 'Expected sensitivity (%)', '', 85], ['sp', 'Expected specificity (%)', '', 80], ['d', 'Precision (%)', 'Plus or minus, for both', 7], ['prev', 'Prevalence of the disorder in your sample (%)', '', 30], ['conf', 'Confidence level (%)', '', 95, SEL_CONF]] }
+  };
+  function ssInit() {
+    T.ss = T.ss || { type: 'prop', v: {} };
+    $('ssType').value = T.ss.type;
+    $('ssType').addEventListener('change', () => { T.ss.type = $('ssType').value; T.ss.v = {}; save(); ssFields(); });
+    $('ssFields').addEventListener('input', (e) => { const el = e.target.closest('[data-k]'); if (!el) return; T.ss.v[el.dataset.k] = el.value; save(); ssOut(); });
+    ssFields();
+  }
+  function ssFields() {
+    const spec = SS[T.ss.type]; const v = T.ss.v = T.ss.v || {};
+    spec.f.forEach(([k, , , def]) => { if (v[k] === undefined) v[k] = def; });
+    $('ssFields').innerHTML = spec.f.map(([k, l, hint, , opts]) => '<div class="field"><label for="ss_' + k + '">' + D.esc(l) + (hint ? '<span class="hint">' + D.esc(hint) + '</span>' : '') + '</label>' +
+      (opts ? '<select id="ss_' + k + '" data-k="' + k + '">' + opts.map((o) => '<option value="' + o + '"' + (String(v[k]) === String(o) ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' : '<input id="ss_' + k + '" data-k="' + k + '" type="number" step="any" inputmode="decimal" value="' + D.esc(v[k]) + '">') + '</div>').join('');
+    ssOut();
+  }
+  function ssCalc() {
+    const t = T.ss.type, v = T.ss.v, num = (k) => parseFloat(v[k]);
+    const nrf = (n) => { const nr = (num('nr') || 0) / 100; return nr > 0 && nr < 1 ? Math.ceil(n / (1 - nr)) : n; };
+    if (t === 'prop') {
+      const Z = ZC[v.conf] || 1.96, p = num('p') / 100, d = num('d') / 100, N = num('N');
+      if (!(p > 0 && p < 1 && d > 0)) return null;
+      const n0 = Z * Z * p * (1 - p) / (d * d); const n1 = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0; const n = Math.ceil(n1), nf = nrf(n);
+      return { n: nf, unit: 'participants', sum: 'n = Z² × p × (1 − p) / d²\n  = ' + Z + '² × ' + p + ' × ' + (1 - p).toFixed(2) + ' / ' + d + '²\n  = ' + n0.toFixed(2) + (N > 0 ? '\nFinite population correction: ' + n0.toFixed(2) + ' / (1 + (' + n0.toFixed(2) + ' − 1) / ' + N + ') = ' + n1.toFixed(2) : '') + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + n + ' / ' + (1 - v.nr / 100).toFixed(2) + ' = ' + nf : ''),
+        text: 'The sample size was calculated with the formula n = Z²p(1 − p)/d², using an expected proportion of ' + v.p + '% (cite the source study), an absolute precision of ' + v.d + '% and a confidence level of ' + v.conf + '% (Z = ' + Z + ')' + (N > 0 ? ', with a finite population correction for a population of ' + N : '') + '. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, the final sample size is ' + nf + '.' : '') };
+    }
+    if (t === 'mean') {
+      const Z = ZC[v.conf] || 1.96, sd = num('sd'), d = num('d'); if (!(sd > 0 && d > 0)) return null;
+      const n0 = Math.pow(Z * sd / d, 2), n = Math.ceil(n0), nf = nrf(n);
+      return { n: nf, unit: 'participants', sum: 'n = (Z × SD / d)²\n  = (' + Z + ' × ' + sd + ' / ' + d + ')²\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + nf : ''),
+        text: 'The sample size was calculated with the formula n = (Z × SD/d)², using an expected standard deviation of ' + sd + ' (cite the source study), a precision of ' + d + ' and a confidence level of ' + v.conf + '%. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, the final sample size is ' + nf + '.' : '') };
+    }
+    if (t === 'twoprop') {
+      const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, p1 = num('p1') / 100, p2 = num('p2') / 100;
+      if (!(p1 > 0 && p1 < 1 && p2 > 0 && p2 < 1 && p1 !== p2)) return null;
+      const pb = (p1 + p2) / 2; const top = Za * Math.sqrt(2 * pb * (1 - pb)) + Zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)); const n0 = top * top / Math.pow(p1 - p2, 2); const n = Math.ceil(n0), nf = nrf(n);
+      return { n: nf, unit: 'per group', sum: 'n per group = [Zα√(2p̄q̄) + Zβ√(p1q1 + p2q2)]² / (p1 − p2)²\n  p̄ = ' + pb.toFixed(3) + ', Zα = ' + Za + ', Zβ = ' + Zb + '\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
+        text: 'To detect a difference between ' + v.p1 + '% and ' + v.p2 + '% (cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed in each group.' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + ' per group, ' + nf * 2 + ' in all.' : ' The total is ' + n * 2 + '.') };
+    }
+    if (t === 'twomean') {
+      const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, sd = num('sd'), df = num('diff'); if (!(sd > 0 && df > 0)) return null;
+      const n0 = 2 * Math.pow(Za + Zb, 2) * sd * sd / (df * df), n = Math.ceil(n0), nf = nrf(n);
+      return { n: nf, unit: 'per group', sum: 'n per group = 2 × (Zα + Zβ)² × SD² / Δ²\n  = 2 × (' + Za + ' + ' + Zb + ')² × ' + sd + '² / ' + df + '²\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
+        text: 'To detect a difference of ' + df + ' in mean scores (SD ' + sd + ', cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed in each group.' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + ' per group.' : '') };
+    }
+    if (t === 'corr') {
+      const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, r = num('r'); if (!(r > 0 && r < 1)) return null;
+      const C = 0.5 * Math.log((1 + r) / (1 - r)); const n0 = Math.pow((Za + Zb) / C, 2) + 3, n = Math.ceil(n0), nf = nrf(n);
+      return { n: nf, unit: 'participants', sum: 'C = 0.5 × ln((1 + r) / (1 − r)) = ' + C.toFixed(4) + '\nn = ((Zα + Zβ) / C)² + 3\n  = ((' + Za + ' + ' + Zb + ') / ' + C.toFixed(4) + ')² + 3\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf : ''),
+        text: 'To detect a correlation of r = ' + r + ' (cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed (Fisher z method).' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + '.' : '') };
+    }
+    if (t === 'diag') {
+      const Z = ZC[v.conf] || 1.96, se = num('se') / 100, sp = num('sp') / 100, d = num('d') / 100, pr = num('prev') / 100;
+      if (!(se > 0 && se < 1 && sp > 0 && sp < 1 && d > 0 && pr > 0 && pr < 1)) return null;
+      const a = Z * Z * se * (1 - se) / (d * d), b = Z * Z * sp * (1 - sp) / (d * d); const nSe = Math.ceil(a / pr), nSp = Math.ceil(b / (1 - pr)); const n = Math.max(nSe, nSp);
+      return { n: n, unit: 'participants', sum: 'Cases needed for sensitivity = Z² × Se(1 − Se) / d² = ' + a.toFixed(1) + '\nTotal for sensitivity = ' + a.toFixed(1) + ' / ' + pr + ' = ' + nSe + '\nNon-cases for specificity = Z² × Sp(1 − Sp) / d² = ' + b.toFixed(1) + '\nTotal for specificity = ' + b.toFixed(1) + ' / ' + (1 - pr).toFixed(2) + ' = ' + nSp + '\nSample size = the larger: ' + n,
+        text: 'The sample size was calculated with the method of Buderer (1996), for an expected sensitivity of ' + v.se + '% and specificity of ' + v.sp + '% (cite the source study), a precision of ' + v.d + '%, a prevalence of ' + v.prev + '% and ' + v.conf + '% confidence. This gives ' + n + ' participants.' };
+    }
+    return null;
+  }
+  function ssOut() {
+    const r = ssCalc();
+    T.ss.last = r ? r.text : '';
+    $('ssOut').innerHTML = r ? '<div class="big">' + r.n + ' <small>' + D.esc(r.unit) + '</small></div><h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><h4 style="margin:12px 0 6px">For your protocol</h4><p>' + D.esc(r.text) + '</p><div class="row"><button type="button" class="primary" id="ssCopy">Copy protocol text</button><a class="btn" href="#protocol" id="ssIns">Insert into protocol</a></div>' : '<p class="verdict">Enter values in range to see the result.</p>';
+    const c = $('ssCopy'); if (c) c.addEventListener('click', () => D.copy(r.text));
+    const i = $('ssIns'); if (i) i.addEventListener('click', () => { insertSS(); });
+  }
+
+  /* ---------- protocol builder ---------- */
+  const SECS = [
+    ['title', 'Title', 'Name the design, population, setting and main variable, in under 25 words.'],
+    ['intro', 'Introduction and rationale', 'Why the question matters: the burden, the gap in what is known, and why in India and in your setting now. About a page.'],
+    ['rol', 'Review of literature', 'The key studies grouped by theme, what they found and their limits. End with the gap your study fills. Cite in Vancouver style.'],
+    ['question', 'Research question', 'One sentence. Use PICO for intervention studies, or population, exposure and outcome for observational ones.'],
+    ['aims', 'Aims and objectives', 'One aim. Two to four objectives, each measurable and each matched by an analysis. Primary objective first.'],
+    ['hyp', 'Hypothesis', 'For analytical studies, state the null and alternative hypotheses. A purely descriptive study may not need one.'],
+    ['design', 'Study design, setting and duration', 'For example: cross-sectional, in the psychiatry OPD of a tertiary hospital, over 18 months from ethics approval.'],
+    ['pop', 'Participants: inclusion and exclusion criteria', 'How the diagnosis is made (for example ICD-11 CDDR or DSM-5-TR criteria confirmed by a consultant), age range, language and phase of illness. Give a reason for each exclusion.'],
+    ['sampling', 'Sampling and sample size', 'How participants are picked (consecutive, random) and the sample size with its formula, values and the source of each assumption.'],
+    ['tools', 'Tools and measures', 'For each scale: what it measures, its validity and reliability, the language version and its validation, and permission to use it.'],
+    ['procedure', 'Procedure', 'Step by step from screening to the last assessment: who does what, where and when. Add a flow chart in the annexure.'],
+    ['variables', 'Variables', 'Outcome, exposure and confounders, with how each is defined and measured.'],
+    ['analysis', 'Statistical analysis plan', 'For each objective: the test, the software and the significance level. How you will handle missing data.'],
+    ['ethics', 'Ethical considerations', 'Consent and assent, capacity (Mental Healthcare Act 2017, section 99), confidentiality and data storage, what you will do if a participant is at risk, and any compensation.'],
+    ['timeline', 'Timeline', 'Month by month from approval to submission. The Insert timeline button fills this from My 36 Months.'],
+    ['budget', 'Budget and funding', 'The costs, who pays, and a statement that participants will not bear extra costs.'],
+    ['refs', 'References', 'Vancouver style, numbered in the order they are cited.'],
+    ['annex', 'Annexures', 'Information sheets and consent forms in English and the local language, assent form, proforma, scales, permission letters, and the ethics approval when it comes.']
+  ];
+  let saveTimer = null;
+  function protoInit() {
+    T.proto = T.proto || {};
+    $('pSecs').innerHTML = SECS.map(([k, t, g]) => '<div class="sec"><h3><label for="ps_' + k + '" style="font:inherit;margin:0">' + D.esc(t) + '</label></h3><p class="g">' + D.esc(g) + '</p><textarea id="ps_' + k + '" data-k="' + k + '"' + (k === 'title' ? ' style="min-height:70px"' : '') + '></textarea><div class="wc" id="wc_' + k + '"></div></div>').join('');
+    SECS.forEach(([k]) => { $('ps_' + k).value = T.proto[k] || ''; wc(k); });
+    $('pSecs').addEventListener('input', (e) => {
+      const ta = e.target.closest('[data-k]'); if (!ta) return; T.proto[ta.dataset.k] = ta.value; wc(ta.dataset.k);
+      clearTimeout(saveTimer); saveTimer = setTimeout(save, 500);
+    });
+    const pg = D.autogrow($('pSecs'));
+    D.tabs && window.addEventListener('hashchange', () => { if (location.hash === '#protocol' && pg) setTimeout(pg, 0); });
+    if (pg) setTimeout(pg, 0);
+    $('pWord').addEventListener('click', protoWord);
+    $('pCopy').addEventListener('click', () => D.copy(protoText()));
+    $('pSS').addEventListener('click', insertSS);
+    $('pTime').addEventListener('click', insertTimeline);
+    total();
+  }
+  function words(s) { return (String(s || '').trim().match(/\S+/g) || []).length; }
+  function wc(k) { const n = words(T.proto[k]); $('wc_' + k).textContent = n ? n + ' words' : ''; total(); }
+  function total() { const n = SECS.reduce((a, [k]) => a + words(T.proto[k]), 0); $('pCount').textContent = n + ' words in all'; }
+  function insertSS() {
+    const r = ssCalc(); if (!r) { D.toast('Work out the sample size first'); location.hash = '#sample-size'; return; }
+    const ta = $('ps_sampling'); ta.value = (ta.value ? ta.value.trim() + '\n\n' : '') + r.text; T.proto.sampling = ta.value; wc('sampling'); save(); setTimeout(() => D.grow(ta), 60);
+    if (location.hash !== '#protocol') location.hash = '#protocol';
+    setTimeout(() => ta.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); D.toast('Added to Sampling and sample size');
+  }
+  function insertTimeline() {
+    if (!P || !P.join) { D.toast('Set your dates in My 36 Months first'); return; }
+    const ms = D.milestones(P); const get = (id) => ms.find((m) => m.id === id);
+    const rows = [['protocol', 'Synopsis submitted to the university'], ['iec', 'Ethics committee approval'], ['dcstart', 'Pilot and start of data collection'], ['dcend', 'Data collection complete'], ['analysis', 'Analysis complete'], ['draft', 'Draft to guide'], ['thesis', 'Thesis submitted']]
+      .map(([id, l]) => { const m = get(id); return m ? D.fmtMY(m.d) + ' (month ' + D.monthOf(P, m.d) + '): ' + l : null; }).filter(Boolean);
+    const ta = $('ps_timeline'); ta.value = (ta.value ? ta.value.trim() + '\n\n' : '') + rows.join('\n'); T.proto.timeline = ta.value; wc('timeline'); save(); D.grow(ta); D.toast('Timeline added');
+  }
+  function protoText() {
+    return SECS.map(([k, t]) => t.toUpperCase() + '\n' + (T.proto[k] || '').trim()).join('\n\n');
+  }
+  function protoWord() {
+    const name = (P && P.name) || '';
+    const blocks = [{ h: 1, t: (T.proto.title || 'Thesis protocol').trim() }];
+    if (name) blocks.push({ kv: ['Candidate', name] });
+    if (P && P.university) blocks.push({ kv: ['University', P.university] });
+    if (P && P.college) blocks.push({ kv: ['Institution', P.college] });
+    blocks.push({ kv: ['Version', '1.0, ' + D.fmt(D.today())] });
+    SECS.slice(1).forEach(([k, t]) => { blocks.push({ h: 2, t: t }); blocks.push({ p: (T.proto[k] || '').trim() }); });
+    D.saveFile('Thesis protocol.docx', D.docx(blocks), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }
+
+  /* ---------- ethics checklist ---------- */
+  const IEC = [
+    ['protocol', 'Protocol with a version number and date on every page'],
+    ['pis', 'Participant information sheet in English and the local language(s)'],
+    ['icf', 'Informed consent form in English and the local language, with a translation and back-translation certificate if your committee asks for one'],
+    ['assent', 'Assent form and parental consent, if you include children or adolescents'],
+    ['capacity', 'Plan for participants who may lack capacity, under section 99 of the Mental Healthcare Act, 2017, if relevant'],
+    ['crf', 'Proforma or case record form'],
+    ['scales', 'Every scale, with permission letters for copyrighted ones'],
+    ['cv', 'CVs of the investigators and the guide, with ethics or Good Clinical Practice course certificates'],
+    ['letters', 'Forwarding letters from your guide and head of department'],
+    ['coi', 'Conflict of interest declaration'],
+    ['budget', 'Budget and funding statement, including who pays for investigations'],
+    ['risk', 'What you will do if a participant is distressed or at risk, such as suicidal ideation during an interview, with a referral pathway'],
+    ['data', 'Data protection plan: de-identification, where data are stored, who can see them, and how long they are kept'],
+    ['ctri', 'CTRI registration before the first participant, for clinical trials'],
+    ['insure', 'Compensation or insurance arrangements, for interventional studies'],
+    ['adverts', 'Recruitment posters or messages, if any'],
+    ['copies', 'The number of copies, soft copy and fee your committee asks for']
+  ];
+  function iecRender() {
+    T.iec = T.iec || {};
+    $('iecList').innerHTML = IEC.map(([k, l]) => '<label class="check"><input type="checkbox" data-iec="' + k + '"' + (T.iec[k] ? ' checked' : '') + '><span>' + D.esc(l) + '</span></label>').join('');
+    iecCount();
+  }
+  function iecCount() { const n = IEC.filter(([k]) => T.iec[k]).length; $('iecCount').textContent = n + ' of ' + IEC.length + ' ready. Items that do not apply to your study can be ticked off.'; }
+  $('iecList').addEventListener('change', (e) => { const c = e.target.closest('[data-iec]'); if (!c) return; T.iec[c.dataset.iec] = c.checked ? 1 : 0; save(); iecCount(); });
+
+  /* ---------- recruitment ---------- */
+  function recInit() {
+    const r = T.rec = T.rec || { log: [] };
+    if (!r.start && P && P.join) { const ms = D.milestones(P); const a = ms.find((m) => m.id === 'dcstart'), b = ms.find((m) => m.id === 'dcend'); if (a) r.start = D.iso(a.d); if (b) r.end = D.iso(b.d); }
+    if (!r.target && T.feas && +T.feas.n) r.target = +T.feas.n;
+    $('rTarget').value = r.target || ''; $('rStart').value = r.start || ''; $('rEnd').value = r.end || ''; $('rDate').value = D.iso(D.today());
+    [['rTarget', 'target'], ['rStart', 'start'], ['rEnd', 'end']].forEach(([id, k]) => $(id).addEventListener('input', () => { r[k] = $(id).value; save(); recOut(); }));
+    $('rAdd').addEventListener('click', () => {
+      const d = $('rDate').value, n = parseInt($('rN').value, 10);
+      if (!d || !(n >= 0)) { D.toast('Add a date and a number'); return; }
+      r.log = r.log || []; r.log.push({ d: d, n: n }); r.log.sort((a, b) => (a.d < b.d ? -1 : 1)); $('rN').value = ''; save(); recOut(); D.toast('Added');
+    });
+    $('rLog').addEventListener('click', (e) => { const b = e.target.closest('[data-rdel]'); if (!b) return; r.log.splice(+b.dataset.rdel, 1); save(); recOut(); });
+    const ro = new ResizeObserver(() => drawRec()); ro.observe($('rFig'));
+    recOut();
+  }
+  function recStats() {
+    const r = T.rec; const target = +r.target, s = D.parseD(r.start), e = D.parseD(r.end);
+    const log = (r.log || []).slice().sort((a, b) => (a.d < b.d ? -1 : 1));
+    let cum = 0; const pts = log.map((x) => { cum += +x.n || 0; return { d: D.parseD(x.d), c: cum }; });
+    if (!(target > 0) || !s) return null;
+    const last = pts.length ? pts[pts.length - 1].d : s;
+    const weeks = Math.max(1, D.days(s, last) / 7);
+    let rate = cum / weeks;
+    const recent = pts.filter((p) => D.days(p.d, last) < 28);
+    if (recent.length >= 2) { const before = pts.filter((p) => D.days(p.d, last) >= 28); const base = before.length ? before[before.length - 1].c : 0; rate = (cum - base) / 4; }
+    const left = Math.max(0, target - cum);
+    const finish = rate > 0 ? D.addDays(last, Math.ceil(left / rate * 7)) : null;
+    const wLeft = e ? Math.max(0.1, D.days(D.today() > last ? D.today() : last, e) / 7) : null;
+    const need = e && left > 0 ? left / wLeft : 0;
+    return { target, s, e, pts, cum, rate, finish, need, left, last };
+  }
+  function recOut() {
+    const r = T.rec; const st = recStats();
+    $('rLog').innerHTML = (r.log || []).length ? '<table><thead><tr><th>Week ending</th><th class="num">Recruited</th><th></th></tr></thead><tbody>' + r.log.map((x, i) => '<tr><td>' + D.esc(D.fmt(D.parseD(x.d))) + '</td><td class="num">' + (+x.n || 0) + '</td><td><button type="button" class="small" data-rdel="' + i + '">Remove</button></td></tr>').join('') + '</tbody></table>' : '<p class="muted">No entries yet.</p>';
+    if (!st) { $('rOut').innerHTML = '<p class="verdict">Set the target and the start date.</p>'; drawRec(); return; }
+    let v, msg;
+    if (st.left === 0) { v = ['g', 'Target reached']; msg = 'You have recruited everyone you need. Move on to analysis.'; }
+    else if (!st.finish) { v = ['a', 'No recruits logged yet']; msg = 'Log your first week to see a projection.'; }
+    else if (st.e && st.finish > st.e) { v = ['r', 'Behind plan']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + Math.round(D.days(st.e, st.finish) / 7) + ' weeks after your planned end. To finish by ' + D.fmt(st.e) + ' you need ' + st.need.toFixed(1) + ' a week.'; }
+    else { v = ['g', 'On track']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + (st.e ? ', ' + Math.round(D.days(st.finish, st.e) / 7) + ' weeks before your planned end.' : '.'); }
+    $('rOut').innerHTML = '<div class="big">' + st.cum + ' <small>of ' + st.target + ' recruited</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>';
+    drawRec();
+  }
+  function drawRec() {
+    const s = $('rSvg'); const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+    const st = recStats(); if (!st) { s.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">Set a target and start date to draw the chart</text>'; return; }
+    const m = { l: 44, r: 18, t: 18, b: 34 };
+    const x0 = st.s.getTime(); let x1 = Math.max((st.e || st.last).getTime(), st.last.getTime(), D.today().getTime());
+    if (st.finish && st.finish.getTime() > x1) x1 = Math.min(st.finish.getTime(), x0 + (x1 - x0) * 2.2);
+    x1 += (x1 - x0) * 0.03 + 86400000;
+    const ymax = Math.max(st.target, st.cum) * 1.08;
+    const X = (t) => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = (c) => H - m.b - c / ymax * (H - m.t - m.b);
+    let g = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach((f) => { const c = Math.round(st.target * f); g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(c) + '" y2="' + Y(c) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (m.l - 8) + '" y="' + (Y(c) + 4) + '" text-anchor="end">' + c + '</text>'; });
+    const months = []; let d = new Date(st.s.getFullYear(), st.s.getMonth() + 1, 1);
+    while (d.getTime() < x1) { months.push(new Date(d)); d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+    const step = Math.max(1, Math.ceil(months.length / Math.max(2, Math.floor((W - 80) / (W < 520 ? 70 : 64)))));
+    months.forEach((mm, i) => { if (i % step) return; const x = X(mm.getTime()); g += '<line x1="' + x + '" x2="' + x + '" y1="' + (H - m.b) + '" y2="' + (H - m.b + 5) + '" stroke="var(--muted)"/><text x="' + x + '" y="' + (H - m.b + 20) + '" text-anchor="middle">' + D.esc(D.fmtM(mm)) + '</text>'; });
+    if (st.e) g += '<line x1="' + X(x0) + '" y1="' + Y(0) + '" x2="' + X(st.e.getTime()) + '" y2="' + Y(st.target) + '" stroke="var(--plan2)" stroke-width="2.5" stroke-dasharray="7 6"/><text x="' + Math.min(X(st.e.getTime()), W - m.r - 4) + '" y="' + (Y(st.target) - 8) + '" text-anchor="end" fill="var(--plan2)">Plan</text>';
+    const tx = X(D.today().getTime()); if (tx > m.l && tx < W - m.r) g += '<line x1="' + tx + '" x2="' + tx + '" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="var(--muted)" stroke-dasharray="2 4"/><text x="' + (tx + 4) + '" y="' + (m.t + 12) + '">Today</text>';
+    const pts = [{ d: st.s, c: 0 }].concat(st.pts);
+    g += '<polyline fill="none" stroke="var(--accent)" stroke-width="3" points="' + pts.map((p) => X(p.d.getTime()).toFixed(1) + ',' + Y(p.c).toFixed(1)).join(' ') + '"/>';
+    st.pts.forEach((p) => { g += '<circle cx="' + X(p.d.getTime()).toFixed(1) + '" cy="' + Y(p.c).toFixed(1) + '" r="3.5" fill="var(--accent)"/>'; });
+    if (st.finish && st.left > 0) {
+      const fx = Math.min(X(st.finish.getTime()), W - m.r), fy = st.finish.getTime() <= x1 ? Y(st.target) : Y(st.cum + (st.target - st.cum) * ((x1 - st.last.getTime()) / (st.finish.getTime() - st.last.getTime())));
+      g += '<line x1="' + X(st.last.getTime()) + '" y1="' + Y(st.cum) + '" x2="' + fx + '" y2="' + fy + '" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 5" opacity=".8"/>';
+      g += '<text x="' + Math.max(m.l + 4, X(st.last.getTime()) + 6) + '" y="' + (Y(st.cum) + 18) + '" fill="var(--accent)">At this pace</text>';
+    }
+    s.innerHTML = g;
+  }
+
+  /* ---------- which test ---------- */
+  const TQ = {
+    goal: ['What does this objective do?', [['compare', 'Compare groups'], ['relate', 'Relate two measures'], ['predict', 'Predict an outcome from several factors'], ['agree', 'Agreement between raters or methods'], ['accuracy', 'Accuracy of a screening tool'], ['alpha', 'Reliability of a scale'], ['describe', 'Describe one group']]],
+    outcome: ['What kind of outcome?', [['normal', 'Numbers, roughly normal'], ['skewed', 'Numbers that are skewed, or ordinal scores'], ['cat', 'Categories, such as yes or no'], ['time', 'Time until an event']]],
+    groups: ['How many groups?', [['two', 'Two'], ['more', 'Three or more']]],
+    paired: ['Are the groups the same people measured again, or matched?', [['ind', 'No, different people'], ['pair', 'Yes, paired or repeated']]],
+    rel: ['What are the two measures?', [['nn', 'Both numbers, roughly normal'], ['ss', 'Skewed numbers or ordinal scores'], ['cc', 'Both categories'], ['bc', 'One yes or no, one number']]],
+    pred: ['What is the outcome?', [['cont', 'A number'], ['bin', 'Yes or no'], ['count', 'A count, such as number of admissions'], ['time', 'Time until an event']]],
+    agr: ['What is being rated?', [['cat2', 'Categories, two raters'], ['catm', 'Categories, three or more raters'], ['cont', 'A number or score']]]
+  };
+  const TR = {
+    'compare-normal-two-ind': ['Independent samples t-test (Welch\'s version if the variances differ)', 'Mean (SD) for each group, the mean difference with its 95% CI, p value and Cohen\'s d.', 'Each group roughly normal: histogram or Q-Q plot.'],
+    'compare-normal-two-pair': ['Paired t-test', 'Mean of the differences with its 95% CI and p value.', 'The differences roughly normal.'],
+    'compare-normal-more-ind': ['One-way ANOVA, with post hoc tests such as Tukey\'s if significant', 'Means (SD), F, degrees of freedom, p and eta squared.', 'Roughly normal groups with similar variances (Levene\'s test).'],
+    'compare-normal-more-pair': ['Repeated-measures ANOVA, or a mixed model if some data are missing', 'Means (SD) at each time, F, p and effect size.', 'Sphericity (Mauchly\'s test); use the Greenhouse-Geisser correction if violated.'],
+    'compare-skewed-two-ind': ['Mann-Whitney U test', 'Median (IQR) for each group, U, p and effect size r.', 'Independent observations; similar shapes if you want to talk about medians.'],
+    'compare-skewed-two-pair': ['Wilcoxon signed-rank test', 'Median (IQR) of the differences and p.', 'Paired observations.'],
+    'compare-skewed-more-ind': ['Kruskal-Wallis test, with Dunn\'s post hoc test if significant', 'Medians (IQR), H, degrees of freedom and p.', 'Independent groups.'],
+    'compare-skewed-more-pair': ['Friedman test', 'Medians (IQR) at each time, chi-square, p.', 'The same people at each time.'],
+    'compare-cat-two-ind': ['Chi-square test; Fisher\'s exact test when expected counts are small', 'n (%), chi-square, df, p, and the odds ratio or risk ratio with 95% CI for a 2 by 2 table.', 'Expected counts: use Fisher\'s if more than 20% of cells are below 5 or any is below 1.'],
+    'compare-cat-more-ind': ['Chi-square test of independence (Fisher-Freeman-Halton for small counts)', 'n (%), chi-square, df, p and Cramer\'s V.', 'Expected counts, as for the 2 by 2 case.'],
+    'compare-cat-two-pair': ['McNemar\'s test', 'The discordant pairs and p.', 'Paired yes or no outcomes.'],
+    'compare-cat-more-pair': ['Cochran\'s Q test', 'Proportions at each time and p.', 'Yes or no outcomes in the same people.'],
+    'compare-time': ['Kaplan-Meier curves with the log-rank test; Cox regression to adjust', 'Median time to event and the hazard ratio with 95% CI.', 'Proportional hazards for Cox regression.'],
+    'relate-nn': ['Pearson correlation', 'r with 95% CI and p, with a scatter plot.', 'A straight-line relationship and no extreme outliers.'],
+    'relate-ss': ['Spearman rank correlation', 'Spearman\'s rho with p.', 'A relationship that goes one way (monotonic).'],
+    'relate-cc': ['Chi-square test, or Fisher\'s exact test for small counts', 'n (%), p, and the odds ratio or Cramer\'s V.', 'Expected counts.'],
+    'relate-bc': ['Compare the number between the two groups: t-test, or Mann-Whitney if skewed', 'As for comparing two groups.', 'Normality of the number in each group.'],
+    'predict-cont': ['Multiple linear regression', 'B with 95% CI, standardised beta, p, and R squared.', 'Residuals roughly normal, no strong collinearity (VIF), and roughly 10 to 20 participants per predictor.'],
+    'predict-bin': ['Binary logistic regression', 'Adjusted odds ratios with 95% CI, and a goodness-of-fit test.', 'Roughly 10 events per predictor; no strong collinearity.'],
+    'predict-count': ['Poisson regression, or negative binomial regression if the counts are overdispersed', 'Incidence rate ratios with 95% CI.', 'Compare the variance with the mean to check overdispersion.'],
+    'predict-time': ['Cox proportional hazards regression', 'Hazard ratios with 95% CI.', 'Proportional hazards.'],
+    'agree-cat2': ['Cohen\'s kappa (weighted kappa for ordered categories)', 'Kappa with 95% CI and the observed agreement.', 'Kappa falls when one category is very common; report raw agreement too.'],
+    'agree-catm': ['Fleiss\' kappa', 'Kappa with 95% CI.', 'The same subjects rated by every rater.'],
+    'agree-cont': ['Intraclass correlation coefficient, with a Bland-Altman plot', 'ICC with 95% CI, stating the model (for example two-way, absolute agreement).', 'Choose the ICC model before you look at the data.'],
+    'accuracy': ['Sensitivity, specificity and predictive values, with a ROC curve', 'Each with 95% CI, likelihood ratios, the area under the ROC curve, and the cut-off chosen with Youden\'s index.', 'A sound reference standard applied to everyone. Report with STARD.'],
+    'alpha': ['Cronbach\'s alpha (or McDonald\'s omega), with item-total correlations', 'Alpha with 95% CI; factor analysis if you are testing the scale\'s structure.', 'Alpha assumes the items measure one thing.'],
+    'describe': ['Descriptive statistics', 'Mean (SD) for normal numbers, median (IQR) for skewed ones, n (%) for categories, and proportions with 95% CI.', 'Look at the distribution before choosing mean or median.']
+  };
+  let tState = { goal: null };
+  function tRender() {
+    const s = tState; const ask = ['goal'];
+    if (s.goal === 'compare') { ask.push('outcome'); if (s.outcome && s.outcome !== 'time') { ask.push('groups'); if (s.groups) ask.push('paired'); } }
+    if (s.goal === 'relate') ask.push('rel');
+    if (s.goal === 'predict') ask.push('pred');
+    if (s.goal === 'agree') ask.push('agr');
+    $('tQs').innerHTML = ask.map((k) => '<div><div style="font-weight:700;margin-bottom:6px">' + D.esc(TQ[k][0]) + '</div><div class="choice" data-q="' + k + '">' + TQ[k][1].map(([v, l]) => '<button type="button" class="small" data-v="' + v + '" aria-pressed="' + (s[k] === v) + '">' + D.esc(l) + '</button>').join('') + '</div></div>').join('');
+    let key = null;
+    if (s.goal === 'compare') { if (s.outcome === 'time') key = 'compare-time'; else if (s.outcome && s.groups && s.paired) key = 'compare-' + s.outcome + '-' + s.groups + '-' + s.paired; }
+    else if (s.goal === 'relate' && s.rel) key = 'relate-' + s.rel;
+    else if (s.goal === 'predict' && s.pred) key = 'predict-' + s.pred;
+    else if (s.goal === 'agree' && s.agr) key = 'agree-' + s.agr;
+    else if (['accuracy', 'alpha', 'describe'].indexOf(s.goal) >= 0) key = s.goal;
+    if (key) {
+      const r = TR[key];
+      $('tOut').innerHTML = r ? '<p class="small muted" style="margin:0">Suggested test</p><h3 style="margin:4px 0 10px">' + D.esc(r[0]) + '</h3><p><b>Report:</b> ' + D.esc(r[1]) + '</p><p><b>Check first:</b> ' + D.esc(r[2]) + '</p><button type="button" class="small" id="tReset">Start again</button>' : '<p class="verdict">Answer the questions to see a suggestion.</p>';
+    } else $('tOut').innerHTML = '<p class="verdict">Answer the questions to see a suggestion.</p><p class="muted">Most theses use two or three of these. Write the test against each objective in your protocol.</p>';
+    const b = $('tReset'); if (b) b.addEventListener('click', () => { tState = { goal: null }; tRender(); });
+  }
+  $('tQs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v]'); if (!b) return; const q = b.parentElement.dataset.q;
+    if (q === 'goal') tState = { goal: b.dataset.v }; else if (q === 'outcome') tState = { goal: tState.goal, outcome: b.dataset.v }; else if (q === 'groups') { tState.groups = b.dataset.v; delete tState.paired; } else tState[q] = b.dataset.v;
+    tRender();
+  });
+
+  /* ---------- thesis to paper ---------- */
+  const PSTEPS = ['Write the one sentence the paper exists to say', 'Pick two or three journals and read their instructions for authors', 'Download the reporting guideline checklist for your design', 'Cut each chapter to the paper\'s sections and word limits', 'Redo tables in the journal\'s style, three to five at most', 'Write the structured abstract last', 'Agree the author order with your guide', 'Check that no participant can be identified anywhere', 'Submit with a cover letter and note the manuscript number', 'Answer every reviewer comment, point by point'];
+  function paperRender() {
+    T.paper = T.paper || {};
+    $('paperSteps').innerHTML = '<h4 style="margin-top:0">Ten steps</h4>' + PSTEPS.map((s, i) => '<label class="check"><input type="checkbox" data-ps="' + i + '"' + (T.paper[i] ? ' checked' : '') + '><span>' + D.esc(s) + '</span></label>').join('');
+  }
+  $('paperSteps').addEventListener('change', (e) => { const c = e.target.closest('[data-ps]'); if (!c) return; T.paper[c.dataset.ps] = c.checked ? 1 : 0; save(); });
+  $('coverCopy').addEventListener('click', () => D.copy('Dear Editor,\n\nPlease consider our manuscript, "[title]", for publication as an original article in [journal].\n\nThis [design] study of [number] [participants] at [setting] found that [main finding in one sentence]. It adds [what is new, for example the first Indian data on this question], which will interest your readers because [reason].\n\nThe study was approved by the Institutional Ethics Committee of [institution] (approval number [number]). All participants gave informed consent. The manuscript follows the [STROBE/CONSORT/STARD] guideline, and the checklist is attached.\n\nThe work is original, has not been published, and is not under consideration elsewhere. All authors meet the ICMJE criteria, have approved the manuscript and declare no conflict of interest [or state any].\n\nThank you for considering it.\n\nYours sincerely,\n[Name], [designation], [institution]\n[email]'));
+
+  /* ---------- thesis clinic form ---------- */
+  const AREAS = ['The research question is clear and answerable', 'The design fits the question', 'The sample size is justified and achievable in time', 'The tools are valid for this population and language', 'Consent, capacity and risk are addressed', 'The analysis plan matches each objective', 'The timeline meets the thesis deadline'];
+  const CK = D.store.get('clinic', {}) || {};
+  function ckInit() {
+    $('ckRows').innerHTML = AREAS.map((a, i) => '<tr><td data-l="Area">' + D.esc(a) + '</td><td data-l="Rating"><select data-ck="r' + i + '" aria-label="Rating: ' + D.esc(a) + '"><option value=""></option><option>Ready</option><option>Needs work</option><option>Major problem</option></select></td><td data-l="Comment"><input data-ck="c' + i + '" aria-label="Comment: ' + D.esc(a) + '"></td></tr>').join('');
+    ['ckRes', 'ckCol', 'ckRev', 'ckDate', 'ckTitle', 'ckAsk', 'ckGood', 'ckOne'].forEach((id) => { $(id).value = CK[id] || ''; });
+    document.querySelectorAll('[data-ck]').forEach((el) => { el.value = CK[el.dataset.ck] || ''; });
+    if (!$('ckDate').value) $('ckDate').value = D.iso(D.today());
+    $('clinicForm').addEventListener('input', (e) => { const el = e.target; const k = el.dataset.ck || el.id; if (!k) return; CK[k] = el.value; D.store.set('clinic', CK); });
+    $('ckCopy').addEventListener('click', () => D.copy(ckText()));
+    $('ckWord').addEventListener('click', () => {
+      const blocks = [{ h: 1, t: 'Thesis Clinic feedback' }, { kv: ['Resident', CK.ckRes || ''] }, { kv: ['College', CK.ckCol || ''] }, { kv: ['Reviewer', CK.ckRev || ''] }, { kv: ['Date', CK.ckDate ? D.fmt(D.parseD(CK.ckDate)) : ''] }, { kv: ['Thesis', CK.ckTitle || ''] }, { kv: ['Help asked for', CK.ckAsk || ''] }, { h: 2, t: 'Ratings' }];
+      AREAS.forEach((a, i) => blocks.push({ li: a + ': ' + (CK['r' + i] || 'not rated') + (CK['c' + i] ? '. ' + CK['c' + i] : '') }));
+      blocks.push({ h: 2, t: 'What is working well' }, { p: CK.ckGood || '' }, { h: 2, t: 'One change to make before next month' }, { p: CK.ckOne || '' });
+      D.saveFile('Thesis Clinic feedback.docx', D.docx(blocks));
+    });
+    $('ckClear').addEventListener('click', async () => {
+      if (!(await D.confirmBox('Clear the form?', 'This empties the feedback form on this device.', 'Clear'))) return;
+      Object.keys(CK).forEach((k) => delete CK[k]); D.store.set('clinic', CK);
+      $('clinicForm').querySelectorAll('input,select,textarea').forEach((el) => { el.value = ''; }); $('ckDate').value = D.iso(D.today());
+    });
+  }
+  function ckText() {
+    return ['Thesis Clinic feedback', 'Resident: ' + (CK.ckRes || ''), 'College: ' + (CK.ckCol || ''), 'Reviewer: ' + (CK.ckRev || ''), 'Date: ' + (CK.ckDate ? D.fmt(D.parseD(CK.ckDate)) : ''), 'Thesis: ' + (CK.ckTitle || ''), 'Help asked for: ' + (CK.ckAsk || ''), '']
+      .concat(AREAS.map((a, i) => '- ' + a + ': ' + (CK['r' + i] || 'not rated') + (CK['c' + i] ? '. ' + CK['c' + i] : '')))
+      .concat(['', 'Working well: ' + (CK.ckGood || ''), '', 'One change before next month: ' + (CK.ckOne || '')]).join('\n');
+  }
+
+  /* ---------- start ---------- */
+  $('startOwn').addEventListener('click', async () => {
+    if (!(await D.confirmBox('Start your own thesis?', 'This clears the example and gives you an empty navigator.', 'Start'))) return;
+    T = blank(); isExample = false; sel = 0; save(); location.hash = ''; location.reload();
+  });
+  $('exBar').hidden = !isExample;
+  renderRoute(); renderStage(); initFeas(); ssInit(); protoInit(); iecRender(); recInit(); tRender(); paperRender(); ckInit();
+  D.tabs($('tabs'), (h) => { if (h === 'recruitment') setTimeout(drawRec, 30); });
+}

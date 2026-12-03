@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seen today | Department Without Walls</title>
+<meta name="description" content="Start from a patient you saw today: five minutes of learning, a logbook line and a question that comes back. Part of Department Without Walls.">
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Front desk</div>
+<h1>Seen today</h1>
+<p class="lead">Start from a patient you saw. One topic from today's work becomes five minutes of learning now, a line for your logbook and questions that come back before you forget them. Enter the topic, never the patient.</p>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Seen today sections">
+<a href="#today">Seen today</a><a href="#debrief">Two-question debrief</a><a href="#log">What I have seen</a><a href="#feedback">Feedback and meetings</a><a href="#restart">Start again</a><a href="#first">Before your first</a>
+</nav>
+
+<section id="today">
+<div id="dueBox"></div>
+<div id="pickBox">
+<div class="field" style="max-width:560px;margin:14px 0 4px"><label for="sq">What did you see today?<span class="hint">A diagnosis, a problem or a situation. No names or details.</span></label><input id="sq" type="search" autocomplete="off" placeholder="For example: catatonia, delirium, lithium"></div>
+<div id="sqNone"></div>
+<div class="pick" id="pick"></div>
+</div>
+<div id="loop" hidden></div>
+</section>
+
+<section id="debrief" hidden>
+<div class="grid2" style="align-items:start;margin-top:14px">
+<form class="five" id="dbForm" novalidate>
+<h3>Two questions before you leave <span class="clock">about 2 min</span></h3>
+<div id="dbLast"></div>
+<div class="field" style="margin-top:12px"><label for="dbQ">One thing I could not answer, or did not fully understand, today</label><textarea id="dbQ" style="min-height:76px" placeholder="For example: why was lorazepam tried before ECT?"></textarea></div>
+<div class="field"><label for="dbA">One thing I will do differently tomorrow</label><textarea id="dbA" style="min-height:64px" placeholder="For example: ask about substance use before I present"></textarea></div>
+<p class="small muted" id="dbMsg" role="status" style="margin:0 0 8px">Write the question, not the patient. Either box alone is fine.</p>
+<button class="primary" type="submit">Save</button>
+</form>
+<div class="panel">
+<h3>Why two questions</h3>
+<p>A question you could not answer on rounds is the best thing to read about tonight, because you already care about the answer. Saved here, it is matched to a kit, stays on your list until you close it, and goes into a file of your own questions and answers that you keep after residency.</p>
+<p class="small muted" style="margin-bottom:0">This is private reflection for learning. It stays on this device. A patient safety incident still goes to your consultant and your hospital's reporting system.</p>
+</div>
+</div>
+<h2 style="margin-top:26px">Open questions <small class="muted" id="dbCount" style="font-weight:500;font-size:.6em"></small></h2>
+<ul class="qa" id="dbOpen"></ul>
+<div id="dbDone"></div>
+<div class="row noprint" style="margin-top:14px"><button type="button" id="dbWord">Download my questions and answers</button><button type="button" id="dbCopy">Copy the questions to ask</button></div>
+<div class="panel basics" id="basic" style="margin-top:26px;max-width:860px">
+<h3 style="margin-top:0">No question is too basic</h3>
+<p class="muted" style="margin-top:0">Every resident has a question they think they should already know the answer to. These are common ones, each with a place to start. Nobody sees which you open.</p>
+<div id="bqList"></div>
+<p class="small muted" style="margin:12px 0 0">Yours is not here? Write it in the box at the top of this page. It stays private, and it will show you where to look. Batch Circles and the Open Clinic take basic questions too.</p>
+</div>
+</section>
+
+<section id="feedback" hidden>
+<div class="grid2" style="align-items:start;margin-top:14px">
+<form class="five" id="fbForm" novalidate>
+<h3>Feedback I was given <span class="clock">about 2 min</span></h3>
+<p class="small muted" style="margin:2px 0 0">Feedback is gone by the next morning unless it becomes one thing to do. Write what was said and what it was about. This page gives you places to practise, and a date to look again.</p>
+<div class="field" style="margin-top:12px"><label for="fbT">What was said<span class="hint">In your words or theirs. You can paste a teacher's note. No patient details.</span></label><textarea id="fbT" style="min-height:84px" placeholder="For example: the history had no timeline, and I did not ask about substance use"></textarea></div>
+<div class="fields">
+<div class="field"><label for="fbA">It was about</label><select id="fbA"></select></div>
+<div class="field"><label for="fbW">From</label><select id="fbW"><option>A consultant</option><option>A senior resident</option><option>An examiner</option><option>A colleague</option><option>A nurse or another team member</option><option>A patient or a family</option><option>My own review</option></select></div>
+</div>
+<p class="small muted" id="fbMsg" role="status" style="margin:0 0 8px">Praise counts too. Write down what worked, so that you do it again.</p>
+<button class="primary" type="submit">Save and plan the next step</button>
+</form>
+<div class="panel" id="meet">
+<h3 style="margin-top:0">Before you meet your guide or mentor</h3>
+<p>Ten minutes with a teacher go further when you arrive with a sheet. This one gathers what is already here: the questions you marked to ask, the feedback you are working on, your thesis stage and the dates coming up.</p>
+<div class="field"><label for="mt1">Up to three things I want from this meeting</label><input id="mt1" placeholder="For example: a decision on my sample size"></div>
+<div class="field"><input id="mt2" aria-label="A second thing I want from this meeting"></div>
+<div class="field"><input id="mt3" aria-label="A third thing I want from this meeting"></div>
+<div class="row"><button type="button" class="primary" id="mtCopy">Copy the sheet</button><button type="button" id="mtWord">Download as Word</button><button type="button" id="mtShow" aria-expanded="false">Show it</button></div>
+<div class="logline" id="mtOut" hidden style="margin-top:12px;font-family:inherit;font-size:15px"></div>
+<div class="field" style="margin-top:16px"><label for="mtAg">After the meeting: what we agreed<span class="hint">Only the actions, one to a line.</span></label><textarea id="mtAg" style="min-height:64px"></textarea></div>
+<button type="button" id="mtSave">Save what we agreed</button>
+<div id="mtLog"></div>
+</div>
+</div>
+<h2 style="margin-top:26px">Working on <small class="muted" id="fbCount" style="font-weight:500;font-size:.6em"></small></h2>
+<ul class="qa" id="fbOpen"></ul>
+<div id="fbDone"></div>
+<div class="row noprint" style="margin-top:14px"><button type="button" id="fbWord">Download my feedback record</button></div>
+<p class="small muted" style="margin-top:12px;max-width:76ch">Private, and saved on this device only. This is your own record for learning. It is not an assessment, and no teacher sees it unless you show it.</p>
+</section>
+
+<section id="log" hidden>
+<div class="tiles" id="lgTiles" style="margin-top:14px"></div>
+<h2 style="margin-top:22px">What I have seen</h2>
+<div class="scroll"><table class="stack" id="lgTable"><thead><tr><th>Topic</th><th class="num">Times</th><th>Last seen</th><th>Comes back</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row noprint" style="margin-top:12px"><button type="button" id="lgWord">Download the log</button><button type="button" id="lgCsv">Download as a spreadsheet</button><button type="button" id="lgCopy">Copy</button></div>
+<h2 style="margin-top:28px">Not logged yet</h2>
+<p class="muted" style="max-width:70ch">Common presentations you have not logged here. This is a prompt, not a score: you may have seen them before you began logging. If one has never come your way, ask for it in the right posting, or work through its loop from a kit and a reasoning case.</p>
+<div class="pick" id="lgGaps"></div>
+</section>
+
+<section id="restart" hidden>
+<h2 style="margin-top:14px">Start again, from where you are</h2>
+<p class="muted" style="max-width:74ch">Most residents have a patch like this, and few say so. Choose the line closest to how things are. You get five small steps for one week, not a list of everything you have missed. It is private: nothing here is sent to anyone, and nothing marks you as anything.</p>
+<div class="say" id="rsSay" role="group" aria-label="Which is closest to how things are?"></div>
+<div id="rsPlan"></div>
+<div class="note" style="max-width:80ch;margin-top:18px"><p style="margin:0"><b>A plan does not replace a person.</b> If you can, tell your mentor, your guide or a senior resident this week. If you feel hopeless or cannot cope, speak to someone today: a consultant you trust, or Tele MANAS on 14416, which is free and open at all hours.</p></div>
+</section>
+
+<section id="first" hidden>
+<h2 style="margin-top:14px">Before your first...</h2>
+<p class="muted" style="max-width:74ch">Ten minutes of rehearsal before a first is worth an hour of reading after it. Open the one that is coming, tick what you have rehearsed, and take the question with you.</p>
+<div class="firsts" id="fsList"></div>
+<p class="small muted" style="margin-top:14px">General preparation, for learning. Your unit's protocols and your consultant's instructions come first.</p>
+</section>
+
+<p class="small muted" style="margin-top:22px">The loops are for learning. Patient care follows your consultant's decisions and your institution's protocols. Where this toolkit and your department differ, follow your department.</p>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script src="learn.js"></script>
+<script src="curriculum.js"></script>
+<script src="clinical.js"></script>
+<script src="seen.js"></script>
+</body>
+</html>

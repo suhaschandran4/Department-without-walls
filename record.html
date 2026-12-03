@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Record</title>
+<meta name="description" content="A record of your training, sorted the way the NMC quarterly appraisal asks, with a syllabus map and an activity log.">
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.rsec{border-top:1px solid var(--line);padding:12px 0}
+.rsec:first-of-type{border-top:0}
+.rsec h3{margin:0 0 6px;font-size:20px}
+.rsec ul{margin:0;padding-left:20px}
+.rsec ul.ticks{padding-left:0}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:12px 0}
+button.yc{min-height:42px;padding:0;border-radius:6px;border:1.5px solid var(--line);font-weight:700;font-size:14.5px;color:var(--muted);background:var(--panel)}
+button.yc.part{background:color-mix(in srgb,var(--gold) 35%,var(--panel));color:var(--ink);border-color:var(--gold)}
+button.yc.full{background:var(--gold);color:#27286b;border-color:var(--gold)}
+button.yc.rev{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+button.yc[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
+.ykey{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ykey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
+.yk{padding:10px 0;border-top:1px dashed var(--line)}
+.yk:first-of-type{border-top:0}
+.yk .chips{margin-top:6px}
+.yk .chips button{min-height:34px;font-size:13.5px;padding:3px 10px}
+.bars .rowb{display:grid;grid-template-columns:5em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0}
+.bars .rowb .meter{height:12px}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html" aria-current="page">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Record room</div>
+<h1>My record</h1>
+<p class="lead">What you do in this toolkit gathers here, sorted the way the NMC quarterly appraisal asks. Take the summary to your guide before each appraisal.</p>
+</div>
+<nav class="tabs" id="tabs" aria-label="My record sections" style="margin-top:14px">
+<a href="#summary">Summary</a><a href="#syllabus">Syllabus map</a><a href="#log">Log an activity</a><a href="#portfolio">Portfolio</a>
+</nav>
+
+<section id="summary">
+<div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:8px">
+<div class="field" style="margin:0;max-width:260px"><label for="sPeriod">Period</label><select id="sPeriod"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12">Last 12 months</option><option value="all">Everything so far</option></select></div>
+<div class="row noprint"><button type="button" class="primary" id="sWord">Download Word file</button><button type="button" id="sCopy">Copy</button><button type="button" id="sPrint">Print</button></div>
+</div>
+<div class="panel" style="margin-top:14px" id="sOut"></div>
+<p class="small muted" style="margin-top:10px">This is your own record, kept on this device. It does not replace the e-logbook that your guide authenticates under PGMER-2023, and nobody has verified it.</p>
+</section>
+
+<section id="syllabus" hidden>
+<h2 style="margin-top:14px">Syllabus map</h2>
+<p class="muted" style="max-width:72ch">The 53 topics of the NMC syllabus. A topic fills in as you mark its seminar kits read, discussed or revised. Plans for the weeks ahead skip what you have covered and bring back what is due.</p>
+<div class="tiles" id="yTiles"></div>
+<div class="ygrid" id="yGrid"></div>
+<div class="ykey"><span><i></i>Not started</span><span><i style="background:color-mix(in srgb,var(--gold) 35%,var(--panel));border-color:var(--gold)"></i>Started</span><span><i style="background:var(--gold);border-color:var(--gold)"></i>All kits covered</span><span><i style="background:var(--ok);border-color:var(--ok)"></i>All revised</span></div>
+<div class="grid2" style="align-items:start;margin-top:16px">
+<div class="panel" id="yTopic"></div>
+<div class="stack"><div class="panel"><h3 style="margin-top:0">By paper</h3><div class="bars" id="yPapers"></div></div><div class="panel" id="yDue"></div></div>
+</div>
+</section>
+
+<section id="log" hidden>
+<h2 style="margin-top:14px">Log an activity</h2>
+<p class="muted" style="max-width:72ch">Seminars, cases, therapy hours and practice are picked up from the other tools. Add here what the toolkit cannot see: conferences, posters, papers, CMEs and teaching.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel">
+<div class="fields">
+<div class="field"><label for="lType">Type</label><select id="lType"></select></div>
+<div class="field"><label for="lDate">Date</label><input type="date" id="lDate"></div>
+</div>
+<div class="field"><label for="lTitle">Title</label><input id="lTitle" placeholder="For example: Poster at KANCIPS on lithium adherence"></div>
+<div class="field"><label for="lNote">Details<span class="hint">Optional: where, your role, co-authors</span></label><input id="lNote"></div>
+<button type="button" class="primary" id="lAdd">Add to my record</button>
+</div>
+<div class="panel"><h3 style="margin-top:0">Logged so far</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Type</th><th>What</th><th></th></tr></thead><tbody id="lList"></tbody></table></div></div>
+</div>
+</section>
+
+<section id="portfolio" hidden>
+<h2 style="margin-top:14px">Residency portfolio</h2>
+<p class="muted" style="max-width:76ch">One Word file that gathers what you have done here: your record, the clinical topics you logged, your questions and answers, your psychotherapy cases, your thesis, your presentations and your activities. Add a few lines of your own and it is ready for a fellowship, a senior residency or a first post. It is self-reported. The signature lines at the end are for your guide and your HOD.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel">
+<div class="field"><label for="pfInt">My clinical and academic interests</label><textarea id="pfInt" style="min-height:80px"></textarea></div>
+<div class="field"><label for="pfPlan">Where I want to be in five years</label><textarea id="pfPlan" style="min-height:80px"></textarea></div>
+<div class="field"><label for="pfNext">Three things I still need to learn</label><textarea id="pfNext" style="min-height:80px"></textarea></div>
+<div class="field"><label for="pfTeach">Teaching and contributions<span class="hint">Classes you took, kits you reviewed, cases you wrote</span></label><textarea id="pfTeach" style="min-height:70px"></textarea></div>
+<div class="row"><button type="button" class="primary" id="pfWord">Download my portfolio</button><button type="button" id="pfCopy">Copy as text</button></div>
+</div>
+<div class="panel"><h3 style="margin-top:0">What goes in</h3><ul id="pfList"></ul><p class="small muted" style="margin-bottom:0">Everything comes from this device. Nothing is sent anywhere, and no patient details are included.</p></div>
+</div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script src="learn.js"></script>
+<script src="curriculum.js"></script>
+<script src="record.js"></script>
+</body>
+</html>
