@@ -76,7 +76,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main>
@@ -91,7 +91,7 @@
 <div class="f3"><span class="fn">1</span><div><h3>When did you join?</h3><p>Every deadline of your residency is worked out from this one date.</p><div id="f3join"></div></div></div>
 <div class="f3"><span class="fn">2</span><div><h3>What did you see today?</h3><p>One topic from the ward becomes five minutes of questions. Enter the topic, never the patient.</p><div id="f3desk"></div></div></div>
 <div class="f3"><span class="fn">3</span><div><h3>Open this week's kit</h3><p>One seminar, with its objectives, its reading and its questions.</p><a class="btn" href="academics.html">This week's sessions</a></div></div>
-<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="teachers.html">I am a teacher</a><a class="btn" href="seen.html#restart">I feel lost</a></div>
+<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="teachers.html">I am a teacher</a><a class="btn" href="seen.html#restart">Plan a focused week</a></div>
 </div>
 
 <form class="desk" id="deskForm" role="search" novalidate>
@@ -101,7 +101,7 @@
 <datalist id="deskList"></datalist>
 <button class="primary" type="submit">Open the loop</button>
 </form>
-<p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. Or do the <a href="seen.html#debrief">two-question debrief</a>. Feeling lost? <a href="seen.html#restart">Start again</a>.</p>
+<p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. Or do the <a href="seen.html#debrief">two-question debrief</a>, or plan <a href="seen.html#restart">a focused week</a>.</p>
 
 <div class="needs" id="needs">
 <h2>Or say what you need right now</h2>
@@ -115,7 +115,7 @@
 <a class="room r1" href="planner.html">
 <svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="26" width="38" height="16" rx="2"/><rect x="17" y="45" width="14" height="8" rx="2"/><rect x="49" y="5" width="19" height="19"/><path d="M55.3 5v19M61.6 5v19M49 11.3h19M49 17.6h19"/><circle cx="55" cy="38" r="0" /></svg>
 <span class="rn">Planning office</span><span class="tool">My 36 Months</span>
-<span class="what">Every deadline worked back from your exam date, a plan for the weeks ahead, and a way back when you fall behind.</span>
+<span class="what">Every deadline worked back from your exam date, a plan for the weeks ahead, and a new plan whenever you want one.</span>
 <svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 </a>
 <a class="room r1" href="academics.html">
@@ -127,7 +127,7 @@
 <a class="room r1" href="thesis.html">
 <svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="6" width="62" height="12" rx="2"/><circle cx="16" cy="29" r="5"/><circle cx="36" cy="29" r="5"/><circle cx="56" cy="29" r="5"/><rect x="44" y="39" width="20" height="14" rx="1"/><path d="M48 44h12M48 48h9"/></svg>
 <span class="rn">Research room</span><span class="tool">Thesis Navigator</span>
-<span class="what">From choosing a design to an accepted thesis and a first-author paper, with the sums done and help when you are stuck.</span>
+<span class="what">From choosing a design to an accepted thesis and a first-author paper, with the sums done and a troubleshooting guide.</span>
 <svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 </a>
 <div class="corridor" aria-hidden="true"><span class="you"><i></i>You are here</span><span class="lbl">Corridor</span></div>
@@ -170,6 +170,7 @@
 </a>
 </div>
 
+<a class="fdesk" href="practice.html" style="margin:14px 0 0"><small>Duty room</small><b>Practice toolkit</b><span>The everyday work nobody teaches: notes, handover, calls to a senior, timelines and letters.</span></a>
 <div class="sheet">
 <p class="small" style="color:var(--heroMuted);margin:0">Tap a room to open its tool. Nothing you type leaves your phone or computer.</p>
 <div class="tb">
@@ -179,7 +180,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India, MD and DNB</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.6, draft for review</div>
+<div>Revision</div><div>0.8, draft for review</div>
 </div>
 </div>
 </div>
@@ -208,7 +209,7 @@
 <div class="wrap">
 <h2>Why a department without walls</h2>
 <p style="max-width:74ch"><b>A low floor and a high ceiling.</b> Every loop and every seminar kit has a Support view for the day nothing makes sense, and a Challenge view for the day it is all too easy. Which one you open is your own business: nothing here ranks you, and nothing is sent to anyone.</p>
-<p style="max-width:74ch"><b>Residents fall behind for four different reasons:</b> nobody to teach, too little to see, no time, and no direction. The kits and the Open Clinic are for the first. The posting guides and their Plan B lists are for the second. The five-minute loops and the heavy week are for the third, and My 36 Months is for the fourth.</p>
+<p style="max-width:74ch"><b>Four things shape a residency:</b> who teaches you, what you get to see, the time you have, and the direction you are given. The kits and the Open Clinic are for the first. The posting guides and their Plan B lists are for the second. The five-minute loops and the heavy week are for the third, and My 36 Months is for the fourth.</p>
 <div class="grid3">
 <div class="stat"><div class="n">1,595</div><p>MD Psychiatry seats in India for 2025-26 in the NMC seat matrix. Three batches in training means several thousand residents at any time, in colleges with very different teaching.</p></div>
 <div class="stat"><div class="n">About 1 in 3</div><p>Indian postgraduate theses that go on to be published, in studies from Delhi, NIMHANS and the National Board. A paper is now one of the routes to exam eligibility, so this matters more than it used to.</p></div>
@@ -253,7 +254,7 @@
 <div class="wrap grid2" style="align-items:center">
 <div>
 <h2>For teachers</h2>
-<p>A department with two teachers and six residents can run a full PG programme with this toolkit from the first week. The faculty room has the set-up order, the NMC quarterly appraisal form, a thesis supervision checklist, a feedback guide, help for a resident who is struggling and a private department self-check.</p>
+<p>A department with two teachers and six residents can run a full PG programme with this toolkit from the first week. The faculty room has the set-up order, the NMC quarterly appraisal form, a thesis supervision checklist, a feedback guide, ways to support a resident who needs it, and a private department self-check.</p>
 <a class="btn primary" href="teachers.html">Open the faculty room</a>
 </div>
 <ul class="dates" aria-label="What teachers will find">
@@ -286,7 +287,7 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
@@ -328,18 +329,19 @@
     location.href = hit ? 'seen.html#today:' + hit.id : 'seen.html#today:t=' + encodeURIComponent(v);
   });
   /* what do you need right now? */
-  const HELP = 'If you feel hopeless or cannot cope, speak to someone today: a consultant you trust, or Tele MANAS on 14416, free and open at all hours.';
+  const HELP = 'If things ever feel too much, speak to someone the same day: a consultant you trust, or Tele MANAS on 14416, free and open at all hours.';
   const NEEDS = [
     ['round', 'I have ward rounds', 'Two minutes a patient, and one question ready.', [['cases.html#present', 'Ward round card'], ['seen.html#first:round', 'Rehearse a ward round'], ['cases.html#timer', 'Two-minute timer']]],
     ['case', 'I have a case presentation', 'The order first, then the timing, then the formulation.', [['cases.html#present', 'Presentation ladder'], ['cases.html#formulation', 'Formulation'], ['academics.html#prepare', 'Preparation countdown'], ['seen.html#first:grand', 'Rehearse grand rounds']]],
     ['study', 'I need to study', 'This week\'s kit and five cards. Not the whole syllabus.', [['academics.html#reading', 'How to study, in ten minutes'], ['academics.html', 'This week\'s kit'], ['cases.html#viva', 'Five viva cards']]],
-    ['log', 'My logbook is behind', 'Rebuild it from what you really did, using your records. Never invent an entry.', [['seen.html#log', 'What I have seen, as a file'], ['record.html#log', 'Log an activity'], ['record.html', 'Quarterly summary']]],
-    ['thesis', 'My thesis is stuck', 'Name the stage, and the one thing that is blocking it.', [['thesis.html#stuck', 'Find what is holding it up'], ['thesis.html#recruitment', 'Will recruitment finish in time?'], ['seen.html#feedback:meet', 'Meeting sheet for your guide']]],
+    ['log', 'I need to update my logbook', 'Bring it up to date from what you really did, using your records. Never invent an entry.', [['seen.html#log', 'What I have seen, as a file'], ['record.html#log', 'Log an activity'], ['record.html', 'Quarterly summary']]],
+    ['thesis', 'I need to move my thesis forward', 'Name the stage, and the one thing it is waiting on.', [['thesis.html#stuck', 'Find the next step'], ['thesis.html#recruitment', 'Will recruitment finish in time?'], ['seen.html#feedback:meet', 'Meeting sheet for your guide']]],
     ['exam', 'My examination is approaching', 'A plan from the days you have, and practice against the clock.', [['planner.html#catchup', 'Final 100 days plan'], ['atlas.html#mock', 'Mock theory paper'], ['cases.html#timer', 'Long-case timer'], ['seen.html#first:exam', 'Rehearse the practical']]],
-    ['struggle', 'I am struggling', 'Five small steps for one week, and one person to tell.', [['seen.html#restart', 'Start again'], ['seen.html#debrief:basic', 'No question is too basic'], ['academics.html#openclinic', 'Open Clinic']], HELP],
+    ['struggle', 'I need some support', 'Five small steps for one week, and one person to talk it through with.', [['seen.html#restart', 'A focused week'], ['seen.html#debrief:basic', 'No question is too basic'], ['academics.html#openclinic', 'Open Clinic']], HELP],
     ['stretch', 'I want a challenge', 'Open any loop or kit in Challenge view, or make something other residents will use.', [['cases.html#reasoning', 'Reasoning cases'], ['seen.html', 'A loop in Challenge view'], ['academics.html#formats', 'Write an evidence brief'], ['teachers.html#contribute', 'Contribute and be credited']]],
     ['mentor', 'I need a mentor', 'Ask in your own department first. If there is nobody, ask outside it.', [['seen.html#feedback:meet', 'Prepare for the meeting'], ['planner.html#gaps', 'My training map'], ['academics.html#circles', 'Batch Circles'], ['academics.html#openclinic', 'Open Clinic']]],
-    ['over', 'I feel overwhelmed', 'See only what cannot wait this week. The rest will keep.', [['seen.html#restart', 'Start again, one small week'], ['seen.html#debrief', 'Two questions, two minutes']], HELP]
+    ['note', 'I have a note to write', 'What the reader of this note needs, and a blank template to start from.', [['practice.html#notes', 'Note templates'], ['practice.html#calls', 'Before you call a senior'], ['practice.html#compress', 'One case, four notes'], ['practice.html', 'Everything in the duty room']]],
+    ['over', 'I have a heavy week', 'See only what cannot wait this week. The rest will keep.', [['seen.html#restart', 'A focused week'], ['seen.html#debrief', 'Two questions, two minutes']], HELP]
   ];
   const nc = document.getElementById('needChips'), no = document.getElementById('needOut');
   nc.innerHTML = NEEDS.map((n) => '<button type="button" data-need="' + n[0] + '" aria-pressed="false">' + D.esc(n[1]) + '</button>').join('');
@@ -386,9 +388,9 @@
       list = '<h3>This week, from your plan <small class="muted" style="font-weight:500;font-size:.65em">week ' + wk.w + ' of ' + cu.weeks.length + '</small></h3><ul class="ticks">' + wk.items.map((it, ii) => '<li class="' + (it.done ? 'done' : '') + '"><input type="checkbox" data-ci="' + ii + '" aria-label="Done: ' + D.esc(it.t) + '"' + (it.done ? ' checked' : '') + '><span>' + (it.link ? '<a href="' + it.link + '">' + D.esc(it.t) + '</a>' : D.esc(it.t)) + '</span></li>').join('') + '</ul><p class="small"><a href="planner.html#catchup">Open the whole plan</a> · <a href="#" data-hvask="1">A heavy week?</a></p>';
     } else {
       const steps = [];
-      if (late.length >= 4 && !Object.keys(p.done || {}).length) steps.push(['planner.html#all', 'Tick off what you have already done', late.length + ' dates have passed. Mark the ones you finished, and the plan will show what is truly overdue.']);
-      else if (hard.length) steps.push(['planner.html#all', hard.length === 1 ? 'Overdue: ' + hard[0].t : hard.length + ' required deadlines are overdue', 'Deal with what the rules require first.']);
-      else if (late.length) steps.push(['planner.html#all', 'Behind the suggested pace: ' + late[0].t, 'A suggested date has passed. Catch up, or tick it off if it is done.']);
+      if (late.length >= 4 && !Object.keys(p.done || {}).length) steps.push(['planner.html#all', 'Tick off what you have already done', late.length + ' dates have passed. Mark the ones you finished, and the plan will show what is left.']);
+      else if (hard.length) steps.push(['planner.html#all', hard.length === 1 ? 'Required date passed: ' + hard[0].t : hard.length + ' required dates have passed', 'Start with what the rules require.']);
+      else if (late.length) steps.push(['planner.html#all', 'Suggested date passed: ' + late[0].t, 'Do it, move it, or tick it off if it is done.']);
       const sl0 = seenLine();
       if (sl0.due.length && C0) { const e1 = C0.ENC.find((x) => x.id === sl0.due[0]); steps.push(['seen.html#today:' + encodeURIComponent(sl0.due[0]) + ':test', 'Back today: ' + (e1 ? e1.t : 'a topic you logged'), sl0.due.length > 1 ? 'And ' + (sl0.due.length - 1) + ' more. Two minutes each.' : 'You saw it on the ward. Answer its questions before you look.']); }
       if (X && k >= 1 && k <= 32) { const ks = X.seminars.filter((x) => x.m === kc); const i = Math.min(ks.length - 1, Math.floor((t.getDate() - 1) / 7)); const kit = ks[i]; if (kit && !syl[kit.id]) steps.push(['academics.html#' + kit.id, 'Read this week\'s kit: ' + kit.t, 'It keeps you in step with the three-year calendar.']); }
@@ -409,7 +411,7 @@
       const li = (k2, body) => '<li><span><span class="hk">' + k2 + '</span>' + body + '</span></li>';
       list = '<div class="heavy"><h3>' + (away ? 'Away until ' : 'A heavy week, until ') + D.esc(D.fmt(hv.until)) + '</h3><p class="small muted" style="margin:0">' + (away ? 'Everything here is paused. Nothing is counted while you are away.' : 'The minimum only. Reminders and early signals are quiet, and nothing is counted.') + '</p><ul class="ticks">' +
         (must.length ? must.slice(0, 4).map(([h, a, w]) => li('Cannot wait', '<a href="' + h + '">' + D.esc(a) + '</a><span class="why">' + D.esc(w) + '</span>')).join('') : li('Cannot wait', 'Nothing. No required date falls in the next seven days.')) +
-        (away ? '' : li('Five minutes, inside the work', '<a href="seen.html">One loop on a patient you are seeing anyway</a><span class="why">Or the two-question debrief. Skip it on the worst days.</span>')) +
+        (away ? '' : li('Five minutes, inside the work', '<a href="seen.html">One loop on a patient you are seeing anyway</a><span class="why">Or the two-question debrief. Skip it on the busiest days.</span>')) +
         li('Can wait', 'This week\'s kit, revision, viva cards and suggested dates.<span class="why">They will be here when the week is over.</span>') +
         (must.length ? li('Needs a conversation', '<a href="seen.html#feedback:meet">If a date cannot be met, tell your guide before it passes</a><span class="why">The meeting sheet puts it in a few lines.</span>') : '') +
         li('Rest', 'Sleep comes before reading this week.<span class="why">Rest is part of the plan, not what is left over.</span>') + '</ul>' +
@@ -422,12 +424,12 @@
     const pres = (D.store.get('presentations', null) || []).filter((x) => D.parseD(x.d) >= t).sort((a, b) => (a.d < b.d ? -1 : 1))[0];
     box.className = 'wrap mine today';
     const rs = D.learn.restart(); let rsLine = '';
-    if (rs && !rs.review && !rs.paused) { const pl = D.learn.restartPlan(rs.k); if (pl) rsLine = '<p style="margin:8px 0 0"><a href="seen.html#restart"><b>Your week of starting again:</b> ' + pl[2].filter((_, i) => rs.done && rs.done[i]).length + ' of ' + pl[2].length + ' steps done</a></p>'; }
+    if (rs && !rs.review && !rs.paused) { const pl = D.learn.restartPlan(rs.k); if (pl) rsLine = '<p style="margin:8px 0 0"><a href="seen.html#restart"><b>Your focused week:</b> ' + pl[2].filter((_, i) => rs.done && rs.done[i]).length + ' of ' + pl[2].length + ' steps done</a></p>'; }
     box.innerHTML = nudgeHTML() +
       '<div><div class="muted" style="font-weight:600">' + D.esc(p.name ? p.name + ', you are in' : 'You are in') + '</div>' +
       '<div class="bigk">' + D.esc(kk) + '<span style="font-size:.45em;color:var(--muted)"> of 36</span></div>' +
       '<p style="margin-top:8px">' + (post ? 'Posting: <a href="postings.html#' + ({ other: 'gen' }[post.k] || post.k) + '"><b>' + D.esc(post.n) + '</b></a>. ' : '') + (stage ? 'Thesis: <b>' + D.esc(stage) + '</b>. ' : '') + (dEx > 0 ? 'Exam in about <b>' + (dEx > 120 ? Math.round(dEx / 30.4) + ' months' : dEx + ' days') + '</b>. ' : '') +
-      (late.length >= 4 && !Object.keys(p.done || {}).length ? '<span class="badge sug">' + late.length + ' dates to tick off</span>' : (hard.length ? '<span class="badge bad">' + hard.length + ' overdue</span>' : (hvOn ? '' : (late.length ? '<span class="badge warn">' + late.length + ' behind pace</span>' : '<span class="badge ok">Nothing overdue</span>')))) + '</p>' + rsLine + D.learn.signalsHTML() + list + '</div>' +
+      (late.length >= 4 && !Object.keys(p.done || {}).length ? '<span class="badge sug">' + late.length + ' dates to tick off</span>' : (hard.length ? '<span class="badge bad">' + hard.length + ' required date' + (hard.length === 1 ? '' : 's') + ' passed</span>' : (hvOn ? '' : (late.length ? '<span class="badge warn">' + late.length + ' suggested date' + (late.length === 1 ? '' : 's') + ' to review</span>' : '<span class="badge ok">Up to date</span>')))) + '</p>' + rsLine + D.learn.signalsHTML() + list + '</div>' +
       '<div><div class="tiles">' +
       '<div class="tile"><div class="n">' + cov + '<small style="font-size:.5em;color:var(--muted)"> of ' + (X ? X.seminars.length : 96) + '</small></div><div class="l">syllabus kits covered</div><a href="record.html#syllabus">Syllabus map</a></div>' +
       '<div class="tile"><div class="n">' + hrs.toFixed(0) + '<small style="font-size:.5em;color:var(--muted)"> of 100</small></div><div class="l">supervised therapy hours</div><a href="cases.html#therapy">Log</a></div>' +

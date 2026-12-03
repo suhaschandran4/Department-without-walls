@@ -55,7 +55,7 @@
     return [1, 2, 3, 4].map((w) => {
       const ci = ((k - 1) * 4 + (w - 1)) % X.cases.length;
       let a;
-      if (k <= 32) a = w <= 3 && sems[w - 1] ? { id: sems[w - 1].id } : { free: 'Catch-up week, or a recent paper or talk the group chooses' };
+      if (k <= 32) a = w <= 3 && sems[w - 1] ? { id: sems[w - 1].id } : { free: 'Open week: revision, or a recent paper or talk the group chooses' };
       else a = { id: 'r' + k + 'x' + w };
       let c = null;
       if (w === 2 && sk) c = { id: sk.id };
@@ -98,7 +98,7 @@
   function renderSheet() {
     const k = curM, now = nowMonth(), drp = drpMonths(), s1 = weekStart(k, 1), plan = monthPlan(k);
     const dateLine = s1 ? D.fmtMY(s1) : '';
-    $('sheet').innerHTML = '<div class="hd"><b>Academic programme for month ' + k + '</b><span>' + D.esc(dateLine) + (k === now ? ', this month' : '') + (drp.indexOf(k) >= 0 ? '. District Residency: join online or catch up later' : '') + '</span></div>' +
+    $('sheet').innerHTML = '<div class="hd"><b>Academic programme for month ' + k + '</b><span>' + D.esc(dateLine) + (k === now ? ', this month' : '') + (drp.indexOf(k) >= 0 ? '. District Residency: join online, or read the kit later' : '') + '</span></div>' +
       '<div class="scroll"><table class="tt"><thead><tr><th>Week</th><th>Seminar</th><th>Case conference</th><th>Journal club, forum or skills</th></tr></thead><tbody>' +
       plan.map((r) => { const ws = weekStart(k, r.w); return '<tr><td class="wk">Week ' + r.w + (ws ? '<small>from ' + D.esc(D.fmt(ws)) + '</small>' : '') + '</td><td>' + slot(r.a, sel) + '</td><td>' + slot(r.b, sel) + '</td><td>' + slot(r.c, sel) + '</td></tr>'; }).join('') +
       '</tbody></table></div>';

@@ -32,7 +32,7 @@
     if (why === 'mix') return 'Put the two side by side. ' + a('cases.html#phenomenology' + (c.ph !== '' && c.ph !== undefined && c.ph !== null ? ':' + c.ph : ''), 'Open the phenomenology lab') + ' and test yourself on the pair.';
     if (why === 'say') return 'Knowing and saying are different skills. Say the answer aloud against ' + a('cases.html#timer', 'the timer') + ', or to one colleague in a ' + a('academics.html#circles', 'Batch Circle') + '.';
     if (why === 'frame') return 'Build the frame before the facts. ' + a('atlas.html#writing', 'The answer skeletons') + ' give the headings; fill them from memory, then check.';
-    return 'Then today is not the day for this, and that is a fair answer. ' + a('planner.html#catchup', 'Make a lighter plan') + ' or ' + a('seen.html#restart', 'start again from where you are') + '. If it has felt like this for weeks, tell your mentor. Tele MANAS is free on 14416, at any hour.';
+    return 'Then today is not the day for this, and that is a fair answer. ' + a('planner.html#catchup', 'Make a lighter plan') + ' or ' + a('seen.html#restart', 'plan a focused week') + '. If it has felt like this for weeks, tell your mentor. Tele MANAS is free on 14416, at any hour.';
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-why]'); if (!b) return;
@@ -98,7 +98,7 @@
     if (k) h += '<p style="margin:0">' + esc(String(k.r).split(';')[0].trim()) + '. <a href="academics.html#' + k.id + '">Open the kit</a></p>';
     else h += '<p style="margin:0">The chapter on this topic in your main textbook. One chapter, once.</p>';
     h += '<h4>4. Ask for one thing</h4><p style="margin:0">Ask a senior resident to watch you do one small part of this with a patient, and to tell you one thing to change.</p>' +
-      '<p class="small" style="margin:10px 0 0">Still lost? <a href="seen.html#restart">Start again from where you are</a>.</p>';
+      '<p class="small" style="margin:10px 0 0">Still not clear? <a href="seen.html#restart">Plan a focused week</a>.</p>';
     return h;
   };
   L.challenge = function (o) {
@@ -113,58 +113,58 @@
     return h;
   };
 
-  /* ====================== start again ====================== */
+  /* ====================== a focused week (stored as restart) ====================== */
   L.RESTART = [
-    ['lost', 'I feel lost in residency', [
+    ['lost', 'I want to get my bearings in residency', [
       ['Read the first on-call card and the ward round card', 'cases.html#present'],
       ['Do one Seen today loop on a patient from this week', 'seen.html'],
       ['Set your joining date, and tick off what you have already done', 'planner.html'],
-      ['Tell one person: a senior resident, your mentor or your guide. "I feel behind, and I want a plan" is enough', ''],
+      ['Talk to one person: a senior resident, your mentor or your guide. "I would like help making a plan" is enough', ''],
       ['On day seven, come back here and say how the week went', '']]],
-    ['basics', 'I struggle with basic concepts', [
+    ['basics', 'I want to strengthen the basics', [
       ['Read the two mental status examination kits in Support view', 'academics.html#s2'],
       ['Phenomenology lab: two pairs a day', 'cases.html#phenomenology'],
       ['Five viva cards a day, psychopathology first', 'cases.html#viva'],
       ['Write one mental status examination in three layers, on a patient you see, without identifiers', 'cases.html#record'],
       ['Ask a senior resident to read that one page with you', '']]],
-    ['present', 'I struggle to present cases', [
+    ['present', 'I want to present cases well', [
       ['Read the presentation ladder', 'cases.html#present'],
       ['Present one patient in two minutes to the timer, alone', 'cases.html#timer'],
       ['Present the same patient to one colleague, and ask for one change', ''],
       ['Use the ward round card on your next round', 'cases.html#present'],
       ['Write one formulation of ten sentences', 'cases.html#formulation']]],
-    ['study', 'I do not know how to study', [
+    ['study', 'I want a way of studying that works', [
       ['Read How to study. It takes ten minutes', 'academics.html#reading'],
       ['This week\'s kit only: read it, then answer its questions aloud with the book closed', 'academics.html'],
       ['Five viva cards a day', 'cases.html#viva'],
       ['One timed answer at the weekend, marked against the rubric', 'atlas.html#writing'],
       ['Make a week-by-week plan from the hours you really have', 'planner.html#catchup']]],
-    ['thesis', 'My thesis is falling behind', [
-      ['Mark the stage you are truly at', 'thesis.html'],
-      ['Find your problem under Stuck?', 'thesis.html#stuck'],
+    ['thesis', 'I want to move my thesis forward', [
+      ['Mark the stage you are at', 'thesis.html'],
+      ['Find the next step under Troubleshooting', 'thesis.html#stuck'],
       ['Check whether your recruitment will finish in time', 'thesis.html#recruitment'],
-      ['Send your guide three lines: done, stuck on, need from you. Ask to meet this week', ''],
-      ['Make a catch-up plan around the thesis', 'planner.html#catchup']]],
-    ['afraid', 'I am afraid to speak in academic sessions', [
+      ['Send your guide three lines: done, waiting on, need from you. Ask to meet this week', ''],
+      ['Make a week-by-week plan around the thesis', 'planner.html#catchup']]],
+    ['afraid', 'I want to speak up in academic sessions', [
       ['Prepare one question from this week\'s kit, and ask it in the first ten minutes of the session', 'academics.html'],
       ['Answer five viva cards aloud, alone', 'cases.html#viva'],
       ['Speak in a smaller room first: a Batch Circle, or one senior resident', 'academics.html#circles'],
-      ['Write what you could not answer in the debrief. Nobody else sees it', 'seen.html#debrief'],
+      ['Write one question from the session in the debrief. Nobody else sees it', 'seen.html#debrief'],
       ['Volunteer once as scribe or timekeeper: a role with a voice and no spotlight', '']]],
-    ['failed', 'I have failed an examination', [
-      ['Take a few days away from the books first. Then find out what failed: theory, the long case, the viva, or more than one', ''],
+    ['failed', 'I am preparing to sit an examination again', [
+      ['Take a few days away from the books first. Then find out which part needs the most work: theory, the long case or the viva', ''],
       ['Ask your guide or HOD to go through your marks or the examiners\' comments with you, if your university gives them', ''],
-      ['Make the repeat examination plan', 'planner.html#catchup'],
+      ['Make the plan for the next sitting', 'planner.html#catchup'],
       ['Each week: one timed answer and one long case against the timer', 'cases.html#timer'],
-      ['Tell one person you trust how you are. Many good psychiatrists failed once', '']]],
-    ['away', 'I am far from home and on my own here', [
+      ['Tell one person you trust how you are. Many good psychiatrists sat an examination twice', '']]],
+    ['away', 'I want to settle into a new city and hospital', [
       ['Find one resident from your state or your language in the college, in any department. A senior or the residents\' association will know', ''],
       ['Join or start a Batch Circle: residents of your year in other colleges, one hour a week', 'academics.html#circles'],
       ['Learn the phrases you need most for a history in the local language. Ask a nurse or a social worker to teach you five a day', ''],
       ['Fix one call home at the same time each week, and one meal a week that you do not eat alone', ''],
       ['Tell your mentor or one senior that you are new to the city. "I do not know anyone here yet" is enough', '']]],
-    ['again', 'I need to start again', [
-      ['Tick off what you have done in My 36 Months, so the plan shows what is truly overdue', 'planner.html'],
+    ['again', 'I want to reset my plan', [
+      ['Tick off what you have done in My 36 Months, so the plan shows what is left', 'planner.html'],
       ['Fill in your training map, so that you know what to use here and what to ask your teachers for', 'planner.html#gaps'],
       ['Choose the next required date, and work on that one only', 'planner.html'],
       ['One Seen today loop a day for a week', 'seen.html'],
@@ -223,14 +223,14 @@
     var hard = late.filter(function (m) { return m.ty === 'rule' || m.ty === 'uni' || m.ty === 'con'; });
     if (hard.length && !fresh) out.push({ id: 'dates', t: hard.length === 1 ? 'A required date has passed' : hard.length + ' required dates have passed', why: hard.slice(0, 2).map(function (m) { return m.t + ' (' + D.fmt(m.d) + ')'; }).join('; ') + (hard.length > 2 ? '; and ' + (hard.length - 2) + ' more' : '') + '.', act: ['planner.html#all', 'Open my deadlines'] });
     var th = late.filter(function (m) { return m.a === 'thesis' && m.ty === 'sug'; });
-    if (th.length >= 2 && !fresh) out.push({ id: 'thesis', t: 'Your thesis is ' + th.length + ' steps behind the suggested pace', why: th.slice(0, 2).map(function (m) { return m.t + ' (' + D.fmt(m.d) + ')'; }).join('; ') + '.', act: ['thesis.html#stuck', 'Find what is holding it up'] });
+    if (th.length >= 2 && !fresh) out.push({ id: 'thesis', t: th.length + ' suggested thesis steps are waiting', why: th.slice(0, 2).map(function (m) { return m.t + ' (' + D.fmt(m.d) + ')'; }).join('; ') + '.', act: ['thesis.html#stuck', 'See the next step'] });
     var vs = get('vivaSR', {}), sr = get('seenSR', {});
     var miss = Object.keys(vs).filter(function (k) { return (vs[k].m || 0) >= 3; }).length + Object.keys(sr).filter(function (k) { return (sr[k].m || 0) >= 2; }).length;
     var top = L.whyTop(30);
-    if (miss || (top && top.n >= 3)) out.push({ id: 'miss', t: miss ? (miss === 1 ? 'One question keeps coming back unanswered' : miss + ' questions keep coming back unanswered') : 'One reason keeps coming up when you miss a question', why: (miss ? 'Missed three times or more on the cards, or twice on a loop. ' : '') + (top ? 'Your commonest reason in the last 30 days: "' + top.label + '" (' + top.n + ' of ' + top.total + '). ' + L.whyTip(top.w) : 'Next time you miss one, tap why. The next step depends on the reason.'), act: top && top.w === 'load' ? ['seen.html#restart', 'Start again, gently'] : ['cases.html#viva', 'Open the cards'] });
+    if (miss || (top && top.n >= 3)) out.push({ id: 'miss', t: miss ? (miss === 1 ? 'One question keeps coming back' : miss + ' questions keep coming back') : 'One reason keeps coming up when you miss a question', why: (miss ? 'Missed three times or more on the cards, or twice on a loop. ' : '') + (top ? 'Your commonest reason in the last 30 days: "' + top.label + '" (' + top.n + ' of ' + top.total + '). ' + L.whyTip(top.w) : 'Next time you miss one, tap why. The next step depends on the reason.'), act: top && top.w === 'load' ? ['seen.html#restart', 'Plan a lighter week'] : ['cases.html#viva', 'Open the cards'] });
     var first = D.parseD((D.meta ? D.meta() : {}).first), last = L.lastActivity();
     var base = last; if (hv && (!base || hv.until > base)) base = hv.until;   // time in a heavy week or away is not a quiet patch
-    if (first && D.days(first, t) >= 21) { var gap = base ? D.days(base, t) : D.days(first, t); if (gap >= 21) out.push({ id: 'quiet', t: 'Nothing logged here for ' + gap + ' days', why: (last ? 'Your last entry was on ' + D.fmt(last) + '. ' : '') + 'A quiet patch is often the first sign of a hard one. It may also mean you have simply been busy.', act: ['seen.html#restart', 'Start again from where you are'] }); }
+    if (first && D.days(first, t) >= 21) { var gap = base ? D.days(base, t) : D.days(first, t); if (gap >= 21) out.push({ id: 'quiet', t: 'No entries here for ' + gap + ' days', why: (last ? 'Your last entry was on ' + D.fmt(last) + '. ' : '') + 'It may only mean that you have been busy. If something is in the way, a focused week can help.', act: ['seen.html#restart', 'Plan a focused week'] }); }
     var soon = ms.filter(function (m) { return m.d >= t && D.days(t, m.d) <= 21 && m.ty !== 'sug'; });
     get('presentations', []).forEach(function (x) { var d = D.parseD(x.d); if (d && d >= t && D.days(t, d) <= 21) soon.push({ t: 'You present: ' + (x.title || 'untitled'), d: d }); });
     if (soon.length >= 3) out.push({ id: 'pile', t: soon.length + ' deadlines fall in the next three weeks', why: soon.sort(function (a, b) { return a.d - b.d; }).slice(0, 3).map(function (m) { return m.t + ' (' + D.fmt(m.d) + ')'; }).join('; ') + '.', act: ['planner.html#catchup', 'Make a week-by-week plan'] });

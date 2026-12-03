@@ -270,7 +270,7 @@
   function band(p) { return p >= 80 ? ['g', 'Strong'] : p >= 65 ? ['g', 'Sound'] : p >= 50 ? ['a', 'Borderline'] : ['r', 'Needs substantial work']; }
   function mOut() {
     const s = mScores(), n = s.filter(Boolean).length, tot = s.reduce((a, b) => a + b, 0), pct = n ? Math.round(tot / (n * 5) * 100) : 0;
-    if (!n) { $('mOut').innerHTML = '<p class="verdict">Score the areas to see the total.</p><p class="muted small">1 poor, 2 weak, 3 adequate, 4 good, 5 excellent.</p>'; return; }
+    if (!n) { $('mOut').innerHTML = '<p class="verdict">Score the areas to see the total.</p><p class="muted small">1 not yet, 2 developing, 3 adequate, 4 good, 5 excellent.</p>'; return; }
     const b = band(pct); const weak = AREAS.map((a, i) => [a[0], s[i]]).filter((x) => x[1] && x[1] <= 2).map((x) => x[0]);
     $('mOut').innerHTML = '<div class="big" style="font-family:\'Barlow Condensed\',\'Arial Narrow\',sans-serif;font-weight:700;font-size:56px;line-height:1">' + tot + ' <small style="font-size:.4em;color:var(--muted)">of ' + n * 5 + (n < AREAS.length ? ', ' + (AREAS.length - n) + ' not scored' : '') + '</small></div><div class="meter" style="margin:10px 0"><i style="width:' + pct + '%"></i></div><p class="verdict ' + b[0] + '">' + pct + '%: ' + b[1] + '</p>' + (weak.length ? '<p><b>Work on:</b> ' + D.esc(weak.join(', ')) + '.</p>' : '<p>No area scored 2 or below.</p>');
   }

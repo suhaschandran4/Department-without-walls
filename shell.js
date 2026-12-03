@@ -25,7 +25,7 @@
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
-  D.tier = function (id) { return /^(rc\.|ph$|enc$|restart$|first$|post\.emer$|page\.(cases|planner|thesis)\.html$)/.test(id) ? 1 : 2; };
+  D.tier = function (id) { return /^(rc\.|ph$|enc$|restart$|first$|post\.emer$|page\.(cases|planner|thesis|practice)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
@@ -95,7 +95,7 @@
   ];
   D.ROOMS = ROOMS;
   function openPlan() {
-    D.modal('Floor plan', '<a class="fdesk' + (here === 'seen.html' ? ' on' : '') + '" href="seen.html"><small>Front desk</small><b>Seen today</b><span>Start from a patient you saw. Five minutes.</span>' + (here === 'seen.html' ? '<em>You are here</em>' : '') + '</a><div class="fplan">' + ROOMS.map(function (r) {
+    D.modal('Floor plan', '<a class="fdesk' + (here === 'seen.html' ? ' on' : '') + '" href="seen.html"><small>Front desk</small><b>Seen today</b><span>Start from a patient you saw. Five minutes.</span>' + (here === 'seen.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'practice.html' ? ' on' : '') + '" href="practice.html"><small>Duty room</small><b>Practice toolkit</b><span>Notes, handover, calls to a senior, timelines and letters.</span>' + (here === 'practice.html' ? '<em>You are here</em>' : '') + '</a><div class="fplan">' + ROOMS.map(function (r) {
       var on = r[0] === here;
       return '<a href="' + r[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '><small>' + D.esc(r[1]) + '</small><b>' + D.esc(r[2]) + '</b>' + (on ? '<em>You are here</em>' : '') + '</a>';
     }).join('') + '</div><p class="small" style="margin:14px 0 0"><a href="index.html">Home</a> · <a href="about.html">About, safeguards and sources</a> · <a href="about.html#data">Back up your data</a></p>');
@@ -109,8 +109,8 @@
     var cur = ROOMS.filter(function (r) { return r[0] === here; })[0];
     var mm = document.createElement('button');
     mm.type = 'button'; mm.className = 'minimap';
-    mm.setAttribute('aria-label', 'Open the floor plan' + (cur ? '. You are in the ' + cur[1].toLowerCase() : (here === 'seen.html' ? '. You are at the front desk' : '')));
-    mm.innerHTML = ROOMS.map(function (r) { return '<i' + (r[0] === here ? ' class="on"' : '') + '></i>'; }).join('') + '<u' + (here === 'seen.html' ? ' class="on"' : '') + '></u><span>Floor plan</span>';
+    mm.setAttribute('aria-label', 'Open the floor plan' + (cur ? '. You are in the ' + cur[1].toLowerCase() : (here === 'seen.html' ? '. You are at the front desk' : (here === 'practice.html' ? '. You are in the duty room' : ''))));
+    mm.innerHTML = ROOMS.map(function (r) { return '<i' + (r[0] === here ? ' class="on"' : '') + '></i>'; }).join('') + '<u' + (here === 'seen.html' || here === 'practice.html' ? ' class="on"' : '') + '></u><span>Floor plan</span>';
     mm.addEventListener('click', openPlan);
     ph.appendChild(mm); ph.classList.add('has-map');
   }
@@ -189,8 +189,24 @@
 
   /* ---------- search ---------- */
   var STATIC = [
+    ['Practice toolkit: notes, calls, timelines and letters', 'practice.html', 'Tool', 'practice duty room everyday documentation paperwork nobody taught'],
+    ['Discharge summary: how to write one', 'practice.html#notes:disc', 'Tool', 'discharge summary template note'],
+    ['OPD follow-up note: how to write one', 'practice.html#notes:opdf', 'Tool', 'follow up followup review note template'],
+    ['Admission note: how to write one', 'practice.html#notes:adm', 'Tool', 'admission ward note template'],
+    ['Progress note and ward round note: how to write one', 'practice.html#notes:prog', 'Tool', 'daily progress ward round note template'],
+    ['Emergency assessment note: how to write one', 'practice.html#notes:emer', 'Tool', 'emergency casualty on call note template'],
+    ['Referral from another department: how to reply', 'practice.html#notes:cl', 'Tool', 'consultation liaison referral reply note template'],
+    ['Handover note: how to hand over', 'practice.html#notes:hand', 'Tool', 'handover shift duty note template i-pass transfer'],
+    ['One case, four notes: follow-up, presentation, handover, summary', 'practice.html#compress', 'Tool', 'note compression concise short long practise'],
+    ['Say what you saw: observation, the patient\'s words or interpretation', 'practice.html#words', 'Tool', 'mse mental state describe label judgemental language'],
+    ['Check the words of a practice note', 'practice.html#words:check', 'Tool', 'documentation quality checker language note'],
+    ['Call a senior: what to say before you ring', 'practice.html#calls', 'Tool', 'call senior consultant phone sbar ask help'],
+    ['Refer a patient to another department', 'practice.html#calls:refer', 'Tool', 'referral interdepartmental refer neurology medicine'],
+    ['Clinical timeline builder', 'practice.html#timeline', 'Tool', 'timeline chronology complicated history order'],
+    ['Letters: leave, thesis meeting, observership, recommendation', 'practice.html#paperwork', 'Tool', 'letter message email leave recommendation observership feedback chair template write'],
+    ['Every template in the toolkit', 'practice.html#paperwork:library', 'Tool', 'template library format blank download paperwork'],
     ['Seen today: start from a patient you saw', 'seen.html', 'Tool', 'seen today clinical learning loop encounter patient ward opd logbook'],
-    ['Start again: a small plan for a hard patch', 'seen.html#restart', 'Tool', 'start again lost behind struggling failed exam afraid recovery'],
+    ['A focused week: five small steps on one thing', 'seen.html#restart', 'Tool', 'start again lost behind struggling failed exam afraid recovery'],
     ['Before your first: OPD, night duty, ward round and more', 'seen.html#first', 'Tool', 'before your first night duty opd ward round ect family meeting rehearsal'],
     ['Feedback I was given: turn it into a next step', 'seen.html#feedback', 'Tool', 'feedback given told objective recheck observed again improve'],
     ['Meeting sheet: before you meet your guide or mentor', 'seen.html#feedback:meet', 'Tool', 'meeting sheet supervisor guide mentor prepare supervision questions agenda'],
@@ -208,7 +224,7 @@
     ['First-time thesis guide', 'teachers.html#supervision', 'Tool', 'first time guide supervisor new thesis'],
     ['Contribute and be credited', 'teachers.html#contribute', 'Tool', 'contribute review reviewer credit author case consultant'],
     ['My 36 Months: deadlines', 'planner.html', 'Tool', 'planner deadline calendar dates exam district residency drp'],
-    ['Plans: first 90 days, catch up, final 100 days, repeat exam', 'planner.html#catchup', 'Tool', 'plan behind rescue revision weeks study timetable'],
+    ['Plans: first 90 days, from today, final 100 days, next sitting', 'planner.html#catchup', 'Tool', 'plan behind rescue revision weeks study timetable'],
     ['My training map: what to use here, and what to ask for', 'planner.html#gaps', 'Tool', 'gap profile missing postings supervision college offers training map'],
     ['Thesis Navigator: stages', 'thesis.html', 'Tool', 'thesis dissertation stages checklist'],
     ['Choose a study design', 'thesis.html#design', 'Tool', 'cross-sectional cohort case-control trial qualitative design'],
@@ -220,7 +236,7 @@
     ['Which statistical test?', 'thesis.html#tests', 'Tool', 'statistics test chi square t test anova regression'],
     ['Thesis to paper', 'thesis.html#paper', 'Tool', 'publish journal manuscript imrad predatory'],
     ['Thesis Clinic form', 'thesis.html#clinic', 'Tool', 'thesis clinic feedback research forum'],
-    ['Stuck with your thesis?', 'thesis.html#stuck', 'Tool', 'problem recruitment low dropout non-significant guide returned plagiarism'],
+    ['Thesis troubleshooting', 'thesis.html#stuck', 'Tool', 'stuck problem recruitment low dropout non-significant guide returned plagiarism'],
     ['Seminar in a Box: calendar', 'academics.html', 'Tool', 'seminar calendar timetable academics'],
     ['Session library', 'academics.html#library', 'Tool', 'kits seminars journal clubs case conferences skills'],
     ['Running a session', 'academics.html#formats', 'Tool', 'session plan chair journal club appraisal rubric grand rounds tutorial'],
@@ -248,7 +264,7 @@
     ['Thesis supervision checklist', 'teachers.html#supervision', 'Tool', 'guide supervision thesis'],
     ['Mentoring', 'teachers.html#mentoring', 'Tool', 'mentor mentee meeting'],
     ['Feedback guide', 'teachers.html#feedback', 'Tool', 'feedback observed encounter mini-cex'],
-    ['A resident who is struggling', 'teachers.html#struggling', 'Tool', 'struggling burnout distress'],
+    ['A resident who needs support', 'teachers.html#struggling', 'Tool', 'struggling difficulty burnout distress support'],
     ['Back up or restore your data', 'about.html#data', 'Tool', 'backup restore erase data'],
     ['Sources', 'about.html#sources', 'Tool', 'references sources nmc pgmer ips itop']
   ];
@@ -288,10 +304,10 @@
     return out.slice(0, 14).map(function (x) { return x[1]; });
   }
   function openSearch() {
-    D.modal('Search the toolkit', '<input id="sq" type="search" placeholder="A topic, a tool or a skill" autocomplete="off" aria-label="Search"><ul class="sres" id="sres" aria-live="polite"><li class="muted">Type to search 96 seminar kits, journal clubs, case guides and every tool.</li></ul>');
+    D.modal('Search the toolkit', '<input id="sq" type="search" placeholder="What are you trying to do?" autocomplete="off" aria-label="Search"><ul class="sres" id="sres" aria-live="polite"><li class="muted">A task, a topic or a tool. For example: discharge summary, catatonia, sample size.</li></ul>');
     var q = document.getElementById('sq'), r = document.getElementById('sres');
     var show = function () {
-      var v = q.value.trim(); if (!v) { r.innerHTML = '<li class="muted">Type to search 96 seminar kits, journal clubs, case guides and every tool.</li>'; return; }
+      var v = q.value.trim(); if (!v) { r.innerHTML = '<li class="muted">A task, a topic or a tool. For example: discharge summary, catatonia, sample size.</li>'; return; }
       var hits = runSearch(v);
       r.innerHTML = hits.length ? hits.map(function (e) { return '<li><a href="' + e[1] + '"><span>' + D.esc(e[0]) + '</span><small>' + D.esc(e[2]) + '</small></a></li>'; }).join('') : '<li class="muted">Nothing found. Try a shorter word.</li>';
     };

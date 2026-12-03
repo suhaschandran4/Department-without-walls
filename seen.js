@@ -262,12 +262,12 @@
     const list = '<ul class="ticks">' + steps.map((s, i) => '<li class="' + (RS.done[i] ? 'done' : '') + '"><input type="checkbox" id="rs' + i + '" data-rsi="' + i + '"' + (RS.done[i] ? ' checked' : '') + '><label for="rs' + i + '" style="font-weight:400;margin:0"><span>' + esc(s[0]) + (/[.?!]$/.test(s[0]) ? '' : '.') + '</span></label>' + (s[1] ? ' <a class="small" href="' + s[1] + '">Open</a>' : '') + '</li>').join('') + '</ul>';
     let foot;
     if (RS.review === 'better') foot = '<p style="margin:12px 0 8px"><b>Good.</b> Keep whatever worked. Take another line for next week if one fits, or go back to Seen today.</p><div class="row"><button type="button" class="small primary" data-rsact="again">Another week of this</button><button type="button" class="small" data-rsact="clear">I am done with this for now</button></div>';
-    else if (RS.review === 'same') foot = '<p style="margin:12px 0 8px"><b>Then the plan was too big, or the problem lies elsewhere.</b> Repeat the week with only the first two steps, and tell one person this week what you are finding hard. The <a href="academics.html#openclinic">Open Clinic</a> and a <a href="academics.html#circles">Batch Circle</a> are also places to ask.</p><div class="row"><button type="button" class="small primary" data-rsact="again">Repeat the week</button><button type="button" class="small" data-rsact="clear">Choose a different line</button></div>';
-    else if (RS.review === 'harder') foot = '<p style="margin:12px 0 8px"><b>Thank you for saying so.</b> Please talk to someone this week: your mentor, your guide or your HOD. You do not need a solution first; "this has got harder" is enough. If you feel hopeless or cannot cope, call Tele MANAS on 14416 today.</p><div class="row"><button type="button" class="small" data-rsact="again">Try a lighter week</button><button type="button" class="small" data-rsact="clear">Close this plan</button></div>';
+    else if (RS.review === 'same') foot = '<p style="margin:12px 0 8px"><b>Then make the week smaller.</b> Repeat it with only the first two steps, and talk it through with one person this week. The <a href="academics.html#openclinic">Open Clinic</a> and a <a href="academics.html#circles">Batch Circle</a> are also places to ask.</p><div class="row"><button type="button" class="small primary" data-rsact="again">Repeat the week</button><button type="button" class="small" data-rsact="clear">Choose a different line</button></div>';
+    else if (RS.review === 'harder') foot = '<p style="margin:12px 0 8px"><b>Thank you for saying so.</b> Please talk to someone this week: your mentor, your guide or your HOD. You do not need a solution first; "this has got harder" is enough. If things feel too much, speak to a consultant you trust or call Tele MANAS on 14416 today.</p><div class="row"><button type="button" class="small" data-rsact="again">Try a lighter week</button><button type="button" class="small" data-rsact="clear">Close this plan</button></div>';
     else if (RS.paused) foot = '<p class="muted" style="margin:12px 0 8px">Paused. It will wait for you.</p><div class="row"><button type="button" class="small primary" data-rsact="resume">Resume</button><button type="button" class="small" data-rsact="clear">Close this plan</button></div>';
     else if (day >= 7 || n === steps.length) foot = '<p style="margin:12px 0 8px"><b>How did the week go?</b></p><div class="row"><button type="button" class="small" data-rsrev="better">Better</button><button type="button" class="small" data-rsrev="same">About the same</button><button type="button" class="small" data-rsrev="harder">Harder</button></div>';
     else foot = '<p class="small muted" style="margin:12px 0 8px">Day ' + day + ' of 7. You can change this plan, pause it, or ask a person for help at any point.</p><div class="row"><button type="button" class="small" data-rsact="pause">Pause</button><button type="button" class="small" data-rsact="clear">Choose a different line</button></div>';
-    $('rsPlan').innerHTML = '<div class="weekplan"><h3>Let us rebuild from where you are</h3><p class="muted" style="margin:0 0 6px">' + esc(plan[1]) + '. This week is not for the whole syllabus. It is for these five things. ' + n + ' of ' + steps.length + ' done.</p>' + list + foot + '</div>';
+    $('rsPlan').innerHTML = '<div class="weekplan"><h3>Your week: five steps</h3><p class="muted" style="margin:0 0 6px">' + esc(plan[1]) + '. This week is not for the whole syllabus. It is for these five things. ' + n + ' of ' + steps.length + ' done.</p>' + list + foot + '</div>';
   }
   $('restart').addEventListener('click', (e) => {
     const t = e.target, s = t.closest('[data-rs]');
@@ -315,7 +315,7 @@
     ['What goes in the logbook, and how much?', [['seen.html', 'Every loop drafts a logbook line'], ['record.html#log', 'Log an activity']]],
     ['How do I choose a thesis topic?', [['thesis.html#feasibility', 'Feasibility check'], ['thesis.html#design', 'Choose a design']]],
     ['What will my examination actually look like?', [['planner.html#details', 'My university: pattern and internal examinations'], ['atlas.html', 'Past Paper Atlas'], ['#first:exam', 'Before your practical examination']]],
-    ['How do I tell my guide that I am behind?', [['#feedback:meet', 'Meeting sheet'], ['#restart', 'Start again']]]
+    ['How do I ask my guide for more time?', [['#feedback:meet', 'Meeting sheet'], ['practice.html#paperwork', 'A letter for it']]]
   ];
   $('bqList').innerHTML = BASIC.map(([q, links]) => '<details><summary>' + esc(q) + '</summary><div><b>Start here:</b> ' + links.map(([h, l]) => '<a href="' + h + '">' + esc(l) + '</a>').join(' · ') + '</div></details>').join('');
 
@@ -330,7 +330,7 @@
     ['comm', 'Talking with patients and families', [['#first:family', 'Rehearse a family meeting'], ['#first:therapy', 'Rehearse a therapy session']]],
     ['rec', 'Notes and records', [['cases.html#record', 'Case record format'], ['postings.html', 'Posting guide']]],
     ['acad', 'A seminar or journal club', [['academics.html#prepare', 'Preparation countdown'], ['academics.html#formats', 'Session formats and rubric']]],
-    ['thesis', 'Thesis and research', [['thesis.html#stuck', 'Find what is holding it up'], ['thesis.html#protocol', 'The six reviewers\' questions']]],
+    ['thesis', 'Thesis and research', [['thesis.html#stuck', 'Thesis troubleshooting'], ['thesis.html#protocol', 'The six reviewers\' questions']]],
     ['team', 'Working with the team', [['cases.html#present', 'SBAR and handover cards'], ['academics.html#openclinic', 'Open Clinic']]]
   ];
   const areaOf = (k) => AREAS.find((a) => a[0] === k) || AREAS[0];
@@ -419,7 +419,7 @@
     return L;
   }
 
-  $('rsStamp').innerHTML = D.stamp('restart', 'Start again');
+  $('rsStamp').innerHTML = D.stamp('restart', 'A focused week');
   $('fsStamp').innerHTML = D.stamp('first', 'Before your first');
 
   /* ====================== start ====================== */

@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -9,22 +9,23 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | File | Tool |
 | --- | --- |
 | index.html | Home: the front desk (What did you see today?), the Today dashboard, the nine-room floor plan, a quick start, the IToP programme and reading shelf |
-| seen.html | Seen today: a five-minute learning loop for 62 common presentations with Support, Core and Challenge views; a two-question debrief; a log of what has and has not been seen; Start again (eight one-week plans); Before your first (twelve rehearsals) |
-| planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, catch up, final 100 days, repeat exam) and the training map |
+| seen.html | Seen today: a five-minute learning loop for 62 common presentations with Support, Core and Challenge views; a two-question debrief; a log of what has and has not been seen; A focused week (nine one-week plans); Before your first (twelve rehearsals) |
+| planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, from today, final 100 days, next sitting) and the training map |
 | thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
 | academics.html | Seminar in a Box: a 36-month academic calendar with 96 seminar kits, 33 journal clubs, 30 case conference guides and 18 skills sessions; session plans including grand rounds; a presentation countdown |
 | cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log |
-| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an error notebook, CSV import and export |
+| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an answer notebook, CSV import and export |
 | postings.html | Posting guides: what to see, do and finish in each of 13 postings, with tick lists and a plan B when a college lacks the posting |
+| practice.html | Practice toolkit (the duty room): twelve note templates, one fictional case written four ways, describing what you saw, a call and a referral builder, a clinical timeline, letters, and a list of every template |
 | record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
-| teachers.html | For teachers: a facilitator guide for every kit, a roster with names, NMC quarterly appraisal, thesis supervision with a first-time guide pack, mentoring, feedback, a resident who is struggling, department self-check, and a contribution form |
+| teachers.html | For teachers: a facilitator guide for every kit, a roster with names, NMC quarterly appraisal, thesis supervision with a first-time guide pack, mentoring, feedback, a resident who needs support, department self-check, and a contribution form |
 | about.html | Safeguards, data backup, questions and sources |
 | config.js | The one file to edit between releases: version, where error reports go, Open Clinic dates, and who drafted and reviewed each part |
 | styles.css, core.js | Shared design and helpers |
 | clinical.js | Viva cards, reasoning cases, phenomenology pairs and the list of clinical presentations (edit clinical content here) |
 | shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review |
-| learn.js | Why a question was missed, Support and Challenge views, Start again plans, a heavy week and the private early signals |
-| catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Stuck?; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet |
+| learn.js | Why a question was missed, Support and Challenge views, focused-week plans, a heavy week and the private early signals |
+| catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Troubleshooting; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet; the practice toolkit (practice.js) |
 | manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
 | stjohns.png, itop.png | The St. John's Medical College and IToP logos, shown on every page |
 | curriculum.js | The calendar and all session kits (edit content here) |

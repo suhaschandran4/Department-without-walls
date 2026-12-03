@@ -50,11 +50,11 @@
     const soon = st.filter(([, s]) => s === 'soon').length;
     const done = st.filter(([, s]) => s === 'done').length;
     const L = $('light');
-    if (lateHard) { L.className = 'light r'; L.textContent = 'Behind on ' + lateHard + ' required item' + (lateHard > 1 ? 's' : ''); }
-    else if (late) { L.className = 'light a'; L.textContent = late + ' suggested item' + (late > 1 ? 's' : '') + ' overdue'; }
+    if (lateHard) { L.className = 'light r'; L.textContent = lateHard + ' required date' + (lateHard > 1 ? 's have' : ' has') + ' passed'; }
+    else if (late) { L.className = 'light a'; L.textContent = late + ' suggested date' + (late > 1 ? 's' : '') + ' passed'; }
     else if (soon) { L.className = 'light a'; L.textContent = soon + ' due in the next 30 days'; }
-    else { L.className = 'light g'; L.textContent = 'On track'; }
-    $('counts').innerHTML = '<span><b>' + done + '</b> done</span><span><b>' + late + '</b> overdue</span><span><b>' + soon + '</b> due in 30 days</span><span><b>' + (ms.length - done - late - soon) + '</b> later</span>';
+    else { L.className = 'light g'; L.textContent = 'Up to date'; }
+    $('counts').innerHTML = '<span><b>' + done + '</b> done</span><span><b>' + late + '</b> passed</span><span><b>' + soon + '</b> due in 30 days</span><span><b>' + (ms.length - done - late - soon) + '</b> later</span>';
   }
 
   /* ---------- the 36-month ribbon ---------- */
@@ -77,7 +77,7 @@
     $('ribbon').innerHTML = html;
     const used = Array.from(new Set((P.rota || []).map((r) => r.k)));
     $('legend').innerHTML = used.map((k) => { const kd = KIND[k] || KIND.other; return '<span><i style="background:var(' + kd[1] + ')"></i>' + D.esc(kd[0]) + '</span>'; }).join('') +
-      '<span><i class="dia rule" style="width:10px;height:10px"></i>Rule</span><span><i class="dia uni" style="width:10px;height:10px"></i>University</span><span><i class="dia con" style="width:10px;height:10px"></i>IPS-IToP consensus</span><span><i class="dia sug" style="width:10px;height:10px"></i>Suggested</span><span><i class="dia late" style="width:10px;height:10px"></i>Overdue</span><span><i class="dia done" style="width:10px;height:10px"></i>Done</span>';
+      '<span><i class="dia rule" style="width:10px;height:10px"></i>Rule</span><span><i class="dia uni" style="width:10px;height:10px"></i>University</span><span><i class="dia con" style="width:10px;height:10px"></i>IPS-IToP consensus</span><span><i class="dia sug" style="width:10px;height:10px"></i>Suggested</span><span><i class="dia late" style="width:10px;height:10px"></i>Date passed</span><span><i class="dia done" style="width:10px;height:10px"></i>Done</span>';
   }
 
   /* ---------- what to focus on, by stage ---------- */
@@ -117,7 +117,7 @@
 
   function item(m) {
     const t = D.today(); const st = D.msStatus(m, P, t);
-    const stb = st === 'late' ? '<span class="badge bad">Overdue</span>' : (st === 'soon' ? '<span class="badge warn">Soon</span>' : '');
+    const stb = st === 'late' ? '<span class="badge bad">Date passed</span>' : (st === 'soon' ? '<span class="badge warn">Soon</span>' : '');
     return '<li class="' + st + '"><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div><div class="s">' + (BADGE[m.ty] || '') + stb +
       (m.n ? D.esc(m.n) + ' ' : '') + '<a href="' + D.esc(D.gcal(m.t, m.d, m.n || '')) + '" target="_blank" rel="noopener">Google Calendar</a></div></div>' +
       '<label class="check" style="padding:2px 0"><input type="checkbox" data-done="' + D.esc(m.id) + '"' + (st === 'done' ? ' checked' : '') + ' aria-label="Done: ' + D.esc(m.t) + '"><span class="small">Done</span></label></li>';
@@ -294,7 +294,7 @@
     if (th && th.stage !== undefined) { thesis = D.THESIS_STAGES[th.stage]; if (th.rec && +th.rec.target) thesis += ', ' + (th.rec.log || []).reduce((a, x) => a + (+x.n || 0), 0) + ' of ' + th.rec.target + ' recruited'; }
     const lines = ['Residency snapshot, ' + D.fmt(t), (P.name ? P.name + (P.university ? ', ' + P.university : '') : (P.university || '')),
       (k >= 1 && k <= 36 ? 'Month ' + k + ' of 36' : '') + (post ? '. Posting: ' + post.n : ''), '',
-      'Overdue: ' + (late.length ? '' : 'nothing')].concat(late.map((m) => '- ' + m.t + ' (due ' + D.fmt(m.d) + ')'))
+      'Dates passed: ' + (late.length ? '' : 'none')].concat(late.map((m) => '- ' + m.t + ' (due ' + D.fmt(m.d) + ')'))
       .concat(['', 'Next:']).concat(next.map((m) => '- ' + D.fmt(m.d) + ': ' + m.t))
       .concat(['', 'Thesis: ' + thesis, 'Psychotherapy: ' + hrs.toFixed(1) + ' of 100 supervised hours', 'Deadlines done: ' + done + ' of ' + ms.length]);
     D.copy(lines.filter((l, i) => l !== '' || i > 2).join('\n'));

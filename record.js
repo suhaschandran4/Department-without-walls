@@ -126,7 +126,7 @@
       (total ? '' : '<div class="note"><p style="margin:0">Nothing recorded for this period yet. As you use the planner, the logs, the kits and Case Studio, this page fills itself.</p></div>') +
       b.S.map(([h, l]) => '<div class="rsec"><h3>' + D.esc(h) + '</h3>' + (l.length ? '<ul>' + l.map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul>' : '<p class="muted small">Nothing recorded this period.</p>') + '</div>').join('') +
       '<div class="rsec"><h3>Professionalism and teamwork</h3><p class="small muted" style="margin-top:0">No tool can count this. Write two lines for your guide: one thing you handled well with a patient, family or team, and one you would do differently.</p><textarea id="sNote" style="min-height:80px" aria-label="Reflection on professionalism and teamwork"></textarea></div>' +
-      (b.req.length ? '<div class="rsec"><h3>Requirements for the final exam</h3><ul class="ticks">' + b.req.map(([t, ok, d]) => '<li class="' + (ok ? 'done' : '') + '"><span class="badge ' + (ok ? 'ok' : (d < t0 ? 'bad' : 'sug')) + '">' + (ok ? 'Done' : (d < t0 ? 'Overdue' : 'Due ' + D.esc(D.fmt(d)))) + '</span><span>' + D.esc(t) + '</span></li>').join('') + '</ul><p class="small muted">Tick these off in <a href="planner.html#all">My 36 Months</a>.</p></div>' : '<div class="note"><p style="margin:0">Save your joining date in <a href="planner.html">My 36 Months</a> to see your exam requirements here.</p></div>');
+      (b.req.length ? '<div class="rsec"><h3>Requirements for the final exam</h3><ul class="ticks">' + b.req.map(([t, ok, d]) => '<li class="' + (ok ? 'done' : '') + '"><span class="badge ' + (ok ? 'ok' : (d < t0 ? 'bad' : 'sug')) + '">' + (ok ? 'Done' : (d < t0 ? 'Date passed' : 'Due ' + D.esc(D.fmt(d)))) + '</span><span>' + D.esc(t) + '</span></li>').join('') + '</ul><p class="small muted">Tick these off in <a href="planner.html#all">My 36 Months</a>.</p></div>' : '<div class="note"><p style="margin:0">Save your joining date in <a href="planner.html">My 36 Months</a> to see your exam requirements here.</p></div>');
     $('sNote').value = NOTE;
     $('sNote').addEventListener('input', () => { NOTE = $('sNote').value; D.store.set('recordNote', NOTE); });
     D.grow && D.grow($('sNote'));
@@ -135,7 +135,7 @@
     const b = build(); const out = [{ h: 1, t: 'Record of training' }, { p: head() }, { p: 'Period: ' + b.pr.label + '.' }, { p: 'Self-reported from Department Without Walls. The official record is the e-logbook signed by the guide.' }];
     b.S.forEach(([h, l]) => { out.push({ h: 2, t: h }); if (l.length) l.forEach((x) => out.push({ li: x })); else out.push({ p: 'Nothing recorded this period.' }); });
     out.push({ h: 2, t: 'Professionalism and teamwork' }, { p: NOTE || '' });
-    if (b.req.length) { out.push({ h: 2, t: 'Requirements for the final exam' }); b.req.forEach(([t, ok, d]) => out.push({ li: t + ': ' + (ok ? 'done' : (d < t0 ? 'overdue' : 'due ' + D.fmt(d))) })); }
+    if (b.req.length) { out.push({ h: 2, t: 'Requirements for the final exam' }); b.req.forEach(([t, ok, d]) => out.push({ li: t + ': ' + (ok ? 'done' : (d < t0 ? 'date passed' : 'due ' + D.fmt(d))) })); }
     return out;
   }
   const text = (bl) => bl.map((x) => x.h ? (x.h === 1 ? x.t.toUpperCase() : '\n' + x.t.toUpperCase()) : (x.kv ? x.kv[0] + ': ' + x.kv[1] : (x.li !== undefined ? '- ' + x.li : x.p))).join('\n');

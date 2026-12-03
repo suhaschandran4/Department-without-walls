@@ -42,7 +42,7 @@
     foren: { t: 'Little forensic work', kit: [['cases.html#viva', 'Law viva cards']], ask: 'Ask to sit in when your consultant writes certificates, capacity assessments or court reports.', why: 'The Mental Healthcare Act, 2017 shapes everyday decisions on admission, consent and research.', re: /forensic|law|legal|Mental Healthcare|capacity|court|ethic/i },
     comm: { t: 'Little community or rehabilitation work', kit: [], ask: 'Use the district residency. Plan what you want to see in the District Mental Health Programme before you go.', why: 'PGMER-2023 places every resident in a district hospital for three months.', re: /community|rehabilit|district|stigma|public health|recovery|disabil/i },
     mock: { t: 'No mock exams', kit: [['cases.html#mock', 'Mock exam rubric'], ['atlas.html#mock', 'Mock theory paper'], ['atlas.html#writing', 'Answer-writing practice'], ['cases.html#timer', 'Long-case timer']], ask: 'Ask two teachers to run a mock long case three or four months before the exam, or join an IToP Mock Exam Day.', why: 'The IPS Task Force (2013) recommends a mock examination before the final.' },
-    time: { t: 'No time set aside for study', kit: [['planner.html#catchup', 'Catch-up plan, which fits the hours you have']], ask: 'Agree one protected half-day a week for thesis work with your unit head.', why: 'Perspectives in Psychiatry Training advises protecting a few hours every week for research (Chandran, chapter 8).' }
+    time: { t: 'No time set aside for study', kit: [['planner.html#catchup', 'A plan from today, which fits the hours you have']], ask: 'Agree one protected half-day a week for thesis work with your unit head.', why: 'Perspectives in Psychiatry Training advises protecting a few hours every week for research (Chandran, chapter 8).' }
   };
   let G = D.store.get('gaps', null) || {};
   function kitsFor(k) {
@@ -65,8 +65,8 @@
     $('gOut').innerHTML = '<div class="panel"><h3 style="margin-top:0">Your training map</h3>' +
       '<div class="gmap" aria-hidden="true">' + GAPQ.map(([k]) => '<i class="' + (G[k] || '') + '" title=""></i>').join('') + '</div>' +
       '<div class="gkey"><span><i style="background:var(--ok)"></i>Regular ' + cnt.r + '</span><span><i style="background:var(--gold)"></i>Sometimes ' + cnt.s + '</span><span><i style="background:var(--accent)"></i>Never ' + cnt.n + '</span><span><i style="background:var(--line)"></i>Not sure or not answered ' + (GAPQ.length - cnt.r - cnt.s - cnt.n) + '</span></div>' +
-      (order.length ? '<p class="small muted" style="margin:0">Start with the red ones. The catch-up plan uses these answers too.</p>' : '<p style="margin:0">You can reach everything on the list. Use the toolkit to make the most of it.</p>') +
-      '<div class="row" style="margin-top:12px"><button type="button" class="small primary" id="gCopy">Copy for my mentor</button><a class="btn small" href="#catchup">Make a catch-up plan</a></div></div>' +
+      (order.length ? '<p class="small muted" style="margin:0">Start with the red ones. The plan from today uses these answers too.</p>' : '<p style="margin:0">You can reach everything on the list. Use the toolkit to make the most of it.</p>') +
+      '<div class="row" style="margin-top:12px"><button type="button" class="small primary" id="gCopy">Copy for my mentor</button><a class="btn small" href="#catchup">Make a plan from today</a></div></div>' +
       order.map(([k]) => {
         const g = GAP[k];
         return '<div class="gcard ' + G[k] + '"><h4>' + D.esc(g.t) + (G[k] === 's' ? ' <span class="badge sug">Sometimes</span>' : (G[k] === 'u' ? ' <span class="badge sug">Not sure</span>' : '')) + '</h4>' +
@@ -112,14 +112,14 @@
     const late = D.milestones(P).filter((m) => D.msStatus(m, P, t) === 'late').length;
     const nG = GAPQ.filter(([k]) => c.gaps[k]).length;
     $('cuSources').innerHTML = '<h3 style="margin-top:0">What the plan uses</h3><dl class="kv">' +
-      '<dt>Your dates</dt><dd>' + (isEx ? 'The example resident. <a href="#plan">Save your details</a> first to make it yours.' : 'Month ' + Math.max(1, D.monthOf(P, t)) + ' of 36. ' + late + ' deadline' + (late === 1 ? '' : 's') + ' overdue.') + '</dd>' +
+      '<dt>Your dates</dt><dd>' + (isEx ? 'The example resident. <a href="#plan">Save your details</a> first to make it yours.' : 'Month ' + Math.max(1, D.monthOf(P, t)) + ' of 36. ' + late + ' date' + (late === 1 ? '' : 's') + ' passed.') + '</dd>' +
       '<dt>Thesis</dt><dd>' + D.esc(THS[c.stage] || 'Done') + (c.inferred ? ' (worked out from your ticked deadlines; <a href="thesis.html">set it</a> for a better plan)' : '') + (c.target ? '. Recruited ' + c.got + ' of ' + c.target : '') + '</dd>' +
       '<dt>Psychotherapy</dt><dd>' + c.hrs.toFixed(1) + ' of 100 supervised hours; ' + c.cases + ' case' + (c.cases === 1 ? '' : 's') + '</dd>' +
       '<dt>Your college</dt><dd>' + (nG ? nG + ' of ' + GAPQ.length + ' answered' : '<a href="#gaps">Not answered yet</a>') + '</dd>' +
       '<dt>Question bank</dt><dd>' + (c.bank.length ? c.bank.length + ' questions, used to rank topics' : 'Empty, so topics follow the calendar') + '</dd></dl>';
   }
 
-  const MODES = { first: 'First 90 days', catch: 'Catch-up plan', final: 'Final 100 days', repeat: 'Repeat exam plan' };
+  const MODES = { first: 'First 90 days', catch: 'Plan from today', final: 'Final 100 days', repeat: 'Next sitting plan' };
   function defaultMode() {
     const t = D.today(); const k = D.monthOf(P, t); const toExam = D.days(t, D.examDate(P));
     if (k <= 3) return 'first';
@@ -263,9 +263,9 @@
     if (exMode) {
       const th = mode === 'repeat' ? part !== 'clinical' : true, cl = mode === 'repeat' ? part !== 'theory' : true;
       if (mode === 'repeat') {
-        add(1, 1, 'Write down, paper by paper and case by case, where you lost marks. Ask for your marks if your university gives them.', 1, 1, '', 1, false);
+        add(1, 1, 'Write down, paper by paper and case by case, which parts scored lowest. Ask for your marks if your university gives them.', 1, 1, '', 1, false);
         add(1, 1, 'Talk it through with your guide or a mentor, and agree what to change', 0.5, 1, '', 1, false);
-        if (th) add(1, 1, 'Start an error notebook from your last attempt', 0.5, 2, 'atlas.html#writing');
+        if (th) add(1, 1, 'Start an answer notebook from your last attempt', 0.5, 2, 'atlas.html#writing');
       } else {
         add(1, 1, 'Get your e-logbook complete and signed off', 1, 1, 'planner.html#all');
         if (c.hrs < 100 || c.cases < 6) add(1, 2, 'Complete your psychotherapy file: hours and written case formulations for the examiners', 1.5, 1, 'cases.html#therapy');
@@ -290,7 +290,7 @@
         add(c2, c2, 'Second mock: long case, short cases and viva', 2, 1, 'cases.html#mock', 1, false);
       }
       if (th) add(1, L - 2, 'Recent advances: one area a week', 1, 3, '', hours >= 5 ? 1 : 2);
-      add(L - 1, L, 'Light revision only: your own notes and the error notebook', 1, 2, 'atlas.html#writing');
+      add(L - 1, L, 'Light revision only: your own notes and the answer notebook', 1, 2, 'atlas.html#writing');
       add(L - 1, L - 1, 'Check your hall ticket, ID and travel; plan sleep and meals for the exam days', 0.25, 1);
     }
 
@@ -379,18 +379,18 @@
       '<p style="margin:0 0 6px">' + CU.weeks.length + ' weeks, about ' + CU.hours + ' hours a week' + (CU.mode === 'final' || CU.mode === 'repeat' ? '. Exam: ' + D.esc(D.fmt(D.parseD(CU.exam))) : ', less during your district residency') + '. ' + done + ' of ' + all + ' tasks done.</p>' +
       '<div class="meter" style="margin:6px 0 4px"><i style="width:' + (all ? Math.round(done / all * 100) : 0) + '%"></i></div>' +
       (CU.ex ? '<p class="small muted" style="margin:6px 0 0">Made from the example resident. Save your details under My plan, then make the plan again.</p>' : '') + '</div>' +
-      (CU.urgent.length ? '<div class="panel cu-urgent" style="margin-top:12px"><h3 style="margin-top:0">Do these first</h3><ul class="dates">' + CU.urgent.map((u) => '<li class="' + (u.late ? 'late' : 'soon') + '"><time>' + D.esc(D.fmt(D.parseD(u.d))) + '</time><div><div class="t">' + D.esc(u.t) + '</div><div class="s"><span class="badge ' + (u.ty === 'own' ? 'sug' : u.ty) + '">' + (BADGE[u.ty] || '') + '</span>' + (u.late ? ' <span class="badge bad">Overdue</span>' : '') + '</div></div></li>').join('') + '</ul></div>' : '') +
+      (CU.urgent.length ? '<div class="panel cu-urgent" style="margin-top:12px"><h3 style="margin-top:0">Do these first</h3><ul class="dates">' + CU.urgent.map((u) => '<li class="' + (u.late ? 'late' : 'soon') + '"><time>' + D.esc(D.fmt(D.parseD(u.d))) + '</time><div><div class="t">' + D.esc(u.t) + '</div><div class="s"><span class="badge ' + (u.ty === 'own' ? 'sug' : u.ty) + '">' + (BADGE[u.ty] || '') + '</span>' + (u.late ? ' <span class="badge bad">Date passed</span>' : '') + '</div></div></li>').join('') + '</ul></div>' : '') +
       CU.flags.map((f) => '<div class="note warn" style="margin-top:12px"><p style="margin:0">' + D.esc(f) + '</p></div>').join('') +
       '<h3 style="margin-top:20px">Week by week</h3>' +
       CU.weeks.map((w, wi) => '<div class="cu-week' + (w.drp ? ' drp' : '') + '"><h4><span>Week ' + w.w + '</span><small>' + D.esc(D.fmt(D.parseD(w.ws))) + ' to ' + D.esc(D.fmt(D.parseD(w.we))) + ' · about ' + H(w.sum) + (w.drp ? ' · district residency, lighter week' : '') + '</small></h4><ul>' +
         w.items.map((it, ii) => '<li class="' + (it.done ? 'done' : '') + '"><input type="checkbox" aria-label="Done: ' + D.esc(it.t) + '" data-cw="' + wi + '" data-ci="' + ii + '"' + (it.done ? ' checked' : '') + '><span class="tt">' + (it.link ? '<a href="' + it.link + '">' + D.esc(it.t) + '</a>' : D.esc(it.t)) + '</span><span class="hh">' + H(it.h) + '</span></li>').join('') + '</ul></div>').join('') +
-      '<div class="grid2" style="margin-top:16px;align-items:start"><div class="panel"><h3 style="margin-top:0">Not now</h3><p class="small muted" style="margin-top:0">Leave these until you are back on track.</p><ul>' + CU.notnow.map((n) => '<li>' + D.esc(n) + '</li>').join('') + '</ul></div>' +
+      '<div class="grid2" style="margin-top:16px;align-items:start"><div class="panel"><h3 style="margin-top:0">Not now</h3><p class="small muted" style="margin-top:0">These can wait until the plan is done.</p><ul>' + CU.notnow.map((n) => '<li>' + D.esc(n) + '</li>').join('') + '</ul></div>' +
       '<div class="panel"><h3 style="margin-top:0">Look after yourself</h3>' + (CU.mode === 'repeat' ? '<p>One result does not decide your career. A changed plan and a teacher who checks it make the difference.</p>' : '') + '<p>Work goes faster when you sleep. Keep one day a fortnight free of work and study.</p><p>If stress is affecting your sleep, mood or safety, talk to someone you trust or your college\'s counselling service, or call Tele MANAS on 14416. It is free and open at all hours.</p></div></div>' +
-      '<div class="row" style="margin-top:14px"><button type="button" class="primary" id="cuCopy">Copy plan</button><button type="button" id="cuWord">Download Word file</button><button type="button" id="cuIcs">Add weekly reminders to my calendar</button><button type="button" id="cuAgain">Start again</button></div>';
+      '<div class="row" style="margin-top:14px"><button type="button" class="primary" id="cuCopy">Copy plan</button><button type="button" id="cuWord">Download Word file</button><button type="button" id="cuIcs">Add weekly reminders to my calendar</button><button type="button" id="cuAgain">Make a new plan</button></div>';
   }
   function planText() {
     const L = [MODES[CU.mode || 'catch'] + ': ' + D.fmt(D.parseD(CU.start)) + ' to ' + D.fmt(D.parseD(CU.end)), 'About ' + CU.hours + ' hours a week' + (CU.mode === 'final' || CU.mode === 'repeat' ? '. Exam: ' + D.fmt(D.parseD(CU.exam)) : ''), ''];
-    if (CU.urgent.length) { L.push('Do these first:'); CU.urgent.forEach((u) => L.push('- ' + u.t + ' (' + D.fmt(D.parseD(u.d)) + (u.late ? ', overdue' : '') + ')')); L.push(''); }
+    if (CU.urgent.length) { L.push('Do these first:'); CU.urgent.forEach((u) => L.push('- ' + u.t + ' (' + D.fmt(D.parseD(u.d)) + (u.late ? ', date passed' : '') + ')')); L.push(''); }
     CU.flags.forEach((f) => L.push('Note: ' + f, ''));
     CU.weeks.forEach((w) => { L.push('Week ' + w.w + ' (' + D.fmt(D.parseD(w.ws)) + ')' + (w.drp ? ', district residency' : '')); w.items.forEach((i) => L.push('[' + (i.done ? 'x' : ' ') + '] ' + i.t + ' (' + H(i.h) + ')')); L.push(''); });
     L.push('Not now:'); CU.notnow.forEach((n) => L.push('- ' + n));
@@ -406,7 +406,7 @@
     if (m === 'final') {
       const ex = D.examDate(P), s100 = D.addDays(ex, -98), t = D.today();
       note.hidden = false;
-      note.textContent = s100 > t ? 'Your final 100 days begin on ' + D.fmt(s100) + ', 14 weeks before your exam on ' + D.fmt(ex) + '. Until then, use the catch-up plan.' : 'From today to your exam on ' + D.fmt(ex) + '. Change the exam month under My plan if it has moved.';
+      note.textContent = s100 > t ? 'Your final 100 days begin on ' + D.fmt(s100) + ', 14 weeks before your exam on ' + D.fmt(ex) + '. Until then, use the plan from today.' : 'From today to your exam on ' + D.fmt(ex) + '. Change the exam month under My plan if it has moved.';
     } else note.hidden = true;
   }
   { const m0 = (CU && CU.mode) || defaultMode(); const r = document.querySelector('[name=cuMode][value=' + m0 + ']'); if (r) r.checked = true; }
@@ -438,17 +438,17 @@
     if (id === 'cuCopy') D.copy(planText());
     if (id === 'cuWord') {
       const b = [{ h: 1, t: MODES[CU.mode || 'catch'] }, { p: D.fmt(D.parseD(CU.start)) + ' to ' + D.fmt(D.parseD(CU.end)) + '. About ' + CU.hours + ' hours a week.' + (CU.mode === 'final' || CU.mode === 'repeat' ? ' Exam: ' + D.fmt(D.parseD(CU.exam)) + '.' : '') }];
-      if (CU.urgent.length) { b.push({ h: 2, t: 'Do these first' }); CU.urgent.forEach((u) => b.push({ li: u.t + ' (' + D.fmt(D.parseD(u.d)) + (u.late ? ', overdue' : '') + ')' })); }
+      if (CU.urgent.length) { b.push({ h: 2, t: 'Do these first' }); CU.urgent.forEach((u) => b.push({ li: u.t + ' (' + D.fmt(D.parseD(u.d)) + (u.late ? ', date passed' : '') + ')' })); }
       CU.flags.forEach((f) => b.push({ p: f }));
       CU.weeks.forEach((w) => { b.push({ h: 2, t: 'Week ' + w.w + ', from ' + D.fmt(D.parseD(w.ws)) + (w.drp ? ' (district residency)' : '') }); w.items.forEach((i) => b.push({ li: i.t + ' (' + H(i.h) + ')' })); });
       b.push({ h: 2, t: 'Not now' }); CU.notnow.forEach((n) => b.push({ li: n }));
-      D.saveFile({ first: 'First 90 days', catch: 'Catch up plan', final: 'Final 100 days', repeat: 'Repeat exam plan' }[CU.mode || 'catch'] + '.docx', D.docx(b));
+      D.saveFile({ first: 'First 90 days', catch: 'Plan from today', final: 'Final 100 days', repeat: 'Next sitting plan' }[CU.mode || 'catch'] + '.docx', D.docx(b));
     }
     if (id === 'cuIcs') {
       const ev = CU.weeks.map((w) => ({ uid: 'cu' + CU.start.replace(/-/g, '') + w.w, date: D.parseD(w.ws), title: MODES[CU.mode || 'catch'] + ', week ' + w.w, desc: w.items.map((i) => '- ' + i.t).join('\n') + '\nFrom My 36 Months, Department Without Walls' }));
       D.saveFile('Weekly plan.ics', D.ics(ev, MODES[CU.mode || 'catch']), 'text/calendar');
     }
-    if (id === 'cuAgain') { if (!(await D.confirmBox('Start again?', 'This clears your plan and its ticks.', 'Clear'))) return; CU = null; D.store.del('catchup'); cuRender(); }
+    if (id === 'cuAgain') { if (!(await D.confirmBox('Make a new plan?', 'This clears your plan and its ticks.', 'Clear'))) return; CU = null; D.store.del('catchup'); cuRender(); }
   });
 
   D.tabs($('tabs'), (h) => { if (h === 'catchup') sources(); });

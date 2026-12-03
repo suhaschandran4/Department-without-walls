@@ -76,7 +76,7 @@
   function renderStage() {
     const cur = T.stage || 0; const s = STAGES[sel]; const ch = (T.checks && T.checks[sel]) || [];
     let target = '';
-    if (P && P.join) { const m = D.milestones(P).find((x) => x.id === s.ms); if (m) target = '<p class="small">Target in My 36 Months: <b>' + D.esc(D.fmt(m.d)) + '</b>' + (m.d < D.today() && sel >= cur ? ' <span class="badge bad">Overdue</span>' : '') + '</p>'; }
+    if (P && P.join) { const m = D.milestones(P).find((x) => x.id === s.ms); if (m) target = '<p class="small">Target in My 36 Months: <b>' + D.esc(D.fmt(m.d)) + '</b>' + (m.d < D.today() && sel >= cur ? ' <span class="badge bad">Date passed</span>' : '') + '</p>'; }
     const head = sel === cur ? 'You are here' : (sel < cur ? 'Done' : 'Coming up');
     $('stagebox').innerHTML =
       '<div class="panel"><h3>Stage ' + (sel + 1) + ': ' + D.esc(s.n) + '</h3><p class="muted">' + D.esc(s.why) + '</p>' +
@@ -452,7 +452,7 @@
     else if (['accuracy', 'alpha', 'describe'].indexOf(s.goal) >= 0) key = s.goal;
     if (key) {
       const r = TR[key];
-      $('tOut').innerHTML = r ? '<p class="small muted" style="margin:0">Suggested test</p><h3 style="margin:4px 0 10px">' + D.esc(r[0]) + '</h3><p><b>Report:</b> ' + D.esc(r[1]) + '</p><p><b>Check first:</b> ' + D.esc(r[2]) + '</p><button type="button" class="small" id="tReset">Start again</button>' : '<p class="verdict">Answer the questions to see a suggestion.</p>';
+      $('tOut').innerHTML = r ? '<p class="small muted" style="margin:0">Suggested test</p><h3 style="margin:4px 0 10px">' + D.esc(r[0]) + '</h3><p><b>Report:</b> ' + D.esc(r[1]) + '</p><p><b>Check first:</b> ' + D.esc(r[2]) + '</p><button type="button" class="small" id="tReset">Reset</button>' : '<p class="verdict">Answer the questions to see a suggestion.</p>';
     } else $('tOut').innerHTML = '<p class="verdict">Answer the questions to see a suggestion.</p><p class="muted">Most theses use two or three of these. Write the test against each objective in your protocol.</p>';
     const b = $('tReset'); if (b) b.addEventListener('click', () => { tState = { goal: null }; tRender(); });
   }

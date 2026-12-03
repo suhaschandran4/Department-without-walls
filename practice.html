@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Toolkit</title>
+<meta name="description" content="Notes, handovers, calls to a senior, timelines and letters: the everyday work of a psychiatry resident, with blank templates and one fictional case.">
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.joblist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.joblist li a{display:block;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--panel);text-decoration:none;font-weight:600;color:var(--ink)}
+.joblist li a:hover{background:var(--soft)}
+.putin{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr);margin:0}
+.putin dt,.putin dd{margin:0;padding:8px 0;border-top:1px dashed var(--line)}
+.putin dt{font-weight:700;padding-right:14px}
+.putin dt:first-of-type,.putin dt:first-of-type+dd{border-top:0}
+@media(max-width:560px){.putin{grid-template-columns:minmax(0,1fr)}.putin dd{border-top:0;padding-top:0}}
+.casebox{border-left:5px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0}
+.casebox p{margin:0 0 8px}.casebox p:last-child{margin-bottom:0}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+ul.flags{list-style:none;margin:10px 0 0;padding:0}
+ul.flags li{border-left:3px solid var(--warn);padding:2px 0 2px 10px;margin-bottom:8px;font-size:15px}
+ol.sortlist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:10px}
+ol.sortlist li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+ol.sortlist .qq{font-weight:600;margin-bottom:8px}
+ol.sortlist [data-sf]{margin-top:8px;min-height:1.4em}
+ol.tline{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--line)}
+ol.tline li{position:relative;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:4px 12px;padding:9px 0 9px 14px;border-top:1px dashed var(--line)}
+ol.tline li:first-child{border-top:0}
+ol.tline li::before{content:"";position:absolute;left:-23px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--k,var(--muted));border:2px solid var(--bg)}
+ol.tline time{font-weight:700;font-size:14.5px}
+ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.t-sym{--k:var(--accent)}.t-fun{--k:var(--warn)}.t-life{--k:var(--plan2)}.t-med{--k:var(--gold)}.t-adm{--k:var(--bad)}.t-imp{--k:var(--ok)}.t-dx{--k:var(--c-cl)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;background:var(--k)}
+@media(max-width:520px){ol.tline li{grid-template-columns:minmax(0,1fr) auto}ol.tline time{grid-column:1/-1}}
+@media print{ol.tline li::before{border-color:#fff}}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html" aria-current="page">Practice</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Duty room</div>
+<h1>Practice toolkit</h1>
+<p class="lead">The everyday work that residents are expected to do and are rarely shown: notes, handovers, calls to a senior, timelines and letters. Everything here is a blank template or a fictional case. Real patient records stay in your hospital's own system.</p>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Practice toolkit sections">
+<a href="#start">What are you trying to do?</a><a href="#notes">Notes</a><a href="#compress">One case, four notes</a><a href="#words">Say what you saw</a><a href="#calls">Calls and referrals</a><a href="#timeline">Timeline</a><a href="#paperwork">Paperwork</a>
+</nav>
+
+<section id="start">
+<div class="field" style="max-width:560px;margin:14px 0 0"><label for="jq">What are you trying to do?<span class="hint">For example: discharge, handover, referral, leave</span></label><input id="jq" type="search" autocomplete="off"></div>
+<ul class="joblist" id="jobList"></ul>
+<p class="small muted" style="margin-top:16px;max-width:76ch">Things nobody taught you in residency, each with a template, a rehearsal or an exercise. They show the shape of the task. What goes into it comes from your patient, your consultant and your textbook.</p>
+</section>
+
+<section id="notes" hidden>
+<p class="muted" style="max-width:76ch;margin-top:14px">A note is written for a reader with a job to do. Choose the note, and see what that reader needs, what to leave out, and what to check before you sign.</p>
+<div class="chips" id="ntChips" role="group" aria-label="Kinds of note" style="margin:12px 0 14px"></div>
+<div id="ntOut"></div>
+</section>
+
+<section id="compress" hidden>
+<h2 style="margin-top:14px">One case, four notes</h2>
+<p class="muted" style="max-width:76ch">Residents often write the whole history every time. The skill is choosing what this reader needs today. Write the same fictional patient four ways. There are no model answers: each note has questions to ask of your own.</p>
+<div class="casebox">
+<p><b>First visit (fictional).</b> A 28-year-old unmarried man, a commerce graduate who lost his job a year ago, was brought by his mother. For eight months he has been muttering and smiling to himself. For six months he has said that the neighbours plan to harm him and that people can hear his thoughts. He hears two men talking about him and commenting on what he does. For four months he has stayed indoors and neglected himself, and for a month he has slept about four hours a night. He has had no mood episode, uses no substance other than tobacco, and has no medical illness. An uncle had a mental illness. He was guarded, with restricted affect, persecutory delusions, thought broadcasting, voices in the third person and no insight. Baseline tests were sent and an antipsychotic was started.</p>
+<p><b>Three weeks later.</b> His mother gives the tablet at night, and he has missed two doses. He sleeps about six hours. The voices come mostly at night and feel "further away". He still believes the neighbours mean him harm, but no longer talks of moving away. He bathes when reminded and has been to the shop twice. He is stiff in the mornings, and his hands shake when he holds a cup. He has no thoughts of harming himself or anyone else. The blood tests and the ECG were normal. His mother asks how long the tablets must continue. His brother asks whether he can look for work.</p>
+<p class="small muted">The same invented patient as the example in <a href="cases.html#record">Case Studio</a>, where his full record is written out.</p>
+</div>
+<div class="tasks" id="cmTasks"></div>
+<div class="note" style="margin-top:18px;max-width:80ch"><p style="margin:0"><b>Now put your four side by side.</b> Which facts are in all four? Which appear in only one? Which did you never use? Those choices are the skill. Show the four to a senior resident and ask what they would cut.</p></div>
+</section>
+
+<section id="words" hidden>
+<h2 style="margin-top:14px">Say what you saw</h2>
+<p class="muted" style="max-width:76ch">The IPS and IToP consensus asks for the mental state examination in three layers: the heading, the patient's words, and your interpretation. Many notes skip to the third. Sort these twelve lines about an invented patient.</p>
+<ol class="sortlist" id="swList"></ol>
+<p class="small muted" id="swScore" role="status" style="margin-top:10px">0 of 12 sorted.</p>
+<h2 style="margin-top:28px">Rewrite the label</h2>
+<p class="muted" style="max-width:76ch">Each of these is common in case files, and each tells the next reader what to think without telling them what happened. Open one, answer the questions for an invented patient, and write the line again.</p>
+<div id="rwList" style="max-width:860px"></div>
+<div class="panel" id="lcBox" style="margin-top:28px;max-width:860px">
+<h3 style="margin-top:0">Check the words of a practice note</h3>
+<p class="small muted" style="margin-top:0">Paste a note you wrote for a fictional case. Never a real patient's note. It looks for labels, vague words and copied-forward phrases. Nothing in this box is saved or sent.</p>
+<label class="sr" for="lcText">A practice note</label><textarea id="lcText" style="min-height:120px"></textarea>
+<div class="row" style="margin-top:8px"><button type="button" class="primary small" id="lcGo">Check the words</button></div>
+<div id="lcOut"></div>
+</div>
+</section>
+
+<section id="calls" hidden>
+<div class="grid2" style="align-items:start;margin-top:14px">
+<form class="panel" id="callForm" novalidate>
+<h3 style="margin-top:0">Before you call a senior</h3>
+<p class="small muted" style="margin-top:0">Six lines, then the call. A consultant woken at night needs to know in the first sentence what you want.</p>
+<div class="field"><label for="cWho">Who you are, and where<span class="hint">For example: the first-year resident on call, in casualty</span></label><input id="cWho" autocomplete="off"></div>
+<div class="field"><label for="c1">1. Why am I calling?</label><input id="c1" autocomplete="off"></div>
+<div class="field"><label for="c2">2. What has changed?</label><input id="c2" autocomplete="off"></div>
+<div class="field"><label for="c3">3. The findings that matter<span class="hint">Vital signs, mental state, risk</span></label><input id="c3" autocomplete="off"></div>
+<div class="field"><label for="c4">4. What I have already done or checked</label><input id="c4" autocomplete="off"></div>
+<div class="field"><label for="c5">5. My concern</label><input id="c5" autocomplete="off"></div>
+<div class="field"><label for="c6">6. What I need<span class="hint">A decision, advice, or for you to come</span></label><input id="c6" autocomplete="off"></div>
+<div class="logline" id="cOut" hidden style="font-family:inherit;font-size:15.5px;margin-top:6px"></div>
+<p class="small muted" id="cMeta" role="status" style="margin:8px 0"></p>
+<div class="row"><button type="button" class="primary small" id="cCopy">Copy</button><button type="button" class="small" id="cClear">Clear</button></div>
+<h4 style="margin:16px 0 4px">On the call</h4>
+<ul style="margin:0;padding-left:20px"><li>Have the chart, the vital signs and the drug sheet in front of you.</li><li>If it is urgent, say so in the first sentence.</li><li>Write down what you are told, with the time, and read it back.</li><li>If you are still worried afterwards, call again. Nobody is criticised for calling.</li></ul>
+<p class="small" style="margin:10px 0 0"><a href="cases.html#present">SBAR and the first on-call card</a> · <a href="seen.html#first:night">Before your first night duty</a></p>
+</form>
+<form class="panel" id="refForm" novalidate>
+<h3 style="margin-top:0">Refer to another department</h3>
+<p class="small muted" style="margin-top:0">A referral that asks a question gets an answer. "Kindly see and advise" gets a visit and nothing more.</p>
+<div class="fields">
+<div class="field"><label for="rTo">To</label><input id="rTo" autocomplete="off" placeholder="For example: neurology"></div>
+<div class="field"><label for="rUrg">Urgency</label><select id="rUrg"><option>Routine</option><option>Today</option><option>Now, and I have telephoned</option></select></div>
+</div>
+<div class="field"><label for="rQ">Our question, in one line</label><input id="rQ" autocomplete="off" placeholder="For example: is this tremor drug-induced, and should the drug be changed?"></div>
+<div class="field"><label for="rWhy">Why now</label><input id="rWhy" autocomplete="off"></div>
+<div class="field"><label for="rPsy">Psychiatric diagnosis and present state<span class="hint">Two lines, in plain words</span></label><textarea id="rPsy" style="min-height:60px"></textarea></div>
+<div class="field"><label for="rMed">Medicines that matter</label><input id="rMed" autocomplete="off"></div>
+<div class="field"><label for="rDone">What we have done so far</label><input id="rDone" autocomplete="off"></div>
+<div class="field"><label for="rReach">How to reach us</label><input id="rReach" autocomplete="off" placeholder="Ward and extension"></div>
+<div class="logline" id="rOut" hidden style="font-family:inherit;font-size:15.5px;margin-top:6px"></div>
+<p class="small muted" id="rMeta" role="status" style="margin:8px 0"></p>
+<div class="row"><button type="button" class="primary small" id="rCopy">Copy</button></div>
+<p class="small" style="margin:12px 0 0">When they refer to you: <a href="#notes:cl">how to reply to a referral</a>.</p>
+</form>
+</div>
+</section>
+
+<section id="timeline" hidden>
+<h2 style="margin-top:14px">Clinical timeline</h2>
+<p class="muted" style="max-width:76ch">A long history makes sense once it is laid out in order. Add what happened and how long before today. One timeline serves the formulation, the presentation and the discussion. Use it for a case you are presenting, with no names, dates or places.</p>
+<div class="grid2" style="align-items:start">
+<form class="panel" id="tlForm" novalidate>
+<div class="field"><label for="tlTitle">A title, without identifiers<span class="hint">For example: a woman of 34 with recurrent low mood</span></label><input id="tlTitle" autocomplete="off"></div>
+<div class="fields">
+<div class="field"><label for="tlN">How long before today</label><input id="tlN" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+<div class="field"><label for="tlU">Unit</label><select id="tlU"><option value="d">days</option><option value="w">weeks</option><option value="m" selected>months</option><option value="y">years</option></select></div>
+</div>
+<div class="field"><label for="tlType">What kind of event</label><select id="tlType"></select></div>
+<div class="field"><label for="tlWhat">What happened</label><input id="tlWhat" autocomplete="off"></div>
+<p class="small muted" id="tlMsg" role="status" style="margin:0 0 8px">Time before today, never a date. Enter 0 for today.</p>
+<div class="row"><button class="primary" type="submit">Add to the timeline</button><button type="button" id="tlEx">Load the fictional example</button></div>
+</form>
+<div class="panel">
+<div id="tlOut"></div>
+<div class="legend" id="tlLegend"></div>
+<div class="row noprint" style="margin-top:14px"><button type="button" class="small" id="tlCopy">Copy as text</button><button type="button" class="small" id="tlWord">Download Word</button><button type="button" class="small" id="tlPrint">Print</button><button type="button" class="small" id="tlClear">Clear</button></div>
+</div>
+</div>
+</section>
+
+<section id="paperwork" hidden>
+<div class="grid2" style="align-items:start;margin-top:14px">
+<div class="panel">
+<h3 style="margin-top:0">Letters and messages</h3>
+<p class="small muted" style="margin-top:0">The requests every resident writes and nobody is shown how to write. Fill the square brackets, and change the greeting to the one your department uses.</p>
+<div class="field"><label for="pmPick">What do you need to write?</label><select id="pmPick"></select></div>
+<label class="sr" for="pmText">The message</label><textarea id="pmText" style="min-height:220px"></textarea>
+<div class="row" style="margin-top:8px"><button type="button" class="primary small" id="pmCopy">Copy</button></div>
+</div>
+<div>
+<h3 style="margin-top:0">Every template in the toolkit</h3>
+<p class="small muted" style="margin-top:0">Each one can be copied or downloaded and changed. None of them replaces a form your college or university already uses.</p>
+<div class="stack" id="libOut"></div>
+</div>
+</div>
+</section>
+
+<p class="small muted" style="margin-top:22px;max-width:80ch">For learning. These templates and exercises do not issue certificates, assess capacity or decide care. Legal forms are your hospital's, and patient care follows your consultant's decisions.</p>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script src="learn.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>

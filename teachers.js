@@ -305,7 +305,7 @@
       const km = ((from - 1 + Math.floor(i / 4)) % 36) + 1, w = (i % 4) + 1;
       const sems = X.seminars.filter((z) => z.m === km), jc = X.journals.find((z) => z.m === km), sk = X.skills.find((z) => z.m === km);
       let kind, topic, id = '';
-      if (km <= 32) { if (w <= 3 && sems[w - 1]) { kind = 'Seminar'; topic = sems[w - 1].t; id = sems[w - 1].id; } else if (w === 4 && jc) { kind = 'Journal club'; topic = jc.t; id = jc.id; } else { kind = 'Catch-up'; topic = 'A recent paper or a topic the group chooses'; } }
+      if (km <= 32) { if (w <= 3 && sems[w - 1]) { kind = 'Seminar'; topic = sems[w - 1].t; id = sems[w - 1].id; } else if (w === 4 && jc) { kind = 'Journal club'; topic = jc.t; id = jc.id; } else { kind = 'Open week'; topic = 'A recent paper or a topic the group chooses'; } }
       else if (w === 4 && km >= 34) { kind = 'Mock exam'; topic = 'Long case, short cases and viva'; }
       else { kind = 'Revision'; topic = 'Paper ' + ['I', 'II', 'III', 'IV'][w - 1] + ': timed answers and marking'; }
       const note = w === 2 && sk ? 'Skills hour this week: ' + sk.t : (w === 3 && km <= 33 ? 'Research forum this week' : '');
@@ -338,7 +338,7 @@
   const AGREE = [
     ['We will meet', 'every two weeks for half an hour, on a fixed day. Either of us can ask for an extra meeting.'],
     ['Drafts', 'The resident sends drafts at least three days before a meeting. The guide returns comments within two weeks.'],
-    ['Before each meeting', 'The resident sends three lines: done since last time, stuck on, need from you.'],
+    ['Before each meeting', 'The resident sends three lines: done since last time, waiting on, need from you.'],
     ['Data', 'Entered every week, kept in two places, with no identifiers in the data sheet. The guide may ask to see the source documents at any time.'],
     ['Changes to the protocol', 'None without the guide\'s agreement, and none that need ethics approval until it is given.'],
     ['Authorship', 'Agreed now, in writing: who is first author on the main paper, who else is an author and why, and by when the first draft is due after the thesis is submitted.'],

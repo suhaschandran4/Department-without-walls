@@ -155,7 +155,7 @@
       'Watch at least one full IQ assessment and one personality assessment, wherever you can find them.',
       'For psychotherapy, join a supervision circle with a therapist from another college. The IPS and IToP consensus (2025) supports supervision from outside when a department has none.']],
     elect: ['If you cannot go elsewhere for your elective', [
-      'Use it to close your biggest gap. "My training map" in My 36 Months will show it.',
+      'Use it for what you have not yet had. "My training map" in My 36 Months will show it.',
       'Arrange a block in another department of your own hospital: neurology, paediatrics, palliative care or community medicine.',
       'Or use the time to finish a paper from your thesis, or an audit of your own unit.']]
   };

@@ -237,7 +237,7 @@
   };
   const RUBW = ['Answered the question asked, in the form its command word needs', 'Clear structure: headings in a logical order', 'Covered the key points the marks call for', 'Used Indian data, law or guidelines where they apply', 'Used a diagram, table or flowchart', 'Accurate and up to date'];
   const ERRS = [
-    ['know', 'Did not know enough', 'Read the topic in one standard textbook, then answer the same question again within a week.'],
+    ['know', 'Needed more content', 'Read the topic in one standard textbook, then answer the same question again within a week.'],
     ['org', 'Poorly organised', 'Spend the first two minutes on headings, using the skeleton for the command word.'],
     ['ex', 'Too few examples', 'Add one clinical example or Indian study to each main section.'],
     ['misread', 'Misread the question', 'Underline the command word and the scope before you plan.'],
@@ -266,7 +266,7 @@
   $('wCmds').innerHTML = Object.keys(CMDS).map((k) => '<div class="wcmd"><b>' + D.esc(CMDS[k].n) + '.</b> ' + D.esc(CMDS[k].want) + '<br><span class="small muted">' + D.esc(CMDS[k].sk.join('; ')) + '</span></div>').join('');
   function wScore() {
     const n = Object.keys(wScores).length, tot = Object.values(wScores).reduce((a, b) => a + b, 0);
-    $('wScore').textContent = n ? tot + ' of ' + (n * 2) + (n < RUBW.length ? ' so far' : '') + '. ' + (n === RUBW.length ? (tot >= 10 ? 'A strong answer.' : tot >= 7 ? 'Adequate. Fix the weakest row next time.' : 'Rewrite it with the skeleton, then mark it again.') : '') : '';
+    $('wScore').textContent = n ? tot + ' of ' + (n * 2) + (n < RUBW.length ? ' so far' : '') + '. ' + (n === RUBW.length ? (tot >= 10 ? 'A strong answer.' : tot >= 7 ? 'Adequate. Work on the lowest row next time.' : 'Rewrite it with the skeleton, then mark it again.') : '') : '';
   }
   $('wRub').addEventListener('click', (e) => {
     const b = e.target.closest('[data-wr]'); if (!b) return; const i = +b.dataset.wr, v = +b.dataset.v;
@@ -301,17 +301,17 @@
     D.store.set('writing', WN); wClear(); wBook(); D.toast('Saved to your error notebook');
   });
   function wBook() {
-    if (!WN.length) { $('wNotebook').innerHTML = '<h3 style="margin-top:0">Your error notebook</h3><p class="muted">Mark and save an answer, and your patterns show up here.</p>'; return; }
+    if (!WN.length) { $('wNotebook').innerHTML = '<h3 style="margin-top:0">Your answer notebook</h3><p class="muted">Mark and save an answer, and your patterns show up here.</p>'; return; }
     const cnt = {}; WN.forEach((a) => (a.err || []).forEach((e) => { cnt[e] = (cnt[e] || 0) + 1; }));
     const top = ERRS.filter(([k]) => cnt[k]).sort((a, b) => cnt[b[0]] - cnt[a[0]]);
     const max = Math.max(1, ...Object.values(cnt));
     const scored = WN.filter((a) => a.of), avg = scored.length ? scored.reduce((x, a) => x + a.sc / a.of, 0) / scored.length : null;
-    $('wNotebook').innerHTML = '<h3 style="margin-top:0">Your error notebook</h3><p>' + WN.length + ' answer' + (WN.length === 1 ? '' : 's') + ' practised' + (avg !== null ? '; average ' + Math.round(avg * 100) + '% on the checklist' : '') + '.</p>' +
+    $('wNotebook').innerHTML = '<h3 style="margin-top:0">Your answer notebook</h3><p>' + WN.length + ' answer' + (WN.length === 1 ? '' : 's') + ' practised' + (avg !== null ? '; average ' + Math.round(avg * 100) + '% on the checklist' : '') + '.</p>' +
       (top.length ? '<h4 style="margin:10px 0 4px">Fix these first</h4>' + top.slice(0, 2).map(([k, l, fix]) => '<p style="margin:.3em 0"><b>' + D.esc(l) + '.</b> ' + D.esc(fix) + '</p>').join('') +
         '<div class="bars" style="margin-top:10px">' + top.map(([k, l]) => '<div class="rowb"><span>' + D.esc(l) + '</span><div class="meter"><i style="width:' + Math.round(cnt[k] / max * 100) + '%"></i></div><span class="num" style="text-align:right">' + cnt[k] + '</span></div>').join('') + '</div>' : '') +
       '<details style="margin-top:10px"><summary>All answers</summary><ul class="small">' + WN.slice().reverse().map((a) => '<li>' + D.esc(D.fmt(D.parseD(a.d))) + ': ' + D.esc(a.q.length > 90 ? a.q.slice(0, 90) + '...' : a.q) + ' (' + a.mk + ' marks' + (a.of ? ', ' + a.sc + ' of ' + a.of : '') + ')' + (a.note ? '. Next time: ' + D.esc(a.note) : '') + ' <button type="button" class="small" data-wdel="' + a.id + '">Remove</button></li>').join('') + '</ul></details>' +
       '<div class="row" style="margin-top:10px"><button type="button" class="small" id="wCopy">Copy notebook</button></div>';
-    $('wCopy').addEventListener('click', () => D.copy(['Error notebook', ''].concat(top.map(([k, l, fix]) => l + ' (' + cnt[k] + '): ' + fix), [''], WN.map((a) => a.d + ' | ' + a.mk + ' marks | ' + (a.of ? a.sc + '/' + a.of + ' | ' : '') + a.q + (a.note ? ' | Next time: ' + a.note : ''))).join('\n')));
+    $('wCopy').addEventListener('click', () => D.copy(['Answer notebook', ''].concat(top.map(([k, l, fix]) => l + ' (' + cnt[k] + '): ' + fix), [''], WN.map((a) => a.d + ' | ' + a.mk + ' marks | ' + (a.of ? a.sc + '/' + a.of + ' | ' : '') + a.q + (a.note ? ' | Next time: ' + a.note : ''))).join('\n')));
   }
   $('wNotebook').addEventListener('click', (e) => { const b = e.target.closest('[data-wdel]'); if (!b) return; WN = WN.filter((a) => a.id !== b.dataset.wdel); D.store.set('writing', WN); wBook(); });
   function practise(t, mk) { $('wQ').value = t; if ([5, 10, 15, 20].indexOf(+mk) >= 0) $('wMk').value = String(+mk); wGuide(); location.hash = '#writing'; }
