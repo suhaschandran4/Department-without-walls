@@ -213,7 +213,13 @@
   /* ======================= viva ======================= */
   const VIVA = window.DWW_CLIN.VIVA.map((x, i) => ({ id: 'v' + i, c: x[0], q: x[1], k: x[2] }));
   const VS = D.store.get('viva', null) || { known: [], again: [] };
-  let vq = [], vcur = null, shown = false, daily = false;
+  let vq = [], vcur = null, shown = false, daily = false, vcf = '';
+  const CF = { s: 'Sure', h: 'Half sure', g: 'Guessing' };
+  /* how often 'sure' turned out right: counted only when a resident chooses to say how sure they are */
+  function calLine() {
+    const c = VS.cal || {}, n = ['s', 'h', 'g'].reduce((a, k) => a + ((c[k] || [0])[0]), 0); if (n < 5) return '';
+    return ' When you said how sure you were: ' + ['s', 'h', 'g'].filter((k) => c[k] && c[k][0]).map((k) => CF[k].toLowerCase() + ', and knew it ' + c[k][1] + ' of ' + c[k][0]).join('; ') + '.';
+  }
   const cats = ['All topics'].concat(Array.from(new Set(VIVA.map((v) => v.c))));
   $('vCat').innerHTML = cats.map((c) => '<option>' + D.esc(c) + '</option>').join('');
   function buildQ() {
@@ -224,15 +230,18 @@
   }
   function showCard() {
     if (!vq.length && daily) { daily = false; vcur = null; $('vCard').innerHTML = '<div class="q">Done for today.</div><p class="muted">Each card comes back when it is due: sooner if you asked for it again, later if you knew it.</p>'; vDailyNote(); return; }
-    if (!vq.length) buildQ(); vcur = vq.shift(); shown = false;
-    $('vCard').innerHTML = '<div class="small muted">' + D.esc(vcur.c) + '</div><div class="q">' + D.esc(vcur.q) + '</div><div class="kp" id="vKp" hidden><b>Key points.</b> ' + D.esc(vcur.k) + '<div class="small muted" style="margin-top:6px">Check the detail in a standard textbook.</div></div>';
+    if (!vq.length) buildQ(); vcur = vq.shift(); shown = false; vcf = '';
+    $('vCard').innerHTML = '<div class="small muted">' + D.esc(vcur.c) + '</div><div class="q">' + D.esc(vcur.q) + '</div><div class="conf" id="vConf"><span class="small muted" id="vConfL">Before you look, how sure are you? (optional)</span><div class="chips" role="group" aria-labelledby="vConfL">' + Object.keys(CF).map((k) => '<button type="button" data-cf="' + k + '" aria-pressed="false">' + CF[k] + '</button>').join('') + '</div></div>' +
+      '<div id="vKp" hidden>' + D.kp(vcur.k, true, '<div class="small muted" style="margin-top:6px">Check the detail in a standard textbook.</div>') + '</div>';
     $('vShow').textContent = 'Show key points';
     const c = $('vCat').value; const pool = VIVA.filter((v) => c === 'All topics' || v.c === c);
-    $('vScore').textContent = 'You know ' + pool.filter((v) => VS.known.indexOf(v.id) >= 0).length + ' of ' + pool.length + ' here. ' + pool.filter((v) => VS.again.indexOf(v.id) >= 0).length + ' marked to ask again.';
+    $('vScore').textContent = 'You know ' + pool.filter((v) => VS.known.indexOf(v.id) >= 0).length + ' of ' + pool.length + ' here. ' + pool.filter((v) => VS.again.indexOf(v.id) >= 0).length + ' marked to ask again.' + calLine();
   }
+  $('vCard').addEventListener('click', (e) => { const b = e.target.closest('button[data-cf]'); if (!b) return; vcf = vcf === b.dataset.cf ? '' : b.dataset.cf; $('vCard').querySelectorAll('button[data-cf]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.cf === vcf ? 'true' : 'false')); });
   $('vShow').addEventListener('click', () => { if (!vcur || !$('vKp')) return; shown = !shown; $('vKp').hidden = !shown; $('vShow').textContent = shown ? 'Hide key points' : 'Show key points'; });
   function mark(list) {
     if (!vcur) { showCard(); return; } const was = vcur;
+    if (vcf) { VS.cal = VS.cal || {}; const c = VS.cal[vcf] = VS.cal[vcf] || [0, 0]; c[0]++; if (list === 'known') c[1]++; }
     ['known', 'again'].forEach((l) => { VS[l] = VS[l].filter((x) => x !== vcur.id); }); VS[list].push(vcur.id); D.store.set('viva', VS); D.vsr.rate(vcur.id, list === 'known'); vDailyNote(); showCard();
     let why = '';
     if (list === 'again' && D.learn) { const vi = +was.id.slice(1), en = window.DWW_CLIN.ENC.find((e) => e.viva.indexOf(vi) >= 0); why = D.learn.whyHTML({ t: was.q, kit: en ? en.kits[0] : '', ph: en && en.ph.length ? en.ph[0] : '', rc: en ? en.rc : '', src: 'viva' }); }
@@ -245,10 +254,10 @@
   $('vNext').addEventListener('click', () => { if (!vcur) daily = false; showCard(); });
   $('vCat').addEventListener('change', () => { buildQ(); showCard(); });
   $('aiBuild').addEventListener('click', () => {
-    const sum = $('aiSum').value.trim(); if (!sum) { D.toast('Write a short, de-identified summary first'); return; }
+    const sum = $('aiSum').value.trim(); if (!sum) { D.toast('Write a short summary of an invented or composite case first'); return; }
     const hit = IDRX.find(([rx]) => rx.test(sum)); if (hit) { D.modal('Remove identifiers first', '<p>The summary seems to contain ' + D.esc(hit[1]) + '. Remove it before you paste anything into an AI tool.</p>'); return; }
     const p = 'Act as an external examiner for the MD Psychiatry practical examination in India. I am a ' + $('aiYr').value + ' resident. Here is a de-identified case summary: "' + sum + '".' + ($('aiDx').value.trim() ? ' My diagnosis is ' + $('aiDx').value.trim() + '.' : '') + ' Focus on ' + $('aiFocus').value + '.\n\nAsk me ten questions, one at a time, starting easy and getting harder. Wait for my answer each time. After each answer, tell me briefly what was right, what was missing, and where I can check it in a standard source (Kaplan and Sadock, the New Oxford Textbook of Psychiatry, Fish, Lishman, the Maudsley Prescribing Guidelines, the Indian Psychiatric Society clinical practice guidelines, or the Mental Healthcare Act, 2017). If you are not sure of something, say so rather than guessing. At the end, give me three things to revise.';
-    D.showText('Your examiner prompt', p, 'Paste this into any AI chatbot. Never add patient details. Check every answer against a textbook or guideline.');
+    D.showText('Your examiner prompt', p, 'Paste this into any AI chatbot. Use an invented or composite case, never a real patient. Check every answer against a textbook or guideline.');
   });
 
   /* ======================= mock rubric ======================= */

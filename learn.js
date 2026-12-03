@@ -91,7 +91,7 @@
     else if (k) h += '<h4>1. What you need to be able to do</h4><ul class="tell">' + k.o.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="small muted" style="margin:6px 0 0">Take the first one only, today.</p>';
     else h += '<h4>1. Name it</h4><p style="margin:0">Write the one word or phrase you did not understand. Look up that, and only that, first.</p>';
     h += '<h4>2. One question at a time</h4>';
-    if (o.cards.length) h += '<p class="small muted" style="margin:0 0 8px">Open one. Read the key points aloud. Close it and say them again. Then the next.</p>' + o.cards.slice(0, 3).map(function (v) { return '<details class="vq"><summary>' + esc(v[1]) + '</summary><div class="kp"><b>Key points.</b> ' + esc(v[2]) + '</div></details>'; }).join('');
+    if (o.cards.length) h += '<p class="small muted" style="margin:0 0 8px">Open one. Read the key points aloud. Close it and say them again. Then the next.</p>' + o.cards.slice(0, 3).map(function (v) { return '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>'; }).join('');
     else if (k) h += '<p style="margin:0">' + esc(k.v[0]) + '</p><p class="small muted" style="margin:6px 0 0">Find the answer in the reading below before you try the others.</p>';
     else h += '<p class="muted" style="margin:0">No question is matched to this topic yet.</p>';
     h += '<h4>3. Read this first, and stop there</h4>';

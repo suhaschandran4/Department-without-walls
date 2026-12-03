@@ -22,6 +22,12 @@
 
   /* ---------- who wrote it, who checked it, and how to report an error ---------- */
   if ((CFG.credits.cards || {}).r) document.documentElement.setAttribute('data-kp', 'ok');
+  /* The answer cards state clinical facts. With withhold on in config.js, their key points stay hidden until 'cards' has a reviewer. */
+  D.held = function () { return !!CFG.withhold && !(CFG.credits.cards || {}).r; };
+  D.kp = function (text, lead, extra) {
+    if (D.held()) return '<div class="kp held">The key points for this card are held back until a teacher has checked them. Say your answer aloud, then check it in a standard textbook.</div>';
+    return '<div class="kp">' + (lead ? '<b>Key points.</b> ' : '') + D.esc(text) + (extra || '') + '</div>';
+  };
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
@@ -291,18 +297,33 @@
     if (window.DWW_CLIN) window.DWW_CLIN.ENC.forEach(function (e) { INDEX.push([e.t, 'seen.html#today:' + e.id, 'Seen today', '']); });
     (D.EXTRA_INDEX || []).forEach(function (e) { INDEX.push(e); });
   }
+  /* What residents type on the ward: abbreviations and other names for the same thing. A word listed here is searched as its alternatives. */
+  var SYN = {
+    ocd: ['obsessive'], ect: ['electroconvulsive', ' ect'], mse: ['mental status', 'mental state', 'mse'], nms: ['neuroleptic malignant'], mhca: ['mental healthcare act', 'the act'], mha: ['mental healthcare act'],
+    cbt: ['cognitive behav', 'cbt'], adhd: ['adhd', 'attention-deficit', 'attention deficit'], asd: ['autis'], autism: ['autis'], idd: ['intellectual disab'], sld: ['learning disorder', 'learning disab'],
+    dsh: ['self-harm', 'self harm', 'suicid'], suicide: ['suicid'], suicidal: ['suicid'], bpad: ['bipolar'], bipolar: ['bipolar', 'mania'], mdd: ['depress'], depression: ['depress'], gad: ['generalised anxiety', 'anxiety'],
+    ptsd: ['post-traumatic', 'posttraumatic', 'trauma'], eps: ['extrapyramidal', 'dystonia', 'movement disorder'], dts: ['delirium tremens', 'alcohol withdrawal'], ads: ['alcohol'], sud: ['substance'],
+    clp: ['liaison'], liaison: ['liaison', 'referral'], drp: ['district residency'], dmhp: ['district mental health'], jc: ['journal club'], rct: ['randomi'], iec: ['ethics committee', 'ethics'], ctri: ['trials registry', 'ctri', 'registration'],
+    lama: ['against medical advice', 'leave against', 'discharge'], dama: ['against medical advice', 'discharge'], sbar: ['sbar', 'call a senior', 'call to'], ipass: ['i-pass', 'handover'], handoff: ['handover'], handing: ['handover'],
+    ssri: ['antidepress'], cloz: ['clozapine'], fep: ['first-episode', 'first episode'], scz: ['schizophren'], schizophrenia: ['schizophren'], dissertation: ['thesis', 'dissertation'], synopsis: ['protocol', 'synopsis'],
+    mmse: ['cognitive', 'hmse', 'moca'], bpsd: ['behavioural and psychological', 'dementia'], pocso: ['pocso', 'abuse'], ndps: ['ndps', 'narcotic'], rpwd: ['rpwd', 'disabilit'], udid: ['disability certif'], opd: ['opd', 'outpatient'],
+    nbe: ['dnb', 'nbems'], dnb: ['dnb', 'nbems'], osce: ['osce', 'short case', 'mock'], mcq: ['mcq', 'question'], notes: ['note'], summary: ['summary'], certificate: ['certificate', 'letter'], stats: ['statistic', 'sample size'],
+    burnout: ['burnout', 'wellbeing', 'heavy week', 'needs support', 'some support'], tired: ['heavy week', 'wellbeing', 'rest'], leave: ['leave'], logbook: ['logbook', 'log '], roster: ['roster', 'rota'], rota: ['roster', 'rota']
+  };
+  function alts(t) { var s = SYN[t]; return s ? (s.indexOf(t) < 0 && t.length > 4 ? s.concat([t]) : s) : [t]; }
   function runSearch(q) {
-    var toks = q.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length || !INDEX) return [];
+    var toks = q.toLowerCase().split(/\s+/).filter(Boolean).map(alts); if (!toks.length || !INDEX) return [];
     var out = [];
     INDEX.forEach(function (e) {
-      var title = e[0].toLowerCase(), all = title + ' ' + (e[3] || '').toLowerCase();
-      if (!toks.every(function (t) { return all.indexOf(t) >= 0; })) return;
-      var sc = toks.reduce(function (a, t) { var i = title.indexOf(t); return a + (i === 0 ? 4 : i > 0 ? 2 : 0); }, 0) + (e[2] === 'Tool' ? 1 : 0);
+      var title = e[0].toLowerCase(), all = ' ' + title + ' ' + (e[3] || '').toLowerCase();
+      if (!toks.every(function (al) { return al.some(function (t) { return all.indexOf(t) >= 0; }); })) return;
+      var sc = toks.reduce(function (a, al) { var best = 0; al.forEach(function (t) { var i = title.indexOf(t.trim()); best = Math.max(best, i === 0 ? 4 : i > 0 ? 2 : 0); }); return a + best; }, 0) + (e[2] === 'Tool' ? 1 : 0);
       out.push([sc, e]);
     });
     out.sort(function (a, b) { return b[0] - a[0]; });
     return out.slice(0, 14).map(function (x) { return x[1]; });
   }
+  D.runSearch = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q); };
   function openSearch() {
     D.modal('Search the toolkit', '<input id="sq" type="search" placeholder="What are you trying to do?" autocomplete="off" aria-label="Search"><ul class="sres" id="sres" aria-live="polite"><li class="muted">A task, a topic or a tool. For example: discharge summary, catatonia, sample size.</li></ul>');
     var q = document.getElementById('sq'), r = document.getElementById('sres');

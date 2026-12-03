@@ -47,8 +47,12 @@
   ].map((x, i) => ({ id: 'smp' + i, u: 'Sample University ' + x[0], y: x[1], s: i % 2 ? 'Main' : 'Supplementary', p: x[2], n: (i % 10) + 1, mk: x[3], ty: x[3] >= 15 ? 'Long essay' : 'Short essay', tg: guess(x[4]), sub: '', t: x[4], sample: true }));
 
   let bank = D.store.get('atlas', null);
-  let showSamples = !bank && !D.store.get('atlasNoSamples', false);
+  /* The charts show real papers only. Invented questions appear in the charts only in a demonstration the reader asks for,
+     and it lasts until the page is left. Mock papers and answer writing may still practise on them, labelled as samples. */
+  let showSamples = false;
+  const own = () => (bank || []).length > 0;
   function Q() { return showSamples ? SAMPLES : (bank || []); }
+  function P2() { return own() ? bank : SAMPLES; }   // practice pool
   function saveBank() { D.store.set('atlas', bank || []); }
 
   /* ---------- filters and atlas ---------- */
@@ -66,14 +70,15 @@
     $('mUni').innerHTML = '<option value="">All universities in the bank</option>' + us.map((u) => '<option>' + D.esc(u) + '</option>').join('');
   }
   function render() {
-    $('sampleBar').hidden = !showSamples;
+    $('sampleBar').hidden = !showSamples; $('atlas').classList.toggle('demo', showSamples);
+    const empty = !own() && !showSamples; $('emptyBox').hidden = !empty; $('atlasBody').hidden = empty; if (empty) return;
     const qs = filtered(), byMarks = $('fCount').value === 'm';
     const cnt = {}, last = {};
     qs.forEach((q) => { if (!q.tg) return; cnt[q.tg] = (cnt[q.tg] || 0) + (byMarks ? (+q.mk || 0) : 1); last[q.tg] = Math.max(last[q.tg] || 0, q.y); });
     const topics = Object.keys(cnt).map(Number).sort((a, b) => cnt[b] - cnt[a] || a - b);
     const us = new Set(qs.map((q) => q.u)), ys = qs.map((q) => q.y);
     $('stats').innerHTML = qs.length ? '<span><b>' + qs.length + '</b>question' + (qs.length === 1 ? '' : 's') + '</span><span><b>' + us.size + '</b>universit' + (us.size === 1 ? 'y' : 'ies') + '</span><span><b>' + Math.min(...ys) + (Math.max(...ys) !== Math.min(...ys) ? ' to ' + Math.max(...ys) : '') + '</b></span><span><b>' + topics.length + '</b>of 53 topics asked</span>' : '<span>No questions match. Change the filters, or add papers.</span>';
-    if (!qs.length) { $('bars').innerHTML = '<div class="panel"><p style="margin:0">The bank is empty. <a href="#add">Add your university\'s papers</a> or <a href="#contribute">import the IToP master file</a>.</p></div>'; $('topicBox').innerHTML = '<p class="muted" style="margin:0">Pick a topic to see its questions.</p>'; $('heat').innerHTML = ''; $('due').innerHTML = ''; return; }
+    if (!qs.length) { $('bars').innerHTML = '<div class="panel"><p style="margin:0">Nothing matches these filters. <a href="#add">Add your university\'s papers</a>, or change the filters.</p></div>'; $('topicBox').innerHTML = '<p class="muted" style="margin:0">Pick a topic to see its questions.</p>'; $('heat').innerHTML = ''; $('due').innerHTML = ''; return; }
     const max = Math.max(...topics.map((t) => cnt[t]));
     $('bars').innerHTML = topics.slice(0, 18).map((t) => '<button type="button" class="bar" data-t="' + t + '" aria-pressed="' + (selTopic === t) + '"><span class="lab">' + D.esc(TOP[t - 1]) + '</span><span class="trk"><i style="width:' + Math.round(cnt[t] / max * 100) + '%"></i></span><span class="n">' + cnt[t] + '</span></button>').join('') + (topics.length > 18 ? '<p class="small muted">And ' + (topics.length - 18) + ' more topics with fewer questions.</p>' : '');
     if (!selTopic || !cnt[selTopic]) selTopic = topics[0];
@@ -96,7 +101,8 @@
   }
   $('bars').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; selTopic = +b.dataset.t; render(); if (window.innerWidth < 820) $('topicBox').scrollIntoView({ behavior: 'smooth' }); });
   ['fUni', 'fPaper', 'fFrom', 'fCount'].forEach((id) => $(id).addEventListener('change', render));
-  $('hideSamples').addEventListener('click', () => { showSamples = false; D.store.set('atlasNoSamples', true); fillFilters(); render(); countMsg(); });
+  $('hideSamples').addEventListener('click', () => { showSamples = false; fillFilters(); render(); countMsg(); });
+  $('showDemo').addEventListener('click', () => { showSamples = true; fillFilters(); render(); $('sampleBar').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
 
   /* ---------- add questions ---------- */
   let pending = [];
@@ -149,7 +155,7 @@
   function makePaper() {
     const p = $('mPaper').value, u = $('mUni').value, pat = $('mPattern').value, w = $('mWeight').value;
     const parts = pat.split('+').map((s) => { const m = s.split('x'); return { n: +m[0], mk: +m[1] }; });
-    const pool = Q().filter((q) => q.p === p && (!u || q.u === u) && q.t);
+    const pool = P2().filter((q) => q.p === p && (!u || q.u === u) && q.t);
     const freq = {}, last = {}; pool.forEach((q) => { freq[q.tg] = (freq[q.tg] || 0) + 1; last[q.tg] = Math.max(last[q.tg] || 0, q.y); });
     const used = new Set(), usedText = new Set(); const out = [];
     const thisY = D.today().getFullYear();
@@ -184,7 +190,7 @@
 
   /* ---------- share and import ---------- */
   const COLS = ['university', 'year', 'session', 'paper', 'question_no', 'marks', 'type', 'topic_no', 'topic', 'subtopic', 'question'];
-  function countMsg() { const n = (bank || []).length; $('cCount').textContent = n ? 'You have ' + n + ' question' + (n === 1 ? '' : 's') + ' of your own on this device.' : 'You have not added any questions yet. Samples are never exported.'; }
+  function countMsg() { const n = (bank || []).length; $('cCount').textContent = n ? 'You have ' + n + ' question' + (n === 1 ? '' : 's') + ' of your own on this device.' : 'You have not added any questions yet. Sample questions are never exported.'; }
   $('cTemplate').addEventListener('click', () => D.saveFile('Past paper template.csv', D.toCSV([COLS]), 'text/csv'));
   $('cExport').addEventListener('click', () => {
     if (!(bank || []).length) { D.toast('No questions of your own to export yet'); return; }
@@ -286,7 +292,7 @@
   $('wMk').addEventListener('change', wGuide);
   $('wPick').addEventListener('click', () => {
     const mk = +$('wMk').value;
-    let pool = Q().filter((q) => q.t && (+q.mk || 10) === mk); if (!pool.length) pool = Q().filter((q) => q.t);
+    let pool = P2().filter((q) => q.t && (+q.mk || 10) === mk); if (!pool.length) pool = P2().filter((q) => q.t);
     const prac = X.seminars.map((s) => ({ t: s.e, mk: 10 })).filter((q) => q.t);
     const pick = (pool.length ? pool : prac)[Math.floor(Math.random() * (pool.length || prac.length))];
     if (pick) { $('wQ').value = pick.t; if (+pick.mk && [5, 10, 15, 20].indexOf(+pick.mk) >= 0) $('wMk').value = String(+pick.mk); wGuide(); }

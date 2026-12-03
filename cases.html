@@ -9,9 +9,6 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
@@ -237,8 +234,8 @@ ul.pl li:first-child{border-top:0}
 </div>
 <div class="panel">
 <h3 style="margin-top:0">Practise with an AI examiner</h3>
-<p class="small muted">Builds a prompt to paste into any AI chatbot. Describe the case without any identifying detail. Check what the AI says against a textbook.</p>
-<div class="field"><label for="aiSum">Case summary (de-identified)</label><textarea id="aiSum" style="min-height:110px" placeholder="For example: 28-year-old man, eight months of insidious psychosis with third-person hallucinations and persecutory delusions, no substance use"></textarea></div>
+<p class="small muted">Builds a prompt to paste into any AI chatbot. Use an invented or composite case, not a real patient: a rare story can identify someone even without a name. What you paste goes to that company. Check what the AI says against a textbook.</p>
+<div class="field"><label for="aiSum">Case summary (invented or composite)</label><textarea id="aiSum" style="min-height:110px" placeholder="For example: 28-year-old man, eight months of insidious psychosis with third-person hallucinations and persecutory delusions, no substance use"></textarea></div>
 <div class="fields"><div class="field"><label for="aiDx">Your diagnosis</label><input id="aiDx"></div><div class="field"><label for="aiYr">Your year</label><select id="aiYr"><option>first year</option><option>second year</option><option selected>third year</option></select></div><div class="field"><label for="aiFocus">Focus</label><select id="aiFocus"><option>long case discussion</option><option>short case</option><option>theory viva</option><option>drugs and dosing</option><option>Mental Healthcare Act and law</option></select></div></div>
 <button type="button" class="primary" id="aiBuild">Build the prompt</button>
 </div>
@@ -321,7 +318,7 @@ ul.pl li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>

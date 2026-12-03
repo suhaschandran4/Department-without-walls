@@ -9,9 +9,6 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
@@ -47,8 +44,21 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content is checked against the sources listed below before release.</p>
-<p><b>Version 0.8.</b> This is a draft for review by IToP faculty. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit.</p>
+<p><b>Version 0.9.</b> This is a draft for review by IToP faculty. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="teachers.html#contribute">How to contribute</a>.</p>
+<details style="margin-top:10px"><summary>What changed in version 0.9</summary><div><ul>
+<li>The home page asks how much time you have (5, 15 or 30 minutes) and fits "Do next" to it. Each step says what kind of work it is and why it is there.</li>
+<li>A date on the plan can be marked "Does not apply to me". It leaves the counts and is not recorded as done.</li>
+<li>Posting guides ask how far you have got with each skill, from observed to assessed by a supervisor, and let you mark what the posting cannot offer as "Not available here".</li>
+<li>Seen today records what you did (observed, discussed, assessed under supervision, presented) and labels an entry typed in on a later day.</li>
+<li>Viva cards can ask how sure you are before you look, and show how often "sure" turned out right.</li>
+<li>The recruitment forecast in the thesis room now follows patients through four steps: screened, eligible, agreed, usable data.</li>
+<li>The note templates never turn a missing assessment into a normal finding. Risk is written as assessed, or as not yet assessed.</li>
+<li>The Past Paper Atlas shows no charts until real papers are added. Its examples sit behind a labelled demonstration.</li>
+<li>No page asks another server for anything: the typeface now comes from this site. Private reflections stay out of the quarterly summary unless you tick them in.</li>
+<li>Claims were made plainer. The toolkit supports the teachers a college has; it cannot stand in for teachers, supervision, postings or recognition. DNB notes carry the NBEMS notices of 2026.</li>
+<li>The search understands abbreviations: OCD, ECT, MSE, NMS, CBT, DSH and others.</li>
+</ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.8</summary><div><ul>
 <li>The wording is neutral throughout. The toolkit now speaks of what a resident wants to do next, not of what has gone wrong.</li>
 <li>"Start again" is now <a href="seen.html#restart">A focused week</a>, and its nine lines are aims: "I want to strengthen the basics", "I want to move my thesis forward".</li>
@@ -112,6 +122,24 @@
 </div>
 </section>
 
+<section class="band" id="never">
+<h2>What this toolkit will never do</h2>
+<div class="grid2">
+<ul>
+<li><b>Rank residents</b>, or compare one resident with another.</li>
+<li><b>Compare colleges or departments</b> in public. The department self-check stays with the department.</li>
+<li><b>Report on you.</b> Nothing reaches a teacher, a college or IToP unless you send it yourself.</li>
+<li><b>Label you.</b> It says what you might do next, never what kind of resident you are.</li>
+</ul>
+<ul>
+<li><b>Show what you missed</b> to anyone but you.</li>
+<li><b>Count streaks</b> or days away. A heavy week, leave and illness are not counted at all.</li>
+<li><b>Use your entries to judge you.</b> The signals on the home page are worked out on your device, for your eyes only.</li>
+</ul>
+</div>
+<p class="small muted">If a later version adds anything shared, such as case discussions between colleges, it will be something you choose to join, and these seven lines will still hold.</p>
+</section>
+
 <section class="band soft" id="data">
 <div class="grid2">
 <div>
@@ -119,7 +147,8 @@
 <p>There is no login, no server and no tracking. On your own device, everything you type is kept in this browser. It does not move to your other devices, and clearing your browser data erases it. On a shared computer, nothing is kept after you close the tab.</p>
 <p id="devState"></p>
 <p><button type="button" id="bDev"></button></p>
-<p>Save a backup file once a month. To move to a new phone or laptop, save a backup here and restore it there.</p>
+<p>Save a backup file once a month. To move to a new phone or laptop, save a backup here and restore it there. A backup holds everything you typed, your private reflections included. Keep it where only you can open it, and do not send it to a group.</p>
+<p>No page here asks any other server for anything. The scripts, the typeface and the images all come from this site, and links to other websites open only when you tap them.</p>
 <p class="small muted" id="storeState"></p>
 </div>
 <div class="panel stack">
@@ -140,7 +169,7 @@
 <h3>Is it research-proven?</h3>
 <p>Not yet. It is new. Its content rests on the NMC curriculum, PGMER-2023, Indian law and standard textbooks and guidelines, listed below. IToP plans to evaluate it with its first users by tracking on-time thesis submission, exam eligibility, first-attempt results and first-author papers.</p>
 <h3>Has anyone used it?</h3>
-<p>Not yet. Version 0.8 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
+<p>Not yet. Version 0.9 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
 <h3>Who has checked the content?</h3>
 <p>So far, the author. Review comes in two tiers. The first is everything that could mislead in a way that matters: the 62 answer cards, the reasoning cases, risk and on-call content, statements about the law, rules and dates, and the pages written for a resident in difficulty. These say "Not yet checked by a teacher" until one has. The second tier is structure: objectives, reading lists, questions and formats, which say "Awaiting faculty review". When a teacher from another college has checked a part against its sources, it carries that teacher's name and the date. Until then, treat it as a draft and check it against a textbook.</p>
 <h3>I am a DNB trainee. Is it for me?</h3>
@@ -156,9 +185,11 @@
 <h3>Long pages tire me. Can I change how it looks?</h3>
 <p>Yes. The Aa button at the top of every page changes the text size, the space between lines and letters, and the colours. It is saved on your device, and it asks nothing about you. On a week when even that is too much, choose "A heavy week" on the home page and the toolkit shows only what cannot wait.</p>
 <h3>Do I need AI to use it?</h3>
-<p>No. Every tool works without AI or any subscription. The AI prompts in Seminar in a Box and Case Studio are optional practice aids, and they never need patient details.</p>
+<p>No. Every tool works without AI or any subscription. The AI prompts in Seminar in a Box and Case Studio are optional practice aids. Use an invented or composite case with them. Taking out a name does not make a real patient unrecognisable: age, town, occupation and an unusual story can identify a person. What you paste into an AI tool goes to that company, not to this toolkit.</p>
 </div>
 <div>
+<h3>Why do cards and topics come back?</h3>
+<p>Because recalling something after a gap helps it stay. A systematic review in health professions education found a significant benefit in 43 of 63 experiments on spaced and retrieval practice (39). The gaps here are a simple schedule, not a measurement of you.</p>
 <h3>Does it replace my guide or teachers?</h3>
 <p>No. It is built for the hours between teaching, and for colleges where teaching is thin. A teacher who chairs a prepared session, reads a protocol or scores a mock exam is still the most valuable part.</p>
 <h3>Who sees what I type?</h3>
@@ -250,6 +281,12 @@
 <ol class="refs" start="38">
 <li>National Task Force on Mental Health and Well-being of Medical Students. Report of the National Task Force on Mental Health and Well-being of Medical Students. New Delhi: National Medical Commission; 2024. Its online survey included 5,337 postgraduate students; about 45% reported working more than 60 hours a week and over 56% had no weekly day off. The report recommended a weekly day off and no more than 74 duty hours a week. "A heavy week" was built with these figures in mind.</li>
 </ol>
+<h3>Added in version 0.9</h3>
+<ol class="refs" start="39">
+<li>Trumble E, Lodge J, Mandrusiak A, Forbes R. Systematic review of distributed practice and retrieval practice in health professions education. Adv Health Sci Educ Theory Pract. 2023 Aug 24. Epub ahead of print. doi:10.1007/s10459-023-10274-3</li>
+<li>National Board of Examinations in Medical Sciences. Timelines for thesis submission, thesis acceptance, eligibility, and maximum permissible duration to successfully qualify the DNB/DrNB course [notice]. New Delhi: NBEMS; 2026 Jul 2. Available from: https://natboard.edu.in/natboard-data/publicnotice/Notice_202607023329.pdf</li>
+<li>Paul D. DNB, DrNB: NBE issues revised penal provisions for thesis protocol, submission, check details. Medical Dialogues. 2026 Oct 23. The revised provisions apply from the 2025 admission session; read the NBEMS notice itself before relying on a date.</li>
+</ol>
 <h3>Clinical references used across the kits</h3>
 <p class="small">Latest editions of: Kaplan and Sadock's Comprehensive Textbook of Psychiatry and Synopsis of Psychiatry; New Oxford Textbook of Psychiatry; Shorter Oxford Textbook of Psychiatry; Fish's Clinical Psychopathology; Sims' Symptoms in the Mind; Lishman's Organic Psychiatry; Stahl's Essential Psychopharmacology; The Maudsley Prescribing Guidelines in Psychiatry; Rutter's Child and Adolescent Psychiatry; Lowinson and Ruiz's Substance Abuse: A Comprehensive Textbook. Indian Psychiatric Society Clinical Practice Guidelines (Indian J Psychiatry supplements; indianpsychiatricsociety.org). World Health Organization. Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders. Geneva: WHO; 2024. American Psychiatric Association. DSM-5-TR. Washington: APA; 2022. Gururaj G, Varghese M, Benegal V, Rao GN, Pathak K, Singh LK, et al. National Mental Health Survey of India, 2015-16. Bengaluru: NIMHANS; 2016. Journal club papers carry their own citations.</p>
 <h3>More from the IToP website</h3>
@@ -267,7 +304,7 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>

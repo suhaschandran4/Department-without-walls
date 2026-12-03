@@ -9,9 +9,6 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
@@ -96,8 +93,10 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <div class="panel">
 <div class="fields">
 <div class="field"><label for="fN">Sample size needed</label><input id="fN" type="number" min="1" inputmode="numeric"></div>
-<div class="field"><label for="fPer">Eligible patients you see in a week</label><input id="fPer" type="number" min="0" step="0.5" inputmode="decimal"></div>
-<div class="field"><label for="fAgree">Share who will agree and qualify (%)</label><input id="fAgree" type="number" min="1" max="100" inputmode="numeric"></div>
+<div class="field"><label for="fPer">Patients you can screen in a week<span class="hint">Count them from the OPD or ward register</span></label><input id="fPer" type="number" min="0" step="0.5" inputmode="decimal"></div>
+<div class="field"><label for="fElig">Eligible after screening (%)<span class="hint">Meet every inclusion and no exclusion criterion</span></label><input id="fElig" type="number" min="1" max="100" inputmode="numeric"></div>
+<div class="field"><label for="fAgree">Of those eligible, agree to take part (%)</label><input id="fAgree" type="number" min="1" max="100" inputmode="numeric"></div>
+<div class="field"><label for="fKeep">Of those who agree, give usable data (%)<span class="hint">Complete the assessments and any follow-up</span></label><input id="fKeep" type="number" min="1" max="100" inputmode="numeric"></div>
 <div class="field"><label for="fFollow">Follow-up per participant (weeks)<span class="hint">0 if you see each person once</span></label><input id="fFollow" type="number" min="0" inputmode="numeric"></div>
 <div class="field"><label for="fWin">Weeks you have for recruitment<span class="hint" id="fWinHint">From My 36 Months, if set</span></label><input id="fWin" type="number" min="1" inputmode="numeric"></div>
 </div>
@@ -273,7 +272,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>

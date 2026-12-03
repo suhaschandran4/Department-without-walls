@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -28,11 +28,12 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Troubleshooting; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet; the practice toolkit (practice.js) |
 | manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
 | stjohns.png, itop.png | The St. John's Medical College and IToP logos, shown on every page |
+| fonts (a folder) | The Barlow typeface, six files and its licence (SIL Open Font License). Upload the folder as it is. The site then asks no other server for anything |
 | curriculum.js | The calendar and all session kits (edit content here) |
 
 ## Putting it online with GitHub Pages
 
-1. Create a new public repository and upload every file in this folder, keeping the names as they are.
+1. Create a new public repository and upload every file in this folder, and the fonts folder inside it, keeping the names as they are.
 2. In the repository, open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", pick the main branch and the root folder, and save.
 3. The site appears at https://your-user-name.github.io/repository-name/ after a minute or two.
 
@@ -40,13 +41,17 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 
 There is no server and no login. Everything a resident types is stored in their own browser (localStorage) on that device. The About page has backup and restore.
 
+No page loads anything from another website. Scripts, styles, the typeface and images all come from this folder, and this was checked page by page before release. Keep it that way: do not add analytics, web fonts from another server or embedded videos without saying so on the About page.
+
 ## Recording a review
 
 Every kit, case and guide shows "Drafted by", "Reviewed by" and a date. Review is in two tiers. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, show "Not yet checked by a teacher" and are reviewed first. The rest, which is structure, shows "Awaiting faculty review". The 62 answer cards carry a "Draft key points" label wherever they appear, until a reviewer is recorded under the key cards. To record a reviewer, open config.js and add a line under credits, for example:
 
     's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' },
 
-The keys are listed at the top of that file. To receive error reports by email or through an online form, fill in feedback in the same file. To announce the Open Clinic, fill in clinic.
+The keys are listed at the top of that file.
+
+If the site is released more widely before the answer cards are reviewed, set withhold to true in config.js. The key points on the 62 cards then stay hidden, with a line saying why, until cards has a reviewer. To receive error reports by email or through an online form, fill in feedback in the same file. To announce the Open Clinic, fill in clinic.
 
 ## Whose device
 

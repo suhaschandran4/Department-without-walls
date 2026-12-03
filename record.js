@@ -46,6 +46,7 @@
     const wr = get('writing', []).filter((w) => inP(w.d));
     const rc = get('reasoning', {}); const rcIn = Object.keys(rc).filter((k) => inP(rc[k]));
     const seenIn = get('seen', []).filter((x) => inP(x.d)); const seenT = Array.from(new Set(seenIn.map((x) => x.t)));
+    const priv = !!($('sPriv') && $('sPriv').checked);   // private reflection is left out unless the resident chooses
     const dbIn = get('debrief', []).filter((x) => x.q && inP(x.d)); const dbAns = dbIn.filter((x) => x.st === 'done').length;
     const fbIn = get('feedback', []).filter((x) => inP(x.d)); const fbDone = fbIn.filter((x) => x.st === 'done').length;
     const posts = get('postings', {}); let seen = 0, done = 0; const pdone = [];
@@ -87,8 +88,8 @@
       sylIn.length ? pl(sylIn.length, 'syllabus kit') + ' read, discussed or revised' : '',
       wr.length ? pl(wr.length, 'timed answer') + ' written and self-marked' : '',
       Object.keys(get('vivaSR', {})).length ? Object.keys(get('vivaSR', {})).length + ' viva cards in spaced practice' : '',
-      dbIn.length ? pl(dbIn.length, 'question') + ' raised from clinical work in the debrief, ' + dbAns + ' answered in writing' : '',
-      fbIn.length ? pl(fbIn.length, 'piece') + ' of feedback recorded, ' + fbIn.filter((x) => x.obj).length + ' turned into a next step and ' + fbDone + ' looked at again and closed' : '',
+      priv && dbIn.length ? pl(dbIn.length, 'question') + ' raised from clinical work in the debrief, ' + dbAns + ' answered in writing' : '',
+      priv && fbIn.length ? pl(fbIn.length, 'piece') + ' of feedback recorded, ' + fbIn.filter((x) => x.obj).length + ' turned into a next step and ' + fbDone + ' looked at again and closed' : '',
       teach.length ? 'Teaching: ' + names(teach, (a) => a.t) : ''
     ]]);
     // 4
@@ -140,6 +141,7 @@
   }
   const text = (bl) => bl.map((x) => x.h ? (x.h === 1 ? x.t.toUpperCase() : '\n' + x.t.toUpperCase()) : (x.kv ? x.kv[0] + ': ' + x.kv[1] : (x.li !== undefined ? '- ' + x.li : x.p))).join('\n');
   $('sPeriod').addEventListener('change', sRender);
+  if ($('sPriv')) $('sPriv').addEventListener('change', sRender);
   $('sCopy').addEventListener('click', () => D.copy(text(blocks())));
   $('sWord').addEventListener('click', () => D.saveFile('Record of training.docx', D.docx(blocks())));
   $('sPrint').addEventListener('click', () => D.printPage());

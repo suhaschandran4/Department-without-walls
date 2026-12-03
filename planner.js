@@ -25,7 +25,7 @@
   function thesisDefault(p) { if (p.course === 'dnb') return D.iso(D.addMonths(D.parseD(p.join), 26)); const e = D.examDate(p); return D.iso(D.addMonths(new Date(e.getFullYear(), e.getMonth(), 1), -6)); }
   function uniNote() {
     const c = $('dCourse').value, u = $('dUniType').value; let t = '';
-    if (c === 'dnb') t = '<b>DNB.</b> The plan uses NBEMS timelines for the thesis: the protocol within 180 days of joining and the thesis within 26 months (NBEMS notice, November 2023). The other required dates come from NMC rules for MD and are marked for you to check. NBEMS revises its notices, so read the latest one and change any date here.';
+    if (c === 'dnb') t = '<b>DNB.</b> The plan uses NBEMS timelines for the thesis: the protocol within 180 days of joining and the thesis within 26 months (NBEMS notice, November 2023). NBEMS revised its thesis provisions in 2026, with a later protocol date reported for the 2025 admission session onwards and new outer limits in a notice of 2 July 2026. The plan keeps the earlier dates so that nothing is missed. The other required dates come from NMC rules for MD and are marked for you to check. Read the current NBEMS notices for your batch and change any date here.';
     else if (u === 'deemed' || u === 'ini') t = '<b>Your institution sets its own pattern and dates.</b> Enter your exam month, your synopsis and thesis deadlines, your internal examinations and your theory paper above. The planner, the mock papers and the answer clock then follow them, not the defaults.';
     else if (u === 'state') t = 'State universities differ in synopsis dates and paper patterns. Ask your department office, and enter them above.';
     $('uniNote').hidden = !t; $('uniNote').innerHTML = t;
@@ -96,7 +96,7 @@
     const t = D.today(); const now = D.monthOf(P, t);
     const k = selK || Math.min(Math.max(now, 1), 36);
     const s = D.monthStart(P, k), e = D.monthEnd(P, k), post = D.postingAt(P, k);
-    const ms = D.milestones(P).filter((m) => D.monthOf(P, m.d) === k);
+    const ms = D.milestones(P, true).filter((m) => D.monthOf(P, m.d) === k);
     const topics = DATA ? DATA.seminars.filter((x) => x.m === k) : [];
     const th = D.store.get('thesis', null);
     const tp = D.store.get('therapy', []) || [];
@@ -117,10 +117,11 @@
 
   function item(m) {
     const t = D.today(); const st = D.msStatus(m, P, t);
+    if (st === 'na') return '<li class="na"><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div><div class="s"><span class="badge sug">Does not apply to me</span></div></div><button type="button" class="link small" data-na="' + D.esc(m.id) + '">It does apply</button></li>';
     const stb = st === 'late' ? '<span class="badge bad">Date passed</span>' : (st === 'soon' ? '<span class="badge warn">Soon</span>' : '');
     return '<li class="' + st + '"><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div><div class="s">' + (BADGE[m.ty] || '') + stb +
       (m.n ? D.esc(m.n) + ' ' : '') + '<a href="' + D.esc(D.gcal(m.t, m.d, m.n || '')) + '" target="_blank" rel="noopener">Google Calendar</a></div></div>' +
-      '<label class="check" style="padding:2px 0"><input type="checkbox" data-done="' + D.esc(m.id) + '"' + (st === 'done' ? ' checked' : '') + ' aria-label="Done: ' + D.esc(m.t) + '"><span class="small">Done</span></label></li>';
+      '<label class="check" style="padding:2px 0"><input type="checkbox" data-done="' + D.esc(m.id) + '"' + (st === 'done' ? ' checked' : '') + ' aria-label="Done: ' + D.esc(m.t) + '"><span class="small">Done</span></label>' + (st === 'done' ? '' : '<button type="button" class="link small" data-na="' + D.esc(m.id) + '" title="For a requirement your university or course does not have">Does not apply</button>') + '</li>';
   }
 
   /* ---------- busy weeks ahead ---------- */
@@ -152,8 +153,8 @@
 
   function renderAll() {
     const t = D.today();
-    let ms = D.milestones(P);
-    if (filter === 'open') ms = ms.filter((m) => D.msStatus(m, P, t) !== 'done');
+    let ms = D.milestones(P, true);
+    if (filter === 'open') ms = ms.filter((m) => { const s = D.msStatus(m, P, t); return s !== 'done' && s !== 'na'; });
     else if (filter !== 'all') ms = ms.filter((m) => m.ty === filter);
     const groups = {};
     ms.forEach((m) => { const k = D.monthOf(P, m.d); const g = k < 1 ? 'Before you start' : (k > 36 ? 'After month 36' : 'Year ' + Math.ceil(k / 12)); (groups[g] = groups[g] || []).push(m); });
@@ -260,6 +261,12 @@
     const c = e.target.closest('.cell'); if (!c) return; const k = +c.dataset.k;
     selK = selK === k ? null : k; renderRibbon(); renderMonth();
     if (window.innerWidth < 820) $('monthPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-na]'); if (!b) return;
+    P.na = P.na || {}; if (P.na[b.dataset.na]) delete P.na[b.dataset.na]; else { P.na[b.dataset.na] = true; if (P.done) delete P.done[b.dataset.na]; }
+    save(); renderStatus(); renderRibbon(); renderMonth(); renderNext(); renderAll();
+    D.toast(P.na[b.dataset.na] ? 'Left out of your counts. It is not recorded as done.' : 'Back in your plan');
   });
   document.addEventListener('change', (e) => {
     const cb = e.target.closest('input[data-done]'); if (!cb) return;

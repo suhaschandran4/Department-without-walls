@@ -323,7 +323,8 @@ window.DWW = (function () {
     return { start: s, end: addDays(addMonths(s, 3), -1) };
   }
   function examDate(p) { var j = parseD(p.join); return (p.exam ? parseD(p.exam) : null) || addMonths(j, 35); }
-  function milestones(p) {
+  function milestones(p, all) {
+    if (!all && p.na) { var na = p.na; return milestones(p, true).filter(function (m) { return !na[m.id]; }); }   // what does not apply to this resident is left out everywhere but the planner's own lists
     var j = parseD(p.join); if (!j) return [];
     var exam = examDate(p);
     var thesisDue = parseD(p.thesisDue) || addMonths(exam, -6);
@@ -371,8 +372,8 @@ window.DWW = (function () {
     if (inter) { for (var km = inter; km <= 30; km += inter) L.push({ id: 'int' + km, t: 'Internal examination, month ' + km, d: endOf(km), ty: 'uni', a: 'exam', n: 'Your college or university sets the real date. Add it under My own deadlines and tick this one off.' }); }
     if (p.course === 'dnb') L.forEach(function (m) {
       if (m.id === 'exam') { m.t = 'DNB final examination'; m.n = 'NBEMS announces the session and its dates. Set the month in your details.'; return; }
-      if (m.id === 'protocol') { m.t = 'Thesis protocol submitted to NBEMS'; m.ty = 'uni'; m.n = 'NBEMS notice, November 2023: trainees on three-year courses submit the protocol online within 180 days of joining. NBEMS has revised its notices since, so check the latest one.'; return; }
-      if (m.id === 'thesis') { m.t = 'Thesis submitted to NBEMS'; m.ty = 'uni'; m.n = 'NBEMS notice, November 2023: trainees on three-year courses submit the thesis online within 26 months of joining. Check the latest notice and the information bulletin for your exam session.'; return; }
+      if (m.id === 'protocol') { m.t = 'Thesis protocol submitted to NBEMS'; m.ty = 'uni'; m.n = 'This date is 180 days from joining, from the NBEMS notice of November 2023. NBEMS revised its provisions in 2026: for the 2025 admission session onwards, the protocol is reported to be due within one year of the scheduled last date of joining. The earlier date is kept here so that nothing is missed. Read the current notice for your batch and change the date in your details.'; return; }
+      if (m.id === 'thesis') { m.t = 'Thesis submitted to NBEMS'; m.ty = 'uni'; m.n = 'Within 26 months of joining for three-year courses (NBEMS notices of November 2023 and 2026). Trainees admitted from 2025 complete the Basic Course in Biomedical Research before submitting. An NBEMS notice of 2 July 2026 also sets outer limits: the thesis no later than two years after the scheduled end of training, accepted within two years of submission, and the course completed within seven years. Check the latest notice and the information bulletin for your exam session.'; return; }
       if (m.ty === 'rule') { m.ty = 'uni'; m.n = 'For MD, the rule is: ' + (m.n || 'set by the NMC.') + ' NBEMS sets its own requirements for DNB trainees. Check its information bulletin and your institution, then change this date or tick it off.'; }
     });
     (p.custom || []).forEach(function (c) { var d = parseD(c.d); if (d && c.t) L.push({ id: 'c_' + c.id, t: c.t, d: d, ty: 'own', a: 'own' }); });
@@ -380,6 +381,7 @@ window.DWW = (function () {
     return L;
   }
   function msStatus(m, p, t) {
+    if (p.na && p.na[m.id]) return 'na';
     if (p.done && p.done[m.id]) return 'done';
     var dd = days(t, m.d);
     if (dd < 0) return 'late';

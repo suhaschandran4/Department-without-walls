@@ -10,6 +10,9 @@
   const GAP = [3, 14, 42, 120];
   const GAPTXT = ['in three days', 'in two weeks', 'in six weeks', 'in four months'];
   const SETS = ['Ward', 'OPD', 'Emergency or on call', 'Liaison referral', 'Community or district', 'Case conference or teaching'];
+  /* what the resident did, so that watching, discussing and doing are not counted as one thing */
+  const ROLES = ['Observed', 'Discussed with a senior', 'Assessed under supervision', 'Presented'];
+  const late = (x) => (x.ad && x.ad !== x.d ? ' (entered on ' + D.fmt(D.parseD(x.ad)) + ')' : '');
   const STOP = ['the', 'and', 'for', 'with', 'what', 'why', 'how', 'was', 'were', 'does', 'did', 'not', 'that', 'this', 'from', 'when', 'which', 'before', 'after', 'patient', 'patients', 'about', 'should', 'could', 'would', 'have', 'has', 'are', 'you', 'they', 'them', 'into', 'between', 'tried', 'given', 'use', 'used', 'who', 'had', 'his', 'her', 'can', 'one', 'our', 'any', 'instead', 'rather', 'than', 'first', 'most', 'more', 'some', 'case', 'today', 'disorder', 'disorders', 'syndrome', 'management', 'treatment', 'diagnosis', 'psychiatry', 'psychiatric', 'clinical', 'dose', 'tell', 'start', 'bedside'];
   const words = (s) => String(s).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && STOP.indexOf(w) < 0);
   const stem = (w) => (w.length > 6 ? w.slice(0, w.length - 2) : w);
@@ -80,9 +83,9 @@
 
   /* ====================== the loop ====================== */
   let cur = null, testMode = false, whyNext = false;
-  function logLine(e, set, d) {
+  function logLine(e, set, d, x) {
     const kits = e.kits.map((k) => (sem(k) || {}).t).filter(Boolean);
-    return D.fmt(d || t0) + ' | ' + (set || 'Ward') + ' | Clinical learning: ' + e.t + (kits.length ? ' | To read: ' + kits.slice(0, 2).join('; ') : '') + ' | Discussed with: ';
+    return D.fmt(d || t0) + (x ? late(x) : '') + ' | ' + (set || 'Ward') + (x && x.role ? ' | ' + x.role : '') + ' | Clinical learning: ' + e.t + (kits.length ? ' | To read: ' + kits.slice(0, 2).join('; ') : '') + ' | Discussed with: ';
   }
   function stateHTML(e) {
     const mine = SEEN.filter((x) => x.e === e.id), sr = SR[e.id];
@@ -90,7 +93,7 @@
     const last = mine[mine.length - 1];
     const next = sr && sr.r < GAP.length ? 'It comes back on ' + D.fmt(D.parseD(sr.n)) + '.' : 'You have revisited it four times, so it will not come back unless you log it again.';
     return '<p class="small" style="margin:10px 0 6px"><b>Logged ' + (mine.length === 1 ? 'once' : mine.length + ' times') + '</b>, last on ' + esc(D.fmt(D.parseD(last.d))) + '. ' + next + '</p>' +
-      '<div class="logline" id="lpLine">' + esc(logLine(e, last.set, D.parseD(last.d))) + '</div><div class="row" style="margin-top:8px"><button type="button" class="small" id="lpCopy">Copy a draft for my logbook</button><a class="btn small" href="#log">See my log</a></div><p class="small muted" style="margin:8px 0 0">A draft. Change it to say what you read and whom you discussed it with. Your guide signs your logbook, not this toolkit.</p>';
+      '<div class="logline" id="lpLine">' + esc(logLine(e, last.set, D.parseD(last.d), last)) + '</div><div class="row" style="margin-top:8px"><button type="button" class="small" id="lpCopy">Copy a draft for my logbook</button><a class="btn small" href="#log">See my log</a></div><p class="small muted" style="margin:8px 0 0">A draft. Change it to say what you read and whom you discussed it with. Your guide signs your logbook, not this toolkit.</p>';
   }
   function openLoop(e, test, keep) {
     if (!e) return;
@@ -114,7 +117,7 @@
     else if (kits.length) one = '<h4>1. Check that you can</h4><ul class="tell">' + kits[0].o.slice(0, 2).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     else one = '<h4>1. Name it</h4><p style="margin:0">Say in one sentence what you saw and what you were unsure about. That sentence is your question for step 3.</p>';
     let two = '<h4>2. Answer aloud, then check</h4>';
-    if (cards.length) two += cards.slice(0, 3).map((v) => '<details class="vq"><summary>' + esc(v[1]) + '</summary><div class="kp"><b>Key points.</b> ' + esc(v[2]) + '</div></details>').join('') + (kitV.length ? '<p class="small muted" style="margin:8px 0 0">Then, from the kit: ' + esc(kitV[n % kitV.length]) + '</p>' : '');
+    if (cards.length) two += cards.slice(0, 3).map((v) => '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>').join('') + (kitV.length ? '<p class="small muted" style="margin:8px 0 0">Then, from the kit: ' + esc(kitV[n % kitV.length]) + '</p>' : '');
     else if (kitV.length) two += '<ol class="tell">' + kitV.slice(0, 3).map((q) => '<li>' + esc(q) + '</li>').join('') + '</ol><p class="small muted" style="margin:6px 0 0">There are no answer cards for this topic yet. Check yourself against the reading.</p>';
     else two += '<p class="muted" style="margin:0">No questions are matched to this topic yet. Write your own in step 3.</p>';
     const ask = asks.length ? asks[n % asks.length] : '';
@@ -136,7 +139,7 @@
       testBar + whyBox +
       '<div class="grid2" style="align-items:start;margin-top:12px"><div class="stack">' +
       '<div class="five"><h3>Now <span class="clock">' + (lv === 'x' ? 'about 10 min' : 'about 5 min') + '</span></h3><div class="lvlrow noprint"><span class="small muted">How hard should this be?</span>' + D.learn.levelBar(e.id) + '</div>' + body +
-      '<div class="row" style="margin-top:18px;align-items:flex-end;border-top:1px dashed var(--line);padding-top:14px"><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpSet">Where did you see it?</label><select id="lpSet">' + SETS.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><button type="button" class="primary" id="lpLog">Log it as seen today</button></div>' +
+      '<div class="row" style="margin-top:18px;align-items:flex-end;border-top:1px dashed var(--line);padding-top:14px"><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpSet">Where did you see it?</label><select id="lpSet">' + SETS.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpRole">What did you do?</label><select id="lpRole"><option value="">Not stated</option>' + ROLES.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><div class="field" style="margin:0;min-width:150px;flex:1"><label for="lpDate">When?</label><input id="lpDate" type="date" value="' + iso0 + '" max="' + iso0 + '"></div><button type="button" class="primary" id="lpLog">Log it</button></div>' +
       '<div id="lpState">' + stateHTML(e) + '</div><p class="small muted" style="margin:10px 0 0">The topic only. No names, numbers or details that could identify a patient.</p></div>' +
       '</div><div class="stack">' +
       '<div class="panel"><h3 style="margin-top:0">When you have twenty minutes <span class="clock">about 20 min</span></h3>' + (kitList ? '<ul>' + kitList + '</ul>' : '<p class="muted">No kit matches this topic closely. <button type="button" class="link" id="lpSearch">Search the toolkit</button></p>') + '<h4 style="margin:14px 0 4px">Take it further</h4><ul>' + more.join('') + '</ul></div>' +
@@ -147,9 +150,11 @@
     if (!keep) window.scrollTo({ top: Math.max(0, $('loop').getBoundingClientRect().top + window.scrollY - 90), behavior: 'auto' });
   }
   function closeLoop() { cur = null; $('loop').hidden = true; $('loop').innerHTML = ''; $('pickBox').hidden = false; $('dueBox').hidden = false; $('sq').value = ''; renderPick(); renderDue(); }
-  function logSeen(e, set) {
-    if (SEEN.some((x) => x.e === e.id && x.d === iso0 && x.set === set)) { D.toast('Already logged today'); return; }
-    SEEN.push({ id: 'n' + Date.now().toString(36), e: e.id, t: e.t, d: iso0, set: set });
+  function logSeen(e, set, role, when) {
+    const d = when && /^\d{4}-\d\d-\d\d$/.test(when) && when <= iso0 ? when : iso0;
+    if (SEEN.some((x) => x.e === e.id && x.d === d && x.set === set)) { D.toast('Already logged for that day'); return; }
+    const x = { id: 'n' + Date.now().toString(36), e: e.id, t: e.t, d: d, set: set }; if (role) x.role = role; if (d !== iso0) x.ad = iso0;   // ad: the day it was typed in, kept when that is later than the day it happened
+    SEEN.push(x);
     if (!SR[e.id] || SR[e.id].r >= GAP.length) SR[e.id] = { r: 0, n: D.iso(D.addDays(t0, GAP[0])) };
     save(); D.toast('Logged. It comes back in three days.');
   }
@@ -166,7 +171,7 @@
   $('loop').addEventListener('click', (ev) => {
     const t = ev.target; if (!cur) return;
     if (t.id === 'lpBack') { closeLoop(); window.scrollTo({ top: 0 }); return; }
-    if (t.id === 'lpLog') { logSeen(cur, $('lpSet').value); $('lpState').innerHTML = stateHTML(cur); return; }
+    if (t.id === 'lpLog') { logSeen(cur, $('lpSet').value, $('lpRole').value, $('lpDate').value); $('lpState').innerHTML = stateHTML(cur); return; }
     if (t.id === 'lpCopy') { D.copy($('lpLine').textContent); return; }
     if (t.id === 'lpKnew') { review(cur, true); return; }
     if (t.id === 'lpNot') { review(cur, false); return; }
@@ -226,7 +231,7 @@
   /* ====================== the log ====================== */
   function lgRows() {
     const ids = []; SEEN.forEach((x) => { if (ids.indexOf(x.e) < 0) ids.push(x.e); });
-    return ids.map((id) => { const list = SEEN.filter((x) => x.e === id); const last = list.map((x) => x.d).sort().pop(); const sr = SR[id]; return { id: id, e: encOf(id), n: list.length, last: last, sets: Array.from(new Set(list.map((x) => x.set))), next: sr && sr.r < GAP.length ? sr.n : '' }; }).filter((r) => r.e).sort((a, b) => (a.last < b.last ? 1 : -1));
+    return ids.map((id) => { const list = SEEN.filter((x) => x.e === id); const last = list.map((x) => x.d).sort().pop(); const sr = SR[id]; return { id: id, e: encOf(id), n: list.length, last: last, sets: Array.from(new Set(list.map((x) => x.set))), roles: Array.from(new Set(list.map((x) => x.role).filter(Boolean))), lateN: list.filter((x) => x.ad && x.ad !== x.d).length, next: sr && sr.r < GAP.length ? sr.n : '' }; }).filter((r) => r.e).sort((a, b) => (a.last < b.last ? 1 : -1));
   }
   function lgRender() {
     const rows = lgRows();
@@ -236,19 +241,19 @@
     $('lgTiles').innerHTML = '<div class="tile"><div class="n">' + std + '<small style="font-size:.5em;color:var(--muted)"> of ' + C.ENC.length + '</small></div><div class="l">common presentations logged</div></div>' +
       '<div class="tile"><div class="n">' + mon + '</div><div class="l">entries in the last 30 days</div></div>' +
       '<div class="tile"><div class="n">' + due + '</div><div class="l">due to revisit today</div>' + (due ? '<a href="#today">Test yourself</a>' : '') + '</div>';
-    document.querySelector('#lgTable tbody').innerHTML = rows.length ? rows.map((r) => '<tr><td data-l="Topic"><button type="button" class="link" data-open="' + esc(r.id) + '" style="text-align:left">' + esc(r.e.t) + '</button><div class="small muted">' + esc(r.sets.join(', ')) + '</div></td><td class="num" data-l="Times">' + r.n + '</td><td data-l="Last seen">' + esc(D.fmt(D.parseD(r.last))) + '</td><td data-l="Comes back">' + (r.next ? esc(D.fmt(D.parseD(r.next))) : 'Finished') + '</td><td><button type="button" class="small" data-rm="' + esc(r.id) + '">Remove last entry</button></td></tr>').join('') : '<tr><td colspan="5" class="muted">Nothing logged yet. Start on the Seen today tab.</td></tr>';
+    document.querySelector('#lgTable tbody').innerHTML = rows.length ? rows.map((r) => '<tr><td data-l="Topic"><button type="button" class="link" data-open="' + esc(r.id) + '" style="text-align:left">' + esc(r.e.t) + '</button><div class="small muted">' + esc(r.sets.join(', ')) + (r.roles.length ? '. ' + esc(r.roles.join(', ')) : '') + (r.lateN ? '. ' + r.lateN + ' entered later' : '') + '</div></td><td class="num" data-l="Times">' + r.n + '</td><td data-l="Last seen">' + esc(D.fmt(D.parseD(r.last))) + '</td><td data-l="Comes back">' + (r.next ? esc(D.fmt(D.parseD(r.next))) : 'Finished') + '</td><td><button type="button" class="small" data-rm="' + esc(r.id) + '">Remove last entry</button></td></tr>').join('') : '<tr><td colspan="5" class="muted">Nothing logged yet. Start on the Seen today tab.</td></tr>';
     const have = rows.map((r) => r.id);
     $('lgGaps').innerHTML = C.GROUPS.map(([k, n]) => { const miss = C.ENC.filter((e) => e.g === k && have.indexOf(e.id) < 0); return miss.length ? '<div><h3>' + esc(n) + ' <span style="font-weight:500">(' + miss.length + ')</span></h3><div class="chips">' + miss.map((e) => '<button type="button" data-open="' + e.id + '">' + esc(e.t) + '</button>').join('') + '</div></div>' : ''; }).join('') || '<p class="muted">You have logged every presentation on the list.</p>';
   }
-  const lgText = () => ['Clinical learning log', (P && P.name ? P.name + ', ' : '') + 'to ' + D.fmt(t0), ''].concat(SEEN.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => D.fmt(D.parseD(x.d)) + ' | ' + x.set + ' | ' + x.t)).join('\n');
+  const lgText = () => ['Clinical learning log', (P && P.name ? P.name + ', ' : '') + 'to ' + D.fmt(t0), ''].concat(SEEN.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => D.fmt(D.parseD(x.d)) + late(x) + ' | ' + x.set + (x.role ? ' | ' + x.role : '') + ' | ' + x.t)).join('\n');
   $('log').addEventListener('click', (e) => {
     const t = e.target;
     const o = t.closest('[data-open]'); if (o) { location.hash = '#today'; setTimeout(() => openLoop(encOf(o.dataset.open)), 30); return; }
     const rm = t.closest('[data-rm]'); if (rm) { const id = rm.dataset.rm; let idx = -1; SEEN.forEach((x, i) => { if (x.e === id) idx = i; }); if (idx >= 0) SEEN.splice(idx, 1); if (!SEEN.some((x) => x.e === id)) delete SR[id]; save(); lgRender(); return; }
     if (!SEEN.length && /^lg(Word|Csv|Copy)$/.test(t.id)) { D.toast('Nothing logged yet'); return; }
     if (t.id === 'lgCopy') D.copy(lgText());
-    if (t.id === 'lgCsv') D.saveFile('Clinical learning log.csv', D.toCSV([['date', 'setting', 'topic', 'group']].concat(SEEN.map((x) => { const en = encOf(x.e); return [x.d, x.set, x.t, en && !en.own ? (C.GROUPS.find((g) => g[0] === en.g) || ['', ''])[1] : 'Own topic']; }))), 'text/csv');
-    if (t.id === 'lgWord') { const rows = lgRows(); D.saveFile('Clinical learning log.docx', D.docx([{ h: 1, t: 'Clinical learning log' }, { p: (P && P.name ? P.name + '. ' : '') + 'Topics met in clinical work and followed up with the Department Without Walls toolkit. Self-reported. Saved on ' + D.fmt(t0) + '.' }, { h: 2, t: 'By topic' }].concat(rows.map((r) => ({ li: r.e.t + ': ' + (r.n === 1 ? 'once' : r.n + ' times') + ', last on ' + D.fmt(D.parseD(r.last)) + ' (' + r.sets.join(', ') + ')' })), [{ h: 2, t: 'By date' }], SEEN.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => ({ li: D.fmt(D.parseD(x.d)) + ' | ' + x.set + ' | ' + x.t })))), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); }
+    if (t.id === 'lgCsv') D.saveFile('Clinical learning log.csv', D.toCSV([['date', 'entered on', 'setting', 'what I did', 'topic', 'group']].concat(SEEN.map((x) => { const en = encOf(x.e); return [x.d, x.ad || x.d, x.set, x.role || '', x.t, en && !en.own ? (C.GROUPS.find((g) => g[0] === en.g) || ['', ''])[1] : 'Own topic']; }))), 'text/csv');
+    if (t.id === 'lgWord') { const rows = lgRows(); D.saveFile('Clinical learning log.docx', D.docx([{ h: 1, t: 'Clinical learning log' }, { p: (P && P.name ? P.name + '. ' : '') + 'Topics met in clinical work and followed up with the Department Without Walls toolkit. Self-reported. Saved on ' + D.fmt(t0) + '.' }, { h: 2, t: 'By topic' }].concat(rows.map((r) => ({ li: r.e.t + ': ' + (r.n === 1 ? 'once' : r.n + ' times') + ', last on ' + D.fmt(D.parseD(r.last)) + ' (' + r.sets.join(', ') + (r.roles.length ? '; ' + r.roles.join(', ') : '') + (r.lateN ? '; ' + r.lateN + ' entered later' : '') + ')' })), [{ h: 2, t: 'By date' }], SEEN.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => ({ li: D.fmt(D.parseD(x.d)) + ' | ' + x.set + ' | ' + x.t })))), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); }
   });
 
   /* ====================== start again ====================== */

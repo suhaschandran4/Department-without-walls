@@ -248,7 +248,7 @@
       else if (b.h) h += '<h4>' + D.esc(b.t) + '</h4>';
       else if (b.p !== undefined) h += '<p>' + D.esc(b.p) + '</p>';
       else if (b.run) h += '<table><tbody>' + b.run.map(([a, w]) => '<tr><td class="num" style="width:6.2em;white-space:nowrap">' + D.esc(a) + ' min</td><td>' + D.esc(w) + '</td></tr>').join('') + '</tbody></table>';
-      else if (b.key) h += b.key.map(([q, a]) => '<details class="vq"><summary>' + D.esc(q) + '</summary><div class="kp">' + D.esc(a) + '</div></details>').join('');
+      else if (b.key) h += b.key.map(([q, a]) => '<details class="vq"><summary>' + D.esc(q) + '</summary>' + D.kp(a) + '</details>').join('');
     });
     close();
     return '<div class="panel kit" id="tgSheet">' + h + '<div class="row noprint" style="margin-top:16px"><button type="button" class="small primary" id="tgCopy">Copy</button><button type="button" class="small" id="tgWord">Download Word file</button><button type="button" class="small" id="tgPrint">Print</button><a class="btn small" href="academics.html#' + id + '">Open the kit</a><a class="btn small" href="#contribute">Add your key points</a></div>' + D.stamp(id, 'Facilitator guide: ' + ((kitOf(id) || {}).t || id)) + '</div>';

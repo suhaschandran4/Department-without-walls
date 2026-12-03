@@ -1,3 +1,10 @@
+/* The typeface is served from this site, so that no page asks another server for anything. Barlow, SIL Open Font License. */
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow500.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow600.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow700.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlowcondensed600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlowcondensed700.woff2) format('woff2')}
 /* VOICE   everyday working tool for residents; calm, exact, a little warm
    IDEA    an architect's plan of a psychiatry department drawn without walls: dashed rooms, door swings, a title block
    PICTURE home: the department plan, each room a tool; tool pages: their working thing drawn large (timeline, route, calendar, chart)
@@ -393,3 +400,22 @@ html[data-first] #needs,html[data-first] #planWrap,html[data-first] .desknote,ht
 .kp::after{content:"Draft key points: not yet checked by a teacher.";display:block;font-size:12.5px;font-weight:600;color:var(--warn);margin-top:6px}
 html[data-kp=ok] .kp::after{display:none}
 @media print{.devbar{display:none}.kp::after{color:#000}}
+
+/* version 0.9 */
+.kp.held{font-style:normal;color:var(--muted)}
+.kp.held::after{content:none}
+.dates li.na{opacity:.72}
+.dates li.na .t{text-decoration:none;color:var(--muted)}
+#atlas.demo #atlasBody h2::after{content:" \00b7 demonstration";font-weight:500;color:var(--muted);font-size:.7em;letter-spacing:.02em}
+.conf{margin:10px 0 2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ticks .lad{flex:1;min-width:0}
+.ticks .lad .row{margin-top:5px;gap:8px 12px;align-items:center}
+.ticks .lad select{min-height:38px;font-size:14.5px;padding:4px 8px;max-width:100%;width:auto}
+.ticks li.na .lad>span{color:var(--muted)}
+.ticks li.done .lad .row span,.ticks li.done option{text-decoration:none}
+.ticks .nab{font-size:13px;color:var(--muted)}
+.timebox{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+.timebox .chips button{min-height:36px;padding:4px 11px;font-size:14px}
+.today .ticks .hk{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--goldInk)}
+.dates li:not(.na)>button[data-na]{grid-column:2/-1;justify-self:start;font-size:13.5px;color:var(--muted)}
+@media(max-width:520px){.dates li:not(.na)>button[data-na]{grid-column:1/-1}}

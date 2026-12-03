@@ -167,13 +167,19 @@
   if (P && P.join) { const k = D.monthOf(P, D.today()); const post = D.postingAt(P, Math.min(Math.max(k, 1), 36)); if (post) now = ALIAS[post.k] || post.k; }
   let span = null;
   if (P && P.join) { const k0 = Math.min(Math.max(D.monthOf(P, D.today()), 1), 36); const post0 = D.postingAt(P, k0); if (post0) span = { s: D.monthStart(P, +post0.s), e: D.monthEnd(P, +post0.s + +post0.d - 1) }; }
-  const count = (g, st, f) => g[f].filter((_, i) => (st[f] || {})[i]).length;
+  /* How far a resident has got with each "Do" item. An old tick, made before the ladder, reads as performed under supervision. */
+  const LV = ['Not yet', 'Observed', 'Can explain it', 'Practised in simulation', 'Performed under supervision', 'Assessed by a supervisor'];
+  const naOf = (st, f) => ((st || {}).na || {})[f] || {};
+  const lvOf = (st, i) => { const l = ((st || {}).lv || {})[i]; return l ? +l : (((st || {}).doo || {})[i] ? 4 : 0); };
+  const isDone = (st, f, i) => !naOf(st, f)[i] && (f === 'doo' ? lvOf(st, i) >= 4 : !!((st || {}).see || {})[i]);
+  const count = (g, st, f) => g[f].filter((_, i) => isDone(st, f, i)).length;
+  const avail = (g, st, f) => g[f].filter((_, i) => !naOf(st, f)[i]).length;   // what the posting can offer here
   /* a nudge at the middle and at the end of the posting you are in */
   function midHTML(g, st) {
     if (g.k !== now || !span || st.done) return '';
     const t = D.today(), tot = D.days(span.s, span.e) + 1, gone = D.days(span.s, t), left = D.days(t, span.e);
     if (left < 0) return '';
-    const all = g.see.length + g.doo.length, n = count(g, st, 'see') + count(g, st, 'doo');
+    const all = avail(g, st, 'see') + avail(g, st, 'doo'), n = count(g, st, 'see') + count(g, st, 'doo');
     let msg;
     if (left <= 14) msg = '<b>' + (left <= 1 ? 'The last day or two here' : left + ' days left here') + '.</b> Before you leave, ask your consultant the one thing you still do not understand, finish the work under "Finish with", and mark the posting complete. Whatever is unticked is carried forward.';
     else if (gone * 2 >= tot) msg = '<b>You are past the middle of this posting.</b> ' + n + ' of ' + all + ' ticked, and it ends on ' + D.esc(D.fmt(span.e)) + '. Choose the three that matter most for the weeks left, and ask for the ones you cannot arrange yourself.';
@@ -183,7 +189,7 @@
   /* a posting ends; what you did not see or do there travels with you */
   function carryHTML(g) {
     if (now && g.k !== now) return '';
-    const rows = G.filter((x) => x.k !== g.k && (ST[x.k] || {}).done).map((x) => [x, x.see.length - count(x, ST[x.k], 'see'), x.doo.length - count(x, ST[x.k], 'doo')]).filter((r) => r[1] + r[2] > 0);
+    const rows = G.filter((x) => x.k !== g.k && (ST[x.k] || {}).done).map((x) => [x, avail(x, ST[x.k], 'see') - count(x, ST[x.k], 'see'), avail(x, ST[x.k], 'doo') - count(x, ST[x.k], 'doo')]).filter((r) => r[1] + r[2] > 0);
     if (!rows.length) return '';
     return '<div class="panel carry" style="margin-top:14px"><h3 style="margin-top:0">Carried forward</h3><p class="small muted" style="margin:0 0 6px">From postings you marked complete, with something still unticked.</p><ul>' +
       rows.map(([x, a, b]) => '<li><a href="#' + x.k + '">' + D.esc(x.n) + '</a>: ' + [a ? a + ' to see' : '', b ? b + ' to do' : ''].filter(Boolean).join(', ') + '</li>').join('') +
@@ -196,9 +202,18 @@
   }
   function tickList(g, f, title) {
     const list = g[f]; if (!list.length) return '';
-    const st = (ST[g.k] || {})[f] || {}; const n = list.filter((_, i) => st[i]).length;
-    return '<div class="panel"><h3 style="margin-top:0">' + title + ' <small class="muted" style="font-weight:500;font-size:.7em">' + n + ' of ' + list.length + '</small></h3><ul class="ticks">' +
-      list.map((x, i) => '<li class="' + (st[i] ? 'done' : '') + '"><input type="checkbox" id="pg_' + f + i + '" data-f="' + f + '" data-i="' + i + '"' + (st[i] ? ' checked' : '') + '><label for="pg_' + f + i + '" style="font-weight:400;margin:0"><span>' + D.esc(x) + '</span></label></li>').join('') + '</ul></div>';
+    const st = ST[g.k] || {}, na = naOf(st, f), n = count(g, st, f), m = avail(g, st, f), nNa = list.length - m;
+    const way = f === 'doo' ? list.filter((_, i) => !na[i] && lvOf(st, i) > 0 && lvOf(st, i) < 4).length : 0;
+    const naBtn = (i) => '<button type="button" class="link small nab" data-na="' + f + ':' + i + '">Not available here</button>';
+    return '<div class="panel"><h3 style="margin-top:0">' + title + ' <small class="muted" style="font-weight:500;font-size:.7em">' + n + ' of ' + m + (way ? ', ' + way + ' on the way' : '') + '</small></h3>' +
+      (f === 'doo' ? '<p class="small muted" style="margin:0 0 4px">Say how far you have got with each. Watching, explaining and doing are different steps. Only a supervisor who has watched you can say you are competent.</p>' : '') +
+      '<ul class="ticks">' + list.map((x, i) => {
+        if (na[i]) return '<li class="na"><div class="lad"><span>' + D.esc(x) + '</span><div class="row"><span class="badge">Not available here</span><button type="button" class="link small" data-na="' + f + ':' + i + '">It is available</button></div></div></li>';
+        if (f === 'see') return '<li class="' + (isDone(st, f, i) ? 'done' : '') + '"><input type="checkbox" id="pg_' + f + i + '" data-f="' + f + '" data-i="' + i + '"' + (isDone(st, f, i) ? ' checked' : '') + '><div class="lad"><label for="pg_' + f + i + '" style="font-weight:400;margin:0"><span>' + D.esc(x) + '</span></label>' + (isDone(st, f, i) ? '' : '<div class="row">' + naBtn(i) + '</div>') + '</div></li>';
+        const lv = lvOf(st, i);
+        return '<li class="' + (lv >= 4 ? 'done' : '') + '"><div class="lad"><label for="pg_lv' + i + '" style="font-weight:400;margin:0"><span>' + D.esc(x) + '</span></label><div class="row"><select id="pg_lv' + i + '" data-lv="' + i + '">' + LV.map((l, v) => '<option value="' + v + '"' + (v === lv ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' + (lv ? '' : naBtn(i)) + '</div></div></li>';
+      }).join('') + '</ul>' +
+      (nNa ? '<p class="small muted" style="margin:10px 0 0">' + nNa + ' marked "not available here" and left out of the count. This describes the posting, not you.' + (ALT[g.k] ? ' The box "' + D.esc(ALT[g.k][0]) + '" lists other ways to meet ' + (nNa === 1 ? 'it' : 'them') + '.' : '') + ' Tell your mentor or head of department, so that it can be arranged elsewhere.</p>' : '') + '</div>';
   }
   function render() {
     chips();
@@ -221,6 +236,11 @@
   $('pgChips').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; location.hash = '#' + b.dataset.k; });
   window.addEventListener('hashchange', render);
   $('pgOut').addEventListener('change', (e) => {
+    const s = e.target.closest('select[data-lv]');
+    if (s) { const k2 = curKey(), i = s.dataset.lv, v = +s.value; ST[k2] = ST[k2] || {}; ST[k2].lv = ST[k2].lv || {}; ST[k2].doo = ST[k2].doo || {};
+      if (v) ST[k2].lv[i] = v; else delete ST[k2].lv[i];
+      if (v >= 4) { if (!ST[k2].doo[i]) ST[k2].doo[i] = D.iso(D.today()); } else delete ST[k2].doo[i];   // 'doo' keeps its old meaning: done under supervision, with the date
+      D.store.set('postings', ST); const y2 = window.scrollY; render(); window.scrollTo(0, y2); const ag = document.getElementById(s.id); if (ag) ag.focus(); return; }
     const c = e.target.closest('[data-f]'); if (!c) return; const k = curKey();
     ST[k] = ST[k] || {}; ST[k][c.dataset.f] = ST[k][c.dataset.f] || {};
     if (c.checked) ST[k][c.dataset.f][c.dataset.i] = D.iso(D.today()); else delete ST[k][c.dataset.f][c.dataset.i];
@@ -229,6 +249,10 @@
   });
   $('pgOut').addEventListener('click', (e) => {
     const g = G.find((x) => x.k === curKey());
+    const nb = e.target.closest('[data-na]');
+    if (nb) { const pr = nb.dataset.na.split(':'), f = pr[0], i = pr[1]; ST[g.k] = ST[g.k] || {}; const na = ST[g.k].na = ST[g.k].na || {}; na[f] = na[f] || {};
+      if (na[f][i]) delete na[f][i]; else na[f][i] = D.iso(D.today());
+      D.store.set('postings', ST); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
     if (e.target.id === 'pgCopy') D.copy([g.n + ': posting card', '', 'By the end, you can:'].concat(g.aims.map((a) => '- ' + a), g.see.length ? ['', 'See:'].concat(g.see.map((a) => '[ ] ' + a)) : [], ['', 'Do, under supervision:'], g.doo.map((a) => '[ ] ' + a), ['', 'Finish with: ' + g.make, '', 'Common mistakes:'], g.traps.map((a) => '- ' + a), ALT[g.k] ? ['', ALT[g.k][0] + ':'].concat(ALT[g.k][1].map((a) => '- ' + a)) : []).join('\n'));
     if (e.target.id === 'pgDone') { ST[g.k] = ST[g.k] || {}; if (ST[g.k].done) delete ST[g.k].done; else ST[g.k].done = D.iso(D.today()); D.store.set('postings', ST); render(); }
   });

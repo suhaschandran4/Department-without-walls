@@ -7,7 +7,7 @@
     { n: 'Topic', why: 'A good thesis question comes from patients you have seen, can be answered in about 18 months, and sits in an area your guide knows.', ms: 'topic', tools: ['feasibility'],
       tasks: ['Write down three questions that came from patients you have seen', 'Search PubMed and Indian journals for what is already known on each', 'Run each through the feasibility check', 'Agree one topic with your guide, and a co-guide if another department is involved'] },
     { n: 'Feasibility', why: 'Most theses that run late were never feasible. Check the numbers before you write a word of protocol.', ms: 'topic', tools: ['feasibility', 'sample-size'],
-      tasks: ['Count eligible patients per week from OPD or ward registers', 'Calculate the sample size and get your guide to agree it', 'Confirm every tool exists in the local language, and get permission for copyrighted scales', 'Work out the costs and who pays for any investigations'] },
+      tasks: ['Count from the OPD or ward registers how many patients you could screen in a week, and how many of them would be eligible', 'Calculate the sample size and get your guide to agree it', 'Confirm every tool exists in the local language, and get permission for copyrighted scales', 'Work out the costs and who pays for any investigations'] },
     { n: 'Protocol', why: 'A protocol is the thesis in the future tense. Every objective needs a matching measure and a matching analysis.', ms: 'rc', tools: ['protocol', 'sample-size', 'tests'],
       tasks: ['Draft every section in the protocol builder', 'Get your guide\'s corrections', 'Present it at the department research forum or a Thesis Clinic', 'Freeze version 1.0 with a date on every page'] },
     { n: 'Committee and university', why: 'Many colleges ask for a research or scientific committee review before ethics. Universities set a synopsis deadline.', ms: 'protocol', tools: [],
@@ -37,7 +37,7 @@
     return {
       example: true, stage: 6,
       checks: { 0: [1, 1, 1, 1], 1: [1, 1, 1, 1], 2: [1, 1, 1, 1], 3: [1, 1, 1], 4: [1, 1, 1, 1, 1], 5: [1, 1, 1], 6: [1, 1, 0] },
-      feas: { n: 122, per: 6, agree: 70, follow: 0, win: 60, finer: { i: 'y', n: 'u', e: 'y', r: 'y' }, flags: { copyright: true } },
+      feas: { n: 122, per: 10, elig: 60, agree: 70, keep: 90, follow: 0, win: 60, finer: { i: 'y', n: 'u', e: 'y', r: 'y' }, flags: { copyright: true } },
       ss: { type: 'prop', v: { p: 50, d: 10, conf: 95, N: '', nr: 20 } },
       proto: {
         title: 'Medication adherence and its correlates in outpatients with bipolar disorder: a cross-sectional study at a tertiary hospital in South India',
@@ -116,7 +116,7 @@
     const pw = plannerWeeks();
     if (!f.win && pw) f.win = pw;
     $('fWinHint').textContent = pw ? 'My 36 Months gives you ' + pw + ' weeks' : 'Set your dates in My 36 Months to fill this in';
-    [['fN', 'n'], ['fPer', 'per'], ['fAgree', 'agree'], ['fFollow', 'follow'], ['fWin', 'win']].forEach(([id, k]) => {
+    [['fN', 'n'], ['fPer', 'per'], ['fElig', 'elig'], ['fAgree', 'agree'], ['fKeep', 'keep'], ['fFollow', 'follow'], ['fWin', 'win']].forEach(([id, k]) => {
       const el = $(id); el.value = f[k] === undefined ? '' : f[k];
       el.addEventListener('input', () => { f[k] = el.value; save(); feasOut(); });
     });
@@ -132,17 +132,20 @@
   }
   function feasOut() {
     const f = T.feas; const n = +f.n, per = +f.per, ag = (+f.agree || 0) / 100, fol = +f.follow || 0, win = +f.win;
+    const el = Math.min(100, +f.elig || 100) / 100, kp = Math.min(100, +f.keep || 100) / 100;   // blank means everyone: say so in the result
     let h = '';
     if (n > 0 && per > 0 && ag > 0 && win > 0) {
-      const rate = per * ag, wRec = Math.ceil(n / rate), total = wRec + fol, share = total / win;
+      const rate = per * el * ag * kp, wRec = Math.ceil(n / rate), total = wRec + fol, share = total / win, slow = Math.ceil(n / (rate / 2)) + fol;
       const v = share <= 0.7 ? ['g', 'Comfortable'] : (share <= 1 ? ['a', 'Tight: little room for delays'] : ['r', 'Not feasible as planned']);
       h += '<div class="big">' + total + ' <small>weeks needed</small></div><div class="small muted">of ' + win + ' weeks available (' + Math.round(share * 100) + '%)</div>' +
         '<div class="meter ' + (v[0] === 'g' ? '' : 'coral') + '" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(share * 100)) + '%"></i></div>' +
         '<p class="verdict ' + v[0] + '">' + v[1] + '</p>' +
-        '<p>At ' + per + ' eligible a week with ' + Math.round(ag * 100) + '% taking part, you recruit about ' + rate.toFixed(1) + ' a week. ' + n + ' participants take about ' + wRec + ' weeks' + (fol ? ', plus ' + fol + ' weeks of follow-up for the last one' : '') + '.</p>' +
+        '<p>Each week: ' + per + ' screened, about ' + (per * el).toFixed(1) + ' eligible, ' + (per * el * ag).toFixed(1) + ' agree, and ' + rate.toFixed(1) + ' give usable data. ' + n + ' participants take about ' + wRec + ' weeks' + (fol ? ', plus ' + fol + ' weeks of follow-up for the last one' : '') + '.</p>' +
+        '<p class="small">If recruitment runs at half that pace, as it often does at the start, it takes about ' + slow + ' weeks' + (slow > win ? ', which is more than you have' : '') + '.' + (!f.elig || !f.keep ? ' You have left ' + (!f.elig && !f.keep ? 'eligibility and usable data' : (!f.elig ? 'eligibility' : 'usable data')) + ' blank, so everyone is counted. Put in an honest figure.' : '') + '</p>' +
+        '<p class="small muted">A forecast of time, from your own estimates. It is not a sample size, and it does not include ethics approval, holidays or analysis.</p>' +
         (v[0] !== 'g' ? '<p><b>Options:</b> widen the inclusion criteria, add an OPD day or a second site, shorten follow-up, or revisit the sample size with your guide.</p>' : '');
     } else {
-      h += '<p class="verdict">Fill in the numbers to see if it fits.</p><p class="muted">You need the sample size, eligible patients a week, the share who take part and the weeks you have.</p>';
+      h += '<p class="verdict">Fill in the numbers to see if it fits.</p><p class="muted">You need the sample size, the patients you can screen in a week, the share who agree and the weeks you have.</p>';
     }
     const fin = f.finer || {}; const no = FINER.filter(([k]) => fin[k] === 'x'), unsure = FINER.filter(([k]) => fin[k] === 'u');
     if (no.length || unsure.length) h += '<p><b>FINER:</b> ' + (no.length ? no.length + ' no' : '') + (no.length && unsure.length ? ', ' : '') + (unsure.length ? unsure.length + ' not sure' : '') + '. Settle these with your guide before you write the protocol.</p>';
