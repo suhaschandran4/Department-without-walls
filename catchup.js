@@ -1,4 +1,4 @@
-/* My 36 Months: catch-up plan and what my college offers */
+/* My 36 Months: catch-up plan and the training map */
 {
   const D = window.DWW;
   const DATA = window.DWW_DATA || null;
@@ -8,7 +8,7 @@
   const isEx = !saved;
   const H = (h) => (h >= 1 ? (Math.round(h * 4) / 4) + ' h' : Math.round(h * 60) + ' min');
 
-  /* ====================== what my college offers ====================== */
+  /* ====================== my training map ====================== */
   const GAPQ = [
     ['sem', 'Seminars or journal clubs every week'],
     ['cc', 'Case conferences where residents present'],
@@ -184,7 +184,7 @@
     if (mode === 'first') {
       add(1, 1, 'Meet your thesis guide and agree how often you will meet', 0.5, 1, 'thesis.html');
       add(1, 1, 'Ask your HOD who your faculty mentor will be (IPS and IToP consensus: within 8 to 12 weeks)', 0.25, 1);
-      add(1, 1, 'Mark what your college offers, so the toolkit can fill the gaps', 0.25, 2, 'planner.html#gaps');
+      add(1, 1, 'Fill in your training map, so the toolkit can show what to use for the rest', 0.25, 2, 'planner.html#gaps');
       add(1, 1, 'Join or start a Batch Circle', 0.5, 2, 'academics.html#circles');
       add(1, 4, 'Write up one case a week in the IPS and IToP history format', 2, 2, 'cases.html#record');
       add(2, 6, 'Practise the consensus mental state examination on two patients a week, in three layers', 1, 2, 'cases.html#record');

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -86,6 +86,14 @@
 <p class="tagline">No resident left behind. No resident held back.</p>
 <p class="lead">Everything a good psychiatry department does around the lectures: the plan, the deadlines, the thesis, case practice and the exam. Free for every psychiatry resident in India, MD or DNB, wherever you train.</p>
 
+<div id="first3">
+<h2>Three things for a first visit</h2>
+<div class="f3"><span class="fn">1</span><div><h3>When did you join?</h3><p>Every deadline of your residency is worked out from this one date.</p><div id="f3join"></div></div></div>
+<div class="f3"><span class="fn">2</span><div><h3>What did you see today?</h3><p>One topic from the ward becomes five minutes of questions. Enter the topic, never the patient.</p><div id="f3desk"></div></div></div>
+<div class="f3"><span class="fn">3</span><div><h3>Open this week's kit</h3><p>One seminar, with its objectives, its reading and its questions.</p><a class="btn" href="academics.html">This week's sessions</a></div></div>
+<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="teachers.html">I am a teacher</a><a class="btn" href="seen.html#restart">I feel lost</a></div>
+</div>
+
 <form class="desk" id="deskForm" role="search" novalidate>
 <span class="dk"><i></i>Front desk: start here</span>
 <label for="deskQ">What did you see today?</label>
@@ -138,7 +146,7 @@
 <a class="room r2" href="atlas.html">
 <svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="62" height="7"/><rect x="5" y="18" width="62" height="7"/><rect x="5" y="31" width="62" height="7"/><rect x="5" y="44" width="62" height="7"/><path d="M14 5v7M26 18v7M40 31v7M20 44v7M52 5v7M58 31v7"/></svg>
 <span class="rn">Archive</span><span class="tool">Past Paper Atlas</span>
-<span class="what">University question papers pooled by IToP members, mock papers, and timed practice at writing answers.</span>
+<span class="what">Built to pool university question papers. It holds samples until the first papers arrive. Mock papers and timed answer writing work now.</span>
 <svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 </a>
 <div class="corridor" aria-hidden="true"><span class="lbl">Back corridor</span></div>
@@ -171,7 +179,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India, MD and DNB</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.5, draft for review</div>
+<div>Revision</div><div>0.6, draft for review</div>
 </div>
 </div>
 </div>
@@ -179,13 +187,13 @@
 </div>
 </section>
 
-<section class="band">
+<section class="band full">
 <div class="wrap mine" id="mine">
 <div>
 <h2>Start with your joining date</h2>
 <p>Enter the day you joined, MD or DNB, and your exam month in My 36 Months. The toolkit works out every deadline from there: the year-one certificates, your district residency, the thesis stages, the conference work and the exam. Then it shows you this week's seminar topic and where your thesis should be.</p>
-<form class="qs" id="qsForm" novalidate><div class="field"><label for="qsJoin">The day you joined your residency</label><input type="date" id="qsJoin"></div><div class="field" style="min-width:120px;flex:0 1 150px"><label for="qsCourse">Course</label><select id="qsCourse"><option value="md">MD</option><option value="dnb">DNB</option></select></div><button class="primary" type="submit">Build my 36 months</button></form>
-<p class="small muted" id="qsMsg" style="margin:0 0 10px">It takes ten seconds. You can change every date later.</p>
+<span id="qsMark" hidden></span><div id="qsBox"><form class="qs" id="qsForm" novalidate><div class="field"><label for="qsJoin">The day you joined your residency</label><input type="date" id="qsJoin"></div><div class="field" style="min-width:120px;flex:0 1 150px"><label for="qsCourse">Course</label><select id="qsCourse"><option value="md">MD</option><option value="dnb">DNB</option></select></div><button class="primary" type="submit">Build my 36 months</button></form>
+<p class="small muted" id="qsMsg" style="margin:0 0 10px">It takes ten seconds. You can change every date later.</p></div>
 <div class="row"><a class="btn" href="planner.html">See an example plan</a><a class="btn" href="academics.html">See this week's sessions</a></div>
 </div>
 <ol class="dates" aria-label="Three steps">
@@ -196,7 +204,7 @@
 </div>
 </section>
 
-<section class="band soft">
+<section class="band soft full">
 <div class="wrap">
 <h2>Why a department without walls</h2>
 <p style="max-width:74ch"><b>A low floor and a high ceiling.</b> Every loop and every seminar kit has a Support view for the day nothing makes sense, and a Challenge view for the day it is all too easy. Which one you open is your own business: nothing here ranks you, and nothing is sent to anyone.</p>
@@ -210,7 +218,7 @@
 </div>
 </section>
 
-<section class="band" id="programme">
+<section class="band full" id="programme">
 <div class="wrap">
 <h2>How the department meets</h2>
 <p class="muted" style="max-width:68ch">The tools work on their own. These five meetings bring in the people: residents from different colleges and IToP teachers who give a little time each month. They are proposals in this draft. IToP will announce dates and how to join. Until then, any group of residents can start a Batch Circle with the guide.</p>
@@ -224,7 +232,7 @@
 </div>
 </section>
 
-<section class="band soft" id="shelf">
+<section class="band soft full" id="shelf">
 <div class="wrap">
 <h2>From the IToP shelf</h2>
 <p class="muted" style="max-width:70ch">The Indian Psychiatric Society and IToP have agreed national formats for the history, the mental state examination, psychotherapy training and mentoring. The toolkit follows them. Read the originals here.</p>
@@ -241,7 +249,7 @@
 </div>
 </section>
 
-<section class="band" id="teachers">
+<section class="band full" id="teachers">
 <div class="wrap grid2" style="align-items:center">
 <div>
 <h2>For teachers</h2>
@@ -270,7 +278,7 @@
 </div>
 <div>
 <h2>Your data</h2>
-<p>There is no login and no server. What you type is saved in this browser on this device only. Clearing your browser data erases it, so save a backup file every month and keep it somewhere safe.</p>
+<p>There is no login and no server. On your own phone or computer, what you type is saved in that browser only. Clearing your browser data erases it, so save a backup file every month. On a shared computer, say so when you are asked, and nothing is kept after you close the tab.</p>
 <div class="row"><a class="btn" href="about.html#data">Back up or restore</a><a class="btn" href="about.html">About and sources</a></div>
 </div>
 </div>
@@ -278,7 +286,7 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
@@ -298,8 +306,17 @@
     const d = D.parseD(document.getElementById('qsJoin').value);
     if (!d || d > D.addDays(D.today(), 60) || d < D.addMonths(D.today(), -60)) { document.getElementById('qsMsg').textContent = 'Enter the date you joined.'; document.getElementById('qsJoin').focus(); return; }
     if (!D.store.set('profile', D.profileDefaults(d, document.getElementById('qsCourse').value))) { document.getElementById('qsMsg').textContent = 'This browser is not saving data. Open My 36 Months instead.'; return; }
-    render(); arrange(); D.toast('Your 36 months are ready'); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setFirst(false); render(); arrange(); D.toast('Your 36 months are ready'); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  /* a first visit shows three things; everything else is one tap away */
+  const H = document.documentElement, qsBox = document.getElementById('qsBox'), dForm = document.getElementById('deskForm');
+  const joined = () => { const p = D.getProfile(); return !!(p && p.join); };
+  function setFirst(on) {
+    if (on) { H.setAttribute('data-first', '1'); document.getElementById('f3join').appendChild(qsBox); document.getElementById('f3desk').appendChild(dForm); }
+    else { H.removeAttribute('data-first'); document.getElementById('qsMark').after(qsBox); document.querySelector('.desknote').before(dForm); }
+  }
+  setFirst(!joined() && !(D.ui || {}).all);
+  document.getElementById('showAll').addEventListener('click', () => { D.ui.all = true; D.store.set('ui', D.ui); setFirst(false); document.getElementById('needs').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   /* front desk */
   const C0 = window.DWW_CLIN;
   if (C0) document.getElementById('deskList').innerHTML = C0.ENC.map((e) => '<option value="' + D.esc(e.t) + '">').join('');
@@ -321,7 +338,7 @@
     ['exam', 'My examination is approaching', 'A plan from the days you have, and practice against the clock.', [['planner.html#catchup', 'Final 100 days plan'], ['atlas.html#mock', 'Mock theory paper'], ['cases.html#timer', 'Long-case timer'], ['seen.html#first:exam', 'Rehearse the practical']]],
     ['struggle', 'I am struggling', 'Five small steps for one week, and one person to tell.', [['seen.html#restart', 'Start again'], ['seen.html#debrief:basic', 'No question is too basic'], ['academics.html#openclinic', 'Open Clinic']], HELP],
     ['stretch', 'I want a challenge', 'Open any loop or kit in Challenge view, or make something other residents will use.', [['cases.html#reasoning', 'Reasoning cases'], ['seen.html', 'A loop in Challenge view'], ['academics.html#formats', 'Write an evidence brief'], ['teachers.html#contribute', 'Contribute and be credited']]],
-    ['mentor', 'I need a mentor', 'Ask in your own department first. If there is nobody, ask outside it.', [['seen.html#feedback:meet', 'Prepare for the meeting'], ['planner.html#gaps', 'What my college offers'], ['academics.html#circles', 'Batch Circles'], ['academics.html#openclinic', 'Open Clinic']]],
+    ['mentor', 'I need a mentor', 'Ask in your own department first. If there is nobody, ask outside it.', [['seen.html#feedback:meet', 'Prepare for the meeting'], ['planner.html#gaps', 'My training map'], ['academics.html#circles', 'Batch Circles'], ['academics.html#openclinic', 'Open Clinic']]],
     ['over', 'I feel overwhelmed', 'See only what cannot wait this week. The rest will keep.', [['seen.html#restart', 'Start again, one small week'], ['seen.html#debrief', 'Two questions, two minutes']], HELP]
   ];
   const nc = document.getElementById('needChips'), no = document.getElementById('needOut');

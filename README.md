@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -10,7 +10,7 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | --- | --- |
 | index.html | Home: the front desk (What did you see today?), the Today dashboard, the nine-room floor plan, a quick start, the IToP programme and reading shelf |
 | seen.html | Seen today: a five-minute learning loop for 62 common presentations with Support, Core and Challenge views; a two-question debrief; a log of what has and has not been seen; Start again (eight one-week plans); Before your first (twelve rehearsals) |
-| planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, catch up, final 100 days, repeat exam) and what your college offers |
+| planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, catch up, final 100 days, repeat exam) and the training map |
 | thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
 | academics.html | Seminar in a Box: a 36-month academic calendar with 96 seminar kits, 33 journal clubs, 30 case conference guides and 18 skills sessions; session plans including grand rounds; a presentation countdown |
 | cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log |
@@ -41,11 +41,15 @@ There is no server and no login. Everything a resident types is stored in their 
 
 ## Recording a review
 
-Every kit, case and guide shows "Drafted by", "Reviewed by" and a date. Until a reviewer is recorded it shows "Awaiting faculty review". To record one, open config.js and add a line under credits, for example:
+Every kit, case and guide shows "Drafted by", "Reviewed by" and a date. Review is in two tiers. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, show "Not yet checked by a teacher" and are reviewed first. The rest, which is structure, shows "Awaiting faculty review". The 62 answer cards carry a "Draft key points" label wherever they appear, until a reviewer is recorded under the key cards. To record a reviewer, open config.js and add a line under credits, for example:
 
     's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' },
 
 The keys are listed at the top of that file. To receive error reports by email or through an online form, fill in feedback in the same file. To announce the Open Clinic, fill in clinic.
+
+## Whose device
+
+On a first visit the toolkit asks whether the device is the reader's own. If it is, their work is kept in that browser. If it is shared, or until they answer, their work lasts only until the tab closes. The setting can be changed under Your data on the About page.
 
 ## Editing content
 

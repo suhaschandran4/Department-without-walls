@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -88,6 +88,12 @@ ul.plain li:first-child{border-top:0}
 <li>Withdraw it by year. A first-year gets the kit; a third-year gets the title, builds the kit and sends it in through <a href="#contribute">Contribute</a>.</li>
 </ul>
 <p class="small muted" style="margin-bottom:0">If a part does a resident's thinking for them, report it from that page. That is one of the five questions on the review sheet.</p></div>
+<div class="panel"><h3 style="margin-top:0">For the head of department</h3><ul>
+<li>Nothing a resident enters is sent to IToP, the NMC, a university or anyone else. The toolkit ranks no resident, no teacher and no college.</li>
+<li>Where it differs from your department, every page tells the resident to follow the department.</li>
+<li>The training map and the early signals are a resident's private notes. They are written to help a resident ask their own teachers for something, not to report on them.</li>
+<li>You can use one part and leave the rest. A calendar and the appraisal form are a reasonable start.</li>
+</ul></div>
 <div class="panel"><h3 style="margin-top:0">What it asks of each teacher</h3><p>A rough guide: two to three hours a week. Chair one session (an hour), meet one mentee (half an hour) and read one resident's thesis work (an hour). Add about twenty minutes per resident each quarter for the appraisal.</p></div>
 <div class="panel"><h3 style="margin-top:0">IToP for teachers</h3><ul>
 <li><a href="https://indianteachersofpsychiatry.com/scolarship/" target="_blank" rel="noopener">STEPS</a>: a scholarship for teaching skills.</li>
@@ -450,7 +456,7 @@ ul.plain li:first-child{border-top:0}
 
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>

@@ -3,14 +3,46 @@ window.DWW = (function () {
   'use strict';
   var PREFIX = 'dww.';
 
-  /* ---------- storage: one browser, one device; always wrapped ---------- */
+  /* ---------- storage ----------
+     On the resident's own device their work is kept (localStorage).
+     On a shared device, or until they have said whose device it is, it lasts only until the tab closes (sessionStorage). */
+  function box(kind) { try { var s = window[kind], t = PREFIX + 't'; s.setItem(t, '1'); s.removeItem(t); return s; } catch (e) { return null; } }
+  var LS = box('localStorage'), SS = box('sessionStorage'), MEM = {};
+  var memBox = { getItem: function (k) { return Object.prototype.hasOwnProperty.call(MEM, k) ? MEM[k] : null; }, setItem: function (k, v) { MEM[k] = String(v); }, removeItem: function (k) { delete MEM[k]; }, key: function (i) { return Object.keys(MEM)[i] || null; } };
+  Object.defineProperty(memBox, 'length', { get: function () { return Object.keys(MEM).length; } });
+  var DEV = PREFIX + 'device';
+  function keysOf(s) { var ks = []; try { for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(PREFIX) === 0 && k !== DEV) ks.push(k); } } catch (e) {} return ks; }
+  function findMode() {
+    try {
+      if (LS && LS.getItem(DEV) === 'own') return 'own';
+      if (LS && keysOf(LS).length) { LS.setItem(DEV, 'own'); return 'own'; }   // work is already kept here from an earlier version
+      if (SS && SS.getItem(DEV) === 'shared') return 'shared';
+    } catch (e) {}
+    return '';
+  }
+  var mode = findMode();
+  function back() { return mode === 'own' && LS ? LS : (SS || memBox); }
+  function setDevice(m) {
+    try {
+      var temp = SS || memBox;
+      if (m === 'own') {
+        if (!LS) return false;
+        keysOf(temp).forEach(function (k) { LS.setItem(k, temp.getItem(k)); temp.removeItem(k); });
+        LS.setItem(DEV, 'own'); if (SS) SS.removeItem(DEV); mode = 'own';
+      } else {
+        if (LS) { keysOf(LS).forEach(function (k) { temp.setItem(k, LS.getItem(k)); LS.removeItem(k); }); LS.removeItem(DEV); }   // what was kept here moves out, and goes when the tab closes
+        if (SS) SS.setItem(DEV, 'shared'); mode = 'shared';
+      }
+      return true;
+    } catch (e) { return false; }
+  }
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem(PREFIX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
-    del: function (k) { try { localStorage.removeItem(PREFIX + k); } catch (e) {} },
-    all: function () { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PREFIX) === 0) { o[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)); } } } catch (e) {} return o; },
-    clear: function () { try { var ks = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PREFIX) === 0) ks.push(k); } ks.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} },
-    ok: function () { try { localStorage.setItem(PREFIX + 't', '1'); localStorage.removeItem(PREFIX + 't'); return true; } catch (e) { return false; } }
+    get: function (k, d) { try { var v = back().getItem(PREFIX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { back().setItem(PREFIX + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { back().removeItem(PREFIX + k); } catch (e) {} },
+    all: function () { var o = {}, s = back(); try { keysOf(s).forEach(function (k) { o[k.slice(PREFIX.length)] = JSON.parse(s.getItem(k)); }); } catch (e) {} return o; },
+    clear: function () { var s = back(); try { keysOf(s).forEach(function (k) { s.removeItem(k); }); } catch (e) {} },
+    ok: function () { return !!(LS || SS); }
   };
 
   function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -371,6 +403,7 @@ window.DWW = (function () {
     fmt: fmt, fmtMY: fmtMY, fmtM: fmtM, MON: MON, ROTA: ROTA, POSTING_KINDS: POSTING_KINDS,
     profileDefaults: profileDefaults, exampleProfile: exampleProfile, getProfile: getProfile, monthOf: monthOf, monthStart: monthStart, monthEnd: monthEnd, postingAt: postingAt,
     toast: toast, modal: modal, closeModal: closeModal, confirmBox: confirmBox, showText: showText, copy: copy, saveFile: saveFile, printPage: printPage, inClaude: inClaude,
-    ics: ics, gcal: gcal, docx: docx, toCSV: toCSV, parseCSV: parseCSV, backupText: backupText, restoreText: restoreText, hashArg: hashArg, readFile: readFile, tabs: tabs
+    ics: ics, gcal: gcal, docx: docx, toCSV: toCSV, parseCSV: parseCSV, backupText: backupText, restoreText: restoreText, hashArg: hashArg, readFile: readFile, tabs: tabs,
+    device: function () { return mode; }, setDevice: setDevice, canKeep: function () { return !!LS; }
   };
 })();

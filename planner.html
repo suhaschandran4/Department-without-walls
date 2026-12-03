@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -115,7 +115,7 @@
 </div>
 
 <nav class="tabs" id="tabs" aria-label="My 36 Months sections" style="margin-top:14px">
-<a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">What my college offers</a>
+<a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a>
 </nav>
 
 <section id="plan">
@@ -257,8 +257,8 @@
 </section>
 
 <section id="gaps" hidden>
-<h2 style="margin-top:14px">What my college offers</h2>
-<p class="muted" style="max-width:72ch">Colleges differ. Mark what you can actually get where you train. The toolkit then shows where to make up for what is missing, and what to ask for. This stays on your device. It describes what you can reach, not how good your college is. Asking for a posting or a supervisor is a request, not a complaint. If asking alone feels risky, ask as a batch, through your PG representative, or raise it with your mentor first.</p>
+<h2 style="margin-top:14px">My training map</h2>
+<p class="muted" style="max-width:72ch">Departments differ in what they can offer, and no department has everything. Mark what you can reach where you train. The toolkit then shows what to use here for the rest, and what you might ask your teachers for. It stays on your device, and it is not a rating of your department. Take a request for a posting or a supervisor to your mentor or your guide first. If you are not sure how to put it, they or your PG representative can help.</p>
 <div class="grid2" style="align-items:start">
 <div class="panel" id="gQs"></div>
 <div id="gOut"></div>
@@ -267,7 +267,7 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>

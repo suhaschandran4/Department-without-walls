@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -124,6 +124,7 @@
 <p class="muted" style="max-width:74ch">Most residents have a patch like this, and few say so. Choose the line closest to how things are. You get five small steps for one week, not a list of everything you have missed. It is private: nothing here is sent to anyone, and nothing marks you as anything.</p>
 <div class="say" id="rsSay" role="group" aria-label="Which is closest to how things are?"></div>
 <div id="rsPlan"></div>
+<div id="rsStamp"></div>
 <div class="note" style="max-width:80ch;margin-top:18px"><p style="margin:0"><b>A plan does not replace a person.</b> If you can, tell your mentor, your guide or a senior resident this week. If you feel hopeless or cannot cope, speak to someone today: a consultant you trust, or Tele MANAS on 14416, which is free and open at all hours.</p></div>
 </section>
 
@@ -132,13 +133,14 @@
 <p class="muted" style="max-width:74ch">Ten minutes of rehearsal before a first is worth an hour of reading after it. Open the one that is coming, tick what you have rehearsed, and take the question with you.</p>
 <div class="firsts" id="fsList"></div>
 <p class="small muted" style="margin-top:14px">General preparation, for learning. Your unit's protocols and your consultant's instructions come first.</p>
+<div id="fsStamp"></div>
 </section>
 
 <p class="small muted" style="margin-top:22px">The loops are for learning. Patient care follows your consultant's decisions and your institution's protocols. Where this toolkit and your department differ, follow your department.</p>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>

@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var u=JSON.parse(localStorage.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,8 +47,15 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content is checked against the sources listed below before release.</p>
-<p><b>Version 0.5.</b> This is a draft for review by IToP faculty. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit.</p>
+<p><b>Version 0.6.</b> This is a draft for review by IToP faculty. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="teachers.html#contribute">How to contribute</a>.</p>
+<details style="margin-top:10px"><summary>What changed in version 0.6</summary><div><ul>
+<li>The toolkit now asks whose device it is on. On a shared computer nothing is kept after the tab closes, and until you answer it behaves as if the computer were shared.</li>
+<li>A first visit shows three things: your joining date, one topic from today, and this week's kit. Everything else is behind "Show all rooms".</li>
+<li>Review comes in two tiers. Anything that states clinical facts, rules or law, or speaks to a resident in difficulty, is checked first and says so. The 62 answer cards carry a "draft" label wherever they appear, until a teacher has checked them.</li>
+<li>The Past Paper Atlas says plainly that it is empty until universities' papers arrive.</li>
+<li>"What my college offers" is now "My training map", and its wording, with that of "A heavy week", was revised after a critique from a head of department's point of view. The faculty room has a short note for heads of department.</li>
+</ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.5</summary><div><ul>
 <li>"What do you need right now?" on the home page: ten plain needs, each opening the two or three tools that answer it.</li>
 <li>A heavy week: one switch that shows only what cannot wait, keeps one five-minute thing a day, and quietens every reminder. It also pauses the toolkit for leave or illness.</li>
@@ -94,7 +101,9 @@
 <div class="grid2">
 <div>
 <h2>Your data</h2>
-<p>There is no login, no server and no tracking. Everything you type is kept in this browser on this device. It does not move to your other devices, and clearing your browser data erases it.</p>
+<p>There is no login, no server and no tracking. On your own device, everything you type is kept in this browser. It does not move to your other devices, and clearing your browser data erases it. On a shared computer, nothing is kept after you close the tab.</p>
+<p id="devState"></p>
+<p><button type="button" id="bDev"></button></p>
 <p>Save a backup file once a month. To move to a new phone or laptop, save a backup here and restore it there.</p>
 <p class="small muted" id="storeState"></p>
 </div>
@@ -116,9 +125,9 @@
 <h3>Is it research-proven?</h3>
 <p>Not yet. It is new. Its content rests on the NMC curriculum, PGMER-2023, Indian law and standard textbooks and guidelines, listed below. IToP plans to evaluate it with its first users by tracking on-time thesis submission, exam eligibility, first-attempt results and first-author papers.</p>
 <h3>Has anyone used it?</h3>
-<p>Not yet. Version 0.5 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
+<p>Not yet. Version 0.6 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
 <h3>Who has checked the content?</h3>
-<p>So far, the author. Each kit, case and guide carries a line that says "Awaiting faculty review" until a teacher from another college has checked it against its sources; then it carries that teacher's name and the date. Treat unreviewed content as a draft, and check it against a textbook.</p>
+<p>So far, the author. Review comes in two tiers. The first is everything that could mislead in a way that matters: the 62 answer cards, the reasoning cases, risk and on-call content, statements about the law, rules and dates, and the pages written for a resident in difficulty. These say "Not yet checked by a teacher" until one has. The second tier is structure: objectives, reading lists, questions and formats, which say "Awaiting faculty review". When a teacher from another college has checked a part against its sources, it carries that teacher's name and the date. Until then, treat it as a draft and check it against a textbook.</p>
 <h3>I am a DNB trainee. Is it for me?</h3>
 <p>Yes. Choose DNB in your details. The seminars, cases, thesis tools and exam practice apply to you as they do to MD residents. The planner uses NBEMS timelines for the thesis protocol and thesis, and marks every other required date for you to check, because NBEMS sets its own rules and revises them.</p>
 <h3>My university's deadline is different. Which do I follow?</h3>
@@ -224,7 +233,7 @@
 </ol>
 <h3>Added in version 0.5</h3>
 <ol class="refs" start="38">
-<li>National Task Force on Mental Health and Well-being of Medical Students. Report of the National Task Force on Mental Health and Well-being of Medical Students. New Delhi: National Medical Commission; 2024. Its online survey included 5,337 postgraduate students; about 45% reported working more than 60 hours a week and over 56% had no weekly day off. The report recommended a weekly day off and no more than 74 duty hours a week, which "A heavy week" quotes.</li>
+<li>National Task Force on Mental Health and Well-being of Medical Students. Report of the National Task Force on Mental Health and Well-being of Medical Students. New Delhi: National Medical Commission; 2024. Its online survey included 5,337 postgraduate students; about 45% reported working more than 60 hours a week and over 56% had no weekly day off. The report recommended a weekly day off and no more than 74 duty hours a week. "A heavy week" was built with these figures in mind.</li>
 </ol>
 <h3>Clinical references used across the kits</h3>
 <p class="small">Latest editions of: Kaplan and Sadock's Comprehensive Textbook of Psychiatry and Synopsis of Psychiatry; New Oxford Textbook of Psychiatry; Shorter Oxford Textbook of Psychiatry; Fish's Clinical Psychopathology; Sims' Symptoms in the Mind; Lishman's Organic Psychiatry; Stahl's Essential Psychopharmacology; The Maudsley Prescribing Guidelines in Psychiatry; Rutter's Child and Adolescent Psychiatry; Lowinson and Ruiz's Substance Abuse: A Comprehensive Textbook. Indian Psychiatric Society Clinical Practice Guidelines (Indian J Psychiatry supplements; indianpsychiatricsociety.org). World Health Organization. Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders. Geneva: WHO; 2024. American Psychiatric Association. DSM-5-TR. Washington: APA; 2022. Gururaj G, Varghese M, Benegal V, Rao GN, Pathak K, Singh LK, et al. National Mental Health Survey of India, 2015-16. Bengaluru: NIMHANS; 2016. Journal club papers carry their own citations.</p>
@@ -243,7 +252,7 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
@@ -257,7 +266,21 @@
   const D = window.DWW;
   const st = document.getElementById('storeState');
   const n = Object.keys(D.store.all()).length;
-  st.textContent = D.store.ok() ? (n ? 'This device holds ' + n + ' saved part' + (n === 1 ? '' : 's') + ' of the toolkit.' : 'Nothing is saved on this device yet.') : 'This browser is blocking storage, so nothing you type will be kept after you close the page. Use the backup buttons before you leave.';
+  st.textContent = D.store.ok() ? (D.device() === 'own' ? (n ? 'This device holds ' + n + ' saved part' + (n === 1 ? '' : 's') + ' of the toolkit.' : 'Nothing is saved on this device yet.') : (n ? 'This tab holds ' + n + ' part' + (n === 1 ? '' : 's') + ' of the toolkit, until you close it.' : 'Nothing has been entered in this tab yet.')) : 'This browser is blocking storage, so nothing you type will be kept after you close the page. Use the backup buttons before you leave.';
+  const devState = document.getElementById('devState'), bDev = document.getElementById('bDev');
+  function devPaint() {
+    const m = D.device();
+    devState.innerHTML = m === 'own' ? '<b>This is set as your own device.</b> Your work is kept here.' : (m === 'shared' ? '<b>This is set as a shared device.</b> Nothing is kept after you close this tab.' : '<b>You have not said whose device this is.</b> Until you do, nothing is kept after you close this tab.');
+    bDev.textContent = m === 'own' ? 'This is a shared device: stop keeping my work here' : 'This is my own device: keep my work here';
+  }
+  devPaint();
+  bDev.addEventListener('click', async () => {
+    if (D.device() === 'own') {
+      if (!(await D.confirmBox('Stop keeping your work on this device?', 'Your plan, logs and notes are taken out of this device\'s storage. They stay only until you close this tab. Save a backup file first if you want to keep them.', 'Stop keeping it here'))) return;
+      D.setDevice('shared');
+    } else if (!D.setDevice('own')) { D.toast('This browser will not keep data'); return; }
+    D.toast('Changed'); setTimeout(() => location.reload(), 700);
+  });
   const name = () => 'Department Without Walls backup ' + D.iso(D.today()) + '.json';
   document.getElementById('bSave').addEventListener('click', () => { D.saveFile(name(), D.backupText(), 'application/json'); D.markBackup(); });
   document.getElementById('bCopy').addEventListener('click', () => { D.copy(D.backupText()); D.markBackup(); });

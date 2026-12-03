@@ -89,7 +89,7 @@
     { k: 'elect', n: 'Elective', sub: 'Your choice',
       aims: ['Choose it to fill a gap in your training, not to repeat a strength', 'Set three aims in writing before you start', 'Arrange an observership through your HOD or IToP if your college lacks the service'],
       see: [], doo: ['Write your three aims and show them to your mentor', 'Keep a daily log', 'Present what you learnt to your batch'],
-      make: 'A one-page summary of what you saw and what your department could adopt.', traps: ['Choosing by convenience'], re: null, links: [['planner.html#gaps', 'What my college offers']] }
+      make: 'A one-page summary of what you saw and what your department could adopt.', traps: ['Choosing by convenience'], re: null, links: [['planner.html#gaps', 'My training map']] }
   ];
   /* When a college cannot offer the posting in full */
   const ALT = {
@@ -155,7 +155,7 @@
       'Watch at least one full IQ assessment and one personality assessment, wherever you can find them.',
       'For psychotherapy, join a supervision circle with a therapist from another college. The IPS and IToP consensus (2025) supports supervision from outside when a department has none.']],
     elect: ['If you cannot go elsewhere for your elective', [
-      'Use it to close your biggest gap. "What my college offers" in My 36 Months will show it.',
+      'Use it to close your biggest gap. "My training map" in My 36 Months will show it.',
       'Arrange a block in another department of your own hospital: neurology, paediatrics, palliative care or community medicine.',
       'Or use the time to finish a paper from your thesis, or an audit of your own unit.']]
   };
@@ -213,7 +213,7 @@
       '<div class="panel"><h3 style="margin-top:0">By the end, you can</h3><ul>' + g.aims.map((a) => '<li>' + D.esc(a) + '</li>').join('') + '</ul></div>' +
       tickList(g, 'see', 'See') + '</div><div class="stack">' + tickList(g, 'doo', 'Do, under supervision') +
       '<div class="panel"><h3 style="margin-top:0">Finish with</h3><p>' + D.esc(g.make) + '</p><h4 style="margin:12px 0 4px">Common mistakes</h4><ul>' + g.traps.map((a) => '<li>' + D.esc(a) + '</li>').join('') + '</ul></div>' +
-      (ALT[g.k] ? '<div class="panel planb"><h3 style="margin-top:0">' + D.esc(ALT[g.k][0]) + '</h3><ul>' + ALT[g.k][1].map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul><p class="small" style="margin-bottom:0"><a href="academics.html#openclinic">Bring a case to the Open Clinic</a> · <a href="planner.html#gaps">What my college offers</a> · <a href="seen.html">Seen today</a></p></div>' : '') +
+      (ALT[g.k] ? '<div class="panel planb"><h3 style="margin-top:0">' + D.esc(ALT[g.k][0]) + '</h3><ul>' + ALT[g.k][1].map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul><p class="small" style="margin-bottom:0"><a href="academics.html#openclinic">Bring a case to the Open Clinic</a> · <a href="planner.html#gaps">My training map</a> · <a href="seen.html">Seen today</a></p></div>' : '') +
       ((kits.length || g.links.length) ? '<div class="panel"><h3 style="margin-top:0">In this toolkit</h3><ul>' + g.links.map(([h, t]) => '<li><a href="' + h + '"' + (/^https:/.test(h) ? ' target="_blank" rel="noopener"' : '') + '>' + D.esc(t) + '</a></li>').join('') +
         kits.map((s) => '<li><a href="academics.html#' + s.id + '">' + D.esc(s.t) + '</a>' + (syl[s.id] ? ' <span class="badge ok">' + D.syl.LABEL[syl[s.id].st] + '</span>' : '') + '</li>').join('') + '</ul></div>' : '') +
       '</div></div>' + D.stamp('post.' + g.k, 'Posting guide: ' + g.n);

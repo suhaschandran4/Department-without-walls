@@ -11,6 +11,7 @@
   D.meta = function () { return D.store.get('meta', null) || {}; };
   D.markBackup = function () { var m = D.meta(); m.backup = D.iso(D.today()); delete m.snooze; D.store.set('meta', m); };
   D.backupDue = function () {
+    if (D.device() !== 'own') return null;   // nothing is kept on a shared device, so there is nothing to back up
     var m = D.meta(), t = D.today(), n = Object.keys(D.store.all()).filter(function (k) { return ['meta', 'ui', 'timer', 'vivaDay'].indexOf(k) < 0; }).length;
     if (!n) return null;
     if (m.snooze && D.parseD(m.snooze) > t) return null;
@@ -20,11 +21,15 @@
   D.saveBackup = function () { D.saveFile('Department Without Walls backup ' + D.iso(D.today()) + '.json', D.backupText(), 'application/json'); D.markBackup(); };
 
   /* ---------- who wrote it, who checked it, and how to report an error ---------- */
+  if ((CFG.credits.cards || {}).r) document.documentElement.setAttribute('data-kp', 'ok');
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
+  /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
+     Tier 2 is structure: objectives, reading lists, questions and formats. */
+  D.tier = function (id) { return /^(rc\.|ph$|enc$|restart$|first$|post\.emer$|page\.(cases|planner|thesis)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
-    var c = D.credit(id), d = D.parseD(c.d);
+    var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
-      (c.r ? '<span class="rv">Reviewed by ' + D.esc(c.r) + '</span>' : '<span class="aw">Awaiting faculty review</span>') +
+      (c.r ? '<span class="rv">Reviewed by ' + D.esc(c.r) + '</span>' : (t1 ? '<span class="aw">Not yet checked by a teacher</span><span>Clinical facts, rules or advice: first in the review queue</span>' : '<span class="aw">Awaiting faculty review</span><span>Structure and prompts</span>')) +
       (d ? '<span>' + (c.r ? 'Reviewed ' : 'Updated ') + D.esc(D.fmtMY ? D.fmtMY(d) : D.fmt(d)) + '</span>' : '') +
       '<button type="button" class="link" data-report="' + D.esc(what || id) + '">Report an error</button></div>';
   };
@@ -54,6 +59,27 @@
   }
   var footCol = document.querySelector('.foot .wrap > div:last-child');
   if (footCol) { var fr = document.createElement('div'); fr.innerHTML = '<button type="button" class="link" data-report="page" style="padding-left:0">Report an error on this page</button>'; footCol.appendChild(fr); }
+
+  /* ---------- whose device is this? ---------- */
+  function footMode() {
+    if (!footCol) return;
+    var first = footCol.firstChild, m = D.device();
+    if (first && first.nodeType === 3) first.textContent = m === 'own' ? 'Everything you enter stays on this device.' : (m === 'shared' ? 'Shared device: nothing you enter is kept after you close this tab.' : 'Nothing you enter is kept until you say this is your own device.');
+  }
+  footMode();
+  if (D.device() === '') {
+    var db = document.createElement('div'); db.className = 'devbar noprint'; db.setAttribute('role', 'region'); db.setAttribute('aria-label', 'Saving on this device');
+    db.innerHTML = '<p><b>Is this your own phone or computer?</b> Until you answer, nothing you type is kept after you close this tab.</p><div class="row"><button type="button" class="primary small" data-dev="own">Yes, save my work here</button><button type="button" class="small" data-dev="shared">No, it is shared</button></div>';
+    document.body.appendChild(db); document.body.classList.add('hasdev');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.devbar [data-dev]'); if (!b) return;
+    var v = b.getAttribute('data-dev');
+    if (v === 'own' && !D.setDevice('own')) { D.toast('This browser will not keep data. Use the backup file instead.'); return; }
+    if (v === 'shared') D.setDevice('shared');
+    D.toast(v === 'own' ? 'Your work will be kept on this device' : 'Nothing will be kept after you close this tab');
+    var bar = document.querySelector('.devbar'); if (bar) bar.remove(); document.body.classList.remove('hasdev'); footMode();
+  });
 
   /* ---------- rooms ---------- */
   var ROOMS = [
@@ -90,7 +116,7 @@
   }
 
   /* ---------- theme ---------- */
-  var UI = D.store.get('ui', null) || {};
+  var UI = D.store.get('ui', null) || {}; D.ui = UI;
   function applyTheme() {
     var t = UI.theme || 'auto', h = document.documentElement;
     if (t === 'auto') h.removeAttribute('data-theme'); else h.setAttribute('data-theme', t);
@@ -183,7 +209,7 @@
     ['Contribute and be credited', 'teachers.html#contribute', 'Tool', 'contribute review reviewer credit author case consultant'],
     ['My 36 Months: deadlines', 'planner.html', 'Tool', 'planner deadline calendar dates exam district residency drp'],
     ['Plans: first 90 days, catch up, final 100 days, repeat exam', 'planner.html#catchup', 'Tool', 'plan behind rescue revision weeks study timetable'],
-    ['What my college offers', 'planner.html#gaps', 'Tool', 'gap profile missing postings supervision'],
+    ['My training map: what to use here, and what to ask for', 'planner.html#gaps', 'Tool', 'gap profile missing postings supervision college offers training map'],
     ['Thesis Navigator: stages', 'thesis.html', 'Tool', 'thesis dissertation stages checklist'],
     ['Choose a study design', 'thesis.html#design', 'Tool', 'cross-sectional cohort case-control trial qualitative design'],
     ['Thesis feasibility check', 'thesis.html#feasibility', 'Tool', 'finer feasible recruitment'],

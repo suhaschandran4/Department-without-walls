@@ -165,7 +165,7 @@
       ['Tell your mentor or one senior that you are new to the city. "I do not know anyone here yet" is enough', '']]],
     ['again', 'I need to start again', [
       ['Tick off what you have done in My 36 Months, so the plan shows what is truly overdue', 'planner.html'],
-      ['Mark what your college offers, so you know what to ask for', 'planner.html#gaps'],
+      ['Fill in your training map, so that you know what to use here and what to ask your teachers for', 'planner.html#gaps'],
       ['Choose the next required date, and work on that one only', 'planner.html'],
       ['One Seen today loop a day for a week', 'seen.html'],
       ['Book a time with your mentor', '']]]
@@ -185,7 +185,7 @@
     D.modal('A heavy week', '<p style="margin-top:0">Some weeks the ward takes everything. Say so, and this toolkit will show only what cannot wait: required dates in the next seven days, and one five-minute thing a day. Reminders and early signals go quiet. Nothing is lost, and nothing is counted.</p>' +
       '<h4 style="margin:12px 0 6px">A heavy patch at work</h4><div class="chips"><button type="button" data-hv="3">Three days</button><button type="button" data-hv="7">One week</button><button type="button" data-hv="14">Two weeks</button></div>' +
       '<h4 style="margin:14px 0 6px">On leave, or unwell</h4><div class="chips"><button type="button" data-hv="7" data-hvm="away">Away for a week</button><button type="button" data-hv="14" data-hvm="away">Away for two weeks</button><button type="button" data-hv="28" data-hvm="away">Away for four weeks</button></div>' +
-      '<p class="small muted" style="margin:14px 0 0">If every week is a heavy week, the rota is the problem, not your study plan. The NMC task force of 2024 asked for a weekly day off and no more than 74 duty hours a week. Raise it with your mentor or HOD, as a batch if that is easier.</p>', [{ label: 'Cancel' }]);
+      '<p class="small muted" style="margin:14px 0 0">If most weeks feel like this one, talk to your mentor or your guide about what can move. A plan that fits the hours you have is better than one you cannot keep.</p>', [{ label: 'Cancel' }]);
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-hv]');

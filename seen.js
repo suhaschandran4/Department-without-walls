@@ -419,6 +419,9 @@
     return L;
   }
 
+  $('rsStamp').innerHTML = D.stamp('restart', 'Start again');
+  $('fsStamp').innerHTML = D.stamp('first', 'Before your first');
+
   /* ====================== start ====================== */
   const jump = (id) => { const el = $(id); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
   D.tabs($('tabs'), (h) => { if (h === 'debrief') { dbRender(); if (D.hashArg() === 'basic') jump('basic'); } else if (h === 'log') lgRender(); else if (h === 'feedback') { fbRender(); if (D.hashArg() === 'meet') jump('meet'); } else if (h === 'restart') rsRender(); else if (h === 'first') fsRender(D.hashArg()); else if (!cur) { renderPick(); renderDue(); } });
