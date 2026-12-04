@@ -1,8 +1,8 @@
 /* Offline use: fresh from the network when online, from the saved copy when not. */
-var V = '0.10';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.11';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dww-v' + V;
-var PAGES = ['./', 'index.html', 'planner.html', 'thesis.html', 'academics.html', 'cases.html', 'postings.html', 'atlas.html', 'record.html', 'teachers.html', 'about.html', 'seen.html', 'practice.html'];
-var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'seen.js', 'practice.js', 'planner.js', 'catchup.js', 'thesis.js', 'thesis2.js', 'academics.js', 'cases.js', 'cases2.js', 'postings.js', 'atlas.js', 'record.js', 'teachers.js'];
+var PAGES = ['./', 'index.html', 'planner.html', 'thesis.html', 'academics.html', 'cases.html', 'postings.html', 'atlas.html', 'record.html', 'teachers.html', 'about.html', 'seen.html', 'practice.html', 'labs.html'];
+var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'seen.js', 'practice.js', 'planner.js', 'catchup.js', 'thesis.js', 'thesis2.js', 'academics.js', 'cases.js', 'cases2.js', 'postings.js', 'atlas.js', 'record.js', 'teachers.js', 'labs.js', 'guides.js', 'passport.js'];
 var OTHER = ['fonts/barlow400.woff2', 'fonts/barlow500.woff2', 'fonts/barlow600.woff2', 'fonts/barlow700.woff2', 'fonts/barlowcondensed600.woff2', 'fonts/barlowcondensed700.woff2',
   'stjohns.png', 'itop.png', 'icon-192.png', 'icon-512.png', 'manifest.json'];
 var FILES = PAGES.concat(CODE.map(function (f) { return f + '?v=' + V; }), OTHER);

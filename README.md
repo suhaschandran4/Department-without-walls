@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -9,6 +9,7 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | File | Tool |
 | --- | --- |
 | index.html | Home: the front desk (What did you see today?), the Today dashboard, the nine-room floor plan, a quick start, the IToP programme and reading shelf |
+| labs.html | Skills Lab: clinical judgment cases in parts, hard conversations, therapy micro-skills, a ward morning, one patient over a year, prescribing reasoning, research in miniature (a practice dataset with planted errors) and language and culture. All fictional |
 | seen.html | Seen today: a five-minute learning loop for 62 common presentations with Support, Core and Challenge views; a two-question debrief; a log of what has and has not been seen; A focused week (nine one-week plans); Before your first (twelve rehearsals) |
 | planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, from today, final 100 days, next sitting) and the training map |
 | thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
@@ -30,6 +31,8 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | stjohns.png, itop.png | The St. John's Medical College and IToP logos, shown on every page |
 | fonts (a folder) | The Barlow typeface, six files and its licence (SIL Open Font License). Upload the folder as it is. The site then asks no other server for anything |
 | curriculum.js | The calendar and all session kits (edit content here) |
+
+New in 0.11: labs.js (the Skills Lab), guides.js (Teaching as a resident in the Seminar hall; Things nobody tells you and When the training is the hard part in Seen today; After residency in the Planning office) and passport.js (the competency passport in My record).
 
 ## Putting it online with GitHub Pages
 

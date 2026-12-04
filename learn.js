@@ -65,7 +65,7 @@
   L.setLevel = function (id, v) { var s = get('level', {}); if (v === 'c') delete s[id]; else s[id] = v; D.store.set('level', s); };
   L.levelBar = function (id) {
     var cur = L.level(id);
-    return '<div class="chips lvl" role="group" aria-label="How hard should this be?">' + L.LEVELS.map(function (l) { return '<button type="button" data-lvl="' + l[0] + '" data-id="' + esc(id) + '" aria-pressed="' + (cur === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div>';
+    return '<div class="chips lvl" role="group" aria-label="How hard should this be?">' + L.LEVELS.map(function (l) { return '<button type="button" data-lvl="' + l[0] + '" data-id="' + esc(id) + '" aria-pressed="' + (cur === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div><span class="small muted" style="flex-basis:100%">Your choice for today. Only you see it, and it is not a grade.</span>';
   };
   /* what the toolkit already holds for a kit: answer cards, look-alike pairs and a reasoning case */
   L.forKit = function (id) {

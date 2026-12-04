@@ -1,7 +1,7 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.10',
+  version: '0.11',
   updated: '2026-12-04',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
@@ -29,11 +29,14 @@ window.DWW_CONFIG = {
      Anything not listed shows the team as the drafter and "Awaiting faculty review".
      Keys: a kit (s1 to s96, j1 to j33, c1 to c30, k1 to k18), a posting guide (post.gen, post.cap ...),
      a reasoning case (rc.r1 ...), the phenomenology lab (ph), an encounter loop (enc), A focused week (restart),
-     Before your first (first), or a page (page.thesis.html ...).
+     Before your first (first), the Skills Lab (lab.cj1 to lab.cj4, lab.yr1, lab.rx1 to lab.rx4, lab.tk1 to lab.tk8, lab.ms1 to lab.ms10,
+     lab.ri1 to lab.ri8, lab.ward, lab.research, lab.culture), Teaching as a resident (teach), When the training is the hard part (hard),
+     Things nobody tells you (unwritten), After residency (after), the competency passport (passport), or a page (page.thesis.html ...).
      cards: the 62 answer cards. Once 'cards' has a reviewer, the "Draft key points" label under every card goes.
      Example:
      's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   credits: {
+    teach: { a: "Dr Suhas Chandran, from his talk Teaching postgraduates how to teach, with the toolkit team" }
   }
 };

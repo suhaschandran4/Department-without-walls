@@ -39,7 +39,7 @@
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
-  D.tier = function (id) { return /^(rc\.|ph$|enc$|restart$|first$|post\.emer$|page\.(cases|planner|thesis|practice)\.html$)/.test(id) ? 1 : 2; };
+  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
@@ -109,7 +109,7 @@
   ];
   D.ROOMS = ROOMS;
   function openPlan() {
-    D.modal('Floor plan', '<a class="fdesk' + (here === 'seen.html' ? ' on' : '') + '" href="seen.html"><small>Front desk</small><b>Seen today</b><span>Start from a patient you saw. Five minutes.</span>' + (here === 'seen.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'practice.html' ? ' on' : '') + '" href="practice.html"><small>Duty room</small><b>Practice toolkit</b><span>Notes, handover, calls to a senior, timelines and letters.</span>' + (here === 'practice.html' ? '<em>You are here</em>' : '') + '</a><div class="fplan">' + ROOMS.map(function (r) {
+    D.modal('Floor plan', '<a class="fdesk' + (here === 'seen.html' ? ' on' : '') + '" href="seen.html"><small>Front desk</small><b>Seen today</b><span>Start from a patient you saw. Five minutes.</span>' + (here === 'seen.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'practice.html' ? ' on' : '') + '" href="practice.html"><small>Duty room</small><b>Practice toolkit</b><span>Notes, handover, calls to a senior, timelines and letters.</span>' + (here === 'practice.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'labs.html' ? ' on' : '') + '" href="labs.html"><small>Skills lab</small><b>Skills Lab</b><span>Judgment, conversations, therapy skills and more, on fictional cases.</span>' + (here === 'labs.html' ? '<em>You are here</em>' : '') + '</a><div class="fplan">' + ROOMS.map(function (r) {
       var on = r[0] === here;
       return '<a href="' + r[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '><small>' + D.esc(r[1]) + '</small><b>' + D.esc(r[2]) + '</b>' + (on ? '<em>You are here</em>' : '') + '</a>';
     }).join('') + '</div><p class="small" style="margin:14px 0 0"><a href="index.html">Home</a> · <a href="about.html">About, safeguards and sources</a> · <a href="about.html#data">Back up your data</a></p>');
@@ -123,8 +123,8 @@
     var cur = ROOMS.filter(function (r) { return r[0] === here; })[0];
     var mm = document.createElement('button');
     mm.type = 'button'; mm.className = 'minimap';
-    mm.setAttribute('aria-label', 'Open the floor plan' + (cur ? '. You are in the ' + cur[1].toLowerCase() : (here === 'seen.html' ? '. You are at the front desk' : (here === 'practice.html' ? '. You are in the duty room' : ''))));
-    mm.innerHTML = ROOMS.map(function (r) { return '<i' + (r[0] === here ? ' class="on"' : '') + '></i>'; }).join('') + '<u' + (here === 'seen.html' || here === 'practice.html' ? ' class="on"' : '') + '></u><span>Floor plan</span>';
+    mm.setAttribute('aria-label', 'Open the floor plan' + (cur ? '. You are in the ' + cur[1].toLowerCase() : (here === 'seen.html' ? '. You are at the front desk' : (here === 'practice.html' ? '. You are in the duty room' : (here === 'labs.html' ? '. You are in the skills lab' : '')))));
+    mm.innerHTML = ROOMS.map(function (r) { return '<i' + (r[0] === here ? ' class="on"' : '') + '></i>'; }).join('') + '<u' + (here === 'seen.html' || here === 'practice.html' || here === 'labs.html' ? ' class="on"' : '') + '></u><span>Floor plan</span>';
     mm.addEventListener('click', openPlan);
     ph.appendChild(mm); ph.classList.add('has-map');
   }
@@ -204,6 +204,20 @@
   /* ---------- search ---------- */
   var STATIC = [
     ['Practice toolkit: notes, calls, timelines and letters', 'practice.html', 'Tool', 'practice duty room everyday documentation paperwork nobody taught'],
+    ['Skills Lab: practise on fictional cases', 'labs.html', 'Tool', 'skills lab simulation practice fictional cases'],
+    ['Clinical judgment: cases in parts', 'labs.html#judgment', 'Tool', 'reasoning diagnosis uncertainty anchoring premature closure delirium bipolar borderline differential'],
+    ['Hard conversations: eight to practise', 'labs.html#talk', 'Tool', 'communication breaking diagnosis family violence ipv sexual side effects possession autism angry cost criticism'],
+    ['Therapy micro-skills', 'labs.html#skills', 'Tool', 'psychotherapy silence reflection goals automatic thoughts rupture boundaries supervision'],
+    ['A ward morning: what comes first', 'labs.html#ward', 'Tool', 'prioritisation prioritization triage delegation ward workload'],
+    ['One patient, one year', 'labs.html#year', 'Tool', 'longitudinal follow up first episode psychosis relapse adherence'],
+    ['Prescribing reasoning', 'labs.html#rx', 'Tool', 'adherence adequate trial treatment resistant clozapine lithium toxicity interactions polypharmacy deprescribing'],
+    ['Research in miniature: a practice dataset', 'labs.html#research', 'Tool', 'data cleaning data dictionary statistics confounding authorship predatory journals plagiarism ai integrity'],
+    ['Language and culture: interpreters and explanatory models', 'labs.html#culture', 'Tool', 'interpreter translation cultural formulation explanatory model kleinman delusion belief'],
+    ['Teaching as a resident', 'academics.html#teach', 'Tool', 'teach teaching undergraduates interns one minute preceptor snapps feedback teaching log resident as teacher'],
+    ['When the training is the hard part', 'seen.html#hard', 'Tool', 'wellbeing workload bullying harassment posh ragging leave illness exam result disability supervision burnout'],
+    ['Things nobody tells you', 'seen.html#unwritten', 'Tool', 'hidden curriculum unwritten asking consultant mistake disagreement feedback hod'],
+    ['After residency', 'planner.html#after', 'Tool', 'career after md dnb first 100 days job senior residency fellowship'],
+    ['Competency passport', 'record.html#passport', 'Tool', 'competency passport supervisor review observed supervised epa'],
     ['Discharge summary: how to write one', 'practice.html#notes:disc', 'Tool', 'discharge summary template note'],
     ['OPD follow-up note: how to write one', 'practice.html#notes:opdf', 'Tool', 'follow up followup review note template'],
     ['Admission note: how to write one', 'practice.html#notes:adm', 'Tool', 'admission ward note template'],

@@ -127,6 +127,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent)}
 .panel h3{margin-top:0}
 .stack>*+*{margin-top:16px}
 .note{border-left:4px solid var(--plan2);background:var(--soft);padding:12px 14px;border-radius:0 10px 10px 0;font-size:15.5px}
+.supbox{border:1.5px dashed var(--plan2);border-radius:10px;padding:12px 14px;margin:14px 0 0;background:var(--panel)}
 .note.warn{border-left-color:var(--warn)}
 .note.bad{border-left-color:var(--bad)}
 .note.ok{border-left-color:var(--ok)}
@@ -180,7 +181,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .toast.show{opacity:1}
 
 /* footer */
-.foot{border-top:1px solid var(--line);margin-top:40px;padding-block:28px;font-size:15px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-block:28px;font-size:15px;line-height:1.75;color:var(--muted)}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
 .foot a{font-weight:600}
 @media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}

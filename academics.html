@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.10">
+<link rel="stylesheet" href="styles.css?v=0.11">
 <style>
 .modes{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
@@ -75,7 +75,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html" aria-current="page">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html" aria-current="page">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -86,7 +86,7 @@
 </div>
 
 <nav class="tabs" id="tabs" aria-label="Seminar in a Box sections" style="margin-top:14px">
-<a href="#calendar">Calendar</a><a href="#library">Library</a><a href="#formats">Running a session</a><a href="#prepare">Prepare a presentation</a><a href="#reading">How to study</a><a href="#circles">Batch Circles</a><a href="#openclinic">Open Clinic</a>
+<a href="#calendar">Calendar</a><a href="#library">Library</a><a href="#formats">Running a session</a><a href="#prepare">Prepare a presentation</a><a href="#reading">How to study</a><a href="#teach">Teaching as a resident</a><a href="#circles">Batch Circles</a><a href="#openclinic">Open Clinic</a>
 </nav>
 
 <section id="calendar">
@@ -192,6 +192,12 @@
 <p class="small muted" style="margin:8px 0 0">Use the latest editions. Follow two journals: the Indian Journal of Psychiatry and the Indian Journal of Psychological Medicine. Every kit names its own reading.</p></div>
 </section>
 
+<section id="teach" hidden>
+<h2 style="margin-top:12px">Teaching as a resident</h2>
+<p class="muted" style="max-width:76ch">Residents teach every day: interns, MBBS and nursing students, and each other. Teaching is a skill that can be learned, and it makes you a better psychiatrist. Built from Dr Suhas Chandran's talk Teaching postgraduates how to teach.</p>
+<div id="teachOut"></div>
+</section>
+
 <section id="circles" hidden>
 <h2 style="margin-top:12px">Batch Circles</h2>
 <p class="lead" style="font-size:17px">Eight to ten residents of the same year, from at least three colleges, meeting online for an hour a week. The circle follows this calendar, so every member covers the same syllabus in the same order, wherever they train.</p>
@@ -292,17 +298,18 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.10"></script>
-<script src="core.js?v=0.10"></script>
-<script src="shell.js?v=0.10"></script>
-<script src="learn.js?v=0.10"></script>
-<script src="curriculum.js?v=0.10"></script>
-<script src="clinical.js?v=0.10"></script>
-<script src="academics.js?v=0.10"></script>
+<script src="config.js?v=0.11"></script>
+<script src="core.js?v=0.11"></script>
+<script src="shell.js?v=0.11"></script>
+<script src="learn.js?v=0.11"></script>
+<script src="curriculum.js?v=0.11"></script>
+<script src="clinical.js?v=0.11"></script>
+<script src="academics.js?v=0.11"></script>
+<script src="guides.js?v=0.11"></script>
 </body>
 </html>

@@ -245,8 +245,22 @@
     ['known', 'again'].forEach((l) => { VS[l] = VS[l].filter((x) => x !== vcur.id); }); VS[list].push(vcur.id); D.store.set('viva', VS); D.vsr.rate(vcur.id, list === 'known'); vDailyNote(); showCard();
     let why = '';
     if (list === 'again' && D.learn) { const vi = +was.id.slice(1), en = window.DWW_CLIN.ENC.find((e) => e.viva.indexOf(vi) >= 0); why = D.learn.whyHTML({ t: was.q, kit: en ? en.kits[0] : '', ph: en && en.ph.length ? en.ph[0] : '', rc: en ? en.rc : '', src: 'viva' }); }
-    $('vWhy').innerHTML = why;
+    $('vWhy').innerHTML = why + (list === 'again' ? missHTML() : '');
   }
+  /* error notebook: name the kind of miss, privately, and get a matching next step */
+  const MISS = { never: ['I never learned this', 'Read the kit for this topic, then try the card again in two days.', 'academics.html#library'], recall: ['I knew it but could not bring it back', 'Spaced practice works for this. The Daily five brings the card back when it is due.', '#viva'], question: ['I misread the question', 'Before answering, say the question back in your own words and name what it asks for.', ''], organise: ['I knew it but could not organise it', 'Use a frame: definition, features, causes, assessment, management. Practise timed answers in the Past Paper Atlas.', 'atlas.html#mock'], confused: ['I mixed up two similar things', 'Write the pair side by side and test yourself on the differences.', ''], omitted: ['I left out something clinically important', 'End every answer with a quick check: risk, physical health, safeguarding, the law and the family.', ''], time: ['I ran out of time', 'Practise against the clock with a timed mock in the Past Paper Atlas.', 'atlas.html#mock'] };
+  function missTop() { const m = D.store.get('vivamiss', null) || {}; const k = Object.keys(m).sort((a2, b2) => m[b2] - m[a2])[0]; return k && m[k] >= 3 ? k : ''; }
+  function missHTML() {
+    const top = missTop();
+    return '<div class="panel" style="margin-top:10px" id="vMiss"><p class="small" style="margin:0 0 6px"><b>What kind of miss was it?</b> Optional. Kept on this device; it shows patterns in your misses, not a measure of you.</p><div class="chips" role="group" aria-label="Kind of miss">' + Object.keys(MISS).map((k) => '<button type="button" data-miss="' + k + '" aria-pressed="false">' + D.esc(MISS[k][0]) + '</button>').join('') + '</div>' +
+      (top ? '<p class="small muted" style="margin:8px 0 0">Your most common kind of miss so far: ' + D.esc(MISS[top][0]) + '. ' + D.esc(MISS[top][1]) + '</p>' : '') + '<p class="small" id="vMissOut" style="margin:8px 0 0"></p></div>';
+  }
+  $('vWhy').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-miss]'); if (!b) return;
+    const k = b.dataset.miss, m = D.store.get('vivamiss', null) || {}; m[k] = (m[k] || 0) + 1; D.store.set('vivamiss', m);
+    $('vWhy').querySelectorAll('button[data-miss]').forEach((x) => { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.disabled = true; });
+    const o = $('vMissOut'); if (o) o.innerHTML = '<b>Next step:</b> ' + D.esc(MISS[k][1]) + (MISS[k][2] ? ' <a href="' + MISS[k][2] + '">Go there</a>' : '');
+  });
   function vDailyNote() { const due = VIVA.filter((v) => D.vsr.isDue(v.id)).length, n = D.vsr.doneToday(); $('vDailyNote').textContent = (n ? n + ' card' + (n === 1 ? '' : 's') + ' done today. ' : '') + due + ' due.'; }
   $('vDaily').addEventListener('click', () => { const due = VIVA.filter((v) => D.vsr.isDue(v.id)).map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 5); if (!due.length) { D.toast('Nothing is due today'); return; } $('vCat').value = 'All topics'; vq = due; daily = true; showCard(); });
   $('vGot').addEventListener('click', () => mark('known'));

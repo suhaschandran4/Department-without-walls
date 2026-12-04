@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.10">
+<link rel="stylesheet" href="styles.css?v=0.11">
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -22,7 +22,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -33,7 +33,7 @@
 </div>
 
 <nav class="tabs" id="tabs" aria-label="Seen today sections">
-<a href="#today">Seen today</a><a href="#debrief">Two-question debrief</a><a href="#log">What I have seen</a><a href="#feedback">Feedback and meetings</a><a href="#restart">A focused week</a><a href="#first">Before your first</a>
+<a href="#today">Seen today</a><a href="#debrief">Two-question debrief</a><a href="#log">What I have seen</a><a href="#feedback">Feedback and meetings</a><a href="#restart">A focused week</a><a href="#first">Before your first</a><a href="#unwritten">Things nobody tells you</a><a href="#hard">When the training is the hard part</a>
 </nav>
 
 <section id="today">
@@ -126,6 +126,18 @@
 <div class="note" style="max-width:80ch;margin-top:18px"><p style="margin:0"><b>A plan works better with a person.</b> Tell your mentor, your guide or a senior resident what you are working on this week. If things ever feel too much, speak to someone the same day: a consultant you trust, or Tele MANAS on 14416, which is free and open at all hours.</p></div>
 </section>
 
+<section id="unwritten" hidden>
+<h2 style="margin-top:14px">Things nobody tells you</h2>
+<p class="muted" style="max-width:74ch">The parts of residency that are learned by watching, if you are lucky: how to ask, how to disagree, what to do after a mistake. Each one has words to try and a next step.</p>
+<div id="unwOut"></div>
+</section>
+
+<section id="hard" hidden>
+<h2 style="margin-top:14px">When the training is the hard part</h2>
+<p class="muted" style="max-width:74ch">Some problems are not solved by studying harder: too much work, too little supervision, how people treat you, your own health. Here are first steps and who can help with each.</p>
+<div id="hardOut"></div>
+</section>
+
 <section id="first" hidden>
 <h2 style="margin-top:14px">Before your first...</h2>
 <p class="muted" style="max-width:74ch">Ten minutes of rehearsal before a first is worth an hour of reading after it. Open the one that is coming, tick what you have rehearsed, and take the question with you.</p>
@@ -138,17 +150,18 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.10"></script>
-<script src="core.js?v=0.10"></script>
-<script src="shell.js?v=0.10"></script>
-<script src="learn.js?v=0.10"></script>
-<script src="curriculum.js?v=0.10"></script>
-<script src="clinical.js?v=0.10"></script>
-<script src="seen.js?v=0.10"></script>
+<script src="config.js?v=0.11"></script>
+<script src="core.js?v=0.11"></script>
+<script src="shell.js?v=0.11"></script>
+<script src="learn.js?v=0.11"></script>
+<script src="curriculum.js?v=0.11"></script>
+<script src="clinical.js?v=0.11"></script>
+<script src="seen.js?v=0.11"></script>
+<script src="guides.js?v=0.11"></script>
 </body>
 </html>

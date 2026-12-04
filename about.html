@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.10">
+<link rel="stylesheet" href="styles.css?v=0.11">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -26,7 +26,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html" aria-current="page">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html" aria-current="page">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -45,8 +45,17 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content is checked against the sources listed below before release.</p>
-<p id="status"><b>Version 0.10.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.11.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="teachers.html#contribute">How to contribute</a>.</p>
+<details style="margin-top:10px"><summary>What changed in version 0.11</summary><div><ul>
+<li>A new room, the Skills Lab, with eight sections built on fictional cases: clinical judgment (four cases in parts), hard conversations (eight to practise), therapy micro-skills (ten), a ward morning, one patient followed over a year, prescribing reasoning (four exercises), research in miniature (a practice dataset with planted errors, and eight cases on research integrity), and language and culture.</li>
+<li>Teaching as a resident, in the Seminar hall: a three-year teaching plan, five scripts for short teaching moments, two feedback forms and a private teaching log, built from Dr Suhas Chandran's talk Teaching postgraduates how to teach.</li>
+<li>Two new sections in Seen today: Things nobody tells you, and When the training is the hard part, with first steps and who can help in thirteen situations, from workload to harassment to an examination result.</li>
+<li>A competency passport in My record: ten everyday tasks, with what you record and a supervisor's review kept apart. It does not certify competence.</li>
+<li>After residency, in the Planning office: questions for the last months and a plan for the first hundred days.</li>
+<li>Viva cards can note, privately, what kind of miss it was, and suggest a next step.</li>
+<li>The Thesis Clinic is marked as a proposal wherever it appears. The Support me, Core and Challenge me buttons say that the choice is yours and not a grade. Every page links to the ground rules.</li>
+</ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.10</summary><div><ul>
 <li>Every page now asks for its scripts by version, so after an update a browser can no longer pair a new page with old tools.</li>
 <li>A line at the top of every page says the toolkit is a draft for review. Search engines are asked not to list the site until review is done.</li>
@@ -58,7 +67,7 @@
 <li>Spreadsheet exports can no longer start a cell with a formula.</li>
 </ul></div></details>
 <details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
-<p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Report anything else with "Report an error".</p>
+<p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
 <ul>
 <li><b>Thesis acceptance (version 0.10, 4 December 2026).</b> Earlier versions said, as a national rule, that the thesis must be accepted before you can sit the examination. The NMC MD Psychiatry guidelines set submission at least six months before the examinations. Whether the thesis must also be accepted before you sit is set by your university, so the plan, the thesis room and the focused-week notes now send you to its regulations.</li>
 <li><b>Tele MANAS tiers (version 0.10, 4 December 2026).</b> Earlier versions described the first tier as counsellors only. The first tier is the state Tele MANAS cells, with trained counsellors and mental health specialists. The second tier is specialists in District Mental Health Programme units and medical colleges (source 42).</li>
@@ -186,7 +195,7 @@
 <h3>Is it research-proven?</h3>
 <p>Not yet. It is new. Its content rests on the NMC curriculum, PGMER-2023, Indian law and standard textbooks and guidelines, listed below. IToP plans to evaluate it with its first users by tracking on-time thesis submission, exam eligibility, first-attempt results and first-author papers.</p>
 <h3>Has anyone used it?</h3>
-<p>Not yet. Version 0.10 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
+<p>Not yet. Version 0.11 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
 <h3>Who has checked the content?</h3>
 <p>So far, the author. Review comes in two tiers. The first is everything that could mislead in a way that matters: the 62 answer cards, the reasoning cases, risk and on-call content, statements about the law, rules and dates, and the pages written for a resident in difficulty. These say "Not yet checked by a teacher" until one has. The second tier is structure: objectives, reading lists, questions and formats, which say "Awaiting faculty review". When a teacher from another college has checked a part against its sources, it carries that teacher's name and the date. Until then, treat it as a draft and check it against a textbook.</p>
 <h3>I am a DNB trainee. Is it for me?</h3>
@@ -225,7 +234,7 @@
 <h3>Can I contribute?</h3>
 <p>Yes. The Past Paper Atlas needs question papers from every university, and every kit improves with a teacher's corrections. The <a href="teachers.html#contribute">Contribute</a> tab in the faculty room has the forms, and says how contributors are credited.</p>
 <h3 id="teachers">I am a teacher. How can I take part?</h3>
-<p>Start in the <a href="teachers.html">faculty room</a>, which has the appraisal form, a supervision checklist and a department self-check. <a href="https://indianteachersofpsychiatry.com/subscribe/" target="_blank" rel="noopener">Register with IToP</a> and give an hour a month: as a Batch Circle mentor, a Thesis Clinic reviewer or a mock examiner, or by sending your university's question papers for the Atlas. IToP also runs programmes for teachers and senior residents: <a href="https://indianteachersofpsychiatry.com/scolarship/" target="_blank" rel="noopener">STEPS</a> for teaching skills, the <a href="https://indianteachersofpsychiatry.com/must-2/" target="_blank" rel="noopener">MUST grant</a> for research in psychiatry education and <a href="https://indianteachersofpsychiatry.com/itop-spss/" target="_blank" rel="noopener">SPSS</a> for supervised psychotherapy sessions. A department that builds a good PG training initiative can submit it for the <a href="https://indianteachersofpsychiatry.com/awards/" target="_blank" rel="noopener">IToP Award</a>, which has a postgraduate section. Proposals are due before 30 November each year.</p>
+<p>Start in the <a href="teachers.html">faculty room</a>, which has the appraisal form, a supervision checklist and a department self-check. <a href="https://indianteachersofpsychiatry.com/subscribe/" target="_blank" rel="noopener">Register with IToP</a> and give an hour a month: as a mentor to a Batch Circle, as a mock examiner, or by sending your university's question papers for the Atlas. If IToP starts the Open Clinic and the Thesis Clinic that this draft proposes, they will need teachers too. IToP also runs programmes for teachers and senior residents: <a href="https://indianteachersofpsychiatry.com/scolarship/" target="_blank" rel="noopener">STEPS</a> for teaching skills, the <a href="https://indianteachersofpsychiatry.com/must-2/" target="_blank" rel="noopener">MUST grant</a> for research in psychiatry education and <a href="https://indianteachersofpsychiatry.com/itop-spss/" target="_blank" rel="noopener">SPSS</a> for supervised psychotherapy sessions. A department that builds a good PG training initiative can submit it for the <a href="https://indianteachersofpsychiatry.com/awards/" target="_blank" rel="noopener">IToP Award</a>, which has a postgraduate section. Proposals are due before 30 November each year.</p>
 </div>
 </div>
 </section>
@@ -309,6 +318,27 @@
 <li>Ministry of Health and Family Welfare. Tele MANAS: revolutionizing mental health care in India [backgrounder]. New Delhi: Press Information Bureau; 2024 Oct 13. Available from: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241013415701.pdf</li>
 <li>Ministry of Home Affairs. Emergency Response Support System (ERSS) [Internet]. New Delhi: MHA; [cited 2026 Dec 4]. Available from: https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss</li>
 </ol>
+<h3>Added in version 0.11</h3>
+<ol class="refs" start="44">
+<li>Chandran S, Kishor M, editors. Perspectives in psychiatry training: what every postgraduate must know. 1st ed. Mysuru: Minds United for Health Sciences and Humanity; [year to be confirmed]. ISBN 978-93-5391-222-2.</li>
+<li>Chandran S. Teaching postgraduates how to teach: educating the future educators [presentation slides]. Bengaluru: St. John's Medical College.</li>
+<li>Chandran S. Training in psychiatry: a felt need from a student perspective [presentation slides]. Bengaluru: St. John's Medical College.</li>
+<li>National Medical Commission. Clarification on Post Graduate Medical Education Regulations-2023 (PGMER-23) [FAQs]. New Delhi: NMC; 2024 Apr 10.</li>
+<li>The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (Act No. 14 of 2013).</li>
+<li>National Medical Commission (Prevention and Prohibition of Ragging in Medical Colleges and Institutions) Regulations, 2021. Gazette of India; 2021 Nov 18.</li>
+<li>The Rights of Persons with Disabilities Act, 2016 (Act No. 49 of 2016).</li>
+<li>Ministry of Women and Child Development. India's commitment to women's safety [backgrounder]. New Delhi: Press Information Bureau; 2025 Mar 29. Available from: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025329529701.pdf</li>
+<li>Raghuraman BS, Nataraj M, Shiva L. Psychiatry trainee stressors in a postgraduate psychiatry training centre in India. BJPsych Int. 2019;16(3). doi:10.1192/bji.2018.25</li>
+<li>World Health Organization. Burn-out an "occupational phenomenon": International Classification of Diseases [Internet]. Geneva: WHO; 2019 May 28. Available from: https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon</li>
+<li>Kleinman A, Eisenberg L, Good B. Culture, illness, and care: clinical lessons from anthropologic and cross-cultural research. Ann Intern Med. 1978;88(2):251-8.</li>
+<li>Neher JO, Gordon KC, Meyer B, Stevens N. A five-step "microskills" model of clinical teaching. J Am Board Fam Pract. 1992;5(4):419-24.</li>
+<li>Wolpaw TM, Wolpaw DR, Papp KK. SNAPPS: a learner-centered model for outpatient education. Acad Med. 2003;78(9):893-8.</li>
+<li>Roberts NK, Williams RG, Kim MJ, Dunnington GL. The briefing, intraoperative teaching, debriefing model for teaching in the operating room. J Am Coll Surg. 2009;208(2):299-303.</li>
+<li>Ende J. Feedback in clinical medical education. JAMA. 1983;250(6):777-81.</li>
+<li>Mann KV, Sutton E, Frank B. Twelve tips for preparing residents as teachers. Med Teach. 2007;29(4):301-6.</li>
+<li>Guth TA, editor. Resident as educator handbook. Irving (TX): Emergency Medicine Residents' Association; 2013.</li>
+<li>International Committee of Medical Journal Editors. Recommendations for the conduct, reporting, editing, and publication of scholarly work in medical journals [Internet]. ICMJE; [cited 2026 Dec 4]. Available from: https://www.icmje.org/recommendations/</li>
+</ol>
 <h3>Clinical references used across the kits</h3>
 <p class="small">Latest editions of: Kaplan and Sadock's Comprehensive Textbook of Psychiatry and Synopsis of Psychiatry; New Oxford Textbook of Psychiatry; Shorter Oxford Textbook of Psychiatry; Fish's Clinical Psychopathology; Sims' Symptoms in the Mind; Lishman's Organic Psychiatry; Stahl's Essential Psychopharmacology; The Maudsley Prescribing Guidelines in Psychiatry; Rutter's Child and Adolescent Psychiatry; Lowinson and Ruiz's Substance Abuse: A Comprehensive Textbook. Indian Psychiatric Society Clinical Practice Guidelines (Indian J Psychiatry supplements; indianpsychiatricsociety.org). World Health Organization. Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders. Geneva: WHO; 2024. American Psychiatric Association. DSM-5-TR. Washington: APA; 2022. Gururaj G, Varghese M, Benegal V, Rao GN, Pathak K, Singh LK, et al. National Mental Health Survey of India, 2015-16. Bengaluru: NIMHANS; 2016. Journal club papers carry their own citations.</p>
 <h3>More from the IToP website</h3>
@@ -326,15 +356,15 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.10"></script>
-<script src="core.js?v=0.10"></script>
-<script src="shell.js?v=0.10"></script>
-<script src="learn.js?v=0.10"></script>
+<script src="config.js?v=0.11"></script>
+<script src="core.js?v=0.11"></script>
+<script src="shell.js?v=0.11"></script>
+<script src="learn.js?v=0.11"></script>
 <script>
 {
   const D = window.DWW;

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Skills Lab</title>
+<meta name="description" content="Practise clinical judgment, difficult conversations, psychotherapy micro-skills, a ward morning, one patient over a year, prescribing reasoning, a research exercise and interviewing across languages, on fictional cases.">
+<meta name="theme-color" content="#27286b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.11">
+<style>
+details.lab{margin:0}
+.labs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+details.lab summary{font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+details.lab summary .lt{font-weight:700}
+.stage{border-left:4px solid var(--plan2);background:var(--soft);border-radius:0 10px 10px 0;padding:12px 14px;margin:12px 0}
+.stage h4{margin:0 0 6px}
+.stage p{margin:0 0 8px}
+.stage ol.qs{margin:6px 0 10px;padding-left:22px}
+.stage textarea{min-height:70px}
+.debrief{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:var(--panel)}
+.debrief h4{margin:0 0 6px}
+.dlg{list-style:none;margin:8px 0;padding:0}
+.dlg li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:4px 12px;padding:6px 0;border-top:1px dashed var(--line)}
+.dlg li:first-child{border-top:0}
+.dlg b{font-weight:700}
+@media(max-width:560px){.dlg li{grid-template-columns:minmax(0,1fr)}.dlg li b{font-size:14px;color:var(--muted)}}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.versions>div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel)}
+.versions h4{margin:0 0 4px}
+.opts{list-style:none;margin:8px 0;padding:0}
+.opts li{margin:6px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.opts input{margin-top:4px;flex:none}
+.opts li.best label{border-color:var(--ok)}
+.opts .why{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
+.wtasks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.wtasks li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13em);gap:8px 14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel)}
+.wtasks li .sg{grid-column:1/-1;font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+@media(max-width:560px){.wtasks li{grid-template-columns:minmax(0,1fr)}}
+.labdraft{margin:0 0 8px}
+.casebox{border-left:5px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0;padding:12px 14px;margin:6px 0 12px}
+.casebox p{margin:0}
+.debrief .askq{border-left:3px solid var(--gold);padding-left:10px;margin:10px 0 0}
+.stage .qs li,.debrief li{margin-bottom:4px}
+.phr{columns:2 22em;column-gap:28px;margin:8px 0 0;padding-left:22px}
+.phr li{break-inside:avoid;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html" aria-current="page">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Skills lab</div>
+<h1>Skills Lab</h1>
+<p class="lead">Practice on fictional cases for the parts of psychiatry that textbooks rarely teach: judgment when the picture is unclear, conversations that are hard to have, therapy skills, a busy ward morning, one patient followed for a year, prescribing decisions, a small research project and interviewing across languages. Work alone or with a colleague, then compare with the discussion points.</p>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Skills Lab sections">
+<a href="#judgment">Clinical judgment</a><a href="#talk">Hard conversations</a><a href="#skills">Therapy micro-skills</a><a href="#ward">A ward morning</a><a href="#year">One patient, one year</a><a href="#rx">Prescribing reasoning</a><a href="#research">Research in miniature</a><a href="#culture">Language and culture</a>
+</nav>
+
+<section id="judgment">
+<h2 style="margin-top:14px">Clinical judgment</h2>
+<p class="muted" style="max-width:76ch">Each case comes in parts. Write what you think before you open the next part: your hypotheses, what would change your mind, and what needs a senior. The cases include a diagnosis that should stay open, a medical cause behind a psychiatric label, two experienced consultants who disagree, and a textbook plan that cannot happen where you work.</p>
+<div class="labs" id="cjList"></div>
+</section>
+
+<section id="talk" hidden>
+<h2 style="margin-top:14px">Hard conversations</h2>
+<p class="muted" style="max-width:76ch">Eight conversations residents find hard. Each shows a version that goes less well and one that helps, how each may feel to the patient or family, and a five-minute exercise for two or three people. Practise aloud: reading a good sentence is not the same as saying it.</p>
+<div class="labs" id="tkList"></div>
+</section>
+
+<section id="skills" hidden>
+<h2 style="margin-top:14px">Therapy micro-skills</h2>
+<p class="muted" style="max-width:76ch">Ten small skills that good therapy is built from. Choose the response you would give, then read why each one helps or not. These exercises add to supervised therapy; they do not count as therapy hours.</p>
+<div class="labs" id="msList"></div>
+</section>
+
+<section id="ward" hidden>
+<h2 style="margin-top:14px">A ward morning</h2>
+<p class="muted" style="max-width:76ch">Ten things land on you at nine o'clock. Decide what each one needs, then compare. In some situations the right answer is to ask for help, and that is part of the skill.</p>
+<div id="wdOut"></div>
+</section>
+
+<section id="year" hidden>
+<h2 style="margin-top:14px">One patient, one year</h2>
+<p class="muted" style="max-width:76ch">Most case teaching stops after the first assessment. Here you follow one fictional patient through six visits over a year: side effects, family, a relapse, new information that changes the diagnosis, and the question of stopping treatment.</p>
+<div class="labs" id="yrList"></div>
+</section>
+
+<section id="rx" hidden>
+<h2 style="margin-top:14px">Prescribing reasoning</h2>
+<p class="muted" style="max-width:76ch">Exercises in how to think about medicines, not what to prescribe. None of them gives doses: check those in your textbook, your formulary and your unit protocol, and decide changes with your consultant.</p>
+<div class="labs" id="rxList"></div>
+</section>
+
+<section id="research" hidden>
+<h2 style="margin-top:14px">Research in miniature</h2>
+<p class="muted" style="max-width:76ch">A small, made-up dataset with mistakes planted in it, and eight tasks that take you from a question to a table and a discussion. Do it before your own thesis data arrive. Below it are eight short cases on research integrity.</p>
+<div id="rsOut"></div>
+<h3 style="margin-top:22px">Research integrity</h3>
+<div class="labs" id="riList"></div>
+</section>
+
+<section id="culture" hidden>
+<h2 style="margin-top:14px">Language and culture</h2>
+<p class="muted" style="max-width:76ch">Many residents train far from home and interview patients in a language that is not their own. This section covers interviewing through an interpreter, finding out what a patient's words mean, the patient's own explanation of the illness, and telling a shared belief from a delusion.</p>
+<div id="ccOut"></div>
+</section>
+
+<p class="small muted" style="margin-top:22px;max-width:80ch">For learning. Every case here is fictional, and the discussion points are drafts awaiting review by teachers. Patient care follows your consultant's decisions and your institution's protocols.</p>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js?v=0.11"></script>
+<script src="core.js?v=0.11"></script>
+<script src="shell.js?v=0.11"></script>
+<script src="learn.js?v=0.11"></script>
+<script src="labs.js?v=0.11"></script>
+</body>
+</html>
