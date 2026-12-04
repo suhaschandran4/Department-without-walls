@@ -20,6 +20,14 @@
   };
   D.saveBackup = function () { D.saveFile('Department Without Walls backup ' + D.iso(D.today()) + '.json', D.backupText(), 'application/json'); D.markBackup(); };
 
+  /* ---------- draft line: on every page until a reviewed release sets draft to false in config.js ---------- */
+  if (CFG.draft !== false && !document.querySelector('.draftbar')) {
+    var dbar = document.createElement('div'); dbar.className = 'draftbar'; dbar.setAttribute('role', 'note');
+    dbar.innerHTML = '<div class="wrap"><b>Draft for review.</b> Not yet checked by faculty reviewers. Use it for learning, not for decisions about a patient. <a href="about.html#status">What this means</a></div>';
+    var ib = document.querySelector('.initbar');
+    if (ib && ib.parentNode) ib.parentNode.insertBefore(dbar, ib.nextSibling); else if (document.body) document.body.insertBefore(dbar, document.body.firstChild);
+  }
+
   /* ---------- who wrote it, who checked it, and how to report an error ---------- */
   if ((CFG.credits.cards || {}).r) document.documentElement.setAttribute('data-kp', 'ok');
   /* The answer cards state clinical facts. With withhold on in config.js, their key points stay hidden until 'cards' has a reviewer. */
@@ -277,12 +285,12 @@
   function loadData() {
     return new Promise(function (res) {
       if (window.DWW_DATA) return res(window.DWW_DATA);
-      var s = document.createElement('script'); s.src = 'curriculum.js';
+      var s = document.createElement('script'); s.src = 'curriculum.js?v=' + (CFG.version || '');
       s.onload = function () { res(window.DWW_DATA || null); }; s.onerror = function () { res(null); };
       document.head.appendChild(s);
     }).then(function (X) {
       if (window.DWW_CLIN) return X;
-      return new Promise(function (res) { var c = document.createElement('script'); c.src = 'clinical.js'; c.onload = c.onerror = function () { res(X); }; document.head.appendChild(c); });
+      return new Promise(function (res) { var c = document.createElement('script'); c.src = 'clinical.js?v=' + (CFG.version || ''); c.onload = c.onerror = function () { res(X); }; document.head.appendChild(c); });
     });
   }
   var INDEX = null;

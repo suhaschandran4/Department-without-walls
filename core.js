@@ -272,7 +272,7 @@ window.DWW = (function () {
   }
 
   /* ---------- CSV ---------- */
-  function csvCell(v) { var s = String(v === undefined || v === null ? '' : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function csvCell(v) { var s = String(v === undefined || v === null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function toCSV(rows) { return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n'; }
   function parseCSV(text) {
     var rows = [], row = [], f = '', q = false, i = 0, c;
@@ -286,6 +286,7 @@ window.DWW = (function () {
       else f += c;
     }
     if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    rows = rows.map(function (r) { return r.map(function (v) { return /^'[=+\-@\t\r]/.test(v) ? v.slice(1) : v; }); });   // undo the guard that export adds, so a round trip leaves the text as it was
     return rows.filter(function (r) { return r.some(function (v) { return String(v).trim() !== ''; }); });
   }
 
@@ -348,7 +349,7 @@ window.DWW = (function () {
       { id: 'dcend', t: 'Data collection complete', d: dcEnd, ty: 'sug', a: 'thesis' },
       { id: 'analysis', t: 'Analysis done and tables drafted', d: addMonths(thesisDue, -3), ty: 'sug', a: 'thesis' },
       { id: 'draft', t: 'Full thesis draft to your guide', d: addMonths(thesisDue, -2), ty: 'sug', a: 'thesis' },
-      { id: 'thesis', t: 'Thesis submitted to the university', d: thesisDue, ty: 'rule', a: 'thesis', n: 'NMC: at least six months before the theory and practical examinations. It must be accepted before you can sit the exam.' },
+      { id: 'thesis', t: 'Thesis submitted to the university', d: thesisDue, ty: 'rule', a: 'thesis', n: 'NMC MD Psychiatry guidelines: at least six months before the theory and practical examinations. Whether it must also be accepted before you can sit the exam is set by your university, so check its ordinance.' },
       { id: 'rm', t: 'Online research methodology course certificate', d: endOf(12), ty: 'rule', a: 'courses', n: 'PGMER-2023: complete it in the first year. You need the certificate to sit the final exam.' },
       { id: 'ethics', t: 'Ethics course (Good Clinical Practice) certificate', d: endOf(12), ty: 'rule', a: 'courses', n: 'PGMER-2023: ideally in the first year. You need the certificate to sit the final exam.' },
       { id: 'bcls', t: 'BCLS and ACLS certificates', d: endOf(12), ty: 'rule', a: 'courses', n: 'PGMER-2023: ideally in the first year. You need them to sit the final exam.' },

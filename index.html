@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Department Without Walls</title>
 <meta name="description" content="A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).">
 <meta name="theme-color" content="#27286b">
@@ -10,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=0.10">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -177,7 +178,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India, MD and DNB</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.9, draft for review</div>
+<div>Revision</div><div>0.10, draft for review</div>
 </div>
 </div>
 </div>
@@ -284,16 +285,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js"></script>
-<script src="core.js"></script>
-<script src="shell.js"></script>
-<script src="learn.js"></script>
-<script src="curriculum.js"></script>
-<script src="clinical.js"></script>
+<script src="config.js?v=0.10"></script>
+<script src="core.js?v=0.10"></script>
+<script src="shell.js?v=0.10"></script>
+<script src="learn.js?v=0.10"></script>
+<script src="curriculum.js?v=0.10"></script>
+<script src="clinical.js?v=0.10"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -326,7 +327,7 @@
     location.href = hit ? 'seen.html#today:' + hit.id : 'seen.html#today:t=' + encodeURIComponent(v);
   });
   /* what do you need right now? */
-  const HELP = 'If things ever feel too much, speak to someone the same day: a consultant you trust, or Tele MANAS on 14416, free and open at all hours.';
+  const HELP = 'If you are having thoughts of suicide, tell someone today: a consultant you trust, or Tele MANAS on <a href="tel:14416">14416</a>, free at any hour. If you feel you might act on them, call <a href="tel:112">112</a> or go to the nearest emergency department now.';   // a fixed string written here, so it is shown as markup
   const NEEDS = [
     ['round', 'I have ward rounds', 'Two minutes a patient, and one question ready.', [['cases.html#present', 'Ward round card'], ['seen.html#first:round', 'Rehearse a ward round'], ['cases.html#timer', 'Two-minute timer']]],
     ['case', 'I have a case presentation', 'The order first, then the timing, then the formulation.', [['cases.html#present', 'Presentation ladder'], ['cases.html#formulation', 'Formulation'], ['academics.html#prepare', 'Preparation countdown'], ['seen.html#first:grand', 'Rehearse grand rounds']]],
@@ -350,7 +351,7 @@
     b.setAttribute('aria-pressed', 'true');
     const n = NEEDS.find((x) => x[0] === b.dataset.need), p = D.getProfile(), has = !!(p && p.join);
     const first = n[0] !== 'over' ? '' : (has ? '<button type="button" class="primary small" data-hvask="1">Switch to a heavy week</button>' : '<a class="btn small" href="#mine">Set my joining date first</a>');
-    no.innerHTML = '<p>' + D.esc(n[2]) + '</p><div class="row">' + first + n[3].map(([h, l]) => '<a class="btn small" href="' + h + '">' + D.esc(l) + '</a>').join('') + '</div>' + (n[4] ? '<small>' + D.esc(n[4]) + '</small>' : '');
+    no.innerHTML = '<p>' + D.esc(n[2]) + '</p><div class="row">' + first + n[3].map(([h, l]) => '<a class="btn small" href="' + h + '">' + D.esc(l) + '</a>').join('') + '</div>' + (n[4] ? '<small>' + n[4] + '</small>' : '');
     no.hidden = false;
   });
   function nudgeHTML() {
@@ -373,7 +374,7 @@
     const hard = late.filter((m) => m.ty === 'rule' || m.ty === 'uni' || m.ty === 'con');
     const th = D.store.get('thesis', null); const stage = th && th.stage !== undefined && !th.example ? D.THESIS_STAGES[th.stage] : '';
     const exam = D.examDate(p); const dEx = D.days(t, exam);
-    const kk = k < 1 ? 'Not started' : (k > 36 ? 'Completed' : 'Month ' + k);
+    const over = k > 36, kk = k < 1 ? 'Not started' : 'Month ' + k;   // past 36 months: training extended or interrupted, or the next sitting ahead
     const syl = D.syl.all(); const cov = X ? X.seminars.filter((x) => syl[x.id]).length : 0;
     const tp = D.store.get('therapy', null) || []; const hrs = tp.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')).reduce((a, x) => a + (+x.min || 0), 0) / 60;
     const vToday = D.vsr.doneToday();
@@ -431,9 +432,10 @@
     if (rs && !rs.review && !rs.paused) { const pl = D.learn.restartPlan(rs.k); if (pl) rsLine = '<p style="margin:8px 0 0"><a href="seen.html#restart"><b>Your focused week:</b> ' + pl[2].filter((_, i) => rs.done && rs.done[i]).length + ' of ' + pl[2].length + ' steps done</a></p>'; }
     box.innerHTML = nudgeHTML() +
       '<div><div class="muted" style="font-weight:600">' + D.esc(p.name ? p.name + ', you are in' : 'You are in') + '</div>' +
-      '<div class="bigk">' + D.esc(kk) + '<span style="font-size:.45em;color:var(--muted)"> of 36</span></div>' +
+      '<div class="bigk">' + D.esc(kk) + (over ? '' : '<span style="font-size:.45em;color:var(--muted)"> of 36</span>') + '</div>' +
       '<p style="margin-top:8px">' + (post ? 'Posting: <a href="postings.html#' + ({ other: 'gen' }[post.k] || post.k) + '"><b>' + D.esc(post.n) + '</b></a>. ' : '') + (stage ? 'Thesis: <b>' + D.esc(stage) + '</b>. ' : '') + (dEx > 0 ? 'Exam in about <b>' + (dEx > 120 ? Math.round(dEx / 30.4) + ' months' : dEx + ' days') + '</b>. ' : '') +
-      (late.length >= 4 && !Object.keys(p.done || {}).length ? '<span class="badge sug">' + late.length + ' dates to tick off</span>' : (hard.length ? '<span class="badge bad">' + hard.length + ' required date' + (hard.length === 1 ? '' : 's') + ' passed</span>' : (hvOn ? '' : (late.length ? '<span class="badge warn">' + late.length + ' suggested date' + (late.length === 1 ? '' : 's') + ' to review</span>' : '<span class="badge ok">Up to date</span>')))) + '</p>' + rsLine + D.learn.signalsHTML() + list + '</div>' +
+      (over ? 'This is past the planned 36 months, which happens when training is extended or interrupted, or the next sitting is ahead. <a href="planner.html#details">Set your exam month</a> so the dates fit. ' : '') +
+      (over ? '' : late.length >= 4 && !Object.keys(p.done || {}).length ? '<span class="badge sug">' + late.length + ' dates to tick off</span>' : (hard.length ? '<span class="badge bad">' + hard.length + ' required date' + (hard.length === 1 ? '' : 's') + ' passed</span>' : (hvOn ? '' : (late.length ? '<span class="badge warn">' + late.length + ' suggested date' + (late.length === 1 ? '' : 's') + ' to review</span>' : '<span class="badge ok">Up to date</span>')))) + '</p>' + rsLine + D.learn.signalsHTML() + list + '</div>' +
       '<div><div class="tiles">' +
       '<div class="tile"><div class="n">' + cov + '<small style="font-size:.5em;color:var(--muted)"> of ' + (X ? X.seminars.length : 96) + '</small></div><div class="l">syllabus kits covered</div><a href="record.html#syllabus">Syllabus map</a></div>' +
       '<div class="tile"><div class="n">' + hrs.toFixed(0) + '<small style="font-size:.5em;color:var(--muted)"> of 100</small></div><div class="l">supervised therapy hours</div><a href="cases.html#therapy">Log</a></div>' +

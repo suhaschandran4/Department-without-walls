@@ -175,7 +175,7 @@
       else if (m.id === 'eligible' || m.id === 'poster') add(w, w, 'Send an abstract to the next state or zonal conference', 2, 1, 'thesis.html#paper', 1, true);
       else if (m.id === 'drp') add(Math.max(1, w - 1), Math.max(1, w - 1), 'Plan your district residency: what to see, and how the thesis keeps moving', 1, 1, 'planner.html#all', 1, true);
       else if (m.id === 'drpend') add(w, w, 'Collect your district residency completion certificate', 0.25, 1, 'planner.html#all', 1, true);
-      else if (m.id === 'thesis' && m.d < start) flags.push('Your thesis submission date has passed. It must be submitted at least six months before the exam and accepted before you can sit it. Speak to your guide and HOD this week.');
+      else if (m.id === 'thesis' && m.d < start) flags.push('Your thesis submission date has passed. It must be submitted at least six months before the exam, and your university may require it to be accepted before you sit. Speak to your guide and HOD this week.');
       else if (m.ty === 'own') add(w, w, 'Your deadline: ' + m.t, 1, 1, 'planner.html#all');
     });
     if (ms.some((m) => m.id === 'elog')) add(1, L, 'Update your e-logbook', 0.25, 2, 'planner.html#all');

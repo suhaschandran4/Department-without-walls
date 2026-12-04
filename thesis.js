@@ -22,7 +22,7 @@
       tasks: ['Clean the data and check missing values', 'Run the analysis for each objective', 'Draft tables and figures, and check every number against the data sheet'] },
     { n: 'Writing', why: 'Write the methods and results first. The introduction is easier once you know what you found.', ms: 'draft', tools: [],
       tasks: ['Draft all chapters: introduction, aims, review, methods, results, discussion, summary, references, annexures', 'Make your guide\'s corrections', 'Run a similarity check if your university asks for a certificate'] },
-    { n: 'Submission', why: 'The thesis must reach the university at least six months before the exam, and it must be accepted before you can sit it.', ms: 'thesis', tools: [],
+    { n: 'Submission', why: 'The thesis must reach the university at least six months before the exam. Whether it must also be accepted before you sit is set by your university.', ms: 'thesis', tools: [],
       tasks: ['Format to your university\'s rules: margins, binding, number of copies and soft copy', 'Certificates signed by your guide, head of department and head of institution', 'Submitted on time, with a receipt'] },
     { n: 'Paper', why: 'A first-author paper, published or accepted, is one of the routes to exam eligibility under PGMER-2023.', ms: 'papersub', tools: ['paper'],
       tasks: ['Choose a journal and its reporting guideline', 'Cut the thesis into a paper with the converter', 'Submit as first author, and answer the reviewers point by point'] }
@@ -167,6 +167,11 @@
   };
   function ssInit() {
     T.ss = T.ss || { type: 'prop', v: {} };
+    if (!T.ss.m10) {   // version 0.10: values left exactly at the old built-in examples are cleared, so no number appears that nobody chose
+      const sp = SS[T.ss.type], v = T.ss.v || {}, own = sp ? sp.f.filter((x) => !x[4] && x[3] !== '') : [];
+      if (own.length && own.every((x) => String(v[x[0]]) === String(x[3]))) own.forEach((x) => { v[x[0]] = ''; });
+      T.ss.m10 = 1;
+    }
     $('ssType').value = T.ss.type;
     $('ssType').addEventListener('change', () => { T.ss.type = $('ssType').value; T.ss.v = {}; save(); ssFields(); });
     $('ssFields').addEventListener('input', (e) => { const el = e.target.closest('[data-k]'); if (!el) return; T.ss.v[el.dataset.k] = el.value; save(); ssOut(); });
@@ -174,9 +179,9 @@
   }
   function ssFields() {
     const spec = SS[T.ss.type]; const v = T.ss.v = T.ss.v || {};
-    spec.f.forEach(([k, , , def]) => { if (v[k] === undefined) v[k] = def; });
-    $('ssFields').innerHTML = spec.f.map(([k, l, hint, , opts]) => '<div class="field"><label for="ss_' + k + '">' + D.esc(l) + (hint ? '<span class="hint">' + D.esc(hint) + '</span>' : '') + '</label>' +
-      (opts ? '<select id="ss_' + k + '" data-k="' + k + '">' + opts.map((o) => '<option value="' + o + '"' + (String(v[k]) === String(o) ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' : '<input id="ss_' + k + '" data-k="' + k + '" type="number" step="any" inputmode="decimal" value="' + D.esc(v[k]) + '">') + '</div>').join('');
+    spec.f.forEach(([k, , , def, opts]) => { if (v[k] === undefined) v[k] = opts ? def : ''; });   // study values start empty; only the conventional choices (confidence, alpha, power) are preset
+    $('ssFields').innerHTML = spec.f.map(([k, l, hint, def, opts]) => '<div class="field"><label for="ss_' + k + '">' + D.esc(l) + (hint ? '<span class="hint">' + D.esc(hint) + '</span>' : '') + '</label>' +
+      (opts ? '<select id="ss_' + k + '" data-k="' + k + '">' + opts.map((o) => '<option value="' + o + '"' + (String(v[k]) === String(o) ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' : '<input id="ss_' + k + '" data-k="' + k + '" type="number" step="any" inputmode="decimal" value="' + D.esc(v[k]) + '"' + (def !== '' ? ' placeholder="for example ' + D.esc(def) + '"' : '') + '>') + '</div>').join('');
     ssOut();
   }
   function ssCalc() {
@@ -186,7 +191,9 @@
       const Z = ZC[v.conf] || 1.96, p = num('p') / 100, d = num('d') / 100, N = num('N');
       if (!(p > 0 && p < 1 && d > 0)) return null;
       const n0 = Z * Z * p * (1 - p) / (d * d); const n1 = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0; const n = Math.ceil(n1), nf = nrf(n);
-      return { n: nf, unit: 'participants', sum: 'n = Z² × p × (1 − p) / d²\n  = ' + Z + '² × ' + p + ' × ' + (1 - p).toFixed(2) + ' / ' + d + '²\n  = ' + n0.toFixed(2) + (N > 0 ? '\nFinite population correction: ' + n0.toFixed(2) + ' / (1 + (' + n0.toFixed(2) + ' − 1) / ' + N + ') = ' + n1.toFixed(2) : '') + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + n + ' / ' + (1 - v.nr / 100).toFixed(2) + ' = ' + nf : ''),
+      const lim = Math.min(p, 1 - p) / 2, pc = (x) => +(x * 100).toFixed(1);
+      const warn = d > lim + 1e-9 ? 'For an expected ' + pc(p) + '%, a precision of ' + pc(d) + ' points means the result could fall anywhere from ' + pc(Math.max(0, p - d)) + '% to ' + pc(Math.min(1, p + d)) + '%, which says little. Use a precision of at most ' + pc(lim) + ' points, ' + (p <= 0.5 ? 'half the expected proportion' : 'half the gap between it and 100%') + ', and agree it with your guide.' : '';
+      return { n: nf, unit: 'participants', warn: warn, sum: 'n = Z² × p × (1 − p) / d²\n  = ' + Z + '² × ' + p + ' × ' + (1 - p).toFixed(2) + ' / ' + d + '²\n  = ' + n0.toFixed(2) + (N > 0 ? '\nFinite population correction: ' + n0.toFixed(2) + ' / (1 + (' + n0.toFixed(2) + ' − 1) / ' + N + ') = ' + n1.toFixed(2) : '') + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + n + ' / ' + (1 - v.nr / 100).toFixed(2) + ' = ' + nf : ''),
         text: 'The sample size was calculated with the formula n = Z²p(1 − p)/d², using an expected proportion of ' + v.p + '% (cite the source study), an absolute precision of ' + v.d + '% and a confidence level of ' + v.conf + '% (Z = ' + Z + ')' + (N > 0 ? ', with a finite population correction for a population of ' + N : '') + '. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, the final sample size is ' + nf + '.' : '') };
     }
     if (t === 'mean') {
@@ -199,8 +206,8 @@
       const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, p1 = num('p1') / 100, p2 = num('p2') / 100;
       if (!(p1 > 0 && p1 < 1 && p2 > 0 && p2 < 1 && p1 !== p2)) return null;
       const pb = (p1 + p2) / 2; const top = Za * Math.sqrt(2 * pb * (1 - pb)) + Zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)); const n0 = top * top / Math.pow(p1 - p2, 2); const n = Math.ceil(n0), nf = nrf(n);
-      return { n: nf, unit: 'per group', sum: 'n per group = [Zα√(2p̄q̄) + Zβ√(p1q1 + p2q2)]² / (p1 − p2)²\n  p̄ = ' + pb.toFixed(3) + ', Zα = ' + Za + ', Zβ = ' + Zb + '\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
-        text: 'To detect a difference between ' + v.p1 + '% and ' + v.p2 + '% (cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed in each group.' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + ' per group, ' + nf * 2 + ' in all.' : ' The total is ' + n * 2 + '.') };
+      return { n: nf, unit: 'per group', sum: 'n per group = [Zα√(2p̄q̄) + Zβ√(p1q1 + p2q2)]² / (p1 − p2)², without continuity correction\n  p̄ = ' + pb.toFixed(3) + ', Zα = ' + Za + ', Zβ = ' + Zb + '\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
+        text: 'To detect a difference between ' + v.p1 + '% and ' + v.p2 + '% (cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed in each group (formula without continuity correction).' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + ' per group, ' + nf * 2 + ' in all.' : ' The total is ' + n * 2 + '.') };
     }
     if (t === 'twomean') {
       const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, sd = num('sd'), df = num('diff'); if (!(sd > 0 && df > 0)) return null;
@@ -226,7 +233,7 @@
   function ssOut() {
     const r = ssCalc();
     T.ss.last = r ? r.text : '';
-    $('ssOut').innerHTML = r ? '<div class="big">' + r.n + ' <small>' + D.esc(r.unit) + '</small></div><h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><h4 style="margin:12px 0 6px">For your protocol</h4><p>' + D.esc(r.text) + '</p><div class="row"><button type="button" class="primary" id="ssCopy">Copy protocol text</button><a class="btn" href="#protocol" id="ssIns">Insert into protocol</a></div>' : '<p class="verdict">Enter values in range to see the result.</p>';
+    $('ssOut').innerHTML = r ? (r.warn ? '<p class="note warn" style="margin:0 0 12px"><b>Check the precision.</b> ' + D.esc(r.warn) + '</p>' : '') + '<div class="big">' + r.n + ' <small>' + D.esc(r.unit) + '</small></div><h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><h4 style="margin:12px 0 6px">For your protocol</h4><p>' + D.esc(r.text) + '</p><div class="row"><button type="button" class="primary" id="ssCopy">Copy protocol text</button><a class="btn" href="#protocol" id="ssIns">Insert into protocol</a></div>' : '<p class="verdict">Enter your study\'s values to see the result.</p><p class="muted">Take each expected value from a published study you can cite. The examples in the boxes are only examples.</p>';
     const c = $('ssCopy'); if (c) c.addEventListener('click', () => D.copy(r.text));
     const i = $('ssIns'); if (i) i.addEventListener('click', () => { insertSS(); });
   }

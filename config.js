@@ -1,8 +1,9 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.9',
-  updated: '2026-12-03',
+  version: '0.10',
+  updated: '2026-12-04',
+  /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* Where error reports and suggestions go.
      email: an address that the toolkit team reads.
@@ -19,6 +20,10 @@ window.DWW_CONFIG = {
      true:  the key points stay hidden until 'cards' below has a reviewer. Set this to true before a public release
             if the cards have not been reviewed by then. */
   withhold: false,
+
+  /* The line at the top of every page saying this is a draft for review.
+     Set to false only for a release that reviewers have checked. */
+  draft: true,
 
   /* Who drafted and who reviewed each part.
      Anything not listed shows the team as the drafter and "Awaiting faculty review".

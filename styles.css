@@ -419,3 +419,9 @@ html[data-kp=ok] .kp::after{display:none}
 .today .ticks .hk{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--goldInk)}
 .dates li:not(.na)>button[data-na]{grid-column:2/-1;justify-self:start;font-size:13.5px;color:var(--muted)}
 @media(max-width:520px){.dates li:not(.na)>button[data-na]{grid-column:1/-1}}
+/* draft line (version 0.10): fixed colours, so the contrast holds in light and dark themes */
+.draftbar{background:#f1d1ae;color:#1e2147;font-size:13.5px;border-bottom:1px solid rgba(30,33,71,.2)}
+.draftbar .wrap{padding-block:7px;line-height:1.4}
+.draftbar b{font-weight:700}
+.draftbar a{color:#1e2147;font-weight:600;text-decoration:underline;white-space:nowrap}
+@media print{.draftbar{background:#fff;color:#000;border-bottom:1px solid #999}.draftbar a{color:#000}}

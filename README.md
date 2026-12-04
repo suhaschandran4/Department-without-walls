@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -63,4 +63,20 @@ Session kits live in curriculum.js. Each seminar has a month, a paper, NMC topic
 
 ## Using it as an app
 
-On GitHub Pages the site can be installed: open it on a phone, open the browser menu and choose "Add to Home screen". It then works offline. When you upload new files, change the version name in the first line of sw.js (for example dww-v4 to dww-v5) so phones pick up the update.
+On GitHub Pages the site can be installed: open it on a phone, open the browser menu and choose "Add to Home screen". It then works offline.
+
+## Releasing a new version
+
+GitHub Pages lets a browser keep each file for ten minutes. If the page and its scripts come from different releases in that window, some tools stop working. Each page therefore asks for its scripts and styles with the version in the link (for example core.js?v=0.10). For every release:
+
+1. In config.js, change version and updated.
+2. In sw.js, change V on the second line to the same version.
+3. In all twelve pages, replace ?v= and the old version with ?v= and the new one (a find and replace across the .html files).
+4. Add a "What changed in version" entry on the About page, and list any corrected fact under Corrections there.
+5. Upload every file. The two scripts that the search loads later take the version from config.js on their own.
+
+## Before a wider release
+
+- Remove the line `<meta name="robots" content="noindex">` from every page, so search engines can list the site.
+- Set draft to false in config.js only when reviewers have checked the release. This removes the draft line at the top of every page.
+- If the answer cards are still unreviewed, set withhold to true in config.js.

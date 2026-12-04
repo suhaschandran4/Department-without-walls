@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>About the Toolkit</title>
 <meta name="theme-color" content="#27286b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=0.10">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -44,8 +45,24 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content is checked against the sources listed below before release.</p>
-<p><b>Version 0.9.</b> This is a draft for review by IToP faculty. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit.</p>
+<p id="status"><b>Version 0.10.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="teachers.html#contribute">How to contribute</a>.</p>
+<details style="margin-top:10px"><summary>What changed in version 0.10</summary><div><ul>
+<li>Every page now asks for its scripts by version, so after an update a browser can no longer pair a new page with old tools.</li>
+<li>A line at the top of every page says the toolkit is a draft for review. Search engines are asked not to list the site until review is done.</li>
+<li>Where the toolkit offers support, it now says plainly what to do about thoughts of suicide: tell someone today or call Tele MANAS on 14416, and if you might act on them, call 112 or go to the nearest emergency department.</li>
+<li>The sample size calculator shows no result until you enter your own values. It warns when the precision is too wide for the expected proportion, and labels the two-proportion formula as without continuity correction.</li>
+<li>The examiner prompt asks you to confirm that the case is invented or composite before it builds the prompt.</li>
+<li>The note checker suggests writing what you asked and what the patient said, in place of "denies" or "no risk".</li>
+<li>After month 36 the home page shows the month you are in, not "Completed", and asks you to set your exam month.</li>
+<li>Spreadsheet exports can no longer start a cell with a formula.</li>
+</ul></div></details>
+<details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
+<p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Report anything else with "Report an error".</p>
+<ul>
+<li><b>Thesis acceptance (version 0.10, 4 December 2026).</b> Earlier versions said, as a national rule, that the thesis must be accepted before you can sit the examination. The NMC MD Psychiatry guidelines set submission at least six months before the examinations. Whether the thesis must also be accepted before you sit is set by your university, so the plan, the thesis room and the focused-week notes now send you to its regulations.</li>
+<li><b>Tele MANAS tiers (version 0.10, 4 December 2026).</b> Earlier versions described the first tier as counsellors only. The first tier is the state Tele MANAS cells, with trained counsellors and mental health specialists. The second tier is specialists in District Mental Health Programme units and medical colleges (source 42).</li>
+</ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.9</summary><div><ul>
 <li>The home page asks how much time you have (5, 15 or 30 minutes) and fits "Do next" to it. Each step says what kind of work it is and why it is there.</li>
 <li>A date on the plan can be marked "Does not apply to me". It leaves the counts and is not recorded as done.</li>
@@ -169,7 +186,7 @@
 <h3>Is it research-proven?</h3>
 <p>Not yet. It is new. Its content rests on the NMC curriculum, PGMER-2023, Indian law and standard textbooks and guidelines, listed below. IToP plans to evaluate it with its first users by tracking on-time thesis submission, exam eligibility, first-attempt results and first-author papers.</p>
 <h3>Has anyone used it?</h3>
-<p>Not yet. Version 0.9 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
+<p>Not yet. Version 0.10 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
 <h3>Who has checked the content?</h3>
 <p>So far, the author. Review comes in two tiers. The first is everything that could mislead in a way that matters: the 62 answer cards, the reasoning cases, risk and on-call content, statements about the law, rules and dates, and the pages written for a resident in difficulty. These say "Not yet checked by a teacher" until one has. The second tier is structure: objectives, reading lists, questions and formats, which say "Awaiting faculty review". When a teacher from another college has checked a part against its sources, it carries that teacher's name and the date. Until then, treat it as a draft and check it against a textbook.</p>
 <h3>I am a DNB trainee. Is it for me?</h3>
@@ -287,6 +304,11 @@
 <li>National Board of Examinations in Medical Sciences. Timelines for thesis submission, thesis acceptance, eligibility, and maximum permissible duration to successfully qualify the DNB/DrNB course [notice]. New Delhi: NBEMS; 2026 Jul 2. Available from: https://natboard.edu.in/natboard-data/publicnotice/Notice_202607023329.pdf</li>
 <li>Paul D. DNB, DrNB: NBE issues revised penal provisions for thesis protocol, submission, check details. Medical Dialogues. 2026 Oct 23. The revised provisions apply from the 2025 admission session; read the NBEMS notice itself before relying on a date.</li>
 </ol>
+<h3>Added in version 0.10</h3>
+<ol class="refs" start="42">
+<li>Ministry of Health and Family Welfare. Tele MANAS: revolutionizing mental health care in India [backgrounder]. New Delhi: Press Information Bureau; 2024 Oct 13. Available from: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241013415701.pdf</li>
+<li>Ministry of Home Affairs. Emergency Response Support System (ERSS) [Internet]. New Delhi: MHA; [cited 2026 Dec 4]. Available from: https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss</li>
+</ol>
 <h3>Clinical references used across the kits</h3>
 <p class="small">Latest editions of: Kaplan and Sadock's Comprehensive Textbook of Psychiatry and Synopsis of Psychiatry; New Oxford Textbook of Psychiatry; Shorter Oxford Textbook of Psychiatry; Fish's Clinical Psychopathology; Sims' Symptoms in the Mind; Lishman's Organic Psychiatry; Stahl's Essential Psychopharmacology; The Maudsley Prescribing Guidelines in Psychiatry; Rutter's Child and Adolescent Psychiatry; Lowinson and Ruiz's Substance Abuse: A Comprehensive Textbook. Indian Psychiatric Society Clinical Practice Guidelines (Indian J Psychiatry supplements; indianpsychiatricsociety.org). World Health Organization. Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders. Geneva: WHO; 2024. American Psychiatric Association. DSM-5-TR. Washington: APA; 2022. Gururaj G, Varghese M, Benegal V, Rao GN, Pathak K, Singh LK, et al. National Mental Health Survey of India, 2015-16. Bengaluru: NIMHANS; 2016. Journal club papers carry their own citations.</p>
 <h3>More from the IToP website</h3>
@@ -304,15 +326,15 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.10, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js"></script>
-<script src="core.js"></script>
-<script src="shell.js"></script>
-<script src="learn.js"></script>
+<script src="config.js?v=0.10"></script>
+<script src="core.js?v=0.10"></script>
+<script src="shell.js?v=0.10"></script>
+<script src="learn.js?v=0.10"></script>
 <script>
 {
   const D = window.DWW;

@@ -32,7 +32,7 @@
     if (why === 'mix') return 'Put the two side by side. ' + a('cases.html#phenomenology' + (c.ph !== '' && c.ph !== undefined && c.ph !== null ? ':' + c.ph : ''), 'Open the phenomenology lab') + ' and test yourself on the pair.';
     if (why === 'say') return 'Knowing and saying are different skills. Say the answer aloud against ' + a('cases.html#timer', 'the timer') + ', or to one colleague in a ' + a('academics.html#circles', 'Batch Circle') + '.';
     if (why === 'frame') return 'Build the frame before the facts. ' + a('atlas.html#writing', 'The answer skeletons') + ' give the headings; fill them from memory, then check.';
-    return 'Then today is not the day for this, and that is a fair answer. ' + a('planner.html#catchup', 'Make a lighter plan') + ' or ' + a('seen.html#restart', 'plan a focused week') + '. If it has felt like this for weeks, tell your mentor. Tele MANAS is free on 14416, at any hour.';
+    return 'Then today is not the day for this, and that is a fair answer. ' + a('planner.html#catchup', 'Make a lighter plan') + ' or ' + a('seen.html#restart', 'plan a focused week') + '. If it has felt like this for weeks, tell your mentor. If you are having thoughts of suicide, call Tele MANAS on <a href="tel:14416">14416</a> today, free at any hour; if you might act on them, call <a href="tel:112">112</a> or go to the nearest emergency department now.';
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-why]'); if (!b) return;
