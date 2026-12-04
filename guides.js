@@ -10,6 +10,14 @@
   const HELP = 'If you are having thoughts of suicide, tell someone today: a consultant you trust, or Tele MANAS on <a href="tel:14416">14416</a>, free at any hour. If you feel you might act on them, call <a href="tel:112">112</a> or go to the nearest emergency department now.';
 
   /* ====================== teaching as a resident ====================== */
+  const UGT = [
+    'Teach a skill, not only a topic. Show it once with a patient, let the student try it while you watch, then give one piece of feedback.',
+    'Start with the skills students ask for: talking with a person in distress, assessing for mental illness, asking about suicide, and knowing when and how to refer.',
+    'Give each student, or each pair, one patient to follow through the posting, with time to talk with the patient and to discuss them with you.',
+    'The undergraduate curriculum lists 117 psychiatry competencies under 19 topics. Ask the posting coordinator which ones this week covers, and tell the students.',
+    'If you use online material, pair it with a task at the bedside and a question you will ask next time. On its own, an online module may not make a student more self-directed.',
+    'Ask for feedback at the end of the posting with the learner form below, and change one thing for the next batch.'
+  ];
   const PLAN = [
     ['I', 'Short talks and topic discussions: psychopathology, history taking, the mental state examination, cognitive assessment', 'Interns; nursing and physiotherapy students', 'Help building your own knowledge and clinical skills first'],
     ['II', 'Role plays and demonstrations of history taking and examination', 'Interns, nursing students', 'Feedback on leading a group discussion'],
@@ -43,6 +51,10 @@
       '<h3 style="margin-top:22px">Five scripts for short teaching moments</h3><div class="firsts">' +
       SCRIPTS.map(([t, lead, steps, src]) => det(t, '<p style="margin-top:0">' + esc(lead) + '</p><ol>' + steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol><p class="small muted" style="margin:6px 0 0">' + esc(src) + '</p>')).join('') + '</div>' +
       '<h3 style="margin-top:22px">Match the method to the topic</h3><div class="scroll"><table class="stack"><thead><tr><th>Topic or skill</th><th>Method</th></tr></thead><tbody>' + METHODS.map(([a, b]) => '<tr><td data-l="Topic or skill">' + esc(a) + '</td><td data-l="Method">' + esc(b) + '</td></tr>').join('') + '</tbody></table></div>' +
+      '<h3 style="margin-top:22px">Teaching medical students in the psychiatry posting</h3>' +
+      '<div class="panel" style="max-width:860px"><p style="margin-top:0">Medical students want to learn psychiatry skills, and they stop engaging when nobody teaches them. In a 2024 study, interns from ten states almost all agreed (98%) that every doctor should be able to help a person in mental distress, yet 91% said their own psychiatry teaching had not included clinical skills. In a CBME posting at St. John\'s, students asked for skills to be shown with patients rather than taught in theory classes. Residents are often the teachers at the bedside, so this is work you can do.</p>' + ul(UGT) +
+      '<p style="margin:10px 0 0">You may want training for this yourself. In a survey at institutes of national importance, residents wanted training in teaching as much as their teachers did. Ask whether residents can join your college\'s medical education workshops.</p>' +
+      '<p class="small muted" style="margin:10px 0 0">Sources, all in Indian J Psychol Med. 2024;46(5): Allison J, DeSousa A, Howlett P, Engward H (408-16); Sethuraman B and colleagues (400-7); Perugu S and colleagues (452-8); Kumar A and colleagues (429-38); Murthy V, Mohanram A (459-65); Pal A and colleagues (439-44).</p>' + D.stamp('teach.ug', 'Teaching medical students in the psychiatry posting') + '</div>' +
       '<h3 style="margin-top:22px">Your teaching log</h3><p class="muted" style="max-width:74ch;margin-top:0">For your own development: what you taught, what learners found hard and what you would change. It is not a certificate of teaching ability, and nothing here rates you.</p>' +
       '<form class="panel" id="tlForm" novalidate><div class="fields"><div class="field"><label for="tlDate">Date</label><input type="date" id="tlDate" value="' + D.iso(D.today()) + '" max="' + D.iso(D.today()) + '"></div><div class="field"><label for="tlWhom">Whom</label><select id="tlWhom">' + WHOM.map((x) => '<option>' + esc(x) + '</option>').join('') + '</select></div><div class="field"><label for="tlHow">How</label><select id="tlHow">' + HOW.map((x) => '<option>' + esc(x) + '</option>').join('') + '</select></div></div>' +
       '<div class="field"><label for="tlWhat">What you taught</label><input id="tlWhat" placeholder="For example: the mental state examination, for six interns"></div>' +
@@ -123,6 +135,19 @@
     const box = $('afterOut'); if (!box) return;
     const A = D.store.get('after', null) || {};
     box.innerHTML = '<div class="grid2" style="align-items:start;margin-top:12px">' + AFTER.map(([t, items], k) => '<div class="panel"><h3 style="margin-top:0">' + esc(t) + '</h3><ul class="ticks">' + items.map((x, i) => { const id = k + '_' + i; return '<li class="' + (A[id] ? 'done' : '') + '"><input type="checkbox" id="af_' + id + '" data-af="' + id + '"' + (A[id] ? ' checked' : '') + '><label for="af_' + id + '" style="font-weight:400;margin:0"><span>' + esc(x) + '</span></label></li>'; }).join('') + '</ul></div>').join('') + '</div>' +
+      '<div class="grid2" style="align-items:start;margin-top:16px">' +
+      '<div class="panel"><h3 style="margin-top:0">If you are thinking of further training</h3>' + ul([
+        'Need is felt most in child and adolescent psychiatry. In a 2024 survey of 142 psychiatrists and residents, 68.3% rated the need for courses there as good or intense, ahead of addiction psychiatry (56.4%) and psychotherapy (55.6%).',
+        'There are two main routes. DM courses run for three years at several institutions, in areas such as addiction, child and adolescent, and geriatric psychiatry. One-year post-doctoral fellowships are shorter: NIMHANS, for example, has run a fellowship in women\'s mental health since 2016. Its authors argue that a fellowship builds a special skill without three more years away from general psychiatry.',
+        'Young psychiatrists have reported gaps in their training in child and adolescent, geriatric, forensic and women\'s mental health, brain stimulation, psychotherapies, neuroimaging, psychosexual medicine, neuropsychiatry, statistics, research and writing. If one of these matters to you, use your elective and your last months to close it. The Plan B lists in the posting guides help.',
+        'Seats, eligibility and rules change every year. Check the current notices of the NMC, NBEMS and each institution.']) +
+      '<p class="small muted" style="margin:8px 0 0">Singh A, Kishor M, Kar SK. Indian J Psychol Med. 2024;46(5):425-8. Ganjekar S and colleagues. Indian J Psychol Med. 2024;46(5):489-93.</p></div>' +
+      '<div class="panel"><h3 style="margin-top:0">If you are heading for a faculty post</h3>' + ul([
+        'Senior residents are often expected to teach, supervise research and lead a team without having been trained for it. A 2024 review names this as one of the main gaps in psychiatry training.',
+        'Start with a medical education workshop. The same review notes that the NMC\'s revised Basic Course Workshop is required for promotion. Check the current rule, and ask your medical education unit when the next one runs.',
+        'Teacher development in psychiatry includes IToP STEPS for teaching skills, the IToP MUST Enrich grant for research in psychiatry education, a yearly NIMHANS course for early-career psychiatrists on leadership and professional skills, and the FAIMER fellowship.',
+        'Your teaching log (Seminar hall) and your competency passport are a record of what you have done. Bring them to an interview if you choose.']) +
+      '<p class="small muted" style="margin:8px 0 0">Narasimha VL, Suhas S, Kishor M, Dixit A, Murthy P. Indian J Psychol Med. 2024;46(5):391-9.</p></div></div>' +
       '<p class="small muted" style="margin-top:12px">Further reading: the chapters on planning for super-specialisation (Dr Vijaykumar Harbishettar) and on a career after postgraduation (Prof. Sanju George) in Perspectives in Psychiatry Training. Rules on registration and on training abroad change: check them with the official bodies.</p>' +
       D.stamp('after', 'After residency');
     box.onchange = (e) => { const c = e.target.closest('[data-af]'); if (!c) return; const B = D.store.get('after', null) || {}; if (c.checked) B[c.dataset.af] = 1; else delete B[c.dataset.af]; D.store.set('after', B); c.closest('li').classList.toggle('done', c.checked); };

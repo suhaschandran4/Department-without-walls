@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 

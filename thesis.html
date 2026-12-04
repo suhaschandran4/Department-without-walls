@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.11">
+<link rel="stylesheet" href="styles.css?v=0.12">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -268,21 +268,31 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <h3>Troubleshooting</h3>
 <p class="muted" style="max-width:70ch">Most thesis problems are common, and most have a fix if you act early. Open the one that fits. Each ends with the one thing never to do.</p>
 <div id="stOut" style="max-width:860px"></div>
-<p class="small muted" style="max-width:70ch;margin-top:12px">Not settled? Bring it to a <a href="#clinic">Thesis Clinic</a>, or make a <a href="planner.html#catchup">week-by-week plan</a>.</p>
+<div class="panel" style="max-width:860px;margin-top:16px">
+<h3 style="margin-top:0">Ask your department for these</h3>
+<ul>
+<li>Thesis update presentations at fixed intervals, so that problems surface early.</li>
+<li>A short practical workshop on data entry, statistics software, working with a statistician and writing up.</li>
+<li>A record of past theses in the department or university, so that you do not repeat a study by accident.</li>
+<li>Agreed rules on authorship before any paper from your thesis is written.</li>
+</ul>
+<p class="small muted" style="margin:8px 0 0">Proposed by teachers in Serrao S, Keerthana LT, Vibha KV, Chandran S, Kishor M. Indian J Psychol Med. 2024;46(5):485-8.</p>
+</div>
+<p class="small muted" style="max-width:70ch;margin-top:12px">Not settled? Bring it to your department's research forum with the <a href="#clinic">Thesis Clinic form</a>, or make a <a href="planner.html#catchup">week-by-week plan</a>.</p>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.11, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.11"></script>
-<script src="core.js?v=0.11"></script>
-<script src="shell.js?v=0.11"></script>
-<script src="learn.js?v=0.11"></script>
-<script src="thesis.js?v=0.11"></script>
-<script src="thesis2.js?v=0.11"></script>
+<script src="config.js?v=0.12"></script>
+<script src="core.js?v=0.12"></script>
+<script src="shell.js?v=0.12"></script>
+<script src="learn.js?v=0.12"></script>
+<script src="thesis.js?v=0.12"></script>
+<script src="thesis2.js?v=0.12"></script>
 </body>
 </html>
