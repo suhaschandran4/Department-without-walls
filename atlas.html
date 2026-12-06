@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.12">
+<link rel="stylesheet" href="styles.css?v=0.13">
 <style>
 .statline{display:flex;flex-wrap:wrap;gap:6px 24px;margin:8px 0 14px;color:var(--muted);font-weight:600}
 .statline b{color:var(--ink);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;margin-right:4px}
@@ -61,8 +61,8 @@
 </div></div>
 
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html" aria-current="page">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html" aria-current="page">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -75,7 +75,7 @@
 <div class="note warn" id="sampleBar" hidden style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><p style="margin:0"><b>Demonstration.</b> These charts are drawn from invented questions, to show how the atlas works. They are not from any university, and they say nothing about what examiners ask.</p><button type="button" id="hideSamples">Leave the demonstration</button></div>
 
 <nav class="tabs" id="tabs" aria-label="Atlas sections" style="margin-top:14px">
-<a href="#atlas">Atlas</a><a href="#add">Add questions</a><a href="#mock">Mock paper</a><a href="#writing">Answer writing</a><a href="#contribute">Share and import</a>
+<a href="#atlas">Atlas</a><a href="#add">Add questions</a><a href="#mock">Mock paper</a><a href="#writing">Answer writing</a><a href="#cards">My cards</a><a href="#contribute">Share and import</a>
 </nav>
 
 <section id="atlas">
@@ -141,6 +141,7 @@
 </div>
 <div id="mOut"></div>
 </div>
+<div class="note" style="margin-top:18px"><p><span class="status prop">Proposed: not running</span> <b>A common formative paper.</b> In the United States, psychiatry residents sit the same in-training paper every year, for feedback by topic. IToP has not set one up. If two or three departments agree to sit the same mock paper in the same week, each resident can see their own profile by topic. Nobody is ranked, and it counts for nothing. Teachers will find the outline in the Faculty Edition: <a href="https://suhaschandran4.github.io/Department-without-walls-faculty/exchange.html#paper" target="_blank" rel="noopener">A common formative paper</a>.</p></div>
 </section>
 
 <section id="writing" hidden>
@@ -180,6 +181,27 @@
 </div>
 </section>
 
+<section id="cards" hidden>
+<h2>My question cards</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:70ch">Write your own questions and answers. A card you get right comes back later; a card you miss comes back tomorrow.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel" id="cdRev" aria-live="polite"></div>
+<form class="panel" id="cdAdd" novalidate>
+<h3 style="margin-top:0" id="cdAddH">Add a card</h3>
+<div class="field"><label for="cdQ">Question</label><textarea id="cdQ" style="min-height:70px"></textarea></div>
+<div class="field"><label for="cdA">Answer<span class="hint">Your own words. Check it against a textbook as you write it.</span></label><textarea id="cdA" style="min-height:90px"></textarea></div>
+<div class="field" style="max-width:220px"><label for="cdTag">For</label><select id="cdTag"><option>Paper I</option><option>Paper II</option><option>Paper III</option><option>Paper IV</option><option>Clinical and viva</option><option>Other</option></select></div>
+<p class="small" role="status" id="cdMsg" style="min-height:1.3em;margin:0 0 8px"></p>
+<div class="row"><button type="submit" class="primary" id="cdSave">Add the card</button><button type="button" id="cdCancel" hidden>Cancel</button></div>
+</form>
+</div>
+<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">All my cards</h3><div id="cdAll"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="small" id="cdOut">Save my cards as a file</button><button type="button" class="small" id="cdIn">Add cards from a file</button><input type="file" id="cdFile" accept=".json,application/json" hidden aria-label="Add cards from a file"></div>
+<p class="small muted" style="margin-bottom:0">Cards stay on this device. A batchmate's file adds their cards to yours, starting from the first box. The answers are the writer's own: check them. No patient details on a card.</p></div>
+<p class="small muted">Why this works, and how to space your study: <a href="academics.html#reading">How to study</a>.</p>
+<div data-stamp="cards" data-what="My question cards"></div>
+</section>
+
 <section id="contribute" hidden>
 <h2 style="margin-top:12px">Share and import</h2>
 <div class="grid2" style="align-items:start">
@@ -205,7 +227,7 @@
 <div class="row"><button type="button" class="primary" id="cExport">Download as spreadsheet (CSV)</button><button type="button" id="cCopy">Copy as text</button></div>
 <h3 style="margin:10px 0 0">Import a file</h3>
 <p class="small muted" style="margin:0">A CSV in the template's columns, or the IToP master file. Duplicates are skipped.</p>
-<input type="file" id="cFile" accept=".csv,text/csv">
+<input type="file" id="cFile" accept=".csv,text/csv" aria-label="Choose a spreadsheet of questions to load">
 <p class="small" id="cMsg" role="status"></p>
 <button type="button" id="cClear">Delete all questions on this device</button>
 </div>
@@ -214,16 +236,17 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.12"></script>
-<script src="core.js?v=0.12"></script>
-<script src="shell.js?v=0.12"></script>
-<script src="learn.js?v=0.12"></script>
-<script src="curriculum.js?v=0.12"></script>
-<script src="atlas.js?v=0.12"></script>
+<script src="config.js?v=0.13"></script>
+<script src="core.js?v=0.13"></script>
+<script src="shell.js?v=0.13"></script>
+<script src="learn.js?v=0.13"></script>
+<script src="curriculum.js?v=0.13"></script>
+<script src="atlas.js?v=0.13"></script>
+<script src="cards.js?v=0.13"></script>
 </body>
 </html>

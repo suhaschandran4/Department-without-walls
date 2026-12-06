@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.12">
+<link rel="stylesheet" href="styles.css?v=0.13">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -73,8 +73,8 @@
 </div></div>
 
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls</a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="teachers.html">Teachers</a><a href="about.html">About</a></nav>
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main>
@@ -89,7 +89,7 @@
 <div class="f3"><span class="fn">1</span><div><h3>When did you join?</h3><p>Every deadline of your residency is worked out from this one date.</p><div id="f3join"></div></div></div>
 <div class="f3"><span class="fn">2</span><div><h3>What did you see today?</h3><p>One topic from the ward becomes five minutes of questions. Enter the topic, never the patient.</p><div id="f3desk"></div></div></div>
 <div class="f3"><span class="fn">3</span><div><h3>Open this week's kit</h3><p>One seminar, with its objectives, its reading and its questions.</p><a class="btn" href="academics.html">This week's sessions</a></div></div>
-<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="teachers.html">I am a teacher</a><a class="btn" href="seen.html#restart">Plan a focused week</a></div>
+<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="https://suhaschandran4.github.io/Department-without-walls-faculty/" target="_blank" rel="noopener">I am a teacher</a><a class="btn" href="review.html">I am reviewing this draft</a><a class="btn" href="seen.html#restart">Plan a focused week</a></div>
 </div>
 
 <form class="desk" id="deskForm" role="search" novalidate>
@@ -160,10 +160,10 @@
 <span class="what">Where residents and IToP teachers meet across colleges: Batch Circles, Thesis Clinic, Mock Exam Days and supervision.</span>
 <svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 </a>
-<a class="room r3" href="teachers.html">
+<a class="room r3" href="common.html">
 <svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="19" cy="14" r="6"/><path d="M7 42c0-10 5-15 12-15s12 5 12 15"/><rect x="40" y="9" width="26" height="19" rx="2"/><path d="M46 16h14M46 21.500h9M53 28v13M44 41h18"/></svg>
-<span class="rn">Faculty room</span><span class="tool">For teachers</span>
-<span class="what">Appraisal, thesis supervision, mentoring and feedback for those who teach, in a department of any size.</span>
+<span class="rn">Common room</span><span class="tool">With your teachers</span>
+<span class="what">Being observed, a planned first month, what to do after a serious event, case review and what went well: routines you share with your teachers.</span>
 <svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 </a>
 </div>
@@ -253,8 +253,8 @@
 <div class="wrap grid2" style="align-items:center">
 <div>
 <h2>For teachers</h2>
-<p>A small department can put a regular teaching week in place with this toolkit from the first week. It supports the teachers a college has. It cannot stand in for the teachers, supervision, postings or recognition that the regulations require. The faculty room has the set-up order, the NMC quarterly appraisal form, a thesis supervision checklist, a feedback guide, ways to support a resident who needs it, and a private department self-check.</p>
-<a class="btn primary" href="teachers.html">Open the faculty room</a>
+<p>A small department can put a regular teaching week in place with this toolkit from the first week. It supports the teachers a college has. It cannot stand in for the teachers, supervision, postings or recognition that the regulations require. The Faculty Edition, a separate site for teachers, has the set-up order, the NMC quarterly appraisal form, a thesis supervision checklist, a feedback guide, ways to support a resident who needs it, and a private department self-check.</p>
+<a class="btn primary" href="https://suhaschandran4.github.io/Department-without-walls-faculty/" target="_blank" rel="noopener">Open the Faculty Edition</a>
 </div>
 <ul class="dates" aria-label="What teachers will find">
 <li><time>Quarterly</time><div><div class="t">The NMC appraisal, ready to fill</div><div class="s">Fifteen rows, a summary and a Word file to sign.</div></div></li>
@@ -286,16 +286,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.12"></script>
-<script src="core.js?v=0.12"></script>
-<script src="shell.js?v=0.12"></script>
-<script src="learn.js?v=0.12"></script>
-<script src="curriculum.js?v=0.12"></script>
-<script src="clinical.js?v=0.12"></script>
+<script src="config.js?v=0.13"></script>
+<script src="core.js?v=0.13"></script>
+<script src="shell.js?v=0.13"></script>
+<script src="learn.js?v=0.13"></script>
+<script src="curriculum.js?v=0.13"></script>
+<script src="clinical.js?v=0.13"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;

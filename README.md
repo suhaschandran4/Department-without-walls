@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -15,16 +15,21 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
 | academics.html | Seminar in a Box: a 36-month academic calendar with 96 seminar kits, 33 journal clubs, 30 case conference guides and 18 skills sessions; session plans including grand rounds; a presentation countdown |
 | cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log |
-| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an answer notebook, CSV import and export |
+| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an answer notebook, CSV import and export; My cards, question cards the resident writes, spaced over five boxes (0.13) |
 | postings.html | Posting guides: what to see, do and finish in each of 13 postings, with tick lists and a plan B when a college lacks the posting |
 | practice.html | Practice toolkit (the duty room): twelve note templates, one fictional case written four ways, describing what you saw, a call and a referral builder, a clinical timeline, letters, and a list of every template |
 | record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
-| teachers.html | For teachers: a facilitator guide for every kit, a roster with names, NMC quarterly appraisal, thesis supervision with a first-time guide pack, mentoring, feedback, a resident who needs support, department self-check, and a contribution form |
+| common.html | Common room (0.13): routines that residents and teachers share. What good supervision looks like, being observed three times a year, a checklist for the first 30 days, after a serious event, presenting a case for review, what went well, a case group, a first audit, a handbook for the next batch, AI and messaging groups, an open shelf |
+| review.html | Reviewer's route (0.13): a verdict and a comment for each section, five questions, and one Word file to send back |
+| teachers.html | The former Faculty room. It has left the menus and the floor plan, and carries a notice pointing to the Faculty Edition. Kept for now so that old links work; remove it in a later release |
 | about.html | Safeguards, data backup, questions and sources |
 | config.js | The one file to edit between releases: version, where error reports go, Open Clinic dates, and who drafted and reviewed each part |
 | styles.css, core.js | Shared design and helpers |
 | clinical.js | Viva cards, reasoning cases, phenomenology pairs and the list of clinical presentations (edit clinical content here) |
 | shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review |
+| forms.js, pdata.js | The forms engine shared with the Faculty Edition, and the Common room forms. Forms can be saved as a file and opened in the same form in the Faculty Edition |
+| cards.js | My question cards |
+| review.js, reviewmap.js | The reviewer's route and its list of rooms and sections |
 | learn.js | Why a question was missed, Support and Challenge views, focused-week plans, a heavy week and the private early signals |
 | catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Troubleshooting; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet; the practice toolkit (practice.js) |
 | manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
