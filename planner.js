@@ -6,6 +6,16 @@
   let saved = D.getProfile();
   let P = saved || D.exampleProfile();
   let isExample = !saved;
+
+  /* 0.13: while the built-in example is showing, whatever is copied or downloaded from this page says so */
+  {
+    const sf = D.saveFile, cp = D.copy, dx = D.docx, ic = D.ics;
+    const EXNOTE = 'EXAMPLE. Made from the built-in example in Department Without Walls, not from a real plan.';
+    D.saveFile = (n, d, m) => sf(isExample ? String(n).replace(/(\.[A-Za-z0-9]+)$/, ' EXAMPLE$1') : n, d, m);
+    D.copy = (t) => cp(isExample && !/^Department Without Walls, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);
+    D.docx = (b) => dx(isExample ? [{ p: EXNOTE }].concat(b) : b);
+    if (ic) D.ics = (ev, name) => ic(isExample ? ev.map((e) => Object.assign({}, e, { title: 'EXAMPLE: ' + e.title })) : ev, isExample ? (name || 'Residency') + ' (example)' : name);
+  }
   let selK = null;
   let filter = 'all';
   let warnedExample = false;
@@ -70,7 +80,7 @@
         const dots = list.slice(0, 4).map((m) => { const st = D.msStatus(m, P, t); const c = st === 'done' ? 'done' : (st === 'late' ? 'late' : m.ty); return '<i class="dia ' + c + '"></i>'; }).join('') + (list.length > 4 ? '<span class="more">+' + (list.length - 4) + '</span>' : '');
         const cls = 'cell' + (k < now ? ' past' : '') + (k === now ? ' now' : '');
         const label = 'Month ' + k + ', ' + D.fmtMY(s) + (post ? ', ' + post.n : '') + ', ' + list.length + ' deadline' + (list.length === 1 ? '' : 's');
-        html += '<button type="button" class="' + cls + '" data-k="' + k + '" aria-pressed="' + (selK === k) + '"' + (kind ? ' style="--pc:var(' + kind[1] + ')"' : '') + ' aria-label="' + D.esc(label) + '"><span class="ml">' + D.esc(D.fmtM(s)) + '</span><span class="mn">M' + k + '</span><span class="pn">' + (kind ? D.esc(kind[0]) : '') + '</span><span class="dots">' + dots + '</span></button>';
+        html += '<button type="button" class="' + cls + '" data-k="' + k + '" aria-pressed="' + (selK === k) + '"' + (kind ? ' style="--pc:var(' + kind[1] + ')"' : '') + ' title="' + D.esc(label) + '"><span class="ml">' + D.esc(D.fmtM(s)) + '</span><span class="mn">M' + k + '</span><span class="pn">' + (kind ? D.esc(kind[0]) : '') + '</span><span class="dots">' + dots + '</span></button>';
       }
       html += '</div>';
     }

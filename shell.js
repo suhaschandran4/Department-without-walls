@@ -39,7 +39,7 @@
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
-  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
+  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
@@ -206,10 +206,12 @@
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
+    ["A learning goal", 'common.html#goal', 'Tool', "learning goal feedback practice observe again teacher difficulty why is it hard"],
     ["My first 30 days", 'common.html#first30', 'Tool', "induction first month joining late buddy safety checklist"],
     ["After a serious event", 'common.html#after', 'Tool', "patient suicide death assault injured complaint legal notice error serious event what to do"],
     ["Presenting a case for review", 'common.html#review', 'Tool', "case review morbidity mortality m&m thinking systems presenting"],
     ["What went well", 'common.html#well', 'Tool', "excellence note went well thank colleague"],
+    ["Feedback to your department", 'common.html#voice', 'Tool', "feedback to department upward batch representative programme"],
     ["A case group", 'common.html#group', 'Tool', "balint case discussion group reflective"],
     ["My first audit", 'common.html#audit', 'Tool', "audit standard quality improvement shared collaborative"],
     ["Handbook for the next batch", 'common.html#handbook', 'Tool', "handbook next batch posting survival guide juniors"],

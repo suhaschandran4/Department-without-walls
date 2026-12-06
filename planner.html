@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.13">
+<link rel="stylesheet" href="styles.css?v=0.14">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -58,7 +58,8 @@
 .gcard h4{margin:0 0 6px}.gcard p{margin:.35em 0}.gcard ul{margin:.3em 0;padding-left:20px}
 @media(max-width:700px){.gq{grid-template-columns:minmax(0,1fr)}}.dia.rule{background:var(--plan2)}.dia.uni{background:var(--warn)}.dia.own{background:var(--c-add)}.dia.late{background:var(--bad)}.dia.done{background:var(--ok)}
 .cell .more{font-size:12.5px;font-weight:700;color:var(--muted)}
-.cell.past{opacity:.62}
+.cell.past{opacity:.8}
+.cell.past .mn{color:var(--ink)}
 .cell.now{outline:3px solid var(--accent);outline-offset:1px}
 .cell.now::after{content:"Now";position:absolute;right:6px;bottom:4px;font-size:13px;font-weight:700;color:var(--accent)}
 .cell[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--plan2)}
@@ -108,7 +109,7 @@
 </div>
 
 <div class="note ex" id="exBar" hidden>
-<p style="margin:0">This is an example resident who joined ten months ago. Enter your joining date to make the plan yours.</p>
+<p style="margin:0"><b>Example, not your record.</b> An invented resident who joined ten months ago, with some dates met and some overdue, to show how a plan looks. Enter your joining date to make the plan yours. Anything copied or downloaded while the example is showing is marked EXAMPLE.</p>
 <button class="primary" id="makeMine" type="button">Make it mine</button>
 </div>
 
@@ -161,7 +162,7 @@
 <div class="field"><label for="dName">Your name<span class="hint">Optional. Stays on this device.</span></label><input id="dName" autocomplete="name"></div>
 <div class="field"><label for="dUni">University</label><input id="dUni" placeholder="For example, RGUHS"></div>
 <div class="field"><label for="dCollege">College</label><input id="dCollege"></div>
-<div class="field"><label for="dCourse">Course</label><select id="dCourse"><option value="md">MD Psychiatry (NMC)</option><option value="dnb">DNB Psychiatry (NBEMS)</option></select></div>
+<div class="field"><label for="dCourse">Course</label><select id="dCourse"><option value="md">MD Psychiatry, three years (NMC)</option><option value="dnb">DNB Psychiatry, three years after MBBS (NBEMS)</option></select></div>
 <div class="field"><label for="dUniType">Your examining body</label><select id="dUniType"><option value="">Not set</option><option value="state">State health university</option><option value="deemed">Deemed university</option><option value="ini">Institute of national importance</option><option value="nbems">NBEMS</option><option value="other">Other</option></select></div>
 <div class="field"><label for="dJoin">Date you joined<span class="hint">Required</span></label><input id="dJoin" type="date" required></div>
 <div class="field"><label for="dExam">Final exam month<span class="hint">Default: your 36th month</span></label><input id="dExam" type="month"></div>
@@ -176,6 +177,7 @@
 <div class="patrow"><label for="dSn">Short questions</label><input id="dSn" type="number" min="0" max="30" inputmode="numeric" aria-label="Number of short questions"><span>of</span><input id="dSm" type="number" min="0" max="100" inputmode="numeric" aria-label="Marks for each short question"><span>marks each</span></div>
 </fieldset>
 <div class="note" id="uniNote" style="margin:4px 0 12px" hidden></div>
+<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>On a two-year course?</b> This planner is built for the three-year MD and DNB. If you are on the two-year DNB that follows a diploma, or on a DPM, the 36-month layout does not fit you. Enter your own examination, protocol and thesis dates here, and mark what does not apply to you in the list of dates. NBEMS sets separate, earlier thesis dates for the two-year DNB (in its 2023 notice: the protocol within 90 days of joining and the thesis within 15 months). Check the current NBEMS notice and your institution's rules. The other rooms, such as Seen today, the Case Studio and the Practice toolkit, apply to you as they are.</p></div>
 <p class="small muted" id="formMsg" role="status"></p>
 <div class="row"><button class="primary" type="submit">Save my details</button><button type="button" id="resetDates">Reset dates to defaults</button></div>
 </form>
@@ -271,18 +273,18 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.13"></script>
-<script src="core.js?v=0.13"></script>
-<script src="shell.js?v=0.13"></script>
-<script src="learn.js?v=0.13"></script>
-<script src="curriculum.js?v=0.13"></script>
-<script src="planner.js?v=0.13"></script>
-<script src="guides.js?v=0.13"></script>
-<script src="catchup.js?v=0.13"></script>
+<script src="config.js?v=0.14"></script>
+<script src="core.js?v=0.14"></script>
+<script src="shell.js?v=0.14"></script>
+<script src="learn.js?v=0.14"></script>
+<script src="curriculum.js?v=0.14"></script>
+<script src="planner.js?v=0.14"></script>
+<script src="guides.js?v=0.14"></script>
+<script src="catchup.js?v=0.14"></script>
 </body>
 </html>

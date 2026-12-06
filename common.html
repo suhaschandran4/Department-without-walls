@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.13">
+<link rel="stylesheet" href="styles.css?v=0.14">
 <style>
 .rvroom{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px}
 .rvroom>summary{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;min-height:48px}
@@ -42,7 +42,7 @@
 <p class="lead">Routines that residents and teachers do together: being observed, a planned first month, what happens after a serious event, reviews that teach and notes on what went well. The Faculty Edition has the teacher's side of each.</p>
 </div>
 
-<nav class="tabs" id="tabs" data-auto aria-label="Common room sections"><a href="#super">Good supervision</a><a href="#observe">Be observed</a><a href="#first30">First 30 days</a><a href="#after">After a serious event</a><a href="#review">Case review</a><a href="#well">What went well</a><a href="#group">A case group</a><a href="#audit">First audit</a><a href="#handbook">Handbook</a><a href="#online">AI and groups</a><a href="#shelf">Open shelf</a></nav>
+<nav class="tabs" id="tabs" data-auto aria-label="Common room sections"><a href="#super">Good supervision</a><a href="#observe">Be observed</a><a href="#goal">A learning goal</a><a href="#first30">First 30 days</a><a href="#after">After a serious event</a><a href="#review">Case review</a><a href="#well">What went well</a><a href="#voice">Feedback upward</a><a href="#group">A case group</a><a href="#audit">First audit</a><a href="#handbook">Handbook</a><a href="#online">AI and groups</a><a href="#shelf">Open shelf</a></nav>
 
 <section id="super">
 <h2>What good supervision looks like</h2>
@@ -53,7 +53,7 @@
 <ul><li>Ask for one thing at a time: one observed interview, or one fixed half hour a week.</li><li>Use what crosses college walls: <a href="academics.html#circles">Batch Circles</a> and the <a href="academics.html#openclinic">Open Clinic</a>.</li><li>Raise shared problems together, through your PG representative.</li><li>If the problem is how you are treated, see <a href="seen.html#hard">When the training is the hard part</a>.</li></ul>
 <h3 style="margin-top:24px">Where the teachers' tools went</h3>
 <p>The Faculty Edition is a separate site for those who teach, supervise, mentor and assess. It is open to residents too, and nothing in it is secret. Each routine in this room has its other half there.</p>
-<p><a class="btn" href="https://suhaschandran4.github.io/Department-without-walls-faculty/" target="_blank" rel="noopener">Open the Faculty Edition</a></p>
+<p><a class="btn" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">Open the Faculty Edition</a></p>
 <div data-stamp="cm.super" data-what="What good supervision looks like"></div>
 </section>
 
@@ -67,6 +67,18 @@
 <p class="small muted">Feedback for learning. It does not certify competence, and nothing here rates you. Your teacher has the same sheet in the Faculty Edition, and either of you can save it as a file and send it to the other.</p>
 <p class="small muted">Sources: American Board of Psychiatry and Neurology. Requirements for clinical skills evaluation in psychiatry [Internet]. Deerfield (IL): ABPN [cited 2026 Dec 6].</p>
 <div data-stamp="cm.observe" data-what="Be observed"></div>
+</section>
+
+<section id="goal" hidden>
+<h2>A learning goal</h2>
+<p class="lead2">One thing to work on, the practice for it, and a date to be watched again.</p>
+<p>Feedback helps only when something follows it. After a teacher has watched you, agree one goal, practise, and ask to be watched again. Your teacher may send you this sheet as a file: open it here with "Open a shared file". Or start one yourself and take it to them.</p>
+<h3>Why is it hard? Choose the practice to match</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>What is in the way</th><th>What helps</th><th>Where to practise</th></tr></thead><tbody><tr><td data-l="What is in the way">I have not met the idea yet</td><td data-l="What helps">One clear account, read first</td><td data-l="Where to practise"><a href="academics.html#library">Seminar library</a></td></tr><tr><td data-l="What is in the way">I understand it but cannot recall it</td><td data-l="What helps">Recall from memory, spaced out</td><td data-l="Where to practise"><a href="atlas.html#cards">My cards</a>, <a href="seen.html">Seen today</a></td></tr><tr><td data-l="What is in the way">I know the definition but miss it in a patient</td><td data-l="What helps">Examples and contrasts</td><td data-l="Where to practise"><a href="cases.html#phenomenology">Phenomenology</a></td></tr><tr><td data-l="What is in the way">I see it but cannot put it into words</td><td data-l="What helps">Describe aloud, then compare</td><td data-l="Where to practise"><a href="practice.html#words">Say what you saw</a></td></tr><tr><td data-l="What is in the way">I can describe it but cannot say why it matters</td><td data-l="What helps">Cases worked through in parts</td><td data-l="Where to practise"><a href="cases.html#reasoning">Reasoning cases</a>, <a href="labs.html#judgment">Clinical judgment</a></td></tr><tr><td data-l="What is in the way">I know it but freeze when asked</td><td data-l="What helps">Rehearsal aloud, in small steps</td><td data-l="Where to practise"><a href="cases.html#viva">Viva practice</a>, <a href="cases.html#timer">Long-case timer</a></td></tr><tr><td data-l="What is in the way">I have had few chances to see or do it</td><td data-l="What helps">Ask for the chance. This is about opportunity, not ability.</td><td data-l="Where to practise"><a href="planner.html#gaps">My training map</a>, <a href="#observe">Be observed</a></td></tr><tr><td data-l="What is in the way">I have been taught it in two ways</td><td data-l="What helps">Ask both teachers what each view rests on</td><td data-l="Where to practise"><a href="academics.html#openclinic">Open Clinic</a></td></tr></tbody></table></div>
+<h3 style="margin-top:22px">The sheet</h3>
+<div data-form="lgoal"></div>
+<p class="small muted">Yours to keep. It does not rate you and it certifies nothing. A date to be observed again shows on your home page when it comes near. Your teacher has the same sheet in the Faculty Edition: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#loop" target="_blank" rel="noopener">The learning loop</a>.</p>
+<div data-stamp="cm.goal" data-what="A learning goal"></div>
 </section>
 
 <section id="first30" hidden>
@@ -87,7 +99,7 @@
 <h3 style="margin-top:22px">Other serious events</h3>
 <ul><li><b>You are injured or threatened by a patient.</b> Get to safety, and get medical care first. Tell your consultant and the duty officer. A senior writes the incident report with you the same day. You should not have to see that patient alone again. Ask what will change: the room, the staffing or the alarm.</li><li><b>A complaint or a legal notice names you.</b> Tell your consultant the same day. Do not reply, apologise in writing or meet the complainant on your own, and do not alter any record. Your institution's procedure and its legal advice lead from there. If you hold professional indemnity cover, inform the insurer as its terms ask.</li><li><b>You make a serious error.</b> The patient's safety comes first: tell your senior at once, whatever the hour. Then see <a href="seen.html#unwritten">Things nobody tells you</a> for what to do after a mistake.</li></ul>
 <h3 style="margin-top:22px">What your department should do</h3>
-<p>A department that has thought about this has a written plan: who speaks to you, who checks on you later, who covers your duties, and when the review is held. If yours has none, show your teachers the Faculty Edition page <a href="https://suhaschandran4.github.io/Department-without-walls-faculty/safe.html#after" target="_blank" rel="noopener">After a serious incident</a>.</p>
+<p>A department that has thought about this has a written plan: who speaks to you, who checks on you later, who covers your duties, and when the review is held. If yours has none, show your teachers the Faculty Edition page <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/safe.html#after" target="_blank" rel="noopener">After a serious incident</a>.</p>
 <p class="small muted">Sources: Qayyum Z, Luff D, Van Schalkwyk GI, AhnAllen CG. Recommendations for effectively supporting psychiatry trainees following a patient suicide. Acad Psychiatry. 2021;45(3):301-5. Agrawal A, Gitlin M, Melancon SNT, Booth BI, Ghandhi J, DeBonis K. Responding to a tragedy: evaluation of a postvention protocol among adult psychiatry residents. Acad Psychiatry. 2021;45(3):262-71.</p></div>
 <div data-stamp="cm.after" data-what="After a serious event"></div>
 </section>
@@ -98,7 +110,7 @@
 <p>A case review looks at how the thinking went and at what made the right thing harder to do. It is not a trial, and the presenter is often the person who learned most. Some departments call it a morbidity and mortality meeting.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Preparing</h3><ul><li>Go through the case with a teacher first.</li><li>Tell the story in order, as it looked at the time. Keep what you learned later for the end.</li><li>Remove names, dates, numbers and places. Change details that could identify anyone.</li><li>Mark where the thinking could have gone another way.</li><li>Mark what in the system made the right thing harder.</li><li>End with three bottom lines at most.</li></ul></div><div class="panel"><h3 style="margin-top:0">In the meeting</h3><ul><li>Say what you would do differently. It helps others to say the same.</li><li>If the talk turns to who was at fault, the chair should bring it back. You may ask the chair to.</li><li>Write down the actions, and who will do each.</li><li>Afterwards, ask a senior how it went.</li></ul></div></div>
 <h3 style="margin-top:22px">The review sheet</h3>
-<div data-form="casereview"></div><p class="small muted">Your teachers have the same sheet in the Faculty Edition, with a plan for the meeting: <a href="https://suhaschandran4.github.io/Department-without-walls-faculty/safe.html#review" target="_blank" rel="noopener">A case review meeting</a>.</p><p class="small muted">Sources: Calder LA, Kwok ESH, Cwinn AA, Worthington J, Yelle JD, Waggott M, et al. Enhancing the quality of morbidity and mortality rounds: the Ottawa M&amp;M model. Acad Emerg Med. 2014;21(3):314-21. Kwok ESH, Calder LA, Barlow-Krelina E, Mackie C, Seely AJ, Cwinn AA, et al. Implementation of a structured hospital-wide morbidity and mortality rounds model. BMJ Qual Saf. 2017;26(6):439-48.</p>
+<div data-form="casereview"></div><p class="small muted">Your teachers have the same sheet in the Faculty Edition, with a plan for the meeting: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/safe.html#review" target="_blank" rel="noopener">A case review meeting</a>.</p><p class="small muted">Sources: Calder LA, Kwok ESH, Cwinn AA, Worthington J, Yelle JD, Waggott M, et al. Enhancing the quality of morbidity and mortality rounds: the Ottawa M&amp;M model. Acad Emerg Med. 2014;21(3):314-21. Kwok ESH, Calder LA, Barlow-Krelina E, Mackie C, Seely AJ, Cwinn AA, et al. Implementation of a structured hospital-wide morbidity and mortality rounds model. BMJ Qual Saf. 2017;26(6):439-48.</p>
 <div data-stamp="cm.review" data-what="Presenting a case for review"></div>
 </section>
 
@@ -110,13 +122,22 @@
 <div data-stamp="cm.well" data-what="What went well"></div>
 </section>
 
+<section id="voice" hidden>
+<h2>Feedback to your department</h2>
+<p class="lead2">How a batch can tell its teachers what is working and what is not.</p>
+<p>You depend on your teachers for marks, references and signatures, so honest feedback is hard to give alone. It is easier, and more useful, from a batch.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">How to give it</h3><ul><li>Give it as a batch, through your PG representative.</li><li>Talk about the programme: teaching, supervision, postings and workload. Leave individuals out.</li><li>Bring three points at most: one to keep and two to change.</li><li>Say what would be different if the change were made.</li><li>Ask when you will hear back.</li></ul></div><div class="panel"><h3 style="margin-top:0">What to expect</h3><ul><li>A reply to the whole batch, in writing, within about a month.</li><li>One visible change before the next round.</li><li>No questions about who said what.</li><li>Nobody worse off for having spoken.</li></ul></div></div><div class="note  warn"><p>Harassment, discrimination, threats to safety and misconduct are not feedback. They go to your institution's own channels. <a href="seen.html#hard">When the training is the hard part</a> lists first steps.</p></div>
+<p>If your department has no way of asking residents, show your teachers the Faculty Edition page <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/department.html#upward" target="_blank" rel="noopener">Feedback from residents</a>. It has eight questions about the programme, and the arrangements that let residents answer honestly.</p>
+<div data-stamp="cm.voice" data-what="Feedback to your department"></div>
+</section>
+
 <section id="group" hidden>
 <h2>A case group</h2>
 <p class="lead2">A regular hour in which residents talk about how a patient has affected them.</p>
 <p>Some patients stay on your mind after the notes are written. A case discussion group, in the tradition that Michael Balint began, is a place to think about that with colleagues. In the United Kingdom, trainees in core psychiatry are given protected time to attend one.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What happens</h3><ol class="steps"><li>One member describes a patient who stays on their mind, from memory.</li><li>The others ask a few questions of fact.</li><li>The presenter sits back and listens while the group wonders what it is like to be this doctor, and to be this patient.</li><li>The presenter comes back in. The leader closes on time.</li></ol></div><div class="panel"><h3 style="margin-top:0">What to expect</h3><ul><li>Nobody asks for the diagnosis or the dose.</li><li>Nobody gives advice.</li><li>What is said stays in the room, and no names are used.</li><li>It is not therapy, and nothing in it is used to assess you.</li><li>You may pass.</li></ul></div></div>
 <h3 style="margin-top:22px">If your department has no group</h3>
-<p>A group needs a leader who is trained for it, or who is supervised by someone trained. Ask your teachers. The Faculty Edition explains how a department can start one: <a href="https://suhaschandran4.github.io/Department-without-walls-faculty/therapy.html#group" target="_blank" rel="noopener">A case discussion group</a>.</p>
+<p>A group needs a leader who is trained for it, or who is supervised by someone trained. Ask your teachers. The Faculty Edition explains how a department can start one: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/therapy.html#group" target="_blank" rel="noopener">A case discussion group</a>.</p>
 <p class="small muted">Sources: Royal College of Psychiatrists. Psychotherapy capabilities: a guide for psychiatry resident doctors in core training [Internet]. London: RCPsych [cited 2026 Dec 6]. Balint M. The doctor, his patient and the illness. London: Pitman Medical; 1957.</p>
 <div data-stamp="cm.group" data-what="A case group"></div>
 </section>
@@ -130,7 +151,7 @@
 <div data-form="auditplan"></div>
 <h3 style="margin-top:24px">One audit, many departments</h3>
 <p><span class="status prop">Proposed: not running</span></p>
-<p>In the United Kingdom, medical students and psychiatry trainees run national audits together through a collaborative called SPARC: the same few items, collected in the same weeks in many hospitals. IToP has not set up anything like it. If residents in two or three colleges want to try, the Faculty Edition describes how a shared audit could work: <a href="https://suhaschandran4.github.io/Department-without-walls-faculty/exchange.html#audit" target="_blank" rel="noopener">A shared audit</a>.</p>
+<p>In the United Kingdom, medical students and psychiatry trainees run national audits together through a collaborative called SPARC: the same few items, collected in the same weeks in many hospitals. IToP has not set up anything like it. If residents in two or three colleges want to try, the Faculty Edition describes how a shared audit could work: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#audit" target="_blank" rel="noopener">A shared audit</a>.</p>
 <p class="small muted">Sources: Royal College of Psychiatrists. The Student Psychiatry Audit and Research Collaborative (SPARC) [Internet]. London: RCPsych [cited 2026 Dec 6]. Dowswell G, Bartlett DC, Futaba K, Whisker L, Pinkney TD. How to set up and manage a trainee-led research collaborative. BMC Med Educ. 2014;14:94.</p>
 <div data-stamp="cm.audit" data-what="My first audit"></div>
 </section>
@@ -149,7 +170,7 @@
 <h2>AI, groups and social media</h2>
 <p class="lead2">Three places where a resident can harm a patient, or their own standing, without meaning to.</p>
 <div data-held="cm.online"><div class="note  warn"><p>General guidance. Your university, your institution and the law decide what is allowed. Indian law on personal data, the Mental Healthcare Act, 2017 on confidentiality, and the regulations on professional conduct all apply to what you share about patients.</p></div><div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">AI tools for study and writing</h3><ul><li>Ask first. Your university, your guide and the journal decide what is allowed for a thesis or a paper.</li><li>Say that you used it, and for what. Journals that follow the ICMJE recommendations ask authors to disclose it, and do not accept an AI tool as an author.</li><li>Never enter anything about a patient: no history, no report, no photograph, even without the name.</li><li>Check every reference against the source. AI tools produce references that look real and do not exist.</li><li>You answer for every sentence that goes out under your name.</li><li>Do not rely on an AI translation for a sensitive clinical conversation. Use an interpreter.</li></ul></div><div class="panel"><h3 style="margin-top:0">Before you post a case in a group</h3><ul><li>Could you ask the question without the case? Usually you can.</li><li>Would the patient, or someone from the patient's town, recognise it? Take out the name, exact age, place, dates, occupation and any unusual detail.</li><li>No photographs of patients, prescriptions, case sheets or screens.</li><li>Who is in the group? Groups grow, and messages are forwarded.</li><li>For urgent advice about a patient, telephone your senior.</li><li>If you posted something you should not have, delete it and tell your consultant.</li></ul></div></div><div style="margin-top:16px"><div class="panel"><h3 style="margin-top:0">Social media</h3><ul><li>No patient stories, even without names.</li><li>Do not give individual medical advice in comments or messages.</li><li>A request to connect from a patient or a relative: decline politely, and follow your department's policy.</li><li>What you post about your college, your teachers and your colleagues will be read by them.</li><li>If a journalist asks you about a patient or an incident, pass the request to your institution.</li></ul></div></div>
-<p class="small muted">The Faculty Edition has a page on which a department sets out its own position on AI: <a href="https://suhaschandran4.github.io/Department-without-walls-faculty/department.html#ai" target="_blank" rel="noopener">AI</a>. Ask whether yours has one.</p>
+<p class="small muted">The Faculty Edition has a page on which a department sets out its own position on AI: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/department.html#ai" target="_blank" rel="noopener">AI</a>. Ask whether yours has one.</p>
 <p class="small muted">Sources: International Committee of Medical Journal Editors. Recommendations for the conduct, reporting, editing, and publication of scholarly work in medical journals. Updated May 2023.</p></div>
 <div data-stamp="cm.online" data-what="AI, groups and social media"></div>
 </section>
@@ -164,16 +185,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.13"></script>
-<script src="core.js?v=0.13"></script>
-<script src="shell.js?v=0.13"></script>
-<script src="learn.js?v=0.13"></script>
-<script src="pdata.js?v=0.13"></script>
-<script src="forms.js?v=0.13"></script>
+<script src="config.js?v=0.14"></script>
+<script src="core.js?v=0.14"></script>
+<script src="shell.js?v=0.14"></script>
+<script src="learn.js?v=0.14"></script>
+<script src="pdata.js?v=0.14"></script>
+<script src="forms.js?v=0.14"></script>
 </body>
 </html>

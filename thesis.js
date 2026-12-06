@@ -53,6 +53,16 @@
   let saved = D.store.get('thesis', null);
   let T = saved || example();
   let isExample = !saved;
+
+  /* 0.13: while the built-in example is showing, whatever is copied or downloaded from this page says so */
+  {
+    const sf = D.saveFile, cp = D.copy, dx = D.docx, ic = D.ics;
+    const EXNOTE = 'EXAMPLE. Made from the built-in example in Department Without Walls, not from a real thesis.';
+    D.saveFile = (n, d, m) => sf(isExample ? String(n).replace(/(\.[A-Za-z0-9]+)$/, ' EXAMPLE$1') : n, d, m);
+    D.copy = (t) => cp(isExample && !/^Department Without Walls, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);
+    D.docx = (b) => dx(isExample ? [{ p: EXNOTE }].concat(b) : b);
+    if (ic) D.ics = (ev, name) => ic(isExample ? ev.map((e) => Object.assign({}, e, { title: 'EXAMPLE: ' + e.title })) : ev, isExample ? (name || 'Residency') + ' (example)' : name);
+  }
   let sel = T.stage || 0;
   let warned = false;
   const P = D.getProfile();

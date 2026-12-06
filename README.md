@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -19,7 +19,7 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | postings.html | Posting guides: what to see, do and finish in each of 13 postings, with tick lists and a plan B when a college lacks the posting |
 | practice.html | Practice toolkit (the duty room): twelve note templates, one fictional case written four ways, describing what you saw, a call and a referral builder, a clinical timeline, letters, and a list of every template |
 | record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
-| common.html | Common room (0.13): routines that residents and teachers share. What good supervision looks like, being observed three times a year, a checklist for the first 30 days, after a serious event, presenting a case for review, what went well, a case group, a first audit, a handbook for the next batch, AI and messaging groups, an open shelf |
+| common.html | Common room (0.13): routines that residents and teachers share. What good supervision looks like, being observed three times a year, a checklist for the first 30 days, after a serious event, presenting a case for review, what went well, a case group, a first audit, a handbook for the next batch, AI and messaging groups, an open shelf; a learning goal that a teacher can send as a file, and feedback to your department (0.14) |
 | review.html | Reviewer's route (0.13): a verdict and a comment for each section, five questions, and one Word file to send back |
 | teachers.html | The former Faculty room. It has left the menus and the floor plan, and carries a notice pointing to the Faculty Edition. Kept for now so that old links work; remove it in a later release |
 | about.html | Safeguards, data backup, questions and sources |
