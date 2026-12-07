@@ -36,12 +36,15 @@
   function msg(t) { $('cdMsg').textContent = t; }
   function reset() { editing = null; $('cdQ').value = ''; $('cdA').value = ''; $('cdAddH').textContent = 'Add a card'; $('cdSave').textContent = 'Add the card'; $('cdCancel').hidden = true; }
 
+  /* After a miss, ask why (learn.js keeps the answer in whyLog, and the mistake notebook shows it). Optional, and one press. */
+  function clearWhy() { var w = $('cdWhy'); if (w) w.innerHTML = ''; }
+  function askWhy(c) { var w = $('cdWhy'); if (w && D.learn && D.learn.whyHTML) w.innerHTML = D.learn.whyHTML({ t: c.q.length > 80 ? c.q.slice(0, 80) + '...' : c.q, src: 'card' }); }
   $('cdRev').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cd]'); if (!b) return;
     var id = $('cdRev').getAttribute('data-id'), c = C.filter(function (x) { return x.id === id; })[0]; if (!c) return;
     var a = b.getAttribute('data-cd');
     if (a === 'show') { shown = true; rev(); return; }
-    if (a === 'yes') { c.box = Math.min(5, c.box + 1); c.due = plus(GAP[c.box - 1]); } else { c.box = 1; c.due = plus(1); }
+    if (a === 'yes') { c.box = Math.min(5, c.box + 1); c.due = plus(GAP[c.box - 1]); clearWhy(); } else { c.box = 1; c.due = plus(1); askWhy(c); }
     shown = false; save(); draw();
   });
   $('cdAdd').addEventListener('submit', function (e) {

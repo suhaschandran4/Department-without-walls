@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Department Without Walls</title>
@@ -11,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.14">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -101,6 +102,7 @@
 </form>
 <p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. Or do the <a href="seen.html#debrief">two-question debrief</a>, or plan <a href="seen.html#restart">a focused week</a>.</p>
 
+<p class="resume" id="resume" hidden></p>
 <div class="needs" id="needs">
 <h2>Or say what you need right now</h2>
 <div class="chips" id="needChips" role="group" aria-label="What do you need right now?"></div>
@@ -179,7 +181,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India, MD and DNB</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.14, draft for review</div>
+<div>Revision</div><div>0.17, draft for review</div>
 </div>
 </div>
 </div>
@@ -286,16 +288,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.14"></script>
-<script src="core.js?v=0.14"></script>
-<script src="shell.js?v=0.14"></script>
-<script src="learn.js?v=0.14"></script>
-<script src="curriculum.js?v=0.14"></script>
-<script src="clinical.js?v=0.14"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="learn.js?v=0.17"></script>
+<script src="curriculum.js?v=0.17"></script>
+<script src="clinical.js?v=0.17"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -340,9 +342,33 @@
     ['stretch', 'I want a challenge', 'Open any loop or kit in Challenge view, or make something other residents will use.', [['cases.html#reasoning', 'Reasoning cases'], ['seen.html', 'A loop in Challenge view'], ['academics.html#formats', 'Write an evidence brief'], ['teachers.html#contribute', 'Contribute and be credited']]],
     ['mentor', 'I need a mentor', 'Ask in your own department first. If there is nobody, ask outside it.', [['seen.html#feedback:meet', 'Prepare for the meeting'], ['planner.html#gaps', 'My training map'], ['academics.html#circles', 'Batch Circles'], ['academics.html#openclinic', 'Open Clinic']]],
     ['note', 'I have a note to write', 'What the reader of this note needs, and a blank template to start from.', [['practice.html#notes', 'Note templates'], ['practice.html#calls', 'Before you call a senior'], ['practice.html#compress', 'One case, four notes'], ['practice.html', 'Everything in the duty room']]],
+    ['pheno', 'I do not understand phenomenology', 'Describe first, name second. One pair at a time.', [['cases.html#phenomenology', 'Phenomenology lab'], ['practice.html#words', 'Say what you saw'], ['atlas.html#cards', 'My question cards']]],
+    ['stats', 'I am lost in statistics', 'Start from your own question and your own data, not from the textbook chapter.', [['thesis.html#tests', 'Which test?'], ['thesis.html#sample-size', 'Sample size'], ['labs.html#research', 'Research in miniature']]],
+    ['talk', 'I have a hard conversation ahead', 'Read how it can go, then say your first two sentences aloud.', [['labs.html#talk', 'Hard conversations'], ['labs.html#culture', 'Language and culture'], ['practice.html#calls', 'Before you call a senior']]],
+    ['same', 'I keep making the same mistake', 'Find out why it goes wrong. The next step depends on the reason.', [['atlas.html#mistakes', 'Mistake notebook'], ['atlas.html#cards', 'My question cards'], ['common.html#goal', 'A learning goal with a teacher']]],
     ['over', 'I have a heavy week', 'See only what cannot wait this week. The rest will keep.', [['seen.html#restart', 'A focused week'], ['seen.html#debrief', 'Two questions, two minutes']], HELP]
   ];
+  /* One place to start, by the time the resident has. A need with no entry here is not a matter of minutes, so no time is asked. */
+  const START = {
+    round: { 5: ['cases.html#present', 'Ward round card', 'Read it on the way to the ward: two minutes a patient, and one question ready.'], 15: ['seen.html#first:round', 'Rehearse a ward round', 'Say one patient aloud from start to finish before the round begins.'], 30: ['labs.html#ward', 'A ward morning', 'A busy morning, and deciding what comes first.'] },
+    case: { 5: ['cases.html#present', 'Presentation ladder', 'Fix the order first. Everything else hangs on it.'], 15: ['cases.html#formulation', 'Formulation', 'Build the formulation for the patient you will present.'], 30: ['academics.html#prepare', 'Preparation countdown', 'Work back from the day, with a rehearsal in the plan.'] },
+    study: { 5: ['cases.html#viva', 'Five viva cards', 'Answer aloud before you look.'], 15: ['academics.html#reading', 'How to study', 'A plan for ordinary weeks with duties in them.'], 30: ['academics.html', 'This week\'s kit', 'One seminar: its objectives, its reading and its questions.'] },
+    log: { 5: ['record.html#log', 'Log an activity', 'One entry, from what you really did.'], 15: ['seen.html#log', 'What I have seen, as a file', 'Bring the topics you have opened into your logbook.'], 30: ['record.html', 'Quarterly summary', 'See the whole quarter before your appraisal.'] },
+    thesis: { 5: ['thesis.html#stuck', 'Find the next step', 'Name the stage, and the one thing it is waiting on.'], 15: ['seen.html#feedback:meet', 'Meeting sheet for your guide', 'Three written questions get answered. A vague worry does not.'], 30: ['thesis.html', 'Thesis Navigator', 'Open the tool for the stage you are at.'] },
+    exam: { 5: ['cases.html#viva', 'Five viva cards', 'Answer aloud before you look.'], 15: ['atlas.html#writing', 'One timed answer', 'Plan for two minutes, write against the clock, then mark it against the checklist.'], 30: ['atlas.html#mock', 'Mock theory paper', 'A paper in your university\'s pattern.'] },
+    stretch: { 5: ['cases.html#phenomenology', 'Phenomenology lab', 'Two look-alikes: say what separates them.'], 15: ['cases.html#reasoning', 'Reasoning cases', 'A case in stages, built around a common thinking error.'], 30: ['cases.html#change', 'A case that changes', 'One case, one fact changed at a time. What moves in your reasoning?'] },
+    note: { 5: ['practice.html#notes', 'Note templates', 'Start from a blank template for this kind of note.'], 15: ['practice.html#compress', 'One case, four notes', 'The same patient, written for four readers.'], 30: ['practice.html#words', 'Say what you saw', 'Describe before you name.'] },
+    pheno: { 5: ['practice.html#words', 'Say what you saw', 'Describe one thing you saw today in plain words, then find its name.'], 15: ['cases.html#phenomenology', 'Phenomenology lab', 'One pair of look-alikes, then test yourself.'], 30: ['cases.html#phenomenology', 'Phenomenology lab, then cards', 'Two pairs, then write a question card of your own for each.'] },
+    stats: { 5: ['thesis.html#tests', 'Which test?', 'Find the test for the data you have.'], 15: ['thesis.html#sample-size', 'Sample size', 'Work out the number for your own study.'], 30: ['labs.html#research', 'Research in miniature', 'A small made-up dataset, from a question to a table.'] },
+    talk: { 5: ['labs.html#talk', 'Hard conversations', 'Read both versions of the conversation you are about to have.'], 15: ['labs.html#talk', 'Hard conversations, aloud', 'Do the five-minute exercise with a colleague, then swap.'], 30: ['labs.html#culture', 'Language and culture', 'When the words, the family or the setting make it harder.'] }
+  };
   const nc = document.getElementById('needChips'), no = document.getElementById('needOut');
+  no.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tm]'); if (!b) return;
+    no.querySelectorAll('[data-tm]').forEach((y) => y.setAttribute('aria-pressed', y === b ? 'true' : 'false'));
+    const s1 = (START[no.getAttribute('data-need')] || {})[b.dataset.tm]; if (!s1) return;
+    document.getElementById('needOne').innerHTML = '<p class="one"><b>Start here</b><a class="btn" href="' + s1[0] + '">' + D.esc(s1[1]) + '</a></p><p class="why">' + D.esc(s1[2]) + '</p>';
+  });
   nc.innerHTML = NEEDS.map((n) => '<button type="button" data-need="' + n[0] + '" aria-pressed="false">' + D.esc(n[1]) + '</button>').join('');
   nc.addEventListener('click', (e) => {
     const b = e.target.closest('[data-need]'); if (!b) return;
@@ -352,7 +378,9 @@
     b.setAttribute('aria-pressed', 'true');
     const n = NEEDS.find((x) => x[0] === b.dataset.need), p = D.getProfile(), has = !!(p && p.join);
     const first = n[0] !== 'over' ? '' : (has ? '<button type="button" class="primary small" data-hvask="1">Switch to a heavy week</button>' : '<a class="btn small" href="#mine">Set my joining date first</a>');
-    no.innerHTML = '<p>' + D.esc(n[2]) + '</p><div class="row">' + first + n[3].map(([h, l]) => '<a class="btn small" href="' + h + '">' + D.esc(l) + '</a>').join('') + '</div>' + (n[4] ? '<small>' + n[4] + '</small>' : '');
+    const tm = START[n[0]] ? '<div class="tm" role="group" aria-label="How much time do you have?"><span>How much time do you have?</span>' + [[5, '5 minutes'], [15, '15 minutes'], [30, '30 minutes or more']].map(([m, l]) => '<button type="button" data-tm="' + m + '" aria-pressed="false">' + l + '</button>').join('') + '</div><div id="needOne"></div><p class="or">Or choose for yourself</p>' : '';
+    no.setAttribute('data-need', n[0]);
+    no.innerHTML = '<p>' + D.esc(n[2]) + '</p>' + tm + '<div class="row">' + first + n[3].map(([h, l]) => '<a class="btn small" href="' + h + '">' + D.esc(l) + '</a>').join('') + '</div>' + (n[4] ? '<small>' + n[4] + '</small>' : '');
     no.hidden = false;
   });
   function nudgeHTML() {
@@ -402,6 +430,8 @@
       const due = D.syl.due(); if (due.length && X) { const s1 = X.seminars.find((x) => x.id === due[0]); if (s1) steps.push(['academics.html#' + s1.id, 'Revisit: ' + s1.t, due.length > 1 ? 'And ' + (due.length - 1) + ' more due on your syllabus map.' : 'Answer its questions from memory, then mark it revised.', 10, 'Recall']); }
       const cd0 = (D.store.get('cards', null) || []).filter((c) => c.due <= D.iso(t)).length;
       if (cd0) steps.push(['atlas.html#cards', cd0 + (cd0 === 1 ? ' question card is due' : ' question cards are due'), 'Your own cards. Say the answer before you look.', Math.min(15, 2 + cd0), 'Recall']);
+      const wt0 = D.learn && D.learn.whyTop ? D.learn.whyTop(30) : null;
+      if (wt0 && wt0.n >= 3 && wt0.w !== 'load') steps.push(['atlas.html#mistakes', 'One reason keeps coming up when you miss a question', 'Your mistake notebook has the reason and the next step for it.', 10, 'Practice']);
       if (vToday < 5) steps.push(['cases.html#viva', 'Five viva cards', 'Cards you miss come back sooner.', 10, 'Recall']);
       if (hrs < 100 && k >= 3) steps.push(['cases.html#therapy', 'Log this week\'s supervised therapy', hrs.toFixed(0) + ' of 100 hours so far.', 3, 'Log']);
       const ob0 = (D.store.get('f.obsint', null) || []).filter((o) => o.Date && D.parseD(o.Date) && (t - D.parseD(o.Date)) / 864e5 <= 365).length;

@@ -39,7 +39,7 @@
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
-  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
+  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|rules$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
@@ -203,6 +203,20 @@
 
   /* ---------- search ---------- */
   var STATIC = [
+    ['Unit phrasebook: the interview in your patients\' language', 'practice.html#phrases', 'Tool', 'language translate kannada hindi tamil telugu malayalam bengali marathi interpreter phrases questions local'],
+    ['Play the patient: scripts for long-case practice', 'cases.html#play', 'Tool', 'role play simulated patient batchmate long case practice script chatbot'],
+    ['First poster, first letter, first case report', 'thesis.html#small', 'Tool', 'poster letter to the editor case report publish publication care checklist abstract conference'],
+    ['Leave and hours: what the regulation says', 'seen.html#rules', 'Tool', 'leave casual academic weekly off duty hours maternity paternity attendance regulation pgmer rights 74'],
+    ['Hear yourself: record a two-minute answer', 'cases.html#viva', 'Also called', 'record voice listen aloud speak say answer microphone'],
+    ['Starting a thesis: is the idea feasible?', 'thesis.html#feasibility', 'Also called', 'start thesis topic begin choose idea'],
+    ['Presenting a case: the order, then the timing', 'cases.html#present', 'Also called', 'present case presentation cannot nervous'],
+    ['When you have not studied for months: a focused week', 'seen.html#restart', 'Also called', 'studied months behind study again start over'],
+    ['Understanding phenomenology: one pair at a time', 'cases.html#phenomenology', 'Also called', 'understand phenomenology psychopathology confused terms'],
+    ['Struggling with statistics: which test?', 'thesis.html#tests', 'Also called', 'struggling statistics statistic stats lost p value'],
+    ['One address for both editions', 'start.html', 'Tool', 'start front door share link resident teacher both editions'],
+    ['Mistake notebook: why answers go wrong, and the next step', 'atlas.html#mistakes', 'Tool', 'mistake library error notebook wrong answer why missed pattern slip same mistake'],
+    ['A case that changes: one case, one fact changed at a time', 'cases.html#change', 'Tool', 'case mutation variation contrast differential what changes reasoning open diagnosis'],
+    ['Say what you need, and how much time you have', 'index.html#needs', 'Tool', 'what do i need help route front door time minutes where to start'],
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
@@ -217,6 +231,12 @@
     ["Handbook for the next batch", 'common.html#handbook', 'Tool', "handbook next batch posting survival guide juniors"],
     ["AI, groups and social media", 'common.html#online', 'Tool', "ai chatgpt whatsapp group social media confidentiality photographs disclosure"],
     ["Open shelf", 'common.html#shelf', 'Tool', "free resources nnci mededportal guidelines mhgap open shelf"],
+    ["Find my feet again: a plan for when you have fallen behind", "seen.html#restart", 'Also called', "rescue recovery behind overwhelmed restart help me"],
+    ["What my department can and cannot offer: my training map", "planner.html#gaps", 'Also called', "opportunity ledger assurance gap exposure missing posting record"],
+    ["First 90 days, final 100 days and the next sitting", "planner.html#catchup", 'Also called', "first 100 days last 100 days final examination recovery unsuccessful attempt repeat"],
+    ["When the class is cancelled: run it yourselves", "academics.html#circles", 'Also called', "cancelled class teacher absent peer session alternative"],
+    ["A ward morning: what to do first", "labs.html#ward", 'Also called', "prioritise priorities duty simulator flight busy pressure"],
+    ["One patient, one year", "labs.html#year", 'Also called', "longitudinal case virtual patient hospital follow up"],
     ['My question cards', 'atlas.html#cards', 'Tool', 'flashcards spaced repetition cards revise questions leitner'],
     ["Reviewer's route", 'review.html', 'Tool', 'review reviewer verdict comment feedback on this draft'],
     ['Practice toolkit: notes, calls, timelines and letters', 'practice.html', 'Tool', 'practice duty room everyday documentation paperwork nobody taught'],
@@ -349,8 +369,11 @@
     burnout: ['burnout', 'wellbeing', 'heavy week', 'needs support', 'some support'], tired: ['heavy week', 'wellbeing', 'rest'], leave: ['leave'], logbook: ['logbook', 'log '], roster: ['roster', 'rota'], rota: ['roster', 'rota']
   };
   function alts(t) { var s = SYN[t]; return s ? (s.indexOf(t) < 0 && t.length > 4 ? s.concat([t]) : s) : [t]; }
+  /* Small words dropped from a search typed as a sentence, so that "I do not know how to start my thesis" finds the thesis tools. */
+  var STOP = {}; "i i'm im a an the to my me do don't dont does not no how what when where why is am are was can can't cant cannot could need want have has had with for of in on at and or it this that these know should would we our be been get got about some any just very really please help".split(' ').forEach(function (w) { STOP[w] = 1; });
   function runSearch(q) {
-    var toks = q.toLowerCase().split(/\s+/).filter(Boolean).map(alts); if (!toks.length || !INDEX) return [];
+    var words = q.toLowerCase().replace(/[?!.,;:"]/g, ' ').split(/\s+/).filter(Boolean), kept = words.filter(function (w) { return !STOP[w]; });
+    var toks = (kept.length ? kept : words).map(alts); if (!toks.length || !INDEX) return [];
     var out = [];
     INDEX.forEach(function (e) {
       var title = e[0].toLowerCase(), all = ' ' + title + ' ' + (e[3] || '').toLowerCase();
@@ -393,4 +416,81 @@
       window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
     }
   } catch (e) {}
+})();
+
+/* ---- MORE: the place you were last in, and a look at a backup before it is restored.
+   Shared by both editions. The last place is kept with the display settings, on this device only, and can be forgotten from the home page. ---- */
+(function () {
+  var D = window.DWW; if (!D || !D.store) return;
+  var UI = D.ui || (D.ui = D.store.get('ui', null) || {});
+  var file = location.pathname.split('/').pop() || 'index.html';
+
+  function note() {
+    var h = (location.hash || '').slice(1), id = h.split(':')[0], tab = null;
+    [].forEach.call(document.querySelectorAll('#tabs a[href^="#"]'), function (a) { if (!tab && id && a.getAttribute('href') === '#' + id) tab = a; });
+    var room = ((document.querySelector('h1') || {}).textContent || document.title || '').trim();
+    UI.last = { u: file + (h ? '#' + h : ''), t: (room + (tab ? ': ' + tab.textContent.trim() : '')).slice(0, 120), d: D.iso(D.today()) };
+    D.store.set('ui', UI);
+  }
+  if (file !== 'index.html') { note(); window.addEventListener('hashchange', note); }
+
+  var el = document.getElementById('resume'), L = UI.last;
+  if (el && L && typeof L.u === 'string' && /^[a-z0-9]+\.html(#[\w:.\-]*)?$/i.test(L.u) && D.parseD(L.d) && D.days(D.parseD(L.d), D.today()) <= 30) {
+    el.innerHTML = 'Continue where you left off: <a href="' + D.esc(L.u) + '">' + D.esc(L.t || 'the last page you opened') + '</a> <button type="button" class="link" id="resumeX">Forget this</button>';
+    el.hidden = false;
+    document.getElementById('resumeX').addEventListener('click', function () { delete UI.last; D.store.set('ui', UI); el.hidden = true; });
+  }
+
+  /* iPhone and iPad: Safari can clear what a site has saved after seven days without a visit, unless the site is on the Home Screen.
+     Say so once, on the home page, to people who chose to keep their work on this device. */
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var onHome = window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (el && ios && !onHome && !UI.iosOk && D.device && D.device() === 'own') {
+    var note1 = document.createElement('div'); note1.className = 'iosnote'; note1.setAttribute('role', 'note');
+    note1.innerHTML = '<b>On an iPhone or iPad.</b> Safari can clear what you have saved here if you do not open this site for seven days. Add it to your Home Screen (the Share button, then Add to Home Screen), and save a backup now and then. <a href="about.html#data">Back up</a> <button type="button" class="link" id="iosOk">I have done this</button>';
+    el.parentNode.insertBefore(note1, el);
+    document.getElementById('iosOk').addEventListener('click', function () { UI.iosOk = true; D.store.set('ui', UI); note1.parentNode.removeChild(note1); });
+  }
+
+  /* About page: the facts that go out of date (config.js, facts), and today's date for the citation. */
+  var fb = document.getElementById('factsBox'), FACTS = (D.CFG && D.CFG.facts) || [];
+  if (fb) {
+    var t0 = D.today();
+    fb.innerHTML = FACTS.length ? '<ul class="factlist">' + FACTS.map(function (f) {
+      var d = f.d ? D.parseD(f.d) : null, stale = !d || D.days(d, t0) > 365;
+      return '<li><b>' + D.esc(f.t) + '</b><span>Used in: ' + D.esc(f.where || '') + '</span><span>Source: ' + D.esc(f.src || '') + '</span><span>' +
+        (d ? 'Last checked ' + D.esc(D.fmt(d)) + '. ' + D.esc(f.how || '') : '') + (stale ? ' <span class="flag">' + (d ? 'Over a year ago: check again' : 'Not checked since it was written') + '</span>' : '') + '</span></li>';
+    }).join('') + '</ul>' : '<p class="muted">None listed.</p>';
+  }
+  var cd = document.getElementById('citeDate');
+  if (cd) { var t1 = D.today(); cd.textContent = t1.getFullYear() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t1.getMonth()] + ' ' + t1.getDate(); }
+
+  /* Show what a backup file holds, and what it would change here, before anything is written. */
+  D.restoreAsk = function (text) {
+    var o = null, mine = '';
+    try { o = JSON.parse(text); } catch (e) { o = null; }
+    if (!o || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) throw new Error('Not a toolkit backup');
+    try { mine = JSON.parse(D.backupText()).app || ''; } catch (e) { mine = ''; }
+    if (o.app && mine && o.app !== mine) {
+      D.modal('This backup is from the other edition', '<p>This file was saved from ' + (/faculty/i.test(o.app) ? 'the Faculty Edition' : 'the PG Edition') + '. Open that edition and restore it there.</p><p>Nothing has been changed on this device.</p>');
+      return;
+    }
+    var skip = ['meta', 'ui'], cur = D.store.all();
+    var parts = Object.keys(o.data).filter(function (k) { return skip.indexOf(k) < 0; });
+    var nw = 0, ch = 0, same = 0;
+    parts.forEach(function (k) { if (!(k in cur)) nw++; else if (JSON.stringify(cur[k]) === JSON.stringify(o.data[k])) same++; else ch++; });
+    var stay = Object.keys(cur).filter(function (k) { return skip.indexOf(k) < 0 && !(k in o.data); }).length;
+    var when = o.saved ? new Date(o.saved) : null, wtxt = when && !isNaN(when.getTime()) ? 'Saved on ' + D.esc(D.fmt(when)) + '. ' : '';
+    var n = function (x, one, many) { return '<li><b>' + x + '</b> ' + (x === 1 ? one : many) + '</li>'; };
+    D.modal('Restore this backup?',
+      '<p>' + wtxt + 'The file holds ' + parts.length + (parts.length === 1 ? ' part' : ' parts') + ' of your work.</p><ul>' +
+      n(nw, 'part is new to this device', 'parts are new to this device') +
+      n(ch, 'part will replace what is here now', 'parts will replace what is here now') +
+      n(same, 'part is the same as here', 'parts are the same as here') +
+      n(stay, 'part on this device is not in the file, and will stay as it is', 'parts on this device are not in the file, and will stay as they are') +
+      '</ul>' + (ch ? '<p>What is replaced cannot be brought back unless you save this device first.</p>' : '<p>Nothing on this device will be overwritten.</p>'),
+      [{ label: 'Cancel' },
+       { label: 'Save this device first', fn: function () { D.saveBackup(); return true; } },
+       { label: 'Restore', primary: true, fn: function () { D.restoreText(text); D.toast('Backup restored'); setTimeout(function () { location.reload(); }, 900); } }]);
+  };
 })();

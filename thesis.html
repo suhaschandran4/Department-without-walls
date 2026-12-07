@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Thesis Navigator</title>
@@ -10,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.14">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -84,7 +85,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <section class="band" style="padding-top:30px">
 <h2>Tools</h2>
 <nav class="tabs" id="tabs" aria-label="Thesis tools">
-<a href="#feasibility">Feasibility check</a><a href="#design">Choose a design</a><a href="#sample-size">Sample size</a><a href="#protocol">Protocol builder</a><a href="#ethics">Ethics checklist</a><a href="#recruitment">Recruitment tracker</a><a href="#tests">Which test?</a><a href="#paper">Thesis to paper</a><a href="#clinic">Thesis Clinic form</a><a href="#stuck">Troubleshooting</a>
+<a href="#feasibility">Feasibility check</a><a href="#design">Choose a design</a><a href="#sample-size">Sample size</a><a href="#protocol">Protocol builder</a><a href="#ethics">Ethics checklist</a><a href="#recruitment">Recruitment tracker</a><a href="#tests">Which test?</a><a href="#paper">Thesis to paper</a><a href="#small">Poster, letter, case report</a><a href="#clinic">Thesis Clinic form</a><a href="#stuck">Troubleshooting</a>
 </nav>
 
 <section id="feasibility">
@@ -245,6 +246,20 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
+<section id="small" hidden>
+<h2 style="margin-top:14px">First poster, first letter, first case report</h2>
+<p class="muted" style="max-width:76ch">Small pieces teach the habits of publishing before the thesis does: one message, the journal's rules, consent, an agreed author list. Each form below is a place to draft. Nothing is sent anywhere.</p>
+<div class="note" style="max-width:80ch"><p style="margin:0">Ask your guide before you start, and agree the authors at the beginning. For a case report, get the patient's written consent for publication before you write, and remove everything that could identify them. Never type a patient's name, number or address into these forms.</p></div>
+<h3 style="margin-top:24px">A poster</h3>
+<div data-form="firstposter"></div>
+<h3 style="margin-top:28px">A letter to the editor</h3>
+<div data-form="firstletter"></div>
+<h3 style="margin-top:28px">A case report</h3>
+<div data-form="casereport"></div>
+<p class="small muted" style="margin-top:14px">Source for the case report headings: Gagnier JJ, Kienle G, Altman DG, Moher D, Sox H, Riley D; CARE Group. The CARE guidelines: consensus-based clinical case report guideline development. J Clin Epidemiol. 2014;67(1):46-51.</p>
+<div data-stamp="thesis.small" data-what="First poster, letter and case report"></div>
+</section>
+
 <section id="clinic" hidden>
 <h3>Thesis Clinic feedback form</h3>
 <p class="muted" style="max-width:70ch">For your department's research forum, or the monthly IToP Thesis Clinic once IToP starts one (proposed in this draft). The reviewer fills it in while the resident presents, then copies it to the resident.</p>
@@ -283,16 +298,18 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.14"></script>
-<script src="core.js?v=0.14"></script>
-<script src="shell.js?v=0.14"></script>
-<script src="learn.js?v=0.14"></script>
-<script src="thesis.js?v=0.14"></script>
-<script src="thesis2.js?v=0.14"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="learn.js?v=0.17"></script>
+<script src="thesis.js?v=0.17"></script>
+<script src="thesis2.js?v=0.17"></script>
+<script src="pdata.js?v=0.17"></script>
+<script src="forms.js?v=0.17"></script>
 </body>
 </html>

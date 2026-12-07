@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -14,8 +14,9 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | planner.html | My 36 Months: every residency deadline worked back from the exam, busy-week warnings, plans for the weeks ahead (first 90 days, from today, final 100 days, next sitting) and the training map |
 | thesis.html | Thesis Navigator: stages, feasibility check, sample size, protocol builder with Word export, ethics checklist, recruitment tracker, test chooser, thesis to paper, Thesis Clinic form |
 | academics.html | Seminar in a Box: a 36-month academic calendar with 96 seminar kits, 33 journal clubs, 30 case conference guides and 18 skills sessions; session plans including grand rounds; a presentation countdown |
-| cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log |
-| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an answer notebook, CSV import and export; My cards, question cards the resident writes, spaced over five boxes (0.13) |
+| start.html | One address for both editions: "I am a resident" and "I am a teacher". Share this link when the reader could be either (0.17) |
+| cases.html | Case Studio: case record, formulation, presentations and on-call, long-case timer, viva practice, mock exam rubric, psychotherapy log; A case that changes (0.16) |
+| atlas.html | Past Paper Atlas: question bank tagged to the 53 NMC topics, charts, mock papers, answer-writing practice with an answer notebook, CSV import and export; My cards, question cards the resident writes, spaced over five boxes (0.13); Mistake notebook (0.16) |
 | postings.html | Posting guides: what to see, do and finish in each of 13 postings, with tick lists and a plan B when a college lacks the posting |
 | practice.html | Practice toolkit (the duty room): twelve note templates, one fictional case written four ways, describing what you saw, a call and a referral builder, a clinical timeline, letters, and a list of every template |
 | record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
@@ -29,6 +30,9 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review |
 | forms.js, pdata.js | The forms engine shared with the Faculty Edition, and the Common room forms. Forms can be saved as a file and opened in the same form in the Faculty Edition |
 | cards.js | My question cards |
+| extras.js | The unit phrasebook, five questions for the batch group, reading aloud, Hear yourself, and Play the patient (edit the scripts here) (0.17) |
+| mistakes.js | The mistake notebook: the reasons tapped after missed questions, shown back to the resident (0.16) |
+| mutate.js | A case that changes: two fictional cases and the facts to change (edit this clinical content here) (0.16) |
 | review.js, reviewmap.js | The reviewer's route and its list of rooms and sections |
 | learn.js | Why a question was missed, Support and Challenge views, focused-week plans, a heavy week and the private early signals |
 | catchup.js, thesis2.js, cases2.js, postings.js, record.js, teachers.js, seen.js | Plans and the college profile; design chooser and Troubleshooting; reasoning cases, phenomenology lab and therapy formulations; posting guides; My record; the teachers' page; Seen today, feedback and the meeting sheet; the practice toolkit (practice.js) |

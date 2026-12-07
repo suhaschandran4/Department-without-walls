@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Past Paper Atlas</title>
@@ -10,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.14">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .statline{display:flex;flex-wrap:wrap;gap:6px 24px;margin:8px 0 14px;color:var(--muted);font-weight:600}
 .statline b{color:var(--ink);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;margin-right:4px}
@@ -75,7 +76,7 @@
 <div class="note warn" id="sampleBar" hidden style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><p style="margin:0"><b>Demonstration.</b> These charts are drawn from invented questions, to show how the atlas works. They are not from any university, and they say nothing about what examiners ask.</p><button type="button" id="hideSamples">Leave the demonstration</button></div>
 
 <nav class="tabs" id="tabs" aria-label="Atlas sections" style="margin-top:14px">
-<a href="#atlas">Atlas</a><a href="#add">Add questions</a><a href="#mock">Mock paper</a><a href="#writing">Answer writing</a><a href="#cards">My cards</a><a href="#contribute">Share and import</a>
+<a href="#atlas">Atlas</a><a href="#add">Add questions</a><a href="#mock">Mock paper</a><a href="#writing">Answer writing</a><a href="#cards">My cards</a><a href="#mistakes">Mistake notebook</a><a href="#contribute">Share and import</a>
 </nav>
 
 <section id="atlas">
@@ -179,11 +180,13 @@
 <details class="panel"><summary><b>Every command word, with a skeleton</b></summary><div id="wCmds"></div></details>
 </div>
 </div>
+<p class="small muted" style="margin-top:14px">Lost marks for the same reason twice? Note it in your <a href="#mistakes">mistake notebook</a>.</p>
 </section>
 
 <section id="cards" hidden>
 <h2>My question cards</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:70ch">Write your own questions and answers. A card you get right comes back later; a card you miss comes back tomorrow.</p>
+<div id="cdWhy" aria-live="polite"></div>
 <div class="grid2" style="align-items:start">
 <div class="panel" id="cdRev" aria-live="polite"></div>
 <form class="panel" id="cdAdd" novalidate>
@@ -200,6 +203,25 @@
 <p class="small muted" style="margin-bottom:0">Cards stay on this device. A batchmate's file adds their cards to yours, starting from the first box. The answers are the writer's own: check them. No patient details on a card.</p></div>
 <p class="small muted">Why this works, and how to space your study: <a href="academics.html#reading">How to study</a>.</p>
 <div data-stamp="cards" data-what="My question cards"></div>
+</section>
+
+<section id="mistakes" hidden>
+<h2>Mistake notebook</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:70ch">A wrong answer helps only if you know why it went wrong. Note the reason, not the marks. After a few notes the notebook shows which reason keeps coming back, and the next step for it.</p>
+<div class="note" style="max-width:80ch"><p style="margin:0">When you miss a viva card, a loop question or one of your own cards, the toolkit asks why. Those answers are kept here, and you can add notes by hand. A note is about one answer on one day. It says nothing about your ability, and nobody else sees it. The count covers the last 30 days. This notebook is for learning: an error that affected a patient goes to your senior, not here.</p></div>
+<div class="grid2" style="align-items:start;margin-top:16px">
+<form class="panel" id="msAdd" novalidate>
+<h3 style="margin-top:0">Add a note</h3>
+<div class="field"><label for="msSrc">Where it happened</label><select id="msSrc"><option>A question card</option><option>A written answer</option><option>A viva or case presentation</option><option>A seminar or journal club</option><option>A mock examination</option><option>Something else</option></select></div>
+<fieldset style="border:0;padding:0;margin:0 0 12px"><legend style="font-weight:600;padding:0;margin-bottom:4px">Why did it go wrong?</legend><div id="msKinds"></div></fieldset>
+<div class="field"><label for="msTopic">Topic<span class="hint">Optional. A few words. Never a patient's name or number.</span></label><input id="msTopic" type="text" maxlength="80"></div>
+<p class="small" role="status" id="msMsg" style="min-height:1.3em;margin:0 0 8px"></p>
+<button type="submit" class="primary">Note it</button>
+</form>
+<div class="panel" id="msOut" aria-live="polite"></div>
+</div>
+<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">My notes</h3><div id="msAll"></div></div>
+<div data-stamp></div>
 </section>
 
 <section id="contribute" hidden>
@@ -236,17 +258,18 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.14"></script>
-<script src="core.js?v=0.14"></script>
-<script src="shell.js?v=0.14"></script>
-<script src="learn.js?v=0.14"></script>
-<script src="curriculum.js?v=0.14"></script>
-<script src="atlas.js?v=0.14"></script>
-<script src="cards.js?v=0.14"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="learn.js?v=0.17"></script>
+<script src="curriculum.js?v=0.17"></script>
+<script src="atlas.js?v=0.17"></script>
+<script src="mistakes.js?v=0.17"></script>
+<script src="cards.js?v=0.17"></script>
 </body>
 </html>

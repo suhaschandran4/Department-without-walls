@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Case Studio</title>
@@ -10,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.14">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
 .caselist{position:sticky;top:80px}
@@ -83,7 +84,7 @@ ul.pl li:first-child{border-top:0}
 <div class="note warn" style="margin-top:12px"><p><b>No patient identifiers.</b> No names, initials, addresses, phone numbers, hospital numbers or photographs. Change any detail that could identify the patient. Everything stays on this device.</p></div>
 
 <nav class="tabs" id="tabs" aria-label="Case Studio sections" style="margin-top:14px">
-<a href="#record">Case record</a><a href="#formulation">Formulation</a><a href="#present">Presentations</a><a href="#reasoning">Reasoning cases</a><a href="#phenomenology">Phenomenology</a><a href="#timer">Long-case timer</a><a href="#viva">Viva practice</a><a href="#mock">Mock exam rubric</a><a href="#therapy">Psychotherapy log</a>
+<a href="#record">Case record</a><a href="#formulation">Formulation</a><a href="#present">Presentations</a><a href="#reasoning">Reasoning cases</a><a href="#change">A case that changes</a><a href="#phenomenology">Phenomenology</a><a href="#timer">Long-case timer</a><a href="#viva">Viva practice</a><a href="#play">Play the patient</a><a href="#mock">Mock exam rubric</a><a href="#therapy">Psychotherapy log</a>
 </nav>
 
 <section id="record">
@@ -119,7 +120,7 @@ ul.pl li:first-child{border-top:0}
 <h3 style="margin-top:0">The two-minute version</h3>
 <p class="small muted">Examiners often ask for the formulation in two minutes, which is about 260 to 300 spoken words.</p>
 <div class="row"><button type="button" id="fBuild">Draft it from the sections above</button><span class="small" id="fWc"></span></div>
-<textarea id="f_two" data-f="two" style="margin-top:10px;min-height:140px"></textarea>
+<textarea id="f_two" data-f="two" aria-label="The two-minute version of your formulation" style="margin-top:10px;min-height:140px"></textarea>
 </div>
 </section>
 
@@ -196,6 +197,14 @@ ul.pl li:first-child{border-top:0}
 <div id="rcOut"></div>
 </section>
 
+<section id="change" hidden>
+<h2 style="margin-top:14px">A case that changes</h2>
+<p class="muted" style="max-width:76ch">One fictional case, and a set of single facts to change: the age, the duration, a substance, a medical clue, what a relative says. Each time, write what changes in your reasoning and what stays the same, then open the notes. It is practice in holding a diagnosis open.</p>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These two cases and their notes are unreviewed drafts, written for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
+<div id="mutOut"></div>
+<div data-stamp></div>
+</section>
+
 <section id="phenomenology" hidden>
 <h2 style="margin-top:14px">Phenomenology lab</h2>
 <p class="muted" style="max-width:76ch">Twelve pairs of symptoms that are often confused. Read the difference, learn the question that separates them, then test yourself on what patients say. Definitions follow Fish's Clinical Psychopathology and Sims' Symptoms in the Mind; check the detail there.</p>
@@ -228,10 +237,15 @@ ul.pl li:first-child{border-top:0}
 <div>
 <div class="row" style="margin-bottom:10px"><label for="vCat" style="margin:0">Topic</label><select id="vCat" style="width:auto;flex:1"></select></div>
 <div class="row" style="margin-bottom:10px"><button type="button" class="primary" id="vDaily">Daily five</button><span class="small muted" id="vDailyNote"></span></div>
+<div class="row" style="margin-bottom:10px"><button type="button" class="small" id="vShare">Send five questions to my batch group</button><button type="button" class="small" id="vSay" hidden>Read this question aloud</button></div>
 <div class="card" id="vCard" aria-live="polite"></div>
 <div class="row" style="margin-top:10px"><button type="button" id="vShow">Show key points</button><button type="button" class="primary" id="vGot">I knew it</button><button type="button" id="vAgain">Ask me again</button><button type="button" id="vNext">Skip</button></div>
 <div id="vWhy"></div>
 <p class="small muted" id="vScore"></p>
+<div class="panel" id="hearBox" style="margin-top:16px"><h3 style="margin-top:0">Hear yourself</h3>
+<p class="small muted">Answer one question aloud for up to two minutes, then listen. The recording stays in this tab and is never saved or uploaded. Say nothing that could identify a patient.</p>
+<div class="row"><button type="button" class="primary" id="hearGo">Start recording</button><button type="button" id="hearStop" hidden>Stop</button><span class="small" id="hearT" role="status"></span></div>
+<div id="hearOut" style="margin-top:10px"></div></div>
 </div>
 <div class="panel">
 <h3 style="margin-top:0">Practise with an AI examiner</h3>
@@ -242,6 +256,14 @@ ul.pl li:first-child{border-top:0}
 <button type="button" class="primary" id="aiBuild">Build the prompt</button>
 </div>
 </div>
+</section>
+
+<section id="play" hidden>
+<h2 style="margin-top:14px">Play the patient</h2>
+<p class="muted" style="max-width:76ch">Long-case practice needs a patient, and patients for practice are scarce. Here a batchmate plays one from a script. Three people: one takes the history, one plays the patient, one watches with a checklist. Then change places.</p>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These three scripts are fictional and are unreviewed drafts, written for faculty review. A script teaches the interview. It does not replace seeing patients with a teacher, and it certifies nothing.</p></div>
+<div id="playOut"></div>
+<div data-stamp></div>
 </section>
 
 <section id="mock" hidden>
@@ -337,17 +359,19 @@ ul.pl li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.14"></script>
-<script src="core.js?v=0.14"></script>
-<script src="shell.js?v=0.14"></script>
-<script src="learn.js?v=0.14"></script>
-<script src="clinical.js?v=0.14"></script>
-<script src="cases.js?v=0.14"></script>
-<script src="cases2.js?v=0.14"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="learn.js?v=0.17"></script>
+<script src="clinical.js?v=0.17"></script>
+<script src="cases.js?v=0.17"></script>
+<script src="cases2.js?v=0.17"></script>
+<script src="mutate.js?v=0.17"></script>
+<script src="extras.js?v=0.17"></script>
 </body>
 </html>
