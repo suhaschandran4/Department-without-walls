@@ -1,7 +1,7 @@
 {
   "name": "Department Without Walls",
   "short_name": "Dept Without Walls",
-  "description": "An MD Psychiatry residency toolkit: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).",
+  "description": "A psychiatry residency toolkit for MD, DNB and DPM residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",

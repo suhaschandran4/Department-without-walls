@@ -39,7 +39,7 @@
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
-  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|rules$|nmc$|scales$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
+  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|rules$|nmc$|scales$|awards$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
@@ -211,6 +211,7 @@
     ['Ethics in ten situations', 'labs.html#ethics', 'Tool', 'ethics legal law certificate court employer covert medication consent capacity confidentiality restraint photograph error mistake minor adolescent forensic mhca'],
     ['Thesis viva: questions examiners ask', 'thesis.html#viva', 'Tool', 'thesis viva defence defend dissertation examiner questions rehearsal two minutes'],
     ['A two-year course: a plan for 24 months', 'planner.html#two', 'Tool', 'dpm diploma dnb post diploma two year 24 months secondary plan'],
+    ['Awards of the Indian Psychiatric Society', 'planner.html#awards', 'Tool', 'ips awards murugappan poster bhagwat young psychiatrist dube poona bpss tilak venkoba rao zonal quiz ancips award paper best paper pg award membership jspn fellowship'],
     ['Applications: CV, fellowship, award, interview, starting practice', 'planner.html#apply', 'Tool', 'cv curriculum vitae resume fellowship award grant application statement of purpose interview senior resident job private practice clinic career referee'],
     ['Abstract counter for a conference', 'academics.html#conf', 'Also called', 'word count character count abstract limit counter structured title'],
     ['My shelf: places you have saved', 'index.html', 'Also called', 'shelf saved favourites favorite bookmark star keep place'],

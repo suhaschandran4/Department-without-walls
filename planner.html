@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.20">
+<link rel="stylesheet" href="styles.css?v=0.21">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -118,7 +118,7 @@
 
 <nav class="tabs" id="tabs" aria-label="My 36 Months sections" style="margin-top:14px">
 <a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a><a href="#after">After residency</a>
-<a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a></nav>
+<a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a><a href="#awards">IPS awards</a></nav>
 
 <section id="plan">
 <section style="margin-top:14px" aria-labelledby="hStatus">
@@ -333,8 +333,18 @@
 <h3 style="margin-top:28px">Starting in practice</h3>
 <p class="muted" style="max-width:76ch">Setting up in practice is seldom taught during residency. This sheet is a list of questions to answer, with a senior who practises where you will. It does not state the rules, which differ between states and change.</p>
 <div data-form="startprac"></div>
-<p class="small muted">This toolkit keeps no list of fellowships or awards, because such a list is out of date within a year. Your teacher's side of this is in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#apply">Grants, fellowships and awards</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/mentoring.html#letter">Reference letters</a>. See also <a href="#after">After residency</a>.</p>
+<p class="small muted">The awards of the Indian Psychiatric Society are in <a href="#awards">IPS awards</a>, with the day they were read. No other fellowship or award is listed here, because such a list is out of date within a year. Your teacher's side of this is in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#apply">Grants, fellowships and awards</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/mentoring.html#letter">Reference letters</a>. See also <a href="#after">After residency</a>.</p>
 <div data-stamp="pl.apply" data-what="Applications"></div>
+</section>
+
+<section id="awards" hidden>
+<h2>Awards of the Indian Psychiatric Society</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">What a resident can enter at the national conference, what waits for the first years after the course, and what your zone offers. Each with a link to the Society's own page.</p>
+<div class="note warn" style="max-width:84ch"><p style="margin:0"><b>An unreviewed list, first in the review queue.</b> Read from the Society's own pages on 13 December 2026 and put into plain words. The Society's page is the rule, and this page is not. Rules, age limits and dates change: read the current call before you write a word, and ask the Awards Committee where a line is unclear. Nothing here was checked with the Society.</p></div>
+<div data-held="awards"><div id="ipsBox" data-view="pg" data-other="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#ips"></div></div>
+<p class="small" style="max-width:86ch;margin-top:18px"><b>Sources:</b> Indian Psychiatric Society: <a href="https://indianpsychiatricsociety.org/awards/" target="_blank" rel="noopener">Awards</a>, <a href="https://indianpsychiatricsociety.org/japanese-society-of-psychiatry-and-neurology-fellowship-award-2/" target="_blank" rel="noopener">the notice of the Japanese fellowship for 2027</a>, <a href="https://indianpsychiatricsociety.org/organization/" target="_blank" rel="noopener">zones and branches</a> and <a href="https://indianpsychiatricsociety.org/wp-content/uploads/2026/06/Unified-Membership-Form-IPS-2026.pdf" target="_blank" rel="noopener">the membership form for 2026</a>. <a href="https://ancips2027.com/abstracts.php" target="_blank" rel="noopener">ANCIPS 2027, call for abstracts</a>. The awards pages of the zonal branches: <a href="https://ipsszb.org/awards/" target="_blank" rel="noopener">South</a>, <a href="https://ipsnz.org/awards-fellowship/" target="_blank" rel="noopener">North</a>, <a href="https://cpscentralzone.org/awards/" target="_blank" rel="noopener">Central</a>, <a href="https://ipseastzone.org/awards.php?award_id=1" target="_blank" rel="noopener">East</a> and <a href="https://ipswzb.in/testimonials/awards-papers/" target="_blank" rel="noopener">West</a>. All read on 13 December 2026.</p>
+<p class="small muted">Planning an entry? Use the sheets in <a href="#apply">Applications</a>, and the counter for an abstract in <a href="academics.html#conf">Conferences</a>.</p>
+<div data-stamp="awards" data-what="IPS awards"></div>
 </section>
 
 <section id="after" hidden>
@@ -345,22 +355,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.21, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.20"></script>
-<script src="core.js?v=0.20"></script>
-<script src="shell.js?v=0.20"></script>
-<script src="learn.js?v=0.20"></script>
-<script src="curriculum.js?v=0.20"></script>
-<script src="planner.js?v=0.20"></script>
-<script src="extras.js?v=0.20"></script>
-<script src="pdata.js?v=0.20"></script>
-<script src="forms.js?v=0.20"></script>
-<script src="more19.js?v=0.20"></script>
-<script src="guides.js?v=0.20"></script>
-<script src="catchup.js?v=0.20"></script>
+<script src="config.js?v=0.21"></script>
+<script src="core.js?v=0.21"></script>
+<script src="shell.js?v=0.21"></script>
+<script src="learn.js?v=0.21"></script>
+<script src="curriculum.js?v=0.21"></script>
+<script src="planner.js?v=0.21"></script>
+<script src="extras.js?v=0.21"></script>
+<script src="pdata.js?v=0.21"></script>
+<script src="forms.js?v=0.21"></script>
+<script src="more19.js?v=0.21"></script>
+<script src="ipsawards.js?v=0.21"></script>
+<script src="guides.js?v=0.21"></script>
+<script src="catchup.js?v=0.21"></script>
 </body>
 </html>
