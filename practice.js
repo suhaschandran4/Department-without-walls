@@ -257,9 +257,9 @@
   $('pmCopy').addEventListener('click', () => D.copy($('pmText').value));
   const LIB = [
     ['Clinical', [['#notes', 'Twelve note templates: OPD, ward, emergency, discharge, referral, handover'], ['cases.html#record', 'Case record in the IPS and IToP format'], ['cases.html#formulation', 'Diagnostic formulation'], ['cases.html#present', 'Ward round, SBAR, I-PASS and first on-call cards'], ['#timeline', 'Clinical timeline']]],
-    ['Academic', [['academics.html#formats', 'Session plans, appraisal sheet and presenter rubric'], ['academics.html#prepare', 'Preparation countdown for a presentation'], ['academics.html#formats', 'Evidence brief'], ['teachers.html#roster', 'Teaching roster with names']]],
-    ['Research', [['thesis.html#protocol', 'Protocol builder'], ['thesis.html#ethics', 'Ethics committee checklist'], ['thesis.html#clinic', 'Thesis Clinic form'], ['teachers.html#supervision', 'Thesis guide and resident agreement']]],
-    ['Professional', [['record.html', 'Quarterly summary for your appraisal'], ['record.html#portfolio', 'Residency portfolio'], ['seen.html#feedback:meet', 'Meeting sheet for your guide or mentor'], ['seen.html#feedback', 'Feedback record'], ['seen.html#log', 'Clinical learning log'], ['teachers.html#appraisal', 'NMC quarterly appraisal form'], ['#paperwork', 'Seven letters and messages']]]
+    ['Academic', [['academics.html#formats', 'Session plans, appraisal sheet and presenter rubric'], ['academics.html#prepare', 'Preparation countdown for a presentation'], ['academics.html#formats', 'Evidence brief'], ['https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/department.html#programme', 'Teaching roster with names']]],
+    ['Research', [['thesis.html#protocol', 'Protocol builder'], ['thesis.html#ethics', 'Ethics committee checklist'], ['thesis.html#clinic', 'Thesis Clinic form'], ['https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/research.html#stages', 'Thesis guide and resident agreement']]],
+    ['Professional', [['record.html', 'Quarterly summary for your appraisal'], ['record.html#portfolio', 'Residency portfolio'], ['seen.html#feedback:meet', 'Meeting sheet for your guide or mentor'], ['seen.html#feedback', 'Feedback record'], ['seen.html#log', 'Clinical learning log'], ['https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#review', 'NMC quarterly appraisal form'], ['#paperwork', 'Seven letters and messages']]]
   ];
   $('libOut').innerHTML = LIB.map(([g, items]) => '<div class="panel"><h3 style="margin-top:0">' + g + '</h3><ul>' + items.map(([h, l]) => '<li><a href="' + h + '">' + esc(l) + '</a></li>').join('') + '</ul></div>').join('');
 
@@ -275,7 +275,7 @@
     ['Prepare for a difficult family meeting', 'seen.html#first:family', 'family meeting'], ['Prepare for psychotherapy supervision', 'seen.html#first:therapy', 'supervision therapy'],
     ['Answer when I do not know the answer', 'seen.html#debrief', 'do not know viva question'], ['Keep my logbook up to date', 'seen.html#log', 'logbook log'],
     ['Prepare for a thesis committee meeting', 'seen.html#first:thesis', 'thesis committee'], ['Appraise a research paper', 'academics.html#formats', 'journal club critical appraisal paper'],
-    ['Give feedback to an undergraduate', 'teachers.html#feedback', 'teach student feedback'], ['Organise a grand rounds presentation', 'seen.html#first:grand', 'grand rounds'],
+    ['Give feedback to an undergraduate', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#feedback', 'teach student feedback'], ['Organise a grand rounds presentation', 'seen.html#first:grand', 'grand rounds'],
     ['Learn from a presentation that went badly', 'seen.html#feedback', 'feedback bad presentation'], ['Write to my guide, my HOD or another centre', '#paperwork', 'letter leave recommendation observership email'],
     ['Find a blank template', '#paperwork:library', 'template format library download']
   ];

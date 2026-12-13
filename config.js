@@ -1,8 +1,8 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.17',
-  updated: '2026-12-07',
+  version: '0.20',
+  updated: '2026-12-13',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* Where error reports and suggestions go.
@@ -36,11 +36,18 @@ window.DWW_CONFIG = {
      Example:
      's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
+  /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
+  news: 'Easier to move around on a phone, a list of sections in every room, Classroom view and Remind me.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "Leave, the weekly day off and working hours for postgraduate residents", "where": "Front desk: Leave and hours", "src": "NMC Post-Graduate Medical Education Regulations 2023, and the NMC answers to frequent questions (2024)", "d": "2026-12-07", "how": "Checked against published reports of the regulation and of the NMC answers, not against the Gazette text."},
+    {"t": "What the NMC guideline for the MD in Psychiatry asks: thesis, log book, 100 hours, postings, quarterly assessment, papers and practicals", "where": "My 36 Months: What the NMC asks", "src": "NMC, Guidelines for Competency Based Postgraduate Training Programme for M.D. in Psychiatry, 5 August 2022", "d": "2026-12-13", "how": "Read from the guideline document. Not yet compared with PGMER-2023 or with any university's rules."},
     {"t": "The National Task Force recommendations on duty hours, and its survey figures", "where": "Front desk: Leave and hours; When the training is the hard part", "src": "Report of the National Task Force on Mental Health and Well-being of Medical Students, NMC, 2024", "d": "2026-12-07", "how": "Checked against published reports of the Task Force report."},
-    {"t": "Two-year courses: the DNB that follows a diploma, and the DPM", "where": "My 36 Months: the note for two-year courses", "src": "NBEMS and NMC notices", "d": "2026-12-06", "how": ""},
+    {"t": "Two-year courses: the DNB that follows a diploma, and the DPM", "where": "My 36 Months: the note for two-year courses, and A two-year course", "src": "NBEMS and NMC notices", "d": "2026-12-06", "how": "The two thesis dates are from the NBEMS notice of 2023. The quarter-by-quarter suggestions are the toolkit's own and come from no regulation."},
+    {"t": "The e-log book: updated every week by the resident and authenticated every month by the guide", "where": "My 36 Months: What the NMC asks, and the first-week date in the plan", "src": "NMC Post-Graduate Medical Education Regulations 2023", "d": "2026-12-13", "how": "Checked against the text of the regulation as quoted in a published commentary, not against the Gazette."},
+    {"t": "Whether a rating scale may be used without permission", "where": "Duty room: Rating scales", "src": "The owners' own pages", "d": "2026-12-13", "how": "Read for the PHQ-9, GAD-7, MoCA, PANSS and MMSE only. Scales sold by test publishers are marked as licensed from general knowledge. Every other entry says \"Check the owner's terms\"."},
+    {"t": "The duty to report a sexual offence against a person under 18", "where": "Skills Lab: Sensitive interviewing, and Ethics in ten situations", "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21", "d": "2026-12-13", "how": "Checked against published legal commentary, not against the text of the Act."},
+    {"t": "Confidentiality, admission without consent and restraint under the Mental Healthcare Act, 2017", "where": "Skills Lab: Sensitive interviewing, and Ethics in ten situations", "src": "Mental Healthcare Act 2017", "d": "", "how": ""},
     {"t": "Tele MANAS on 14416, and 112 for emergencies", "where": "Front desk; the reasons for a missed question", "src": "Tele MANAS, Ministry of Health and Family Welfare", "d": "", "how": ""},
     {"t": "The District Residency Programme: its length and timing", "where": "My 36 Months; Posting guides", "src": "PGMER-2023", "d": "", "how": ""},
     {"t": "Dates for the thesis protocol, thesis submission and eligibility for the examination", "where": "My 36 Months", "src": "PGMER-2023 and your university", "d": "", "how": ""},

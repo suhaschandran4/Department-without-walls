@@ -57,6 +57,7 @@
   /* 0.13: while the built-in example is showing, whatever is copied or downloaded from this page says so */
   {
     const sf = D.saveFile, cp = D.copy, dx = D.docx, ic = D.ics;
+    D.saveFile0 = sf; D.docx0 = dx;   /* for tools on this page that have no example of their own */
     const EXNOTE = 'EXAMPLE. Made from the built-in example in Department Without Walls, not from a real thesis.';
     D.saveFile = (n, d, m) => sf(isExample ? String(n).replace(/(\.[A-Za-z0-9]+)$/, ' EXAMPLE$1') : n, d, m);
     D.copy = (t) => cp(isExample && !/^Department Without Walls, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);

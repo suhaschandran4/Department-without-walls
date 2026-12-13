@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
+<meta name="author" content="Suhas Chandran">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>My 36 Months</title>
@@ -10,8 +11,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.20">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -99,13 +100,14 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html" aria-current="page">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html" aria-current="page">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
 <div class="pagehead">
 <div class="doorplate"><i></i>Planning office</div>
 <h1>My 36 Months</h1>
+<p class="proh">Residency Planning and Progression</p>
 <p class="lead">Every deadline of your residency, worked back from your exam. Change any date to match your university.</p>
 </div>
 
@@ -116,7 +118,7 @@
 
 <nav class="tabs" id="tabs" aria-label="My 36 Months sections" style="margin-top:14px">
 <a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a><a href="#after">After residency</a>
-</nav>
+<a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a></nav>
 
 <section id="plan">
 <section style="margin-top:14px" aria-labelledby="hStatus">
@@ -178,7 +180,7 @@
 <div class="patrow"><label for="dSn">Short questions</label><input id="dSn" type="number" min="0" max="30" inputmode="numeric" aria-label="Number of short questions"><span>of</span><input id="dSm" type="number" min="0" max="100" inputmode="numeric" aria-label="Marks for each short question"><span>marks each</span></div>
 </fieldset>
 <div class="note" id="uniNote" style="margin:4px 0 12px" hidden></div>
-<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>On a two-year course?</b> This planner is built for the three-year MD and DNB. If you are on the two-year DNB that follows a diploma, or on a DPM, the 36-month layout does not fit you. Enter your own examination, protocol and thesis dates here, and mark what does not apply to you in the list of dates. NBEMS sets separate, earlier thesis dates for the two-year DNB (in its 2023 notice: the protocol within 90 days of joining and the thesis within 15 months). Check the current NBEMS notice and your institution's rules. The other rooms, such as Seen today, the Case Studio and the Practice toolkit, apply to you as they are.</p></div>
+<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>On a two-year course?</b> This planner is built for the three-year MD and DNB. If you are on the two-year DNB that follows a diploma, or on a DPM, the 36-month layout does not fit you. Enter your own examination, protocol and thesis dates here, and mark what does not apply to you in the list of dates. NBEMS sets separate, earlier thesis dates for the two-year DNB (in its 2023 notice: the protocol within 90 days of joining and the thesis within 15 months). Check the current NBEMS notice and your institution's rules. The other rooms, such as Seen today, the Case Studio and the Practice toolkit, apply to you as they are. <b>A plan laid out over 24 months is in <a href="#two">A two-year course</a>.</b></p></div>
 <p class="small muted" id="formMsg" role="status"></p>
 <div class="row"><button class="primary" type="submit">Save my details</button><button type="button" id="resetDates">Reset dates to defaults</button></div>
 </form>
@@ -266,6 +268,75 @@
 </div>
 </section>
 
+<section id="nmc" hidden>
+<h2>What the NMC asks, and where this toolkit helps</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">The National Medical Commission's guideline for the MD in Psychiatry lists what a resident has to complete. Each item is set beside the tool that helps with it.</p>
+<div class="note warn" style="max-width:82ch"><p style="margin:0">Taken from the NMC "Guidelines for Competency Based Postgraduate Training Programme for M.D. in Psychiatry", dated 5 August 2022, as read on 13 December 2026. The Post-Graduate Medical Education Regulations 2023 came later, and your university has its own rules: where they differ, they decide. This toolkit is not an NMC document, and it does not replace the official logbook.</p></div>
+<div data-held="nmc">
+<table class="stack" style="margin-top:16px"><thead><tr><th>What the guideline asks</th><th>Where this toolkit helps</th></tr></thead><tbody>
+<tr><td data-l="Asked"><b>A thesis.</b> Compulsory, submitted at least six months before the examinations, and accepted before you may sit them.</td><td data-l="Helps"><a href="thesis.html">Thesis Navigator</a>; the deadlines in <a href="planner.html#plan">My 36 Months</a></td></tr>
+<tr><td data-l="Asked"><b>A log book</b> of cases presented, procedures, seminars and reviews of articles, signed by the teacher and the head of department. The Post-Graduate Medical Education Regulations 2023 add an e-log book, which the resident updates every week and the guide authenticates every month.</td><td data-l="Helps"><a href="record.html#log">My record</a>; <a href="seen.html#log">What I have seen</a>. These support the official logbook.</td></tr>
+<tr><td data-l="Asked"><b>Psychological interventions.</b> At least 100 supervised hours.</td><td data-l="Helps"><a href="cases.html#therapy">Psychotherapy log</a>; <a href="labs.html#skills">Therapy micro-skills</a></td></tr>
+<tr><td data-l="Asked"><b>Postings over 36 months.</b> Ward and OPD 18 months; neurology 2; emergency or internal medicine 1; consultation-liaison 3; psychiatric hospital and forensic psychiatry 1; clinical psychology 1; addiction 3; child and adolescent 3; community 2; an elective 2. The guideline lets departments modify these.</td><td data-l="Helps"><a href="postings.html">Posting guides</a>; <a href="planner.html#gaps">My training map</a></td></tr>
+<tr><td data-l="Asked"><b>Assessment every quarter</b> in six areas: journal-based learning; patient-based and skill-based learning; self-directed learning and teaching; departmental activities; outreach and CMEs; professionalism and teamwork.</td><td data-l="Helps"><a href="record.html#summary">Quarterly summary</a>; <a href="seen.html#feedback">Feedback and meetings</a>; <a href="common.html#goal">A learning goal</a></td></tr>
+<tr><td data-l="Asked"><b>Before the examination:</b> one poster, one paper read at a state or national conference, and one research paper published, accepted or submitted. At least two CME programmes in three years.</td><td data-l="Helps"><a href="thesis.html#small">First poster, letter and case report</a>; <a href="academics.html#conf">Conferences</a>; <a href="thesis.html#journal">Journals and reviewers</a></td></tr>
+<tr><td data-l="Asked"><b>Theory:</b> four papers of three hours. Basic sciences as related to psychiatry; clinical psychiatry; psychiatric specialties; recent advances.</td><td data-l="Helps"><a href="atlas.html#mock">Mock theory paper</a>; <a href="atlas.html#writing">Answer-writing practice</a>; <a href="academics.html#stats">The statistics in a paper</a></td></tr>
+<tr><td data-l="Asked"><b>Practical:</b> a long case in psychiatry, a neurology short case, a short case in psychiatry, and a viva.</td><td data-l="Helps"><a href="cases.html#timer">Long-case timer</a>; <a href="cases.html#play">Play the patient</a>; <a href="cases.html#viva">Viva practice</a>; <a href="cases.html#mock">Mock exam rubric</a></td></tr>
+</tbody></table>
+<p class="small muted" style="margin-top:12px">The guideline also says that departments should encourage e-learning. For a two-year course, see the note in <a href="planner.html#plan">My 36 Months</a>.</p>
+</div>
+<p class="small muted" style="margin-top:10px">Source: National Medical Commission, Postgraduate Medical Education Board. Guidelines for Competency Based Postgraduate Training Programme for M.D. in Psychiatry. New Delhi: NMC; 5 August 2022.</p>
+<div data-stamp="nmc" data-what="What the NMC asks"></div>
+</section>
+
+<section id="two" hidden>
+<h2>A two-year course</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">For residents on the two-year DNB that follows a diploma, on a DPM, or on another two-year course. The 36-month planner does not fit you. This lays out 24 months from your own joining date.</p>
+<div class="note warn" style="max-width:82ch"><p style="margin:0">The suggestions for each quarter are a starting plan written by this toolkit. They do not come from any regulation. The two thesis dates for the DNB after a diploma are from the NBEMS notice of 2023 and may have changed: check the current notice. For a DPM or any other course, enter the dates your university or board gives you.</p></div>
+<div class="panel" id="p24Box" style="margin-top:16px">
+<div class="fields">
+<div class="field"><label for="p24Course">My course</label><select id="p24Course"><option value="dnb2">DNB after a diploma (two years)</option><option value="dpm">DPM (two years)</option><option value="other">Another two-year course</option></select></div>
+<div class="field"><label for="p24Join">Date I joined</label><input id="p24Join" type="date"></div>
+</div>
+<div id="p24Out" aria-live="polite" style="margin-top:10px"></div>
+<h4>My own dates</h4>
+<form id="p24Add" class="fields" autocomplete="off">
+<div class="field"><label for="p24T">What</label><input id="p24T" type="text" maxlength="140" placeholder="For example: final theory examination"></div>
+<div class="field"><label for="p24D">Date</label><input id="p24D" type="date"></div>
+<div class="field" style="align-self:end"><button type="submit" class="primary">Add</button></div>
+</form>
+<p class="small" id="p24Msg" role="status" style="min-height:1.3em;margin:4px 0"></p>
+<div id="p24List"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="p24Word">Download as a Word file</button></div>
+</div>
+<p class="small muted">Kept on this device, with the rest of your work, and included in your backup. Every other room applies to you as it stands: <a href="seen.html">Seen today</a>, the <a href="cases.html">Case Studio</a>, the <a href="practice.html">Practice toolkit</a> and the <a href="thesis.html">Thesis Navigator</a> if your course has a thesis.</p>
+<div data-stamp="pl.two" data-what="A two-year course"></div>
+</section>
+
+<section id="apply" hidden>
+<h2>Applications</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">A senior resident post, a fellowship, an award, a first job, a practice of your own. Nobody teaches how to apply, and most first applications fail on a missing letter. Five sheets to plan with.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">Before you apply for anything</h3><ul style="margin-bottom:0"><li>Read the call itself, twice. Rules passed on by a friend are last year's rules.</li><li>Ask whether it moves you towards the work you want to be doing in three years.</li><li>Ask your referees first, and give them three weeks.</li>
+<li>Write nothing you cannot show a certificate for.</li><li>One strong application is worth more than five hurried ones.</li></ul></div>
+<div class="panel"><h3 style="margin-top:0">A statement that is read to the end</h3><ul style="margin-bottom:0"><li>Begin with what you have done, not with a childhood wish to heal.</li><li>One example of your work, with a detail only you would know.</li><li>What you want to learn, and why at this place.</li>
+<li>What you will do with it afterwards, and for whom.</li><li>If an AI tool helped with the wording, say so where the call asks, and make sure every fact in it is yours.</li></ul></div>
+</div>
+<h3 style="margin-top:26px">Is this opportunity for me?</h3>
+<div data-form="oppfit"></div>
+<h3 style="margin-top:28px">One application: the plan</h3>
+<div data-form="applplan"></div>
+<h3 style="margin-top:28px">An academic CV</h3>
+<div data-form="cvcheck"></div>
+<h3 style="margin-top:28px">An interview</h3>
+<div data-form="intprep"></div>
+<h3 style="margin-top:28px">Starting in practice</h3>
+<p class="muted" style="max-width:76ch">Setting up in practice is seldom taught during residency. This sheet is a list of questions to answer, with a senior who practises where you will. It does not state the rules, which differ between states and change.</p>
+<div data-form="startprac"></div>
+<p class="small muted">This toolkit keeps no list of fellowships or awards, because such a list is out of date within a year. Your teacher's side of this is in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#apply">Grants, fellowships and awards</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/mentoring.html#letter">Reference letters</a>. See also <a href="#after">After residency</a>.</p>
+<div data-stamp="pl.apply" data-what="Applications"></div>
+</section>
+
 <section id="after" hidden>
 <h2 style="margin-top:14px">After residency</h2>
 <p class="muted" style="max-width:72ch">Questions to settle in the last months of residency, and a plan for the first hundred days after the result. Tick what you have done; it stays on this device.</p>
@@ -274,18 +345,22 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="learn.js?v=0.17"></script>
-<script src="curriculum.js?v=0.17"></script>
-<script src="planner.js?v=0.17"></script>
-<script src="guides.js?v=0.17"></script>
-<script src="catchup.js?v=0.17"></script>
+<script src="config.js?v=0.20"></script>
+<script src="core.js?v=0.20"></script>
+<script src="shell.js?v=0.20"></script>
+<script src="learn.js?v=0.20"></script>
+<script src="curriculum.js?v=0.20"></script>
+<script src="planner.js?v=0.20"></script>
+<script src="extras.js?v=0.20"></script>
+<script src="pdata.js?v=0.20"></script>
+<script src="forms.js?v=0.20"></script>
+<script src="more19.js?v=0.20"></script>
+<script src="guides.js?v=0.20"></script>
+<script src="catchup.js?v=0.20"></script>
 </body>
 </html>

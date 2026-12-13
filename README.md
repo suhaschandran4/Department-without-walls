@@ -1,6 +1,6 @@
 # Department Without Walls
 
-A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review.
+A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review.
 
 Case Studio, the psychotherapy log, the planner and the session formats follow the IPS and IToP consensus documents on the psychiatry history and diagnostic formulation, the mental state examination, psychotherapy training and faculty mentorship, and the IPS Task Force guidelines for PG training (2013). Sources are listed on the About page.
 
@@ -22,14 +22,21 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | record.html | My record: a quarterly summary sorted by the NMC appraisal areas, the syllabus map, an activity log and a residency portfolio in one Word file |
 | common.html | Common room (0.13): routines that residents and teachers share. What good supervision looks like, being observed three times a year, a checklist for the first 30 days, after a serious event, presenting a case for review, what went well, a case group, a first audit, a handbook for the next batch, AI and messaging groups, an open shelf; a learning goal that a teacher can send as a file, and feedback to your department (0.14) |
 | review.html | Reviewer's route (0.13): a verdict and a comment for each section, five questions, and one Word file to send back |
-| teachers.html | The former Faculty room. It has left the menus and the floor plan, and carries a notice pointing to the Faculty Edition. Kept for now so that old links work; remove it in a later release |
+| teachers.html | A signpost to the Faculty Edition (0.19). The old Faculty room is gone, and teachers.js with it: you can delete teachers.js from the web server |
 | about.html | Safeguards, data backup, questions and sources |
 | config.js | The one file to edit between releases: version, where error reports go, Open Clinic dates, and who drafted and reviewed each part |
 | styles.css, core.js | Shared design and helpers |
 | clinical.js | Viva cards, reasoning cases, phenomenology pairs and the list of clinical presentations (edit clinical content here) |
-| shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review |
+| shell.js | Floor plan menu, search, light and dark switch, syllabus tracker, spaced review. Since 0.20 also the bar at the foot of a phone, the list of sections, previous and next, recent places, Classroom view, Remind me, the offline mark and the Install button. That last part is shared with the Faculty Edition |
 | forms.js, pdata.js | The forms engine shared with the Faculty Edition, and the Common room forms. Forms can be saved as a file and opened in the same form in the Faculty Edition |
 | cards.js | My question cards |
+| pins.js | The pin board and this week's goals (0.18) |
+| chart.js | The fragmented chart: two fictional files (edit this clinical content here) (0.19) |
+| more19.js | The one-line summary, thesis viva questions, the two-year plan, and the directory of rating scales (edit the scales and their terms of use here) (0.19) |
+| abscount.js | The abstract counter, shared with the Faculty Edition (0.19) |
+| health.js | Written by the build: the editor's health report on the reviewer's route (0.19) |
+| exercises.js | The list of resident exercises a teacher can send, and the card on start.html that shows a set of them. The same file is in the Faculty Edition: keep the two copies the same (0.20) |
+| qr.js | Draws the QR code in Classroom view. qrcode-generator by Kazuhiko Arase, MIT licence: keep its notice with the file (0.20) |
 | extras.js | The unit phrasebook, five questions for the batch group, reading aloud, Hear yourself, and Play the patient (edit the scripts here) (0.17) |
 | mistakes.js | The mistake notebook: the reasons tapped after missed questions, shown back to the resident (0.16) |
 | mutate.js | A case that changes: two fictional cases and the facts to change (edit this clinical content here) (0.16) |
@@ -81,7 +88,7 @@ On GitHub Pages the site can be installed: open it on a phone, open the browser 
 
 GitHub Pages lets a browser keep each file for ten minutes. If the page and its scripts come from different releases in that window, some tools stop working. Each page therefore asks for its scripts and styles with the version in the link (for example core.js?v=0.10). For every release:
 
-1. In config.js, change version and updated.
+1. In config.js, change version and updated, and rewrite news: the one line shown on the home page to someone who used the earlier version.
 2. In sw.js, change V on the second line to the same version.
 3. In all twelve pages, replace ?v= and the old version with ?v= and the new one (a find and replace across the .html files).
 4. Add a "What changed in version" entry on the About page, and list any corrected fact under Corrections there.
@@ -92,3 +99,7 @@ GitHub Pages lets a browser keep each file for ten minutes. If the page and its 
 - Remove the line `<meta name="robots" content="noindex">` from every page, so search engines can list the site.
 - Set draft to false in config.js only when reviewers have checked the release. This removes the draft line at the top of every page.
 - If the answer cards are still unreviewed, set withhold to true in config.js.
+
+## Who made this
+
+Conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. The toolkit itself contains no AI.

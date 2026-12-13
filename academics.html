@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
+<meta name="author" content="Suhas Chandran">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Seminar in a Box</title>
@@ -10,8 +11,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.20">
 <style>
 .modes{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
@@ -76,19 +77,20 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html" aria-current="page">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html" aria-current="page">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
 <div class="pagehead">
 <div class="doorplate"><i></i>Seminar hall</div>
 <h1>Seminar in a Box</h1>
+<p class="proh">Structured Academic Learning and Scholarship</p>
 <p class="lead">A three-year academic calendar that covers all 53 topics in the NMC MD Psychiatry syllabus, with a ready kit for every session. Run it as a department, as a Batch Circle, or on your own.</p>
 </div>
 
 <nav class="tabs" id="tabs" aria-label="Seminar in a Box sections" style="margin-top:14px">
 <a href="#calendar">Calendar</a><a href="#library">Library</a><a href="#formats">Running a session</a><a href="#prepare">Prepare a presentation</a><a href="#reading">How to study</a><a href="#teach">Teaching as a resident</a><a href="#circles">Batch Circles</a><a href="#openclinic">Open Clinic</a>
-</nav>
+<a href="#stats">Statistics in a paper</a><a href="#conf">Conferences</a></nav>
 
 <section id="calendar">
 <div class="modes">
@@ -241,6 +243,63 @@
 </div>
 </section>
 
+<section id="stats" hidden>
+<h2>The statistics in a paper</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">For journal club you do not redo the analysis. You find a few numbers in the paper and say what each one means. This page shows where they are, what the words mean and what to say.</p>
+<div class="note" style="max-width:80ch"><p style="margin:0">An unreviewed draft. Ask your guide or a statistician about anything that does not match what you were taught.</p></div>
+<h3 style="margin-top:22px">Where the numbers are</h3>
+<table class="stack"><thead><tr><th>Part of the paper</th><th>What to look for</th></tr></thead><tbody>
+<tr><td data-l="Part"><b>Abstract</b></td><td data-l="Look for">The headline result. It is never enough by itself.</td></tr>
+<tr><td data-l="Part"><b>Methods: participants</b></td><td data-l="Look for">Who was studied, how they were chosen, how many, and how many were lost.</td></tr>
+<tr><td data-l="Part"><b>Methods: outcome</b></td><td data-l="Look for">The one primary outcome, and how it was measured.</td></tr>
+<tr><td data-l="Part"><b>Methods: statistical analysis</b></td><td data-l="Look for">Which test, what was adjusted for, and how the sample size was decided.</td></tr>
+<tr><td data-l="Part"><b>Results: Table 1</b></td><td data-l="Look for">Were the groups alike at the start?</td></tr>
+<tr><td data-l="Part"><b>Results: the main table or figure</b></td><td data-l="Look for">The size of the effect, its confidence interval, and the p value.</td></tr>
+<tr><td data-l="Part"><b>Discussion: limitations</b></td><td data-l="Look for">What the authors admit, and what they do not mention.</td></tr>
+</tbody></table>
+<h3 style="margin-top:24px">What the words mean</h3>
+<details class="rvroom"><summary><b>p value</b></summary><div style="padding:0 16px 12px"><p>If there were truly no difference, how often a result this large, or larger, would turn up by chance. Below 0.05 is a convention, not a proof.</p><p class="small muted" style="margin-bottom:0">It does not tell you how big the effect is, or whether it matters to a patient.</p></div></details><details class="rvroom"><summary><b>Confidence interval</b></summary><div style="padding:0 16px 12px"><p>The range of effects that fit the data reasonably well, usually given as 95%. Narrow means the study was precise. Wide means it was not.</p><p class="small muted" style="margin-bottom:0">If it includes "no difference" (0 for a difference, 1 for a ratio), the result is not statistically significant at the 5% level.</p></div></details><details class="rvroom"><summary><b>Effect size</b></summary><div style="padding:0 16px 12px"><p>How big the difference is: a difference in means, or a standardised difference such as Cohen's d. By convention 0.2 is called small, 0.5 medium and 0.8 large.</p><p class="small muted" style="margin-bottom:0">A tiny effect can have a very small p value in a very large study.</p></div></details><details class="rvroom"><summary><b>Relative risk, odds ratio, hazard ratio</b></summary><div style="padding:0 16px 12px"><p>Ratios that compare two groups. A value of 1 means no difference. Above 1 means more of the outcome in the first group, below 1 means less.</p><p class="small muted" style="margin-bottom:0">An odds ratio overstates the relative risk when the outcome is common. Always look for the absolute numbers too.</p></div></details><details class="rvroom"><summary><b>Absolute risk reduction and number needed to treat</b></summary><div style="padding:0 16px 12px"><p>The difference between the two groups in the proportion with the outcome. The number needed to treat is 1 divided by that difference.</p><p class="small muted" style="margin-bottom:0">A 50% relative reduction from 2 in 100 to 1 in 100 is an absolute reduction of 1 in 100: 100 people treated for one to benefit.</p></div></details><details class="rvroom"><summary><b>Correlation</b></summary><div style="padding:0 16px 12px"><p>How closely two measures move together, from minus 1 to plus 1. The square of r is the share of the variation that the two have in common.</p><p class="small muted" style="margin-bottom:0">It says nothing about which causes which, or whether a third thing causes both.</p></div></details><details class="rvroom"><summary><b>Adjusted and unadjusted</b></summary><div style="padding:0 16px 12px"><p>An adjusted result comes from a regression that holds other measured variables constant.</p><p class="small muted" style="margin-bottom:0">It can only adjust for what was measured. What was not measured can still explain the finding.</p></div></details><details class="rvroom"><summary><b>Sensitivity, specificity and predictive values</b></summary><div style="padding:0 16px 12px"><p>Sensitivity: of those with the condition, the share the test picks up. Specificity: of those without it, the share the test clears. Predictive values: of those with a given result, the share for whom it is right.</p><p class="small muted" style="margin-bottom:0">Predictive values change with how common the condition is. A good test still gives many false positives where the condition is rare.</p></div></details><details class="rvroom"><summary><b>Kappa, Cronbach's alpha, intraclass correlation</b></summary><div style="padding:0 16px 12px"><p>Measures of reliability. Kappa: agreement between raters beyond chance. Alpha: how well the items of a scale hang together. Intraclass correlation: agreement for measures on a continuous scale.</p><p class="small muted" style="margin-bottom:0">A reliable scale is not thereby a valid one.</p></div></details><details class="rvroom"><summary><b>Power and sample size</b></summary><div style="padding:0 16px 12px"><p>Power is the chance that the study would detect a real effect of a stated size. It is planned before the study, usually at 80% or more.</p><p class="small muted" style="margin-bottom:0">A non-significant result from a small study does not show that there is no effect.</p></div></details><details class="rvroom"><summary><b>Intention to treat and per protocol</b></summary><div style="padding:0 16px 12px"><p>Intention to treat analyses people in the groups they were assigned to, whatever they actually received. Per protocol analyses only those who followed the plan.</p><p class="small muted" style="margin-bottom:0">Intention to treat protects the comparison that randomisation created. Be wary when only the per-protocol result is shown.</p></div></details><details class="rvroom"><summary><b>Many comparisons and subgroups</b></summary><div style="padding:0 16px 12px"><p>The more tests a paper runs, the more "significant" results will appear by chance alone.</p><p class="small muted" style="margin-bottom:0">Trust the primary outcome that was named in advance. Treat subgroup findings as questions for another study.</p></div></details><details class="rvroom"><summary><b>Statistical and clinical significance</b></summary><div style="padding:0 16px 12px"><p>Statistical significance asks whether chance is a likely explanation. Clinical significance asks whether the effect is large enough to matter.</p><p class="small muted" style="margin-bottom:0">A paper can have one without the other.</p></div></details>
+<h3 style="margin-top:24px">Read an interval</h3>
+<div class="panel"><p class="small muted">Copy three numbers from the paper's main table: the estimate and the two ends of its 95% confidence interval.</p>
+<div class="fields"><div class="field"><label for="ivK">The estimate is a</label><select id="ivK"><option value="diff">difference (means, percentages, scores)</option><option value="ratio">ratio (odds ratio, relative risk, hazard ratio)</option></select></div>
+<div class="field"><label for="ivE">Estimate</label><input id="ivE" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="ivL">Lower end</label><input id="ivL" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="ivH">Upper end</label><input id="ivH" inputmode="decimal" autocomplete="off"></div></div>
+<button type="button" class="primary" id="ivGo">What does it say?</button><div id="ivOut" aria-live="polite" style="margin-top:10px"></div></div>
+<h3 style="margin-top:24px">What to say at journal club</h3>
+<ul><li>"The primary outcome was ___, measured by ___."</li><li>"The effect was ___, and the interval runs from ___ to ___, so at the lower end it would mean ___."</li><li>"___ of ___ participants were lost, which could have ___."</li><li>"What I could not judge was ___. Can someone explain it?"</li></ul>
+<h3 style="margin-top:24px">A sheet to fill as you read</h3>
+<div data-form="jcstats"></div>
+<p class="small muted" style="margin-top:14px">Two books many departments use: Greenhalgh T, How to read a paper; and Petrie A, Sabin C, Medical statistics at a glance. Ask your guide which your department prefers. For your own thesis data, use <a href="thesis.html#tests">Which test?</a> and <a href="thesis.html#sample-size">Sample size</a>.</p>
+<div data-stamp="lab.jcstats" data-what="The statistics in a paper"></div>
+</section>
+
+<section id="conf" hidden>
+<h2>Conferences</h2>
+<p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">A conference teaches something only if you decide beforehand what you want from it, and check afterwards what you were told.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">Before</h3><ul><li>Read the call for submissions twice. Follow its limits exactly.</li><li>Submit only results you already have.</li><li>Agree the authors and their order with your guide before you write.</li><li>Choose three things you want to learn, and the sessions for them.</li></ul></div>
+<div class="panel"><h3 style="margin-top:0">Presenting</h3><ul><li>One message. Say it first and last.</li><li>Rehearse aloud against a clock, twice. Cut until you finish a minute early.</li><li>No patient can be identified from any slide.</li><li>Prepare the two questions you most fear.</li></ul></div>
+<div class="panel"><h3 style="margin-top:0">There</h3><ul><li>Write down claims you want to check, with the speaker's source.</li><li>Ask one question in one session.</li><li>Visit the posters. Presenters there have time to talk.</li></ul></div>
+<div class="panel"><h3 style="margin-top:0">After</h3><ul><li>Look up the papers behind three claims. A slide is not yet a fact.</li><li>Tell the department what you learnt, in ten minutes.</li><li>Log it in <a href="record.html#log">My record</a>.</li></ul></div>
+</div>
+<h3 style="margin-top:24px">A plan for one conference</h3>
+<div data-form="confplan"></div>
+<p class="small muted" style="margin-top:14px">To draft the piece itself, use <a href="thesis.html#small">First poster, letter and case report</a>. To prepare the talk, use <a href="academics.html#prepare">Prepare a presentation</a>.</p>
+<h3 style="margin-top:26px">Does it fit?</h3>
+<div class="panel" id="absBox" style="margin-top:14px"><h3 style="margin-top:0">Abstract counter</h3>
+<p class="small muted">Paste a draft. It is counted in this tab and is not kept or sent anywhere. Take the limits from the organisers' own page.</p>
+<div class="fields">
+<div class="field"><label for="absLim">Limit</label><input id="absLim" type="number" min="1" max="100000" value="250"></div>
+<div class="field"><label for="absUnit">Counted in</label><select id="absUnit"><option value="w">Words</option><option value="c">Characters, with spaces</option><option value="n">Characters, without spaces</option></select></div>
+<div class="field"><label for="absTL">Limit for the title, in characters (if any)</label><input id="absTL" type="number" min="1" max="1000"></div>
+</div>
+<div class="field"><label for="absTitle">Title</label><input id="absTitle" type="text"></div>
+<div class="field"><label for="absText">Abstract</label><textarea id="absText" rows="9"></textarea></div>
+<div class="row"><button type="button" id="absClear">Clear</button></div>
+<div id="absOut" aria-live="polite" style="margin-top:10px"></div>
+</div>
+<div data-stamp="ac.conf" data-what="Conferences"></div>
+</section>
+
 <section id="openclinic" hidden>
 <h2 style="margin-top:12px">Open Clinic</h2>
 <p class="lead" style="font-size:17px">One hour a month on video, for the questions your own department could not settle. Residents present, three teachers think aloud, and everyone else listens. It follows the hub-and-spoke pattern that NIMHANS uses for tele-mentoring.</p>
@@ -299,18 +358,22 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="learn.js?v=0.17"></script>
-<script src="curriculum.js?v=0.17"></script>
-<script src="clinical.js?v=0.17"></script>
-<script src="academics.js?v=0.17"></script>
-<script src="guides.js?v=0.17"></script>
+<script src="config.js?v=0.20"></script>
+<script src="core.js?v=0.20"></script>
+<script src="shell.js?v=0.20"></script>
+<script src="learn.js?v=0.20"></script>
+<script src="curriculum.js?v=0.20"></script>
+<script src="clinical.js?v=0.20"></script>
+<script src="academics.js?v=0.20"></script>
+<script src="guides.js?v=0.20"></script>
+<script src="pdata.js?v=0.20"></script>
+<script src="forms.js?v=0.20"></script>
+<script src="extras.js?v=0.20"></script>
+<script src="abscount.js?v=0.20"></script>
 </body>
 </html>

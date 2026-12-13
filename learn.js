@@ -109,7 +109,7 @@
     else h += '<h4>2. Make it clinical</h4><p style="margin:0">Name one decision about a patient this week that this knowledge should change. If you cannot, ask a teacher why it is in the syllabus.</p>';
     h += '<h4>3. Say it three ways</h4><ul class="tell"><li>In one sentence, for your consultant.</li><li>In three sentences, for a family, with no technical words.</li>' + (o.clinical !== false ? '<li>As a formulation, without using a diagnostic label.</li>' : '<li>As a diagram, drawn from memory.</li>') + '</ul>';
     h += '<h4>4. Go to the evidence</h4><p style="margin:0">Find one paper from the last two years that would change ' + (k ? 'this kit' : 'what the textbook says') + ', and write a one-page <a href="academics.html#formats">evidence brief</a>.</p>';
-    h += '<h4>5. Teach it</h4><p style="margin:0">Present it to your <a href="academics.html#circles">Batch Circle</a>. Then write key points for its questions and send them, countersigned by a teacher, through <a href="teachers.html#contribute">Contribute</a>.</p>';
+    h += '<h4>5. Teach it</h4><p style="margin:0">Present it to your <a href="academics.html#circles">Batch Circle</a>. Then write key points for its questions and send them, countersigned by a teacher, through <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute">Contribute</a>.</p>';
     return h;
   };
 

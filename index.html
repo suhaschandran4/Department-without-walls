@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
+<meta name="author" content="Suhas Chandran">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Department Without Walls</title>
+<meta name="claude:search" content="Department Without Walls, PG Edition: a free toolkit for psychiatry residents in India. A resident plans the 36 months of training, practises cases, viva questions and answer writing, works through a thesis, and keeps a private record on the device. A site of many rooms, opened from a dark blue home page drawn as a floor plan. Also described as a residency toolkit, a study planner or a postgraduate psychiatry training resource.">
 <meta name="description" content="A psychiatry residency toolkit for MD and DNB residents: an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).">
 <meta name="theme-color" content="#27286b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.20">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -75,7 +77,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main>
@@ -103,6 +105,7 @@
 <p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. Or do the <a href="seen.html#debrief">two-question debrief</a>, or plan <a href="seen.html#restart">a focused week</a>.</p>
 
 <p class="resume" id="resume" hidden></p>
+<p class="resume"><a href="record.html#pins">Pin a point, or set this week's goals</a></p>
 <div class="needs" id="needs">
 <h2>Or say what you need right now</h2>
 <div class="chips" id="needChips" role="group" aria-label="What do you need right now?"></div>
@@ -181,7 +184,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India, MD and DNB</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.17, draft for review</div>
+<div>Revision</div><div>0.20, draft for review</div>
 </div>
 </div>
 </div>
@@ -288,16 +291,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="learn.js?v=0.17"></script>
-<script src="curriculum.js?v=0.17"></script>
-<script src="clinical.js?v=0.17"></script>
+<script src="config.js?v=0.20"></script>
+<script src="core.js?v=0.20"></script>
+<script src="shell.js?v=0.20"></script>
+<script src="learn.js?v=0.20"></script>
+<script src="curriculum.js?v=0.20"></script>
+<script src="clinical.js?v=0.20"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -339,7 +342,7 @@
     ['thesis', 'I need to move my thesis forward', 'Name the stage, and the one thing it is waiting on.', [['thesis.html#stuck', 'Find the next step'], ['thesis.html#recruitment', 'Will recruitment finish in time?'], ['seen.html#feedback:meet', 'Meeting sheet for your guide']]],
     ['exam', 'My examination is approaching', 'A plan from the days you have, and practice against the clock.', [['planner.html#catchup', 'Final 100 days plan'], ['atlas.html#mock', 'Mock theory paper'], ['cases.html#timer', 'Long-case timer'], ['seen.html#first:exam', 'Rehearse the practical']]],
     ['struggle', 'I need some support', 'Five small steps for one week, and one person to talk it through with.', [['seen.html#restart', 'A focused week'], ['seen.html#debrief:basic', 'No question is too basic'], ['academics.html#openclinic', 'Open Clinic']], HELP],
-    ['stretch', 'I want a challenge', 'Open any loop or kit in Challenge view, or make something other residents will use.', [['cases.html#reasoning', 'Reasoning cases'], ['seen.html', 'A loop in Challenge view'], ['academics.html#formats', 'Write an evidence brief'], ['teachers.html#contribute', 'Contribute and be credited']]],
+    ['stretch', 'I want a challenge', 'Open any loop or kit in Challenge view, or make something other residents will use.', [['cases.html#reasoning', 'Reasoning cases'], ['seen.html', 'A loop in Challenge view'], ['academics.html#formats', 'Write an evidence brief'], ['https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute', 'Contribute and be credited']]],
     ['mentor', 'I need a mentor', 'Ask in your own department first. If there is nobody, ask outside it.', [['seen.html#feedback:meet', 'Prepare for the meeting'], ['planner.html#gaps', 'My training map'], ['academics.html#circles', 'Batch Circles'], ['academics.html#openclinic', 'Open Clinic']]],
     ['note', 'I have a note to write', 'What the reader of this note needs, and a blank template to start from.', [['practice.html#notes', 'Note templates'], ['practice.html#calls', 'Before you call a senior'], ['practice.html#compress', 'One case, four notes'], ['practice.html', 'Everything in the duty room']]],
     ['pheno', 'I do not understand phenomenology', 'Describe first, name second. One pair at a time.', [['cases.html#phenomenology', 'Phenomenology lab'], ['practice.html#words', 'Say what you saw'], ['atlas.html#cards', 'My question cards']]],
@@ -369,6 +372,17 @@
     const s1 = (START[no.getAttribute('data-need')] || {})[b.dataset.tm]; if (!s1) return;
     document.getElementById('needOne').innerHTML = '<p class="one"><b>Start here</b><a class="btn" href="' + s1[0] + '">' + D.esc(s1[1]) + '</a></p><p class="why">' + D.esc(s1[2]) + '</p>';
   });
+  /* Order the needs by the year of residency, if the joining date is known. Nothing is hidden: the order changes and no more. */
+  const YEARFIRST = { 1: ['round', 'case', 'note', 'pheno', 'log', 'study'], 2: ['thesis', 'stats', 'case', 'talk', 'log', 'study'], 3: ['exam', 'thesis', 'same', 'study', 'case', 'log'] };
+  (() => {
+    const p = D.getProfile(); if (!p || !p.join || p.example) return;
+    const m = D.monthOf(p, D.today()); if (!(m >= 1)) return;
+    const yr = Math.min(3, Math.ceil(m / 12)), first = YEARFIRST[yr], rank = (id) => { const i = first.indexOf(id); return i < 0 ? 99 : i; };
+    NEEDS.map((n, i) => [n, i]).sort((a, b) => (rank(a[0][0]) - rank(b[0][0])) || (a[1] - b[1])).forEach((v, i) => { NEEDS[i] = v[0]; });
+    const hint = document.createElement('p'); hint.className = 'small muted'; hint.id = 'needYear'; hint.style.margin = '0 0 8px';
+    hint.textContent = 'In year ' + yr + ' of your course, by the date you entered. The first few are what residents of that year most often open.';
+    nc.parentNode.insertBefore(hint, nc);
+  })();
   nc.innerHTML = NEEDS.map((n) => '<button type="button" data-need="' + n[0] + '" aria-pressed="false">' + D.esc(n[1]) + '</button>').join('');
   nc.addEventListener('click', (e) => {
     const b = e.target.closest('[data-need]'); if (!b) return;
@@ -430,6 +444,8 @@
       const due = D.syl.due(); if (due.length && X) { const s1 = X.seminars.find((x) => x.id === due[0]); if (s1) steps.push(['academics.html#' + s1.id, 'Revisit: ' + s1.t, due.length > 1 ? 'And ' + (due.length - 1) + ' more due on your syllabus map.' : 'Answer its questions from memory, then mark it revised.', 10, 'Recall']); }
       const cd0 = (D.store.get('cards', null) || []).filter((c) => c.due <= D.iso(t)).length;
       if (cd0) steps.push(['atlas.html#cards', cd0 + (cd0 === 1 ? ' question card is due' : ' question cards are due'), 'Your own cards. Say the answer before you look.', Math.min(15, 2 + cd0), 'Recall']);
+      const wg0 = D.store.get('weekgoals', null), wgN = wg0 && wg0.items ? wg0.items.filter((g) => !g.done).length : 0;
+      if (wgN) steps.push(['record.html#pins', 'This week: ' + wgN + (wgN === 1 ? ' goal' : ' goals') + ' left', 'The list you set yourself. Tick them off as you go.', 5, 'Goal']);
       const wt0 = D.learn && D.learn.whyTop ? D.learn.whyTop(30) : null;
       if (wt0 && wt0.n >= 3 && wt0.w !== 'load') steps.push(['atlas.html#mistakes', 'One reason keeps coming up when you miss a question', 'Your mistake notebook has the reason and the next step for it.', 10, 'Practice']);
       if (vToday < 5) steps.push(['cases.html#viva', 'Five viva cards', 'Cards you miss come back sooner.', 10, 'Recall']);

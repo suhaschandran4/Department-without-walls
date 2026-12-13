@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
+<meta name="author" content="Suhas Chandran">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>About the Toolkit</title>
@@ -10,8 +11,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.20">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -27,7 +28,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Labs</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html" aria-current="page">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html" aria-current="page">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -46,9 +47,39 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content is checked against the sources listed below before release.</p>
-<p id="status"><b>Version 0.17.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.20.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="review.html">Reviewing this draft? Use the reviewer's route</a>.</p>
-<details style="margin-top:10px" open><summary>What changed in version 0.17</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.20</summary><div><ul>
+<li>Two faults put right. The professional heading under each room's name was too faint to read in the light theme; it is now white on the dark card. On the home page, the door drawings on the floor plan had been covered by white boxes since version 0.17.</li>
+<li>On a phone: a bar at the foot of the screen with Home, Search, My shelf and Rooms, in place of the menu that ran off the side. After your first visit the top of each room is shorter, so the work starts higher up the screen.</li>
+<li>Every room: a button that lists all its sections; Previous and Next at the foot of each section; On this page, for long sections; and a line under each title saying how long it takes to read, how many sheets it has and whether what you type is kept.</li>
+<li>Each group of rooms has its own colour, on the room's header, the menu and the floor plan.</li>
+<li>Home page: places you opened recently, a line saying what is new after an update, and, where the browser offers it, a button to install the toolkit. Once you have entered your joining date, What do you need puts first what residents of your year most often open.</li>
+<li>Every section: Classroom view, on a tablet or a computer, shows one section in large type with nothing else on the screen and a QR code for the room to scan; Remind me saves a calendar file for a section, once, weekly or monthly.</li>
+<li>The front door can show a set of two to five exercises that a teacher has sent in one link.</li>
+<li>A mark in the header says when the device is offline.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.19</summary><div><ul>
+<li>Every room: Save this place puts a section on My shelf, which is on the home page. On any section with a form, Form only hides the explanation and leaves the form.</li>
+<li>Case Studio, The fragmented chart: two fictional files of six notes that disagree. Sort where each statement came from, list what does not fit, write the story in a paragraph, then open a draft synthesis. First in the review queue.</li>
+<li>Duty room: The one-line summary, for the call to a senior, with three cases to practise; and a directory of fifty rating scales, saying what each measures, who rates it and whether permission is needed. No scale is reproduced.</li>
+<li>Skills Lab: Beyond the interview (the body, the nervous system, bedside thinking tests, the laboratory sheet and the psychologist's report), Sensitive interviewing, and Ethics in ten situations. All three are unreviewed drafts, first in the review queue.</li>
+<li>Research room, Thesis viva: thirty questions examiners ask, five at a time against a two-minute clock, and a sheet for your thesis in two minutes.</li>
+<li>Planning office: A two-year course, which lays out 24 months for the DNB after a diploma and the DPM; and Applications, with sheets for an opportunity, an application, a CV, an interview and starting in practice.</li>
+<li>Seminar hall, Conferences: a counter for an abstract, by words or characters, with the limits you enter.</li>
+<li>What the NMC asks now includes the e-log book of the 2023 regulations.</li>
+<li>The old page for teachers is now a signpost to the Faculty Edition, and every link to it goes to the matching Faculty page.</li>
+<li>Reviewer's route, For the editor: a short report on facts not yet checked and on sections with no source line.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.18</summary><div><ul>
+<li>Seminar in a Box, The statistics in a paper: where the numbers are, what the words mean, a reader for a confidence interval and a sheet to fill for journal club. Two residents who tried the toolkit asked for this first.</li>
+<li>My record, Pin board: pin a viva question, a point from rounds or a paper, and keep a short list of goals for the week. Also asked for by residents.</li>
+<li>My 36 Months, What the NMC asks: each requirement of the NMC guideline for the MD in Psychiatry beside the tool that helps with it. First in the review queue.</li>
+<li>Seminar in a Box, Conferences, and Thesis Navigator, Journals and reviewers: a plan for one conference, choosing a journal, and answering reviewers.</li>
+<li>"Labs" is now "Skills" in the menu, and each room carries a professional heading under its name.</li>
+<li>This page now says who made the toolkit, and how.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.17</summary><div><ul>
 <li>Duty room, Unit phrasebook: the questions of the history and the mental state, for your unit to write in your patients' language, have checked by a teacher and share as one file. No machine translation.</li>
 <li>Case Studio, Viva practice: send five questions to your batch group; have a question read aloud where the device has its own voice; and Hear yourself, which records a two-minute answer in the open tab and keeps nothing.</li>
 <li>Case Studio, Play the patient: three fictional scripts for a batchmate to play, a task card for the candidate, a checklist for the observer, and a prompt for a chatbot when nobody is free. Unreviewed drafts, first in the review queue.</li>
@@ -157,7 +188,7 @@
 <li>"What do you need right now?" on the home page: ten plain needs, each opening the two or three tools that answer it.</li>
 <li>A heavy week: one switch that shows only what cannot wait, keeps one five-minute thing a day, and quietens every reminder. It also pauses the toolkit for leave or illness.</li>
 <li><a href="seen.html#feedback">Feedback and meetings</a>: feedback you were given becomes one next step with a date to look again, and a meeting sheet gathers your questions, feedback and dates before you see your guide or mentor.</li>
-<li>For teachers, a <a href="teachers.html#feedback">one-minute feedback note</a> of four lines.</li>
+<li>For teachers, a <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#feedback">one-minute feedback note</a> of four lines.</li>
 <li>Posting guides nudge you at the middle and the end of a posting, and carry forward what you did not get to see or do.</li>
 <li>Reading comfort: text size, wider spacing and colours, from the Aa button at the top of every page.</li>
 <li><a href="seen.html#debrief:basic">No question is too basic</a>: twelve questions residents hesitate to ask, each with a place to start. The one-week plans gained a ninth, for settling into a new city.</li>
@@ -271,23 +302,26 @@
 <h3>My department has very few teachers. Is a website enough?</h3>
 <p>No. It can give you a calendar, kits, a way to learn from the patients you see and a plan B for postings you do not have. It cannot give you a person who listens to your case. That is what the Batch Circles and the monthly <a href="academics.html#openclinic">Open Clinic</a> are for, and why this draft asks IToP teachers for an hour a month.</p>
 <h3>I train in a strong department. What is here for me?</h3>
-<p>Less, and that is as it should be. Residents in such departments tend to use the Daily five, the long-case timer, the thesis tools and the answer clock. You can also give something back: mentor a Batch Circle, or write a reasoning case with a teacher who countersigns it. <a href="teachers.html#contribute">Contribute</a>.</p>
+<p>Less, and that is as it should be. Residents in such departments tend to use the Daily five, the long-case timer, the thesis tools and the answer clock. You can also give something back: mentor a Batch Circle, or write a reasoning case with a teacher who countersigns it. <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute">Contribute</a>.</p>
 <h3>Is this spoon-feeding?</h3>
 <p>It would be, if it handed residents notes and answers. It hands them a calendar, reading lists that point to textbooks, questions that mostly have no answer key, and lists of what to see and do. A well-staffed department gives its residents the same things, and nobody calls that spoon-feeding. Where a department cannot, the usual substitute is not self-directed study but shared notes and exam guides.</p>
 <p>Three things are built in to keep the effort with the resident. Answers stay closed until asked for, and the instruction is always to answer aloud first. The Support view is temporary: once a resident answers a topic's questions unaided, the toolkit moves that topic back to Core. The Challenge view has no key at all. Novices learn better with guidance, and the guidance should be withdrawn as they improve (sources 36 and 37). If you find a part that does the resident's thinking for them, tell us with "Report an error".</p>
 <h3>Does the toolkit judge or rank me?</h3>
 <p>No. The Support and Challenge views, the reasons you give for a missed question, the focused-week plans and the early signals are all chosen or worked out on your own device, shown only to you, and sent nowhere. They are aids to study. They are not a measure of ability or competence, and nobody has validated them as one.</p>
 <h3>Can I contribute?</h3>
-<p>Yes. The Past Paper Atlas needs question papers from every university, and every kit improves with a teacher's corrections. The <a href="teachers.html#contribute">Contribute</a> tab in the faculty room has the forms, and says how contributors are credited.</p>
+<p>Yes. The Past Paper Atlas needs question papers from every university, and every kit improves with a teacher's corrections. The <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute">Contribute</a> page of the Faculty Edition has the forms, and says how contributors are credited.</p>
 <h3 id="teachers">I am a teacher. How can I take part?</h3>
-<p>Start in the <a href="teachers.html">faculty room</a>, which has the appraisal form, a supervision checklist and a department self-check. <a href="https://indianteachersofpsychiatry.com/subscribe/" target="_blank" rel="noopener">Register with IToP</a> and give an hour a month: as a mentor to a Batch Circle, as a mock examiner, or by sending your university's question papers for the Atlas. If IToP starts the Open Clinic and the Thesis Clinic that this draft proposes, they will need teachers too. IToP also runs programmes for teachers and senior residents: <a href="https://indianteachersofpsychiatry.com/scolarship/" target="_blank" rel="noopener">STEPS</a> for teaching skills, the <a href="https://indianteachersofpsychiatry.com/must-2/" target="_blank" rel="noopener">MUST grant</a> for research in psychiatry education and <a href="https://indianteachersofpsychiatry.com/itop-spss/" target="_blank" rel="noopener">SPSS</a> for supervised psychotherapy sessions. A department that builds a good PG training initiative can submit it for the <a href="https://indianteachersofpsychiatry.com/awards/" target="_blank" rel="noopener">IToP Award</a>, which has a postgraduate section. Proposals are due before 30 November each year.</p>
+<p>Start in the <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/index.html">Faculty Edition</a>, which has the appraisal form, a supervision checklist and a department self-check. <a href="https://indianteachersofpsychiatry.com/subscribe/" target="_blank" rel="noopener">Register with IToP</a> and give an hour a month: as a mentor to a Batch Circle, as a mock examiner, or by sending your university's question papers for the Atlas. If IToP starts the Open Clinic and the Thesis Clinic that this draft proposes, they will need teachers too. IToP also runs programmes for teachers and senior residents: <a href="https://indianteachersofpsychiatry.com/scolarship/" target="_blank" rel="noopener">STEPS</a> for teaching skills, the <a href="https://indianteachersofpsychiatry.com/must-2/" target="_blank" rel="noopener">MUST grant</a> for research in psychiatry education and <a href="https://indianteachersofpsychiatry.com/itop-spss/" target="_blank" rel="noopener">SPSS</a> for supervised psychotherapy sessions. A department that builds a good PG training initiative can submit it for the <a href="https://indianteachersofpsychiatry.com/awards/" target="_blank" rel="noopener">IToP Award</a>, which has a postgraduate section. Proposals are due before 30 November each year.</p>
 </div>
 </div>
 </section>
 
 <section class="band" id="trust">
-<h2 id="cite">How to cite this edition</h2>
-<p>Department of Psychiatry, St. John's Medical College, Bengaluru; Indian Teachers of Psychiatry. Department Without Walls: PG Edition [Internet]. Version 0.17, draft for review. Bengaluru; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<h2 id="made">Who made this</h2>
+<p>Department Without Walls was conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, as an initiative of the department and of the Indian Teachers of Psychiatry. The ideas, the choices and the responsibility for what is here are his.</p>
+<p>It was built with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. That is why every section carries a review stamp, and why nothing counts as checked until a teacher has read it. The toolkit itself contains no AI: nothing you type is sent to one.</p>
+<h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.20, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used. This is a draft, and it changes.</p>
 <h2 id="phone" style="margin-top:30px">Keeping your work safe on a phone</h2>
 <p><b>On an iPhone or iPad,</b> Safari can clear what a website has saved if the site is not opened for seven days. Adding this site to your Home Screen avoids that: press the Share button, then Add to Home Screen. On any phone, save a backup file now and then.</p>
@@ -459,15 +493,15 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="learn.js?v=0.17"></script>
+<script src="config.js?v=0.20"></script>
+<script src="core.js?v=0.20"></script>
+<script src="shell.js?v=0.20"></script>
+<script src="learn.js?v=0.20"></script>
 <script>
 {
   const D = window.DWW;

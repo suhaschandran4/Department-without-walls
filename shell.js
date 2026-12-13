@@ -39,7 +39,7 @@
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
   /* Two tiers of review. Tier 1 states clinical facts, rules or law, or speaks to a resident in difficulty: it is checked first.
      Tier 2 is structure: objectives, reading lists, questions and formats. */
-  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|rules$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
+  D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|rules$|nmc$|scales$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
     return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
@@ -203,6 +203,22 @@
 
   /* ---------- search ---------- */
   var STATIC = [
+    ['The fragmented chart: one story from six notes that disagree', 'cases.html#chart', 'Tool', 'fragmented chart synthesis longitudinal summary conflicting records collateral discrepancy old notes discharge summary reconstruct chronology provenance'],
+    ['The one-line summary, before you call a senior', 'practice.html#oneline', 'Tool', 'one line summary problem representation sbar call consultant handover concise present telephone'],
+    ['Rating scales: a directory', 'practice.html#scales', 'Tool', 'rating scale scales panss hamd ham-d madrs ymrs ybocs phq gad mmse moca hmse aims ciwa bprs cgi copyright licence permission questionnaire instrument tool thesis'],
+    ['Beyond the interview: physical, neurological and cognitive examination, tests and reports', 'labs.html#exam', 'Tool', 'physical examination neurological neurology cognitive bedside investigations laboratory blood tests sodium thyroid ecg eeg mri scan psychologist report iq psychometric organic red flags'],
+    ['Sensitive interviewing', 'labs.html#sensitive', 'Tool', 'sexual history sex violence domestic abuse childhood trauma gender sexuality lgbt money debt alcohol confidentiality private ask difficult questions pocso'],
+    ['Ethics in ten situations', 'labs.html#ethics', 'Tool', 'ethics legal law certificate court employer covert medication consent capacity confidentiality restraint photograph error mistake minor adolescent forensic mhca'],
+    ['Thesis viva: questions examiners ask', 'thesis.html#viva', 'Tool', 'thesis viva defence defend dissertation examiner questions rehearsal two minutes'],
+    ['A two-year course: a plan for 24 months', 'planner.html#two', 'Tool', 'dpm diploma dnb post diploma two year 24 months secondary plan'],
+    ['Applications: CV, fellowship, award, interview, starting practice', 'planner.html#apply', 'Tool', 'cv curriculum vitae resume fellowship award grant application statement of purpose interview senior resident job private practice clinic career referee'],
+    ['Abstract counter for a conference', 'academics.html#conf', 'Also called', 'word count character count abstract limit counter structured title'],
+    ['My shelf: places you have saved', 'index.html', 'Also called', 'shelf saved favourites favorite bookmark star keep place'],
+    ['The statistics in a paper, for journal club', 'academics.html#stats', 'Tool', 'statistics stats journal club p value confidence interval odds ratio effect size interpret data results table numbers where to read'],
+    ['Pin board and this week\'s goals', 'record.html#pins', 'Tool', 'pin post-it postit note save remember viva question rounds landmark article weekly goal tick track'],
+    ['What the NMC asks, and where this toolkit helps', 'planner.html#nmc', 'Tool', 'nmc requirements guideline eligibility thesis logbook 100 hours psychotherapy rotations postings papers practical'],
+    ['Conferences: before, there and after', 'academics.html#conf', 'Tool', 'conference abstract submission poster oral paper symposium cme ancips present'],
+    ['Journals and reviewers', 'thesis.html#journal', 'Tool', 'journal choose predatory fake indexed scopus pubmed reviewer comments revision response publish paper'],
     ['Unit phrasebook: the interview in your patients\' language', 'practice.html#phrases', 'Tool', 'language translate kannada hindi tamil telugu malayalam bengali marathi interpreter phrases questions local'],
     ['Play the patient: scripts for long-case practice', 'cases.html#play', 'Tool', 'role play simulated patient batchmate long case practice script chatbot'],
     ['First poster, first letter, first case report', 'thesis.html#small', 'Tool', 'poster letter to the editor case report publish publication care checklist abstract conference'],
@@ -276,17 +292,17 @@
     ['Meeting sheet: before you meet your guide or mentor', 'seen.html#feedback:meet', 'Tool', 'meeting sheet supervisor guide mentor prepare supervision questions agenda'],
     ['A heavy week: show only what cannot wait', 'index.html#mine', 'Tool', 'heavy week overwhelmed minimum leave unwell pause busy workload'],
     ['No question is too basic', 'seen.html#debrief:basic', 'Tool', 'basic question embarrassed ask simple beginner'],
-    ['One-minute feedback note for teachers', 'teachers.html#feedback', 'Tool', 'one minute feedback note teacher quick'],
+    ['One-minute feedback note for teachers', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#feedback', 'Tool', 'one minute feedback note teacher quick'],
     ['Residency portfolio', 'record.html#portfolio', 'Tool', 'portfolio cv exit development plan'],
     ['Evidence brief: a journal club that leaves something behind', 'academics.html#formats', 'Tool', 'evidence brief journal club unanswered question'],
     ['Two-question debrief', 'seen.html#debrief', 'Tool', 'debrief reflection end of day question could not answer'],
     ['What I have seen, and what I have not', 'seen.html#log', 'Tool', 'clinical log exposure blind spots not seen'],
     ['Online clinic: bring a case or a thesis problem', 'academics.html#openclinic', 'Tool', 'online clinic echo case discussion teacher hub monthly'],
     ['My university: exam pattern and internal exams', 'planner.html#details', 'Tool', 'university deemed dnb nbems exam pattern internal assessment settings'],
-    ['Facilitator guide for a session', 'teachers.html#teach', 'Tool', 'facilitator guide teach session chair teacher run'],
-    ['Teaching roster with names', 'teachers.html#roster', 'Tool', 'roster rota timetable presenters names print'],
-    ['First-time thesis guide', 'teachers.html#supervision', 'Tool', 'first time guide supervisor new thesis'],
-    ['Contribute and be credited', 'teachers.html#contribute', 'Tool', 'contribute review reviewer credit author case consultant'],
+    ['Facilitator guide for a session', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/teaching.html#teach', 'Tool', 'facilitator guide teach session chair teacher run'],
+    ['Teaching roster with names', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/department.html#programme', 'Tool', 'roster rota timetable presenters names print'],
+    ['First-time thesis guide', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/research.html#stages', 'Tool', 'first time guide supervisor new thesis'],
+    ['Contribute and be credited', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute', 'Tool', 'contribute review reviewer credit author case consultant'],
     ['My 36 Months: deadlines', 'planner.html', 'Tool', 'planner deadline calendar dates exam district residency drp'],
     ['Plans: first 90 days, from today, final 100 days, next sitting', 'planner.html#catchup', 'Tool', 'plan behind rescue revision weeks study timetable'],
     ['My training map: what to use here, and what to ask for', 'planner.html#gaps', 'Tool', 'gap profile missing postings supervision college offers training map'],
@@ -323,12 +339,12 @@
     ['My record: quarterly summary', 'record.html', 'Tool', 'portfolio logbook appraisal summary quarter'],
     ['Syllabus map', 'record.html#syllabus', 'Tool', 'syllabus coverage 53 topics tracker'],
     ['Log an activity', 'record.html#log', 'Tool', 'conference cme poster paper teaching log'],
-    ['For teachers', 'teachers.html', 'Tool', 'faculty teachers department'],
-    ['Quarterly appraisal form', 'teachers.html#appraisal', 'Tool', 'appraisal nmc formative assessment'],
-    ['Thesis supervision checklist', 'teachers.html#supervision', 'Tool', 'guide supervision thesis'],
-    ['Mentoring', 'teachers.html#mentoring', 'Tool', 'mentor mentee meeting'],
-    ['Feedback guide', 'teachers.html#feedback', 'Tool', 'feedback observed encounter mini-cex'],
-    ['A resident who needs support', 'teachers.html#struggling', 'Tool', 'struggling difficulty burnout distress support'],
+    ['For teachers', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/index.html', 'Tool', 'faculty teachers department'],
+    ['Quarterly appraisal form', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#review', 'Tool', 'appraisal nmc formative assessment'],
+    ['Thesis supervision checklist', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/research.html#stages', 'Tool', 'guide supervision thesis'],
+    ['Mentoring', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/mentoring.html', 'Tool', 'mentor mentee meeting'],
+    ['Feedback guide', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#feedback', 'Tool', 'feedback observed encounter mini-cex'],
+    ['A resident who needs support', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/safe.html#distress', 'Tool', 'struggling difficulty burnout distress support'],
     ['Back up or restore your data', 'about.html#data', 'Tool', 'backup restore erase data'],
     ['Sources', 'about.html#sources', 'Tool', 'references sources nmc pgmer ips itop']
   ];
@@ -425,11 +441,18 @@
   var UI = D.ui || (D.ui = D.store.get('ui', null) || {});
   var file = location.pathname.split('/').pop() || 'index.html';
 
-  function note() {
+  /* The place the reader is in: the page, and the tab if the address names one. */
+  function place(full) {
     var h = (location.hash || '').slice(1), id = h.split(':')[0], tab = null;
     [].forEach.call(document.querySelectorAll('#tabs a[href^="#"]'), function (a) { if (!tab && id && a.getAttribute('href') === '#' + id) tab = a; });
     var room = ((document.querySelector('h1') || {}).textContent || document.title || '').trim();
-    UI.last = { u: file + (h ? '#' + h : ''), t: (room + (tab ? ': ' + tab.textContent.trim() : '')).slice(0, 120), d: D.iso(D.today()) };
+    return { u: file + (full ? (h ? '#' + h : '') : (tab ? '#' + id : '')), t: (room + (tab ? ': ' + tab.textContent.trim() : '')).slice(0, 120) };
+  }
+  function note() {
+    var p = place(true);
+    UI.last = { u: p.u, t: p.t, d: D.iso(D.today()) };
+    var q = place(false);
+    UI.recent = [q].concat((Array.isArray(UI.recent) ? UI.recent : []).filter(function (x) { return x && x.u !== q.u; })).slice(0, 6);
     D.store.set('ui', UI);
   }
   if (file !== 'index.html') { note(); window.addEventListener('hashchange', note); }
@@ -493,4 +516,293 @@
        { label: 'Save this device first', fn: function () { D.saveBackup(); return true; } },
        { label: 'Restore', primary: true, fn: function () { D.restoreText(text); D.toast('Backup restored'); setTimeout(function () { location.reload(); }, 900); } }]);
   };
+  /* ---- My shelf: places the reader has saved, kept with the display settings on this device. ---- */
+  var FAVMAX = 12, OKU = /^[a-z0-9]+\.html(#[\w:.\-]*)?$/i;
+  function favs() { if (!Array.isArray(UI.favs)) UI.favs = []; return UI.favs; }
+  var anchor = document.getElementById('tabs') || document.querySelector('.pagehead');
+  if (anchor && file !== 'index.html' && file !== 'start.html') {
+    var row = document.createElement('p'); row.className = 'favrow noprint';
+    row.innerHTML = '<button type="button" class="small" id="favBtn" aria-pressed="false">Save this place</button><button type="button" class="small" id="remBtn">Remind me</button><button type="button" class="small" id="clsBtn">Classroom view</button><span class="small muted" id="favMsg" role="status"></span>';
+    anchor.parentNode.insertBefore(row, anchor.nextSibling);
+    var favB = document.getElementById('favBtn'), favM = document.getElementById('favMsg');
+    var paint = function () {
+      var p = place(false), on = favs().some(function (x) { return x && x.u === p.u; });
+      favB.setAttribute('aria-pressed', on ? 'true' : 'false'); favB.textContent = on ? 'Saved to my shelf' : 'Save this place';
+    };
+    favB.addEventListener('click', function () {
+      var p = place(false), L = favs(), i = -1;
+      L.forEach(function (x, k) { if (x && x.u === p.u) i = k; });
+      if (i >= 0) { L.splice(i, 1); favM.textContent = 'Removed from your shelf.'; }
+      else if (L.length >= FAVMAX) { favM.textContent = 'Your shelf holds ' + FAVMAX + ' places. Remove one on the home page first.'; return; }
+      else { L.push(p); favM.textContent = 'Saved. Your shelf is on the home page.'; }
+      D.store.set('ui', UI); paint();
+    });
+    window.addEventListener('hashchange', function () { favM.textContent = ''; paint(); });
+    paint();
+  }
+  if (el) {
+    var shelf = document.createElement('p'); shelf.className = 'resume myshelf'; shelf.id = 'myshelf'; shelf.hidden = true;
+    el.parentNode.insertBefore(shelf, el.nextSibling);
+    var drawShelf = function () {
+      var L = favs().filter(function (x) { return x && typeof x.u === 'string' && OKU.test(x.u); });
+      shelf.hidden = !L.length;
+      shelf.innerHTML = L.length ? '<b>My shelf</b>' + L.map(function (x) {
+        return '<span class="shelfi"><a href="' + D.esc(x.u) + '">' + D.esc(x.t || x.u) + '</a><button type="button" class="link" data-unfav="' + D.esc(x.u) + '" aria-label="Remove ' + D.esc(x.t || x.u) + ' from my shelf">Remove</button></span>';
+      }).join('') : '';
+    };
+    shelf.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-unfav]'); if (!b) return;
+      var u = b.getAttribute('data-unfav'); UI.favs = favs().filter(function (x) { return x && x.u !== u; });
+      D.store.set('ui', UI); drawShelf();
+    });
+    drawShelf();
+  }
+
+  /* ---- Form only: on a section that has a form, hide the explanation around it. The review stamp and the form's own caution stay. ---- */
+  var fforms = document.querySelectorAll('main section [data-form]');
+  if (fforms.length) {
+    var fsecs = [];
+    [].forEach.call(fforms, function (f) { var s = f.closest('section'); if (s && fsecs.indexOf(s) < 0) fsecs.push(s); });
+    fsecs.forEach(function (s) {
+      [].forEach.call(s.children, function (c) {
+        var keep = c.tagName === 'H2' || c.hasAttribute('data-form') || c.hasAttribute('data-stamp') || c.hasAttribute('data-held') || !!c.querySelector('[data-form]');
+        if (!keep) c.classList.add('fo-x');
+      });
+      var bar = document.createElement('p'); bar.className = 'fo-bar noprint';
+      bar.innerHTML = '<button type="button" class="small" data-fo aria-pressed="false">Form only</button><span class="small muted" data-fot></span>';
+      var h2 = s.querySelector('h2');
+      if (h2 && h2.parentNode === s) s.insertBefore(bar, h2.nextSibling); else s.insertBefore(bar, s.firstChild);
+    });
+    var setFO = function (on) {
+      document.documentElement.classList.toggle('fo', !!on);
+      [].forEach.call(document.querySelectorAll('[data-fo]'), function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('[data-fot]'), function (t) { t.textContent = on ? 'The explanation is hidden on every page that has a form. Press again to show it.' : 'Hides the explanation and leaves the form.'; });
+    };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fo]'); if (!b) return;
+      UI.formonly = !UI.formonly; D.store.set('ui', UI); setFO(UI.formonly);
+    });
+    setFO(!!UI.formonly);
+  }
+  /* ================= 0.20 and 0.12: getting around, and five small tools ================= */
+  var HTML = document.documentElement;
+  var FACED = /faculty/i.test(((document.querySelector('.edition') || {}).textContent) || '');
+  var PUB = FACED ? 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/' : 'https://suhaschandran4.github.io/Department-without-walls/';
+  var HOMEP = file === 'index.html';
+  var VER = (D.CFG || {}).version || '';
+  var IDS2 = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var closeM = function () { var m = document.querySelector('.modal.open'); if (m) m.classList.remove('open'); };
+  var icon = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var okPlace = function (x) { return x && typeof x.u === 'string' && OKU.test(x.u); };
+
+  /* The first visit is over. The script in the head reads ui.seen on the next page, and on a phone folds the top of the page. */
+  if (!UI.seen) { UI.seen = 1; D.store.set('ui', UI); }
+  var dbw = document.querySelector('.draftbar .wrap');
+  if (dbw) [].slice.call(dbw.childNodes).forEach(function (n) {
+    if (n.nodeType === 3 && n.nodeValue.trim()) { var sp = document.createElement('span'); sp.className = 'dbmore'; sp.textContent = n.nodeValue; dbw.replaceChild(sp, n); }
+  });
+
+  /* A colour for each wing, carried by the room header, the menu and the room cards. */
+  var WING = FACED ? { 'tools.html': 'front', 'about.html': 'front', 'teaching.html': 'clin', 'supervision.html': 'clin', 'therapy.html': 'clin', 'assessment.html': 'assess', 'exams.html': 'assess', 'mentoring.html': 'res', 'development.html': 'res', 'research.html': 'res', 'fellows.html': 'res',
+      'department.html': 'dept', 'safe.html': 'dept', 'commons.html': 'dept', 'exchange.html': 'dept', 'academy.html': 'grow', 'learning.html': 'grow', 'lab.html': 'grow', 'edresearch.html': 'grow' }
+    : { 'planner.html': 'plan', 'record.html': 'plan', 'seen.html': 'clin', 'cases.html': 'clin', 'practice.html': 'clin', 'labs.html': 'clin', 'postings.html': 'clin', 'academics.html': 'acad', 'thesis.html': 'acad', 'atlas.html': 'acad', 'common.html': 'share', 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/index.html': 'share' };
+  if (WING[file]) document.body.setAttribute('data-wing', WING[file]);
+  var tagWing = function (sel) { [].forEach.call(document.querySelectorAll(sel), function (a) { var w = WING[(a.getAttribute('href') || '').split('#')[0]]; if (w) a.setAttribute('data-wing', w); }); };
+  tagWing('a.rcard[href], .plan a.room[href]');
+  /* The key: each wing's shape and colour beside its name. Faculty home has a heading for each wing; the PG floor plan gets one line under it. */
+  [].forEach.call(document.querySelectorAll('h3.wingh'), function (h) {
+    var box = h.nextElementSibling, c = box && box.querySelector('a.rcard[data-wing]'); if (!c) return;
+    var i = document.createElement('i'); i.className = 'wshape'; i.setAttribute('data-wing', c.getAttribute('data-wing')); i.setAttribute('aria-hidden', 'true'); h.insertBefore(i, h.firstChild);
+  });
+  var planEl = document.querySelector('.plan');
+  if (planEl && !FACED && planEl.querySelector('a.room[data-wing]')) {
+    var lg = document.createElement('p'); lg.className = 'winglegend';
+    lg.innerHTML = [['plan', 'Planning and record'], ['clin', 'Clinical work'], ['acad', 'Academic work'], ['share', 'With your teachers']].map(function (x) { return '<span><i class="wshape" data-wing="' + x[0] + '" aria-hidden="true"></i>' + x[1] + '</span>'; }).join('');
+    planEl.parentNode.insertBefore(lg, planEl.nextSibling);
+  }
+  /* the floor plan opens in a dialog from the room header and from the bar at the foot: colour its rooms once it is drawn */
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('button.minimap, [data-bb="rooms"]')) setTimeout(function () { tagWing('.modal.open .fplan a[href]'); }, 0); });
+
+  /* All the sections of a room in one list, and the open one kept in view in the strip. */
+  var tabsEl = document.getElementById('tabs'), tlinks = tabsEl ? [].slice.call(tabsEl.querySelectorAll('a[href^="#"]')) : [];
+  var curTab = function () { var id = (location.hash || '').slice(1).split(':')[0], hit = null; tlinks.forEach(function (a) { if (a.getAttribute('href') === '#' + id) hit = a; }); return hit || tlinks[0] || null; };
+  var secOf = function (a) { return a ? document.getElementById(a.getAttribute('href').slice(1)) : null; };
+  if (tlinks.length > 3) {
+    var asb = document.createElement('button'); asb.type = 'button'; asb.className = 'allsec noprint'; asb.id = 'allSec';
+    asb.innerHTML = icon('<path d="M4 6h16M4 12h16M4 18h16"/>') + '<span>All ' + tlinks.length + ' sections</span>';
+    tabsEl.parentNode.insertBefore(asb, tabsEl);
+    asb.addEventListener('click', function () {
+      var c = curTab();
+      D.modal('Sections in this room', '<ol class="seclist">' + tlinks.map(function (a) { return '<li><a href="' + a.getAttribute('href') + '"' + (a === c ? ' aria-current="true"' : '') + '>' + D.esc(a.textContent.trim()) + '</a></li>'; }).join('') + '</ol>', [{ label: 'Close' }]);
+    });
+    var reveal = function () { var c = curTab(); if (!c) return; var r = c.getBoundingClientRect(), t = tabsEl.getBoundingClientRect(); if (r.left < t.left || r.right > t.right) tabsEl.scrollLeft += r.left - t.left - 12; };
+    window.addEventListener('load', function () { setTimeout(reveal, 80); });
+    window.addEventListener('hashchange', function () { setTimeout(reveal, 40); });
+  }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.modal .seclist a, .modal .shelfsheet a'); if (a) closeM(); });
+
+  /* Previous and next at the foot of each section. */
+  if (tlinks.length > 1) {
+    var addNav = function (i) {
+      var s = secOf(tlinks[i]); if (!s || [].some.call(s.children, function (c) { return c.className === 'secnav noprint'; })) return;
+      var pv = tlinks[i - 1], nx = tlinks[i + 1], n = document.createElement('nav'); n.className = 'secnav noprint'; n.setAttribute('aria-label', 'Other sections of this room');
+      n.innerHTML = (pv ? '<a class="pv" href="' + pv.getAttribute('href') + '"><small>Previous</small>' + D.esc(pv.textContent.trim()) + '</a>' : '<span></span>') +
+        (nx ? '<a class="nx" href="' + nx.getAttribute('href') + '"><small>Next</small>' + D.esc(nx.textContent.trim()) + '</a>' : '<span></span>');
+      s.appendChild(n);
+    };
+    tlinks.forEach(function (a, i) { addNav(i); });
+    var again = function () { var c = curTab(); if (c) addNav(tlinks.indexOf(c)); };
+    window.addEventListener('load', function () { setTimeout(again, 120); }); window.addEventListener('hashchange', function () { setTimeout(again, 60); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.secnav a'); if (!a) return;
+      setTimeout(function () { var el2 = document.getElementById('allSec') || tabsEl, y = el2.getBoundingClientRect().top + window.pageYOffset - 76; window.scrollTo(0, Math.max(0, y)); }, 50);
+    });
+  }
+
+  /* "On this page" for a section with four or more parts of its own. */
+  var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  [].forEach.call(document.querySelectorAll('main section[id]'), function (s) {
+    var hs = [].filter.call(s.children, function (c) { return c.tagName === 'H3'; });
+    if (hs.length < 4) return;
+    var p = document.createElement('p'); p.className = 'onpage noprint fo-x';
+    p.innerHTML = '<b>On this page</b>' + hs.map(function (h, i) { return '<button type="button" data-onp="' + i + '">' + D.esc(h.textContent.trim()) + '</button>'; }).join('');
+    s.insertBefore(p, hs[0]);
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-onp]'); if (!b) return; var h = hs[+b.getAttribute('data-onp')];
+      window.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + window.pageYOffset - 80), behavior: calm ? 'auto' : 'smooth' });
+      h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (err) {}
+    });
+  });
+
+  /* One line under each section's title: how long it takes, how many sheets it has, and whether what is typed is kept. Worked out from the page itself. */
+  var toolLine = function () {
+    var s = secOf(curTab()); if (!s || s.hidden) return;
+    var h2 = null; [].forEach.call(s.children, function (c) { if (!h2 && c.tagName === 'H2') h2 = c; if (c.className === 'toolline small') h2 = false; });
+    if (!h2) return;
+    var count = function (t) { return ((t || '').match(/\S+/g) || []).length; };
+    var words = count(s.innerText), holders = [].slice.call(s.querySelectorAll('[data-form]'));
+    holders.forEach(function (f) { words -= count(f.innerText); });
+    var forms = holders.map(function (f) { return (window.DWWF_FORMS || {})[f.getAttribute('data-form')]; }).filter(Boolean);
+    var mins = Math.max(1, Math.round(Math.max(0, words) / 180)), t = 'About ' + mins + (mins === 1 ? ' minute' : ' minutes') + ' to read.';
+    if (forms.length) {
+      var kept = forms.filter(function (f) { return f.keep && f.keep !== 'none'; }).length, one = forms.length === 1;
+      t += ' ' + forms.length + (one ? ' sheet' : ' sheets') + ' to fill. ' + (kept === forms.length ? 'What you type in ' + (one ? 'it' : 'them') + ' is kept on this device.' : (kept === 0 ? 'What you type is not kept: download or copy it.' : 'Some sheets are kept on this device and some are not: each one says.'));
+      if (forms.some(function (f) { return f.share; })) t += ' A resident and a teacher can pass a sheet to each other as a file.';
+    }
+    var p = document.createElement('p'); p.className = 'toolline small'; p.textContent = t;
+    s.insertBefore(p, h2.nextSibling);
+  };
+  if (tlinks.length) { window.addEventListener('load', function () { setTimeout(toolLine, 200); }); window.addEventListener('hashchange', function () { setTimeout(toolLine, 120); }); }
+
+  /* Home page: recent places, what is new, and an Install button where the browser offers one. */
+  if (el) {
+    var rec = (Array.isArray(UI.recent) ? UI.recent : []).filter(okPlace).slice(1, 6);
+    if (rec.length) {
+      var rp = document.createElement('p'); rp.className = 'resume recentp'; rp.id = 'recent';
+      rp.innerHTML = '<b>Recent</b>' + rec.map(function (x) { return '<a href="' + D.esc(x.u) + '">' + D.esc(x.t || x.u) + '</a>'; }).join('');
+      var after = document.getElementById('myshelf') || el; after.parentNode.insertBefore(rp, after.nextSibling);
+    }
+    var news = function () {
+      var np = document.createElement('p'); np.className = 'resume whatsnew'; np.id = 'whatsnew';
+      np.innerHTML = '<b>New in version ' + D.esc(VER) + '.</b> ' + D.esc((D.CFG || {}).news || '') + ' <a href="about.html#changes">What changed</a> <button type="button" class="link" id="newsOk">Got it</button>';
+      el.parentNode.insertBefore(np, el);
+      document.getElementById('newsOk').addEventListener('click', function () { UI.ver = VER; D.store.set('ui', UI); np.parentNode.removeChild(np); });
+    };
+    if (VER) { if (!UI.ver) { if (UI.last) news(); else { UI.ver = VER; D.store.set('ui', UI); } } else if (UI.ver !== VER) news(); }
+    var ip = document.createElement('p'); ip.className = 'resume'; ip.id = 'installP'; ip.hidden = true;
+    ip.innerHTML = '<button type="button" class="link" id="instBtn" style="margin-left:0">Install this toolkit on this device</button> <span class="small">It then opens like an app, and works without a connection.</span>';
+    el.parentNode.insertBefore(ip, el.nextSibling);
+    var inst = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); inst = e; ip.hidden = false; });
+    window.addEventListener('appinstalled', function () { ip.hidden = true; inst = null; });
+    document.getElementById('instBtn').addEventListener('click', function () { if (!inst) return; inst.prompt(); var done = function () { ip.hidden = true; inst = null; }; if (inst.userChoice && inst.userChoice.then) inst.userChoice.then(done, done); else done(); });
+  }
+
+  /* A mark in the header when the device is offline. */
+  var tw = document.querySelector('.top .wrap');
+  if (tw) {
+    var om = document.createElement('span'); om.className = 'offmark'; om.setAttribute('role', 'status'); om.hidden = true;
+    tw.insertBefore(om, tw.children[1] || null);
+    var setOff = function () { var off = navigator.onLine === false; om.textContent = off ? 'Offline: your work is still here' : ''; om.hidden = !off; };
+    window.addEventListener('online', setOff); window.addEventListener('offline', setOff); setOff();
+  }
+
+  /* The floating Home button has nothing to do on the home page itself. */
+  if (HOMEP) { var hf = document.querySelector('.homefab'); if (hf) hf.style.display = 'none'; }
+
+  /* A bar at the foot of a phone screen: home, search, my shelf, rooms. On a phone it takes the place of the menu and the floating Home button. */
+  if (file !== 'start.html' && tw) {
+    var bb = document.createElement('nav'); bb.className = 'botbar noprint'; bb.setAttribute('aria-label', 'Quick access');
+    bb.innerHTML = '<a href="index.html"' + (HOMEP ? ' aria-current="page"' : '') + '>' + icon('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + '<span>Home</span></a>' +
+      '<button type="button" data-bb="search">' + icon('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>') + '<span>Search</span></button>' +
+      '<button type="button" data-bb="shelf">' + icon('<path d="M6 3h12v18l-6-4-6 4z"/>') + '<span>My shelf</span></button>' +
+      '<button type="button" data-bb="rooms">' + icon('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>') + '<span>Rooms</span></button>';
+    document.body.appendChild(bb); HTML.classList.add('has-bot');
+    bb.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bb]'); if (!b) return; var k = b.getAttribute('data-bb');
+      if (k === 'search' && D.openSearch) D.openSearch();
+      if (k === 'rooms') { if (D.openPlan) D.openPlan(); else location.href = 'index.html'; }
+      if (k === 'shelf') {
+        var L = favs().filter(okPlace), R = (Array.isArray(UI.recent) ? UI.recent : []).filter(okPlace).slice(0, 5);
+        var li = function (x) { return '<li><a href="' + D.esc(x.u) + '">' + D.esc(x.t || x.u) + '</a></li>'; };
+        D.modal('My shelf', '<div class="shelfsheet"><h3>Saved</h3>' + (L.length ? '<ul>' + L.map(li).join('') + '</ul>' : '<p class="muted">Nothing saved yet. Open a section and press "Save this place".</p>') +
+          '<h3>Recent</h3>' + (R.length ? '<ul>' + R.map(li).join('') + '</ul>' : '<p class="muted">Nothing yet.</p>') + '</div>', [{ label: 'Close' }]);
+      }
+    });
+  }
+
+  /* Remind me: a calendar file for this section. The file holds the section's name and public address, and a note if one is typed. */
+  var remB = document.getElementById('remBtn');
+  if (remB) remB.addEventListener('click', function () {
+    var p = place(false), d0 = D.iso(D.addDays(D.today(), 7));
+    D.modal('Remind me', '<p>This saves a calendar file for this section. Open the file to add it to the calendar on your phone or computer. Nothing is sent anywhere.</p>' +
+      '<div class="field"><label for="remD">On</label><input type="date" id="remD" value="' + d0 + '"></div>' +
+      '<div class="field"><label for="remR">Repeat</label><select id="remR"><option value="">Once</option><option value="WEEKLY">Every week</option><option value="MONTHLY">Every month</option></select></div>' +
+      '<div class="field"><label for="remN">A note to yourself (optional)</label><input type="text" id="remN" maxlength="80" placeholder="No names or numbers"></div><p class="small" id="remMsg" role="status" style="min-height:1.3em"></p>',
+      [{ label: 'Cancel' }, { label: 'Save the calendar file', primary: true, fn: function () {
+        var d = D.parseD(document.getElementById('remD').value), note = document.getElementById('remN').value.trim(), rr = document.getElementById('remR').value, msg = document.getElementById('remMsg');
+        if (!d) { msg.textContent = 'Choose a date.'; return true; }
+        if (IDS2.test(note)) { msg.textContent = 'That looks like an ID number. Leave it out.'; return true; }
+        var ymd = function (x) { return x.getFullYear() + ('0' + (x.getMonth() + 1)).slice(-2) + ('0' + x.getDate()).slice(-2); };
+        var ie = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n'); };
+        var title = 'Department Without Walls: ' + (note ? note : p.t), url = PUB + p.u;
+        var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IToP//Department Without Walls//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+          'UID:dww' + Date.now().toString(36) + '@department-without-walls', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
+          'DTSTART;VALUE=DATE:' + ymd(d), 'DTEND;VALUE=DATE:' + ymd(D.addDays(d, 1)), 'SUMMARY:' + ie(title), 'DESCRIPTION:' + ie(p.t + '\n' + url), 'URL:' + url];
+        if (rr) L.push('RRULE:FREQ=' + rr);
+        L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + ie(title), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR');
+        (D.saveFile0 || D.saveFile)('Department Without Walls reminder.ics', L.join('\r\n'), 'text/calendar');
+      } }]);
+  });
+
+  /* Classroom view: one section, large, with nothing else on the screen and a QR code for the room to scan. */
+  var clsB = document.getElementById('clsBtn'), wasFull = false;
+  var classOff = function () {
+    if (!HTML.classList.contains('classroom')) return;
+    HTML.classList.remove('classroom');
+    ['clsBar', 'clsQr'].forEach(function (i) { var x = document.getElementById(i); if (x) x.parentNode.removeChild(x); });
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+    wasFull = false; if (clsB) clsB.focus();
+  };
+  var classOn = function () {
+    if (HTML.classList.contains('classroom')) return;
+    var p = place(false), bar = document.createElement('div'); bar.className = 'clsbar'; bar.id = 'clsBar';
+    bar.innerHTML = '<span class="clst"><b>Department Without Walls</b> ' + D.esc(p.t) + '</span><span class="clsd">Draft for review</span><span class="clsbtns"><button type="button" id="clsQrT" aria-pressed="true">Hide the QR code</button><button type="button" id="clsExit">Leave classroom view</button></span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var q = document.createElement('div'); q.className = 'clsqr'; q.id = 'clsQr'; q.innerHTML = '<div id="clsQrPic"></div><p>Open this on your phone</p>';
+    document.body.appendChild(q);
+    HTML.classList.add('classroom');
+    var draw = function () { try { var c = window.qrcode(0, 'M'); c.addData(PUB + p.u); c.make(); document.getElementById('clsQrPic').innerHTML = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace('<svg ', '<svg role="img" aria-label="QR code for this section" '); } catch (e) {} };
+    if (window.qrcode) draw(); else { var sc = document.createElement('script'); sc.src = 'qr.js?v=' + encodeURIComponent(VER); sc.onload = draw; document.head.appendChild(sc); }
+    try { if (HTML.requestFullscreen) { var fr = HTML.requestFullscreen(); if (fr && fr.catch) fr.catch(function () {}); } } catch (e) {}
+    window.scrollTo(0, 0);
+    document.getElementById('clsExit').addEventListener('click', classOff);
+    document.getElementById('clsQrT').addEventListener('click', function () { q.hidden = !q.hidden; this.setAttribute('aria-pressed', q.hidden ? 'false' : 'true'); this.textContent = q.hidden ? 'Show the QR code' : 'Hide the QR code'; });
+    document.getElementById('clsExit').focus();
+  };
+  if (clsB) {
+    clsB.addEventListener('click', classOn);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.querySelector('.modal.open')) classOff(); });
+    document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) wasFull = true; else if (wasFull) classOff(); });
+  }
 })();

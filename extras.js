@@ -152,6 +152,24 @@
     window.addEventListener('pagehide', function () { stop(); clear(); });
   }
 
+  /* ====================== the interval reader (statistics in a paper) ====================== */
+  if ($('ivGo')) {
+    $('ivGo').addEventListener('click', function () {
+      var e = parseFloat($('ivE').value), lo = parseFloat($('ivL').value), hi = parseFloat($('ivH').value), ratio = $('ivK').value === 'ratio', nul = ratio ? 1 : 0, out = $('ivOut');
+      if (isNaN(e) || isNaN(lo) || isNaN(hi)) { out.innerHTML = '<p class="small">Enter the estimate and both ends of the interval, as numbers.</p>'; return; }
+      if (lo > hi) { var t = lo; lo = hi; hi = t; }
+      if (e < lo || e > hi) { out.innerHTML = '<p class="small">The estimate should lie inside its own interval. Check the three numbers against the table.</p>'; return; }
+      if (ratio && lo <= 0) { out.innerHTML = '<p class="small">A ratio and its interval are above zero. Check the numbers.</p>'; return; }
+      var inside = lo <= nul && hi >= nul, L = [];
+      L.push('The study\'s best estimate is ' + e + '. Values from ' + lo + ' to ' + hi + ' fit the data reasonably well.');
+      L.push(inside ? 'The interval includes ' + nul + ', which is "no difference" for a ' + (ratio ? 'ratio' : 'difference') + '. At the usual 5% level this result is not statistically significant. That is not proof of no effect: look at how wide the interval is.'
+                    : 'The interval does not include ' + nul + ', which is "no difference" for a ' + (ratio ? 'ratio' : 'difference') + '. At the usual 5% level this result is statistically significant.');
+      L.push('Now ask the clinical question. Would the effect matter to a patient if the truth were ' + lo + '? If it were ' + hi + '? If the answer differs at the two ends, the study has not settled it.');
+      if (ratio) L.push('For a ratio, ' + e + ' means the outcome was ' + (e >= 1 ? ((e - 1) * 100).toFixed(0) + '% more' : ((1 - e) * 100).toFixed(0) + '% less') + ' frequent in relative terms. Find the absolute numbers as well: a large relative change in a rare outcome is still a small change.');
+      out.innerHTML = '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="small muted" style="margin-bottom:0">This reads a 95% interval only. It cannot judge the design, the measurements or who dropped out.</p>';
+    });
+  }
+
   /* ====================== a batchmate plays the patient ====================== */
   var pb = $('playOut');
   if (pb) {
