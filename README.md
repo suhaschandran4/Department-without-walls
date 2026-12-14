@@ -37,6 +37,7 @@ Case Studio, the psychotherapy log, the planner and the session formats follow t
 | health.js | Written by the build: the editor's health report on the reviewer's route (0.19) |
 | exercises.js | The list of resident exercises a teacher can send, and the card on start.html that shows a set of them. The same file is in the Faculty Edition: keep the two copies the same (0.20) |
 | ipsawards.js | The awards of the Indian Psychiatric Society: the list, the zonal awards and the day they were read. The same file is in the Faculty Edition. Check it against the Society's pages every year, and change the date in the file and in config.js (0.21) |
+| shell.js, last part | What the papers say (0.22): the 65 references shown on the About page, the short notes placed beside sections, and three added blocks. Made by build/ev22.py from a list checked on 14 December 2026; the same in the Faculty Edition. Unreviewed: 16 papers were read in full and the rest are marked |
 | qr.js | Draws the QR code in Classroom view. qrcode-generator by Kazuhiko Arase, MIT licence: keep its notice with the file (0.20) |
 | extras.js | The unit phrasebook, five questions for the batch group, reading aloud, Hear yourself, and Play the patient (edit the scripts here) (0.17) |
 | mistakes.js | The mistake notebook: the reasons tapped after missed questions, shown back to the resident (0.16) |

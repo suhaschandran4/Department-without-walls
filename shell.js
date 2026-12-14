@@ -234,6 +234,7 @@
     ['Mistake notebook: why answers go wrong, and the next step', 'atlas.html#mistakes', 'Tool', 'mistake library error notebook wrong answer why missed pattern slip same mistake'],
     ['A case that changes: one case, one fact changed at a time', 'cases.html#change', 'Tool', 'case mutation variation contrast differential what changes reasoning open diagnosis'],
     ['Say what you need, and how much time you have', 'index.html#needs', 'Tool', 'what do i need help route front door time minutes where to start'],
+    ['What the papers say: the 65 papers behind the notes in the rooms', 'about.html#evidence', 'Tool', 'evidence papers references research literature studies citation journal what the papers say'],
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
@@ -806,4 +807,228 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.querySelector('.modal.open')) classOff(); });
     document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement) wasFull = true; else if (wasFull) classOff(); });
   }
+})();
+
+/* ---- EVIDENCE: what the papers say. Shared by both editions. Made by build/mk_evidence.py from the list checked on 14 December 2026; edit that file, not this one. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW || {};
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var G = ["Postgraduate psychiatry training in India", "Teachers of psychiatry in India", "Psychiatry training elsewhere", "Residency training in general", "Developing teachers"];
+  /* n, authors, title, journal, year and place, doi, read in full (1) or abstract only (0), group */
+  var R = [
+    [1, "Singh OP", "Postgraduate psychiatry training in India: National Medical Commission competency-based PG curriculum", "Indian Journal of Psychiatry", "2022;64(4):329-330", "10.4103/indianjpsychiatry.indianjpsychiatry_426_22", 0, 0],
+    [2, "Seervi A, et al", "Transforming Psychiatry Residency Training in India: From Expansion to Competency-based Medical Education", "Annals of Indian Psychiatry", "2026", "10.4103/aip.aip_269_25", 0, 0],
+    [3, "Kar SK", "Competency-based medical education in India: Barriers in implementation in psychiatry", "Odisha Journal of Psychiatry", "2022;18(2):65-66", "10.4103/ojp.ojp_5_23", 0, 0],
+    [4, "Kumar A, et al", "An appraisal of psychotherapy training during psychiatry residency program in India: A national survey", "Indian Journal of Psychiatry", "2024;66(4):373-380", "10.4103/indianjpsychiatry.indianjpsychiatry_24_23", 1, 0],
+    [5, "Kumar A, et al", "What We Know, We See and Do: Formative Assessments Practices of Psychiatry: Postgraduate Residency from a General Hospital Psychiatry Unit in India", "Indian Journal of Psychological Medicine", "2024;46(5):466-470", "10.1177/02537176241273711", 0, 0],
+    [6, "Nebhinani N, et al", "Feedback Framework in Psychiatry Residency Training: A Cross-sectional Survey Amongst Psychiatry Post-graduate Residents of India", "Indian Journal of Psychological Medicine", "2025", "10.1177/02537176251355121", 1, 0],
+    [7, "Chauhan VS, et al", "Identifying entrustable professional activities for postgraduation in psychiatry: What should a psychiatrist be able to do?", "Industrial Psychiatry Journal", "2022;31(1):49-55", "10.4103/ipj.ipj_124_21", 1, 0],
+    [8, "Ravishankar M, et al", "Competency-based postgraduate training: Mentoring and monitoring using entrustable professional activities with descriptive rubrics for objectivity: A step beyond Dreyfus", "The National Medical Journal of India", "2024;36:176-181", "10.25259/nmji_860_2021", 0, 0],
+    [9, "Mehra A, et al", "Psychopathology teaching in residency program: An art losing its shine: Psychiatry trainee residents’ experience", "Archives of Mental Health", "2024;25(2):135-139", "10.4103/amh.amh_211_23", 0, 0],
+    [10, "Mehra A, et al", "The Hidden Curriculum in the Postgraduate Psychiatry Trainee Program", "Indian Journal of Psychological Medicine", "2026", "10.1177/02537176261445314", 0, 0],
+    [11, "Gupta RK, et al", "Research training needs of psychiatry postgraduates in India: insights from a cross-sectional survey", "European Psychiatry", "2026;69(S1):S388-S389 (conference abstract)", "10.1192/j.eurpsy.2026.10965", 0, 0],
+    [12, "Suhas S, et al", "Training Initiative for Psychiatry Post-graduate students (TIPPS): a Unique Early Career Psychiatry Training Initiative in India and Its Response to the COVID-19 Pandemic", "Academic Psychiatry", "2022;46(6):763-768", "10.1007/s40596-021-01570-4", 0, 0],
+    [13, "Bhandary RP, et al", "Objective Structured Clinical Examination for Postgraduate Training and Assessment in Psychiatry: Manipal Experience", "Indian Journal of Psychological Medicine", "2023;45(5):533-536", "10.1177/02537176231184599", 0, 0],
+    [14, "Suhas S, et al", "Clinical Linguistic Proficiency Program: An Innovation to Bridge Language Incompatibility in the Training of Psychiatric Residents", "Indian Journal of Psychological Medicine", "2024;46(5):480-484", "10.1177/02537176241273749", 0, 0],
+    [15, "Sethi MIS, et al", "Benchmarking Large Language Models Against Psychiatry Residents Using Traditional Institutional Assessments", "Indian Journal of Psychological Medicine", "2026", "10.1177/02537176261435658", 1, 0],
+    [16, "Sawant NS, et al", "A Retrospective Analysis of the Feedback of the West Zonal Virtual Postgraduate Teaching Program", "Annals of Indian Psychiatry", "2025;9(2):142-146", "10.4103/aip.aip_72_24", 0, 0],
+    [17, "Pal A, et al", "Survey of Felt Needs Among Teachers of Psychiatry in Institutes of National Importance (INI) to Improve the Quality of Undergraduate and Postgraduate Training", "Indian Journal of Psychological Medicine", "2024;46(5):439-444", "10.1177/02537176241273919", 1, 1],
+    [18, "Singh S, et al", "Felt needs of undergraduate and postgraduate psychiatry teachers in India: Cross-sectional survey across institutes of National Importance (INI) and Non-INIs", "Indian Journal of Psychiatry", "2026;68(10):915-921", "10.4103/indianjpsychiatry_567_26", 1, 1],
+    [19, "Akshatha CJ, et al", "Evaluating effectiveness of Indian teachers of psychiatry (IToP)-scholarship for teachers toward enrichment of psychiatry teaching skills (STEPS) training program among psychiatry teachers in India: A cross-sectional study", "Indian Journal of Psychiatry", "2026;68(5):465-469", "10.4103/indianjpsychiatry_1276_25", 1, 1],
+    [20, "Kishor M, et al", "Can subject specific teacher’s forum transform medical education in India? The IToP Model", "Indian Journal of Psychiatry", "2024;66(12):1081-1082", "10.4103/indianjpsychiatry.indianjpsychiatry_1060_24", 0, 1],
+    [21, "Narasimha VL, et al", "Advances in Psychiatry Training and Faculty Development in India", "Indian Journal of Psychological Medicine", "2024;46(5):391-399", "10.1177/02537176241284348", 0, 1],
+    [22, "Verma N, et al", "Research in Psychiatry Medical Education through “MUST Enrich Grant”: A Scoping Review", "Indian Journal of Psychological Medicine", "2024;46(5):382-390", "10.1177/02537176241265742", 0, 1],
+    [23, "Bembade S, et al", "Enhancing Teaching Competence Through a Faculty Development Program: Impact of the Basic Course in Medical Education Technology (BCME) Program in a Tertiary Medical Institution", "Cureus", "2025", "10.7759/cureus.82972", 0, 1],
+    [24, "Sulena S, et al", "Challenges in Implementing Competency-based Medical Education in India: Stakeholders’ Perspective: A Mixed-method Analysis", "International Journal of Applied & Basic Medical Research", "2024;14(4):225-232", "10.4103/ijabmr.ijabmr_268_24", 0, 1],
+    [25, "Pinto da Costa M, et al", "Shaping psychiatry education worldwide: lessons from the past and future directions", "International Review of Psychiatry", "2026;38(1-3):102-111", "10.1080/09540261.2025.2584633", 0, 2],
+    [26, "Baenziger K, et al", "Coaching in Postgraduate Competency-Based Medical Education: a Qualitative Exploration of Three Models", "Academic Psychiatry", "2023;47(1):10-17", "10.1007/s40596-022-01628-x", 0, 2],
+    [27, "Yan F, et al", "Establishing entrustable professional activities for psychiatry residents in China", "BMC Medical Education", "2023;23(1):623", "10.1186/s12909-023-04583-9", 0, 2],
+    [28, "Stephan A, et al", "Entrustable Professional Activities and Learning: The Postgraduate Trainee Perspective", "Academic Psychiatry", "2023;47(2):134-142", "10.1007/s40596-022-01712-2", 0, 2],
+    [29, "Cardella L, et al", "Applying a Competency-Based Medical Education Framework to Development of Residents’ Feedback Skills", "Academic Psychiatry", "2024;48(4):329-333", "10.1007/s40596-024-01973-z", 0, 2],
+    [30, "Thakur A, et al", "Implementation of structured feedback in a psychiatry residency program in Canada: a qualitative analysis study", "Frontiers in Psychiatry", "2023;14:1276985", "10.3389/fpsyt.2023.1276985", 0, 2],
+    [31, "Tanyeri Kayahan S, et al", "Psychotherapy training in psychiatry: a systematic review and narrative synthesis on the supervision experiences of early-career psychiatrists", "Psychiatry Research", "2026;365:117356", "10.1016/j.psychres.2026.117356", 0, 2],
+    [32, "Salgado RM, et al", "Psychotherapy training in psychiatry residencies: A review of trainees’ perspectives", "The European Journal of Psychiatry", "2024;38(4):100263", "10.1016/j.ejpsy.2024.100263", 0, 2],
+    [33, "Hoo KHR, et al", "Use of Virtual Patients and Related Training Outcomes in Postgraduate Psychiatry Residency Education: A Scoping Review", "Academic Psychiatry", "2026;50(1):64-78", "10.1007/s40596-025-02174-y", 0, 2],
+    [34, "Mokhtari S, et al", "Innovative technologies in psychiatry education: a systematic review", "BMC Medical Education", "2026;26(1):1254", "10.1186/s12909-026-09573-1", 0, 2],
+    [35, "Richard O, et al", "Simulation training in suicide risk assessment and intervention: a systematic review and meta-analysis", "Medical Education Online", "2023;28(1):2199469", "10.1080/10872981.2023.2199469", 1, 2],
+    [36, "Jameyfield EL, et al", "Best practices for teaching verbal de-escalation in health professions education: a systematic review", "Academic Medicine", "2026;101(7):869-881", "10.1093/acamed/wvag026", 0, 2],
+    [37, "Bahji A, et al", "Assessing research competency development in Canadian psychiatry residency programs: A systematic review and future directions", "SAGE Open Medicine", "2023;11:20503121231216846", "10.1177/20503121231216846", 0, 2],
+    [38, "Mikulich-Gilbertson SK, et al", "Research Literacy in Residency: Development, Implementation, and Outcomes for the Psychiatry Research Methods and Scholarship (PReMS) Curriculum", "Academic Psychiatry", "2026;50(3):287-292", "10.1007/s40596-026-02309-9", 0, 2],
+    [39, "Aroori P, et al", "Making the Implicit Explicit: Teaching Clinical Reasoning in Psychiatry", "The Clinical Teacher", "2026;24(1):e70575", "10.1111/tct.70575", 0, 2],
+    [40, "Coleman M, et al", "Remote supervision in psychiatry training: Unlocking capacity and technology", "Australasian Psychiatry", "2022;30(6):768-770", "10.1177/10398562221127825", 0, 2],
+    [41, "de Mélo Silva Júnior ML, et al", "Individual and residency program factors related to depression, anxiety and burnout in physician residents: a Brazilian survey", "BMC Psychiatry", "2022;22(1):272", "10.1186/s12888-022-03916-0", 1, 2],
+    [42, "Chew QH, et al", "Burn-out and relationship with the learning environment among psychiatry residents: a longitudinal study", "BMJ Open", "2022;12(9):e060148", "10.1136/bmjopen-2021-060148", 1, 2],
+    [43, "Maguire PA, et al", "Workplace bullying of psychiatric trainees: systematic review", "BJPsych Bulletin", "2025;49(5):315-324", "10.1192/bjb.2024.58", 0, 2],
+    [44, "Khan M, et al", "Artificial Intelligence in Psychiatric Graduate Medical Education", "Academic Psychiatry", "2026", "10.1007/s40596-026-02406-9", 0, 2],
+    [45, "Abbas MJ, et al", "A comparison of the quality of integrated case formulations produced by UK psychiatric trainees and an artificial intelligence-assisted application", "BJPsych Bulletin", "2026;50(3):217-222", "10.1192/bjb.2025.10160", 0, 2],
+    [46, "Zeng J, et al", "Embracing the Future of Medical Education With Large Language Model-Based Virtual Patients: Scoping Review", "Journal of Medical Internet Research", "2025;27:e79091", "10.2196/79091", 0, 2],
+    [47, "AlMarzooqi LM, et al", "Residents as Teachers in postgraduate medical education: a structured review of global evidence and emerging gaps", "BMC Medical Education", "2026;26(1):1392", "10.1186/s12909-026-09920-2", 1, 3],
+    [48, "Bruton Joe M, et al", "Mentorship Programs in Residency: A Scoping Review", "Journal of Graduate Medical Education", "2023;15(2):190-200", "10.4300/jgme-d-22-00415.1", 0, 3],
+    [49, "Shafian S, et al", "The feedback dilemma in medical education: insights from medical residents’ perspectives", "BMC Medical Education", "2024;24(1):424", "10.1186/s12909-024-05398-y", 0, 3],
+    [50, "Renting N, et al", "Effectiveness of a supervisor training on quality of feedback to internal medicine residents: a controlled longitudinal multicentre study", "BMJ Open", "2023;13(9):e076946", "10.1136/bmjopen-2023-076946", 1, 3],
+    [51, "Özturan İU, et al", "Programmatic assessment and competency development in postgraduate medical education: a systematic review and narrative synthesis", "Frontiers in Medicine", "2026;13:1873126", "10.3389/fmed.2026.1873126", 0, 3],
+    [52, "Parsons AS, et al", "A Targeted Clinical Reasoning Remediation Program for Residents and Fellows in Need", "Journal of Graduate Medical Education", "2024;16(4):469-474", "10.4300/jgme-d-23-00822.1", 0, 3],
+    [53, "Parris RS, et al", "Effect of Coaching on Trainee Burnout, Professional Fulfillment, and Errors: A Randomized Controlled Trial", "Academic Medicine", "2025;100(8):940-949", "10.1097/acm.0000000000005999", 1, 3],
+    [54, "Kiratipaisarl W, et al", "Individual and organizational interventions to reduce burnout in resident physicians: a systematic review and meta-analysis", "BMC Medical Education", "2024;24(1):1234", "10.1186/s12909-024-06195-3", 1, 3],
+    [55, "Sumi, et al", "Comparative Efficacy of Interventions for Burnout in Physician Residents: A Systematic Review and Network Meta-Analysis of Randomized Controlled Trials", "JMA Journal", "2026;9(4)", "10.31662/jmaj.2026-0032", 0, 3],
+    [56, "Price DW, et al", "The Effect of Spaced Repetition on Learning and Knowledge Transfer in a Large Cohort of Practicing Physicians", "Academic Medicine", "2025;100(1):94-102", "10.1097/acm.0000000000005856", 1, 3],
+    [57, "Kohan M, et al", "A systematic review of faculty development programs based on the Harden teacher’s role framework model", "BMC Medical Education", "2023;23(1):910", "10.1186/s12909-023-04863-4", 1, 4],
+    [58, "Cotta RMM, et al", "The effectiveness of faculty development programs for training university professors in the health area: a systematic review and meta-analysis", "BMC Medical Education", "2024;24(1):768", "10.1186/s12909-024-05735-1", 0, 4],
+    [59, "Van Schalkwyk S, et al", "Disentangling faculty development: A scoping review towards a rich description of the concept and its practice", "Medical Teacher", "2025;47(8):1304-1325", "10.1080/0142159x.2024.2429612", 0, 4],
+    [60, "Misky GJ, et al", "Faculty Development in Academic Hospital Medicine: a Scoping Review", "Journal of General Internal Medicine", "2023;38(8):1955-1961", "10.1007/s11606-023-08089-4", 0, 4],
+    [61, "Kumar A, et al", "Faculty development programmes in medical education in the Eastern Mediterranean Region: a systematic review", "Eastern Mediterranean Health Journal", "2022;28(5):362-380", "10.26719/emhj.22.014", 0, 4],
+    [62, "Walsh AL, et al", "Stronger Together: A Longitudinal Follow-Up Study of Psychiatric Educators Participating in an International Faculty Development Program", "MedEdPublish", "2026;16:131", "10.12688/mep.21878.1", 0, 4],
+    [63, "Brode EC, et al", "Faculty Development for the People: Workplace-Based Solutions for Busy Clinicians", "The Clinical Teacher", "2025;22(3):e70073", "10.1111/tct.70073", 0, 4],
+    [64, "Bunin JL, et al", "Meeting the needs of clinician-educators: An innovative faculty development community of practice", "The Clinical Teacher", "2022;19(5):e13517", "10.1111/tct.13517", 0, 4],
+    [65, "Chadha N, et al", "How do we teach generative artificial intelligence to medical educators? Pilot of a faculty development workshop using ChatGPT", "Medical Teacher", "2025;47(1):160-162", "10.1080/0142159x.2024.2341806", 0, 4]
+  ];
+  /* page#tab -> [what the papers say, reference numbers] */
+  var N = {
+    "seen.html#feedback": ["In a survey of 262 Indian psychiatry residents from 84 institutions, 94.7% said a feedback system is necessary, and most wanted feedback in person, from faculty and senior residents. One short practice session improved the feedback that supervisors gave, and the gain lasted six months.", [6, 50, 49, 29, 30]],
+    "common.html#observe": ["Being watched at work is the basis of useful feedback, and a recording lets you watch yourself afterwards.", [29, 30]],
+    "common.html#super": ["In a trial that randomised 184 trainees, four guided meetings with a trained coach from another department lowered burnout more than mentoring alone. It was one centre, and the group analysed was small.", [53, 26, 48]],
+    "record.html#passport": ["An Indian group has listed 167 entrustable activities for psychiatry and rated just over half of them vital. The list came from one centre and has not been tested in use. Trainees elsewhere say such lists help only when supervisors value them.", [7, 8, 27, 28]],
+    "atlas.html#cards": ["In a randomised study of 26,258 family physicians and residents, doctors who met their missed questions again later answered 58% of them correctly, against 43% without the repeats. They also did better on reworded questions.", [56]],
+    "atlas.html#mistakes": ["In the same study, the questions brought back first were those answered wrongly with high confidence.", [56]],
+    "cases.html#therapy": ["In a national survey of 367 psychiatrists, 73.8% had psychotherapy in their curriculum, yet more than half had no separate posting, logbook or evaluation for it, and 95.4% thought their training in it could have been better. Reviews from other countries find supervision uneven.", [4, 31, 32]],
+    "cases.html#play": ["Across 96 studies of simulation for suicide risk assessment, the randomised trials showed better attitudes and self-rated skills, and no gain in factual knowledge. De-escalation is best taught with teaching followed by active practice.", [35, 36, 33, 46]],
+    "cases.html#reasoning": ["Among trainees referred for help with clinical reasoning in one programme, the commonest weak point was forming early hypotheses.", [52, 39]],
+    "cases.html#phenomenology": ["Residents in one Indian report say psychopathology is under-taught at the bedside, and ask for supervised interviews with real patients in the first year.", [9]],
+    "labs.html#talk": ["In trials of simulation training, what improved was attitude and self-rated skill, not factual knowledge. The gain comes from saying the words aloud.", [35, 36]],
+    "labs.html#research": ["Indian postgraduates report a need for structured research training and mentorship. One residency teaches research methods through resident-led discussion of papers written by its own teachers.", [11, 38, 37, 22]],
+    "academics.html#teach": ["A review of 32 studies found that residents carry large teaching loads with no preparation, and that longer programmes outlast single workshops. In an Indian survey, 12.8% of senior residents had any formal training in teaching.", [47, 18, 20]],
+    "academics.html#formats": ["One residency teaches research methods through resident-led discussion of papers written by its own teachers. A Canadian review found no tested model of research training to copy.", [38, 37, 11]],
+    "academics.html#openclinic": ["Teaching shared between centres has Indian precedents: a national platform led by trainees, and a zonal teaching programme held online. Remote supervision is argued to widen the pool of supervisors.", [12, 16, 40]],
+    "common.html#online": ["In one Indian department, three chatbots outscored 25 first-year residents on both theory papers, matched them on one OSCE and varied on the other. The authors conclude that training should stress the skills only a clinician has.", [15, 45, 44]],
+    "practice.html#phrases": ["A programme to teach residents the language of their patients has been described from an Indian centre.", [14]],
+    "planner.html#nmc": ["Commentaries on the competency-based curriculum warn that a logbook can be filled and signed without the competency behind it, and ask for better training before more seats.", [1, 2, 3, 25]],
+    "seen.html#unwritten": ["What nobody tells you has a name, the hidden curriculum: the unwritten norms and role models that shape how a psychiatrist turns out.", [10]],
+    "seen.html#hard": ["When training is hard, the cause is often the training. In a survey of 1,419 residents, distress went with long hours, psychological abuse, poor supervision and poor teaching. Among 93 psychiatry residents, burnout went with a poorer view of the place they trained in.", [41, 42]],
+    "assessment.html#feedback": ["In a controlled study of 107 supervisors, one short session of practising feedback in a simulated setting raised the quality of their feedback, and the gain was still there at six months. In India, 94.7% of 262 psychiatry residents said a feedback system is necessary.", [50, 6, 49, 29, 30]],
+    "assessment.html#methods": ["Programmatic assessment has been studied mostly through what people think of it, not through whether residents become more competent. An OSCE for psychiatry postgraduates has been described from Manipal, and rubrics made entrustment grading more transparent in another Indian report.", [51, 13, 8, 5]],
+    "supervision.html#matrix": ["An Indian list of 167 entrustable activities for psychiatry exists, from one centre and not yet tested in use. Trainees elsewhere say such activities help learning only when supervisors value them.", [7, 8, 27, 28]],
+    "therapy.html#start": ["Of 367 Indian psychiatrists, more than half had no separate psychotherapy posting, logbook, evaluation or guideline during training. Worldwide, supervision is uneven and limited by the supply and cost of supervisors.", [4, 31, 32]],
+    "teaching.html#methods": ["Simulation improves attitudes and self-rated skills more than factual knowledge, and de-escalation is best taught with teaching followed by active practice. The PG Edition has role-play scripts for both, under Case Studio, Play the patient.", [35, 36, 33, 34]],
+    "teaching.html#ward": ["Residents in one Indian report say psychopathology is under-taught at the bedside, and ask for supervised interviews with real patients in the first year.", [9, 39]],
+    "teaching.html#language": ["A programme to teach residents the language of their patients has been described from an Indian centre.", [14]],
+    "mentoring.html#start": ["Most mentorship programmes in residency are judged only by a satisfaction survey taken once. Coaching, which is different from mentoring, now has a randomised trial behind it: see the Coaching tab.", [48, 53, 26]],
+    "safe.html#selfcheck": ["Among psychiatry residents, burnout goes with a poorer view of the learning environment; in a large survey, distress went with long hours, psychological abuse and poor supervision. Bullying of psychiatric trainees is reported at worrying levels, in weak studies.", [42, 41, 43]],
+    "safe.html#hidden": ["The hidden curriculum shapes professional identity through unwritten norms, the culture of the institution and role models.", [10]],
+    "department.html#check": ["Pooled trials of individual interventions for burnout show small effects, and no one intervention is clearly best. The survey evidence points at hours, supervision and teaching, which a department controls.", [54, 55, 41, 42]],
+    "department.html#ai": ["In one Indian department, three chatbots outscored 25 first-year residents on both theory papers and did not on the OSCE. A short workshop was enough to start teachers using the tools, with worries about accuracy and privacy.", [15, 45, 44, 65]],
+    "development.html#stalls": ["In one published programme for residents referred for help with clinical reasoning, the commonest weak point was forming early hypotheses.", [52, 39]],
+    "academy.html#senior": ["In a survey of 214 Indian psychiatry teachers, 12.8% of senior residents had any formal training in teaching, against 65.4% of faculty. A review of 32 studies found that longer programmes outlast single workshops.", [18, 47, 20]],
+    "academy.html#develop": ["Of 214 Indian psychiatry teachers, about 82% felt a need for training and a third had any. The IToP scholarship programme was rated 4.83 out of 5 by its 12 respondents, with no comparison group. The basic course of the NMC raised knowledge scores in one report.", [18, 17, 19, 20, 23, 21, 24]],
+    "academy.html#nmc": ["Commentaries on the competency-based curriculum warn that a logbook can be filled and signed without the competency behind it. A worldwide overview puts competency-based assessment, structured feedback and mentorship at the centre of psychiatry education.", [1, 2, 3, 25]],
+    "learning.html#weeks": ["A review of 119 faculty development programmes found that workshops were the commonest format and that results were mostly reported as learning gains. Reviews recommend programmes that run over time, are hands-on, and come with protected time and mentoring.", [57, 60, 61, 58, 59]],
+    "commons.html#circle": ["Communities of practice and workplace-based programmes take faculty development to clinicians who cannot leave the ward for a course.", [64, 63, 62]],
+    "exchange.html#network": ["Teaching shared between centres has Indian precedents: a national platform led by trainees, a zonal teaching programme held online, and the IToP forum for teachers of one subject.", [12, 16, 20, 40]],
+    "edresearch.html#measure": ["In one regional review, 23 of 54 studies of faculty development stopped at what participants thought of the course, and 4 reached results. Research on the teaching of psychiatry in India has begun to be funded.", [61, 57, 48, 22]],
+    "research.html#first": ["Indian postgraduates report a need for structured research training and mentorship. One residency teaches research methods through resident-led discussion of papers written by its own teachers.", [11, 38, 37]],
+    "exams.html#osce": ["An OSCE for training and assessing psychiatry postgraduates has been described from Manipal.", [13]]
+  };
+  /* page#tab -> a block added at the end of that tab */
+  var A = {
+    "seen.html#feedback": "<div class=\"panel evadd\" style=\"margin-top:18px;max-width:900px\"><h3 style=\"margin-top:0\">Ask for feedback this quarter<\/h3><p>Do not wait for feedback: ask for it. Once a quarter, ask one teacher or senior resident to look at one piece of your work [[6,49]]. Choose below and copy the message.<\/p><div class=\"fields\"><div class=\"field\"><label for=\"evWho\">Whom will you ask?<\/label><select id=\"evWho\"><option>A teacher<\/option><option>A senior resident<\/option><option>A co-resident<\/option><\/select><\/div><div class=\"field\"><label for=\"evWhat\">About what?<\/label><select id=\"evWhat\"><option>a history I take<\/option><option>a formulation and management plan<\/option><option>a case presentation<\/option><option>a psychotherapy session, discussed in supervision<\/option><option>my case notes<\/option><option>how I work with the team<\/option><\/select><\/div><\/div><div class=\"row\"><button type=\"button\" class=\"primary\" id=\"evAsk\">Write the request<\/button><button type=\"button\" id=\"evCopy\" hidden>Copy<\/button><\/div><div class=\"out\" id=\"evOut\" aria-live=\"polite\" style=\"margin-top:10px\"><\/div><p class=\"small muted\" style=\"margin-bottom:0\">Nothing here is kept or sent. When the feedback comes, write it down on this page the same day.<\/p><\/div>",
+    "common.html#super": "<div class=\"panel evadd\" style=\"margin-top:18px;max-width:900px\"><h3 style=\"margin-top:0\">If you are offered a coach<\/h3><p>A coach is not your supervisor, your examiner or your therapist. A coach is a teacher, best from another unit or department, who helps you work on a goal that you choose [[53,26]]. The four meetings below are a suggestion, not the script used in the trial.<\/p><ol><li><b>First meeting.<\/b> What is going well. One thing you want to be different three months from now.<\/li><li><b>Second meeting.<\/b> What you tried. What got in the way. One strength you used without noticing.<\/li><li><b>Third meeting.<\/b> A hard week, looked at again: what you would say to a batchmate who had the same week.<\/li><li><b>Fourth meeting.<\/b> What changed, and what you will keep doing when the meetings stop.<\/li><\/ol><p class=\"small muted\" style=\"margin-bottom:0\">A coach does not report on you to the department and does not ask about your health. If training itself has become hard, read <a href=\"seen.html#hard\">When the training is the hard part<\/a>.<\/p><\/div>",
+    "academics.html#formats": "<div class=\"panel evadd\" style=\"margin-top:18px;max-width:900px\"><h3 style=\"margin-top:0\">A journal club on a paper from your own department<\/h3><p>Research methods are easier to learn from a paper whose author you can question [[38]]. The steps are a suggestion.<\/p><ol><li>Choose a paper that a teacher in your department has published. Invite the author, and ask them to listen for the first twenty minutes.<\/li><li>One resident presents the question, the design and the main table in ten minutes.<\/li><li>The group names two strengths, and two things it would have done differently.<\/li><li>The author answers: what the reviewers asked for, what went wrong on the way, and what they would change now.<\/li><li>Each resident notes one method to use in their own thesis.<\/li><\/ol><\/div>"
+  };
+  window.DWW_EV = { refs: R, notes: N };
+  var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (!/\.html$/.test(file)) file = 'index.html';
+
+  function who(r) { return r[1].replace(', et al', ' and others') + ', ' + String(r[4]).slice(0, 4); }
+  function links(a) {
+    return a.map(function (n) { var r = R[n - 1]; return r ? '<a class="evr" href="about.html?ref=' + n + '#evidence" aria-label="Reference ' + n + ': ' + esc(who(r)) + '">' + n + '</a>' : ''; }).join(', ');
+  }
+  window.DWW_EV.links = links;
+
+  function place(sec, el) {
+    /* under the tab's own heading, after the line on reading time and the opening paragraph; at the top when the tab opens with a form or a grid */
+    var kids = sec.children, h = null, i, after, n, steps = 0;
+    for (i = 0; i < kids.length && i < 6; i++) {
+      if (/^H[23]$/.test(kids[i].tagName)) { h = kids[i]; break; }
+      if (/toolline|onpage|secnav|noprint/.test(kids[i].className || '')) continue;
+      if (kids[i].querySelector('input, select, textarea, table, form, h2, h3') || (kids[i].textContent || '').length > 220) break;   /* the tab opens with a form or a grid: no heading of its own at the top */
+    }
+    if (!h) {
+      for (i = 0; i < kids.length; i++) { if (!/toolline|onpage|secnav|noprint/.test(kids[i].className || '')) break; }
+      sec.insertBefore(el, kids[i] || null); return;
+    }
+    after = h; n = h.nextElementSibling;
+    while (n && steps < 5) {
+      var txt = (n.textContent || '').replace(/\s+/g, ' ').trim(), isP = n.tagName === 'P';
+      var small = txt.length < 150 && !n.querySelector('input, select, textarea, table, form') && n.tagName !== 'SECTION' && !/^H\d$/.test(n.tagName);
+      if (isP && txt.length >= 60 && !/minutes? to read|sheets? to fill/i.test(txt)) { after = n; break; }   /* the opening paragraph */
+      if (!isP && !small) break;
+      after = n; n = n.nextElementSibling; steps++;
+    }
+    after.parentNode.insertBefore(el, after.nextSibling);
+  }
+  function held(sec) { return !!(D.CFG && D.CFG.withhold) && !!sec.querySelector('[data-held]'); }
+
+  function notes() {
+    Object.keys(N).forEach(function (k) {
+      var p = k.split('#'); if (p[0] !== file) return;
+      var sec = document.getElementById(p[1]); if (!sec || sec.querySelector('.evnote') || held(sec)) return;
+      var d = document.createElement('div'); d.className = 'evnote';
+      d.innerHTML = '<p><b>What the papers say.</b> ' + N[k][0] + ' <span class="evrefs">References: ' + links(N[k][1]) + '.</span></p>';
+      place(sec, d);
+    });
+    Object.keys(A).forEach(function (k) {
+      var p = k.split('#'); if (p[0] !== file) return;
+      var sec = document.getElementById(p[1]); if (!sec || sec.querySelector('.evadd') || held(sec)) return;
+      var d = document.createElement('div'); d.innerHTML = A[k].replace(/\[\[([\d,]+)\]\]/g, function (m, s) { return '<span class="evrefs">(' + links(s.split(',').map(Number)) + ')</span>'; });
+      var blk = d.firstElementChild; if (!blk) return;
+      var st = sec.querySelectorAll('[data-stamp], .stamp'); var last = st.length ? st[st.length - 1] : null;
+      while (last && last.parentNode !== sec) last = last.parentNode;
+      if (last) sec.insertBefore(blk, last); else sec.appendChild(blk);
+    });
+    ask();
+  }
+
+  /* the quarterly request for feedback: nothing is kept or sent */
+  function ask() {
+    var b = document.getElementById('evAsk'); if (!b || b.dataset.on) return; b.dataset.on = '1';
+    var out = document.getElementById('evOut'), cp = document.getElementById('evCopy'), txt = '';
+    b.addEventListener('click', function () {
+      var what = document.getElementById('evWhat').value, w = document.getElementById('evWho').value;
+      txt = 'May I ask for ten minutes of feedback this week? I would like you to look at ' + what + '. Afterwards, please tell me one thing to keep doing and one thing to change. I will write both down and come back to you next quarter.';
+      out.innerHTML = '<p class="small muted" style="margin:0 0 6px">To ' + esc(w.toLowerCase()) + ':</p><p style="margin:0">' + esc(txt) + '</p>'; cp.hidden = false;
+    });
+    cp.addEventListener('click', function () {
+      if (D.copy) D.copy(txt); else if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      if (D.toast) D.toast('Copied');
+    });
+  }
+
+  /* the list itself, on the About page */
+  function list() {
+    if (file !== 'about.html') return;
+    var sec = document.getElementById('evidence'), src = document.getElementById('sources'), main = document.querySelector('main'), made = false;
+    if (sec && !sec.hasAttribute('data-ev')) return;   /* already filled */
+    if (!sec) { if (!main) return; sec = document.createElement('section'); sec.className = 'band'; sec.id = 'evidence'; made = true; }
+    sec.removeAttribute('data-ev');
+    var inner = sec.querySelector('.wrap') || sec;
+    var nread = R.filter(function (r) { return r[6]; }).length;
+    var h = '<h2>What the papers say</h2>' +
+      '<p style="max-width:80ch">' + R.length + ' papers on postgraduate psychiatry training and on developing teachers, published from 2022 to 2026. They stand behind the notes headed <b>What the papers say</b> in the rooms. The list was put together on 14 December 2026 from Consensus, PubMed and Crossref, and every DOI was checked that day.</p>' +
+      '<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed summary.</b> ' + nread + ' of these papers were read in full. The others were read as abstracts and are marked <span class="evtag">not read in full</span>. Check a figure against the paper before you quote it. No teacher has yet checked the notes against the papers.</p></div>';
+    G.forEach(function (g, gi) {
+      var rs = R.filter(function (r) { return r[7] === gi; }); if (!rs.length) return;
+      h += '<h3>' + esc(g) + '</h3><ol class="evlist" start="' + rs[0][0] + '">' + rs.map(function (r) {
+        return '<li id="r' + r[0] + '">' + esc(r[1]) + '. ' + esc(r[2]) + '. <i>' + esc(r[3]) + '</i>. ' + esc(r[4]) + '. <a href="https://doi.org/' + esc(r[5]) + '" target="_blank" rel="noopener">doi:' + esc(r[5]) + '</a>' + (r[6] ? '' : ' <span class="evtag">not read in full</span>') + '</li>';
+      }).join('') + '</ol>';
+    });
+    inner.innerHTML = h;
+    if (made) { if (src && src.parentNode === main) main.insertBefore(sec, src); else main.appendChild(sec); }
+    var m = /[?&]ref=(\d+)/.exec(location.search), t = m && document.getElementById('r' + m[1]);
+    if (t) { t.classList.add('evhit'); setTimeout(function () { t.scrollIntoView({ block: 'center' }); }, 60); }
+    else if (location.hash === '#evidence') setTimeout(function () { sec.scrollIntoView(); }, 60);
+  }
+
+  function run() { try { notes(); list(); } catch (e) { /* a note that fails must never break a room */ } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
+  window.addEventListener('hashchange', function () { setTimeout(run, 0); });
 })();
