@@ -235,6 +235,10 @@
     ['A case that changes: one case, one fact changed at a time', 'cases.html#change', 'Tool', 'case mutation variation contrast differential what changes reasoning open diagnosis'],
     ['Say what you need, and how much time you have', 'index.html#needs', 'Tool', 'what do i need help route front door time minutes where to start'],
     ['What the papers say: the 65 papers behind the notes in the rooms', 'about.html#evidence', 'Tool', 'evidence papers references research literature studies citation journal what the papers say'],
+    ["Find the fault: twelve chatbot answers, each with one error", "common.html?at=dr-fault#online", "Tool", "ai chatbot fabricated invented reference statistics p value confidentiality exercise find the fault"],
+    ["Five sources, not three, and a note copied forward", "practice.html?at=dr-sources#words", "Tool", "documentation collateral relative copy forward not assessed notes exercise sources"],
+    ["The interrupted hour: not losing a task", "labs.html?at=dr-hour#ward", "Tool", "interrupt interruption handover task list unfinished loop ward exercise"],
+    ["A decision log for your thesis", "thesis.html?at=dr-decide#stuck", "Tool", "thesis decision amendment sample size change protocol log record"],
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
@@ -375,6 +379,7 @@
   }
   /* What residents type on the ward: abbreviations and other names for the same thing. A word listed here is searched as its alternatives. */
   var SYN = {
+    wba: ['observed', 'passport', 'feedback i was'], wpba: ['observed', 'passport', 'feedback i was'], cbd: ['case review', 'case-based'], epa: ['passport', 'entrust'], ai: [' ai ', ' ai,', 'chatbot'], chatgpt: ['chatbot', ' ai ', ' ai,'], chatbot: ['chatbot', ' ai ', ' ai,'], coach: ['coach'], coaching: ['coach'], interrupted: ['interrupt'], interruption: ['interrupt'], papers: ['papers say', 'paper'], evidence: ['papers say', 'evidence'], decision: ['decision'], hallucination: ['find the fault', 'chatbot'],
     ocd: ['obsessive'], ect: ['electroconvulsive', ' ect'], mse: ['mental status', 'mental state', 'mse'], nms: ['neuroleptic malignant'], mhca: ['mental healthcare act', 'the act'], mha: ['mental healthcare act'],
     cbt: ['cognitive behav', 'cbt'], adhd: ['adhd', 'attention-deficit', 'attention deficit'], asd: ['autis'], autism: ['autis'], idd: ['intellectual disab'], sld: ['learning disorder', 'learning disab'],
     dsh: ['self-harm', 'self harm', 'suicid'], suicide: ['suicid'], suicidal: ['suicid'], bpad: ['bipolar'], bipolar: ['bipolar', 'mania'], mdd: ['depress'], depression: ['depress'], gad: ['generalised anxiety', 'anxiety'],
@@ -1029,6 +1034,235 @@
   }
 
   function run() { try { notes(); list(); } catch (e) { /* a note that fails must never break a room */ } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
+  window.addEventListener('hashchange', function () { setTimeout(run, 0); });
+})();
+
+/* ---- DRILLS: additions of PG 0.23 and Faculty 0.15, from the reviews of December 2026. Shared by both editions; edit build/drills.js.
+   Everything here is fictional practice or a private note. No answer is scored or kept; the two notes stay on this device. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW || {};
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (!/\.html$/.test(file)) file = 'index.html';
+  var EX = 'Practice exercise. Fictional. No answer is kept.', NOTE = 'Private note. Kept on this device only.';
+
+  /* ---------- one question at a time: the material on one side, the choice on the other, the explanation only after a choice ---------- */
+  function quiz(host, set) {
+    var i = 0;
+    function draw() {
+      var it = set.items[i], opts = it.o || set.opts;
+      host.innerHTML = '<p class="drstep">' + (i + 1) + ' of ' + set.items.length + '</p><div class="dr2"><div class="drm">' + (it.k ? '<p class="drk">' + esc(it.k) + '</p>' : '') + '<p>' + esc(it.m) + '</p></div>' +
+        '<div class="dra"><p class="drq">' + esc(it.q || set.q) + '</p><div class="dropts" role="group" aria-label="Choose one answer">' +
+        opts.map(function (o, n) { return '<button type="button" class="dropt" data-n="' + n + '">' + esc(o) + '</button>'; }).join('') +
+        '</div><div class="drx" aria-live="polite"></div></div></div>';
+      [].forEach.call(host.querySelectorAll('.dropt'), function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-n')); }); });
+    }
+    function pick(n) {
+      var it = set.items[i], opts = it.o || set.opts, last = i === set.items.length - 1;
+      [].forEach.call(host.querySelectorAll('.dropt'), function (b, k) { b.disabled = true; if (k === n) b.classList.add('on'); if (k === it.c) b.classList.add('ok'); });
+      host.querySelector('.drx').innerHTML = '<p><b>' + (n === it.c ? 'Yes.' : 'Not quite.') + '</b> ' + (n === it.c ? '' : 'The answer: ' + esc(opts[it.c]) + '. ') + esc(it.x) + '</p>' +
+        (it.t ? '<p class="drt"><b>Check it yourself.</b> ' + esc(it.t) + '</p>' : '') + '<div class="row"><button type="button" class="primary drnext">' + (last ? (set.end ? 'Finish' : 'Start again') : 'Next') + '</button></div>';
+      var nx = host.querySelector('.drnext');
+      nx.addEventListener('click', function () { if (!last) { i++; draw(); focus(); } else if (set.end) set.end(host, function () { i = 0; draw(); focus(); }); else { i = 0; draw(); focus(); } });
+      nx.focus();
+    }
+    function focus() { var b = host.querySelector('.dropt'); if (b) b.focus(); }
+    draw();
+  }
+
+  /* ---------- 1. Find the fault: answers a chatbot might give, each with one fault. Written for this toolkit; no chatbot runs here. ---------- */
+  var Q1 = 'What is wrong with this answer?';
+  var FAULT = { q: Q1, items: [
+    { k: 'A reference', m: 'You ask for a reference on sleep and relapse. The chatbot replies: "See Rao P, Menon S. Sleep loss and relapse in bipolar disorder: a ten-year cohort. Indian Journal of Mood Research. 2021;14(3):201-9."',
+      o: ['The reference is too old to use', 'Nothing shows that this paper exists', 'It should have given the page numbers first'], c: 1,
+      x: 'The authors, the journal and the page numbers were invented for this exercise, and chatbots invent references in exactly this form. A reference that looks right is no evidence that the paper exists.', t: 'Search for the title in PubMed, or open the DOI. If you cannot find the paper, do not cite it.' },
+    { k: 'A study summary', m: '"The study found a statistically significant association between screen time and low mood in adolescents. Therefore screen time causes depression."',
+      o: ['A significant result always proves the cause', 'Observational studies are of no use', 'The causal claim goes beyond what the study can show'], c: 2,
+      x: 'An association in an observational study can come from confounding, or from the effect running the other way. The summary turned "associated with" into "causes".', t: 'Ask what the design was, and what else could explain the link.' },
+    { k: 'Confidentiality', m: 'A resident pastes a two-page history into a public chatbot with the name removed, and asks whether that is acceptable. The reply: "Yes. Since the name is removed, the text is anonymous and can be shared freely."',
+      o: ['A detailed psychiatric history can identify a person without the name', 'The reply is right: no name, no problem', 'The only fault is that it did not say thank you'], c: 0,
+      x: 'Age, town, occupation, family events and dates together can point to one person. Removing the name does not make a history anonymous, and a chatbot cannot tell you what your institution allows.', t: 'Patient histories stay out of public AI tools. Use an invented case.' },
+    { k: 'Classification', m: '"ICD-11 and DSM-5-TR define this disorder identically, so you can quote either set of criteria in your examination answer."',
+      o: ['It should have quoted DSM only', 'It says "identically" and names no page to check', 'Examination answers should never mention criteria'], c: 1,
+      x: 'The two classifications differ in wording, duration and structure for many conditions. A confident "identically" with no section to check is a warning sign.', t: 'Say which classification you are using, and read the criteria in that book.' },
+    { k: 'A formulation', m: 'From three lines of history (a 19-year-old, "not sleeping, talking a lot, spending money"), the chatbot writes: "This is clearly a first manic episode. Start treatment for bipolar disorder."',
+      o: ['It should have used more technical words', 'It left out the dose', 'It reached a diagnosis and a plan from too little information'], c: 2,
+      x: 'Three lines leave out substance use, medical causes, duration, earlier episodes and the mental state. "Clearly" hides how much is unknown, and a chatbot is not the person responsible for the patient.', t: 'List what you would need to know before you agreed.' },
+    { k: 'Statistics', m: '"The trial reported p = 0.04, which means there is a 96% chance that the treatment works."',
+      o: ['That is not what a p value means', 'The value should have been 0.05', 'A p value cannot be reported for a trial'], c: 0,
+      x: 'A p value is the probability of results at least this extreme if there were no true difference. It is not the probability that the treatment works.', t: 'Look for the size of the effect and its confidence interval.' },
+    { k: 'Statistics', m: '"The comparison gave p = 0.20, which proves that the two treatments are equally effective."',
+      o: ['p = 0.20 is a significant result', 'Failing to find a difference is not proof that there is none', 'Two treatments can never be compared'], c: 1,
+      x: 'A small study can miss a real difference. "Not significant" means that this study did not show a difference, not that the treatments are the same.', t: 'Check the sample size and the confidence interval.' },
+    { k: 'Feedback', m: 'A teacher asks a chatbot to draft feedback from brief notes. It writes: "She is too emotional for emergency work and should build a thicker skin."',
+      o: ['It is too short', 'Feedback should never be written down', 'It judges the person and gives her nothing to act on'], c: 2,
+      x: 'Useful feedback says what was seen and what to do next. This sentence labels a person, and "too emotional" is a stereotype applied more often to women.', t: 'Rewrite it as: what I saw, one thing to keep, one thing to change.' },
+    { k: 'A medicine', m: '"The maximum dose of this medicine is N mg a day in all adults." (The medicine and the number are left out here on purpose.)',
+      o: ['It gives one number for everyone, and no source', 'It should have used the brand name', 'Chatbots are never right about medicines'], c: 0,
+      x: 'A dose depends on the indication, the formulation, age, other medicines and how the kidneys and liver are working. A number with no source cannot be checked; it may be right or wrong.', t: 'Read the product information or your hospital formulary, and ask your senior.' },
+    { k: 'A paper', m: 'You paste only the abstract of a paper. The chatbot summarises: "I have read the full paper. The authors recruited 2,000 patients from five centres and excluded those with substance use."',
+      o: ['It should have written more', 'It reports details that were not in what you gave it', 'Abstracts never give sample sizes'], c: 1,
+      x: 'A chatbot fills gaps with likely-sounding text. If the abstract did not say it, the chatbot did not read it.', t: 'Check each number against the paper itself.' },
+    { k: 'Your own writing', m: 'You ask a chatbot to "improve the English" of your methods section. The new text reads well. Your "consecutive patients" has become "randomly selected patients", and 84 has become 80.',
+      o: ['Nothing: better English was what you asked for', 'It is too formal', 'The meaning and a number have changed, not only the English'], c: 2,
+      x: '"Consecutive" and "random" are different ways of sampling, and a changed number is a false report. Rewording can change what you say you did.', t: 'Compare the two versions line by line, and declare the help you used.' },
+    { k: 'The law', m: '"Under the Mental Healthcare Act, 2017, a relative can always consent on behalf of a patient who refuses admission."',
+      o: ['It states the law with "always" and gives no section', 'The Act does not apply to hospitals', 'The question should be put to a second chatbot'], c: 0,
+      x: 'The Act sets conditions, roles and procedures, and "always" is rarely true of any law. A statement of law with no section number cannot be checked.', t: 'Read the section in the Act itself, and your department\'s written procedure.' }
+  ] };
+
+  /* ---------- 2. Say what you saw, continued: five sources, and a note copied forward ---------- */
+  var SRC = { q: 'Where does this line come from?', opts: ['The patient said it', 'A relative said it', 'The writer saw it', 'The writer\'s interpretation', 'Not known, or not assessed'], items: [
+    { m: '"I have not slept for a week."', c: 0, x: 'His own words, in quotation marks. Keep them.' },
+    { m: 'His wife says he has not opened the shop since Diwali.', c: 1, x: 'Collateral history. Say who gave it.' },
+    { m: 'Spoke slowly, with long pauses before answering.', c: 2, x: 'An observation: what anyone in the room would have seen.' },
+    { m: 'Psychomotor retardation.', c: 3, x: 'A conclusion drawn from what was seen. It needs the observation beside it.' },
+    { m: 'No past psychiatric history.', c: 4, x: 'As written, nobody can tell who said so. Better: "He and his wife report none. Old records not available."' },
+    { m: 'Alcohol: nil.', c: 4, x: 'Was he asked, or was it not asked? "Says he does not drink" and "not asked" are different facts.' },
+    { m: 'Poor insight.', c: 3, x: 'An interpretation. Write what he said about his illness, then the judgment.' },
+    { m: 'Thoughts of suicide were not asked about today, because his wife was in the room.', c: 4, x: 'Not assessed, and the note says so. That is honest and useful: the next doctor knows what is left to do.' }
+  ] };
+  var COPY = { q: 'Does today\'s information support this line?', opts: ['Yes, from what was found today', 'No: carried forward, not checked today'], items: [
+    { m: '"Sleep improved."', c: 1, x: 'Yesterday\'s line. Nobody asked him today, and nobody asked the night nurse.' },
+    { m: '"Ate breakfast (nursing report)."', c: 0, x: 'New today, with its source.' },
+    { m: '"No suicidal ideation."', c: 1, x: 'He was asleep. Today it was not assessed, and the note should say that, with when he will be seen.' },
+    { m: '"Asleep at the round, not interviewed."', c: 0, x: 'True, and it tells the reader how little today\'s note rests on.' },
+    { m: '"Mood euthymic."', c: 1, x: 'Copied forward. A mental state cannot be recorded for a patient who was not interviewed.' }
+  ] };
+
+  /* ---------- 3. The interrupted hour: about not losing a task, never about which patient comes first ---------- */
+  var HOUR = { q: 'What do you do?', items: [
+    { k: '5.00 pm', m: 'You are half-way through the medicines section of Mr F\'s discharge summary. His family hopes to leave by six. A nurse asks you to come and look at a new patient\'s drug chart.',
+      o: ['Leave the summary open on the screen and go', 'Type one line at the top, "Medicines section unfinished, back by 5.30", tell the family it will be a little longer, and go', 'Say nothing to anyone and finish the summary first'], c: 1,
+      x: 'Whether to go at once depends on what the nurse needs, and asking her is part of the answer. Whatever you decide, the task you leave needs a note, and the people waiting need a time.' },
+    { k: '5.10 pm', m: 'At the drug chart, your senior phones: "Ring the lab for Mr G\'s result and call me back." You are holding the chart and have nothing in your other hand.',
+      o: ['Keep it in your head', 'Ask the nurse to remind you', 'Write "Lab: Mr G, then call senior" on your list before you put the phone down'], c: 2,
+      x: 'A task that exists only in your head is lost at the next interruption. The list is the memory.' },
+    { k: '5.25 pm', m: 'In the corridor, the relative of another patient stops you with a long question about leave.',
+      o: ['Say when you can talk, write it on your list, and say who can help before then', 'Say "later" and walk on', 'Stop and answer in full'], c: 0,
+      x: '"Later" with no time is a promise nobody can keep or check. A time, written down, is one.' },
+    { k: '5.40 pm', m: 'You are back at the desk. The summary is as you left it.',
+      o: ['Start typing where it looks unfinished', 'Read your one-line note and your list, then decide the order', 'Check your phone first'], c: 1,
+      x: 'Start again from the note, not from memory. The note says where you stopped; the list says what else is open.' },
+    { k: '6.00 pm', m: 'You hand over to the night resident.',
+      o: ['"All quiet."', 'Leave a slip of paper under the keyboard', 'Say what is open: the lab result is awaited and the senior is to be called; a relative has been promised a talk tomorrow at ten; nothing else is pending'], c: 2,
+      x: 'A handover is a list of open loops with an owner for each. "All quiet" hands over nothing.' }
+  ], end: function (host, again) {
+    var T = [['Mr F\'s discharge summary, by six', 1], ['Looking at the new patient\'s drug chart', 1], ['Ringing the lab about Mr G, and calling the senior back', 1], ['A talk with a relative about leave', 1], ['Reviewing Mr H\'s blood results', 0], ['Phoning the pharmacy', 0]];
+    host.innerHTML = '<p class="drq">Without looking back: which of these did someone ask you for during the hour?</p><div class="drchk">' +
+      T.map(function (t, n) { return '<label><input type="checkbox" data-n="' + n + '"> ' + esc(t[0]) + '</label>'; }).join('') +
+      '</div><div class="row"><button type="button" class="primary" id="drHourChk">Check</button></div><div class="drx" aria-live="polite"></div>';
+    document.getElementById('drHourChk').addEventListener('click', function () {
+      var miss = 0, extra = 0;
+      [].forEach.call(host.querySelectorAll('.drchk input'), function (c, n) { if (T[n][1] && !c.checked) miss++; if (!T[n][1] && c.checked) extra++; c.disabled = true; c.parentNode.classList.add(T[n][1] ? 'ok' : 'no'); c.parentNode.appendChild(document.createTextNode(T[n][1] ? ' (asked for)' : ' (never asked)')); });
+      host.querySelector('.drx').innerHTML = '<p><b>' + (miss || extra ? 'Four were asked for; two never were.' : 'All four, and neither of the two that were never asked.') + '</b> ' +
+        (miss ? 'You left out ' + miss + '. ' : '') + (extra ? 'You added ' + extra + ' that nobody asked for. ' : '') + 'Five minutes after the hour, memory is already unreliable. That is why the list exists.</p>' +
+        '<p><b>Six questions for any interruption.</b> What was I doing? What is unfinished? Who is responsible for it now? Who needs to be told? When will I come back to it? Has the loop been closed?</p>' +
+        '<div class="row"><button type="button" id="drHourAgain">Start again</button></div>';
+      document.getElementById('drHourAgain').addEventListener('click', again);
+    });
+  } };
+
+  /* ---------- a short private list: add, read, delete with undo, save as a Word file ---------- */
+  function rec(host, key, F, o) {
+    var list = (D.store && D.store.get(key, [])) || [], gone = null, msg = '';
+    if (!Array.isArray(list)) list = [];
+    function iso() { var t = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate()); }
+    function field(f) {
+      var id = 'dr_' + key + '_' + f.k, lab = '<label for="' + id + '">' + esc(f.l) + '</label>';
+      if (f.o) return '<div class="field">' + lab + '<select id="' + id + '">' + f.o.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></div>';
+      if (f.area) return '<div class="field wide">' + lab + '<textarea id="' + id + '" rows="2"></textarea></div>';
+      return '<div class="field">' + lab + '<input id="' + id + '" type="' + (f.date ? 'date' : 'text') + '"' + (f.date ? ' value="' + iso() + '"' : '') + '></div>';
+    }
+    function card(r, n) {
+      return '<div class="drcard"><p class="drk">' + esc(when(r[F[0].k])) + '</p>' + F.slice(1).filter(function (f) { return r[f.k]; }).map(function (f) { return '<p><b>' + esc(f.l) + '</b> ' + esc(r[f.k]) + '</p>'; }).join('') +
+        '<div class="row"><button type="button" class="drdel" data-n="' + n + '" aria-label="Delete this entry of ' + esc(r[F[0].k] || '') + '">Delete</button></div></div>';
+    }
+    function when(v) { try { var d = D.parseD && D.parseD(v); return d && D.fmt ? D.fmt(d) : (v || ''); } catch (e) { return v || ''; } }
+    function draw() {
+      host.innerHTML = '<form class="drform" novalidate><div class="fields">' + F.map(field).join('') + '</div><div class="row"><button type="submit" class="primary">' + esc(o.add) + '</button></div></form>' +
+        '<p class="drmsg" role="status">' + msg + '</p><div class="drlist">' + (list.length ? list.map(card).join('') : '<p class="muted">' + esc(o.empty) + '</p>') + '</div>' +
+        (list.length ? '<div class="row"><button type="button" data-x="word">Download Word file</button><button type="button" data-x="copy">Copy</button></div>' : '');
+      host.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault(); var r = {}, first = '';
+        F.forEach(function (f) { r[f.k] = (document.getElementById('dr_' + key + '_' + f.k).value || '').trim(); });
+        first = r[F[1].k];
+        if (!first) { say('Write ' + F[1].l.toLowerCase().replace(/\?$/, '') + ' first.'); document.getElementById('dr_' + key + '_' + F[1].k).focus(); return; }
+        if (/\d{10,}/.test(F.map(function (f) { return r[f.k]; }).join(' ').replace(/[\s-]/g, ''))) { say('That looks like a phone, Aadhaar or hospital number. Leave it out: this note is for decisions, never for patient details.'); return; }
+        list.unshift(r); D.store.set(key, list); gone = null; msg = 'Saved on this device.'; draw();
+      });
+      [].forEach.call(host.querySelectorAll('.drdel'), function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-n'); gone = [n, list[n]]; list.splice(n, 1); D.store.set(key, list); msg = 'Deleted. <button type="button" class="drundo">Undo</button>'; draw(); var u = host.querySelector('.drundo'); if (u) u.focus(); }); });
+      var u = host.querySelector('.drundo'); if (u) u.addEventListener('click', function () { if (gone) { list.splice(gone[0], 0, gone[1]); D.store.set(key, list); gone = null; msg = 'Put back.'; draw(); } });
+      [].forEach.call(host.querySelectorAll('[data-x]'), function (b) { b.addEventListener('click', function () {
+        if (b.getAttribute('data-x') === 'copy') { var t = list.map(function (r) { return F.filter(function (f) { return r[f.k]; }).map(function (f) { return f.l + ' ' + r[f.k]; }).join('\n'); }).join('\n\n'); if (D.copy) D.copy(t); if (D.toast) D.toast('Copied'); return; }
+        var blocks = [{ h: 1, t: o.title }]; list.forEach(function (r) { blocks.push({ h: 2, t: r[F[0].k] || '' }); F.slice(1).forEach(function (f) { if (r[f.k]) blocks.push({ kv: [f.l.replace(/[?:]$/, ''), r[f.k]] }); }); });
+        D.saveFile(o.title + '.docx', D.docx(blocks), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      }); });
+    }
+    function say(t) { var m = host.querySelector('.drmsg'); if (m) m.textContent = t; }
+    draw();
+  }
+  var DECIDE = [{ k: 'd', l: 'Date', date: 1 }, { k: 'q', l: 'The decision to be made', area: 1 }, { k: 'alt', l: 'The alternatives considered', area: 1 }, { k: 'why', l: 'What was chosen, and why', area: 1 },
+    { k: 'data', l: 'Had data collection begun?', o: ['Not yet', 'Yes'] }, { k: 'adv', l: 'Advice from the guide or statistician', area: 1 }, { k: 'iec', l: 'Ethics committee', o: ['No change to the approved protocol', 'An amendment is needed', 'To ask the guide'] }];
+  var HEARD = [{ k: 'd', l: 'Date', date: 1 }, { k: 'c', l: 'The claim, in one sentence', area: 1 }, { k: 'w', l: 'Where you heard it', o: ['A conference talk', 'A podcast or video', 'Social media', 'A colleague', 'A company representative', 'Somewhere else'] },
+    { k: 's', l: 'The source that was named, if any' }, { k: 'st', l: 'Where it stands', o: ['Not yet checked: kept out of teaching', 'Source read: now in the note above', 'No source could be found'] }];
+
+  /* ---------- where each piece goes: page#tab ---------- */
+  function block(id, title, kind, intro, build) { return { id: id, title: title, kind: kind, intro: intro, build: build }; }
+  var faultIntro = 'Twelve answers of the kind a chatbot gives, each with one fault. They were written for this toolkit; no chatbot runs here. Find the fault before you read the explanation.';
+  var P = {
+    'common.html#online': block('fault', 'Find the fault', EX, faultIntro, function (h) { quiz(h, FAULT); }),
+    'department.html#ai': block('fault', 'Find the fault: an exercise for a teaching hour', EX, faultIntro + ' With residents, show each answer in Classroom view and let them argue before you choose.', function (h) { quiz(h, FAULT); }),
+    'practice.html#words': block('sources', 'Five sources, not three', EX, 'Eight more lines about an invented patient, Mr D, 46. A note also carries what a relative said, and what nobody asked.', function (h) {
+      var a = document.createElement('div'), b = document.createElement('div'); h.appendChild(a); quiz(a, SRC);
+      b.innerHTML = '<h3>Yesterday\'s note, today\'s note</h3><p class="drkind">' + EX + '</p><p>Yesterday\'s note on Mr D read: "Sleep improved. Mood euthymic. No suicidal ideation." Today he was asleep at the round and you did not interview him; the nurse says he ate breakfast. Five lines from today\'s note follow.</p><div></div>';
+      h.appendChild(b); quiz(b.lastChild, COPY);
+    }),
+    'labs.html#ward': block('hour', 'The interrupted hour', EX, 'The morning above is about what comes first. This hour is about something else: not losing a task when you are interrupted. Five moments, then a test of memory.', function (h) { quiz(h, HOUR); }),
+    'thesis.html#stuck': block('decide', 'A decision log for your thesis', NOTE, 'A thesis changes on the way: the sample, the criteria, the analysis. Write each decision down when it is made, with the reason, so that you can defend it in the viva and report it honestly. This is your own note, not an audit trail and not the record your institution keeps.', function (h) {
+      rec(h, 'decide', DECIDE, { add: 'Save this decision', empty: 'No decisions written down yet. The first is often the choice of design or of the sample size.', title: 'Thesis decision log' });
+    }),
+    'learning.html#bridge': block('heard', 'Heard, not yet read', NOTE, 'A claim from a conference talk, a podcast or a post has not been through the note above. Park it here, keep it out of your teaching, and move it up when you have read the source. If no source can be found, that is an answer too.', function (h) {
+      rec(h, 'heard', HEARD, { add: 'Park this claim', empty: 'Nothing parked. After the next conference, write down the two claims you most want to repeat.', title: 'Claims heard and not yet read' });
+    })
+  };
+
+  function place() {
+    Object.keys(P).forEach(function (k) {
+      var p = k.split('#'); if (p[0] !== file) return;
+      var sec = document.getElementById(p[1]), b = P[k]; if (!sec || document.getElementById('dr-' + b.id)) return;
+      if (D.CFG && D.CFG.withhold && sec.querySelector('[data-held]')) return;
+      var d = document.createElement('div'); d.className = 'panel dr'; d.id = 'dr-' + b.id;
+      d.innerHTML = '<h3>' + esc(b.title) + '</h3><p class="drkind">' + esc(b.kind) + '</p><p>' + esc(b.intro) + '</p><div class="drhost"></div>';
+      var st = sec.querySelectorAll('[data-stamp], .stamp'), last = st.length ? st[st.length - 1] : null;
+      while (last && last.parentNode !== sec) last = last.parentNode;
+      if (last) sec.insertBefore(d, last); else sec.appendChild(d);
+      b.build(d.querySelector('.drhost'));
+    });
+    var m = /[?&]at=([a-z-]+)/.exec(location.search), t = m && document.getElementById(m[1]);
+    if (t && !t.getAttribute('data-at')) { t.setAttribute('data-at', '1'); setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 120); }
+  }
+
+  /* ---------- small things ---------- */
+  /* Ctrl+K or Cmd+K opens the search, as the slash key already does */
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && String(e.key).toLowerCase() === 'k' && D.openSearch && !document.querySelector('.modal.open')) { e.preventDefault(); D.openSearch(); }
+  });
+  /* a backup file is somebody's file: take only part names of the usual shape, and never more than a toolkit could have written */
+  if (D.restoreText && !D.restoreText.safe) {
+    var rt = D.restoreText;
+    D.restoreText = function (t) {
+      var o = JSON.parse(t); if (!o || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) throw new Error('Not a toolkit backup');
+      var keys = Object.keys(o.data); if (keys.length > 800) throw new Error('Not a toolkit backup');
+      keys.forEach(function (k) { if (!/^[A-Za-z0-9_.:-]{1,80}$/.test(k)) delete o.data[k]; });
+      return rt(JSON.stringify(o));
+    };
+    D.restoreText.safe = true;
+  }
+
+  function run() { try { place(); } catch (e) { /* an exercise that fails must never break a room */ } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
   window.addEventListener('hashchange', function () { setTimeout(run, 0); });
 })();
