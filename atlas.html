@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .statline{display:flex;flex-wrap:wrap;gap:6px 24px;margin:8px 0 14px;color:var(--muted);font-weight:600}
 .statline b{color:var(--ink);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;margin-right:4px}
@@ -54,6 +54,8 @@
 .wcmd{padding:8px 0;border-top:1px solid var(--line)}.wcmd:first-child{border-top:0}
 @media(max-width:700px){.wr{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -82,7 +84,7 @@
 <a href="#atlas">Atlas</a><a href="#add">Add questions</a><a href="#mock">Mock paper</a><a href="#writing">Answer writing</a><a href="#cards">My cards</a><a href="#mistakes">Mistake notebook</a><a href="#contribute">Share and import</a>
 </nav>
 
-<section id="atlas">
+<section id="atlas" data-h="1106278a82">
 <div class="panel" id="emptyBox" hidden style="margin-top:14px;max-width:780px">
 <h2 style="margin-top:0;font-size:24px">No papers here yet</h2>
 <p>The atlas shows which topics a university has asked, once that university's real papers are in it. None have been pooled so far, so there is nothing true to chart.</p>
@@ -113,7 +115,7 @@
 </div>
 </section>
 
-<section id="add" hidden>
+<section id="add" hidden data-h="79b0084585">
 <h2 style="margin-top:12px">Add questions</h2>
 <p class="muted" style="max-width:72ch">Type one question, or paste a whole paper and tag each line. Questions stay on this device until you export them for IToP.</p>
 <div class="panel">
@@ -130,7 +132,7 @@
 <div id="bulkBox" style="margin-top:14px"></div>
 </section>
 
-<section id="mock" hidden>
+<section id="mock" hidden data-h="5646863c61">
 <h2 style="margin-top:12px">Make a mock paper</h2>
 <p class="muted" style="max-width:72ch">Draws questions from the bank in your university's pattern. When the bank is thin, it adds practice questions from Seminar in a Box, marked as such. If your paper has a different pattern, enter it once under <a href="planner.html#details">Your details</a> in My 36 Months and it appears here.</p>
 <div class="grid2" style="align-items:start">
@@ -148,7 +150,7 @@
 <div class="note" style="margin-top:18px"><p><span class="status prop">Proposed: not running</span> <b>A common formative paper.</b> In the United States, psychiatry residents sit the same in-training paper every year, for feedback by topic. IToP has not set one up. If two or three departments agree to sit the same mock paper in the same week, each resident can see their own profile by topic. Nobody is ranked, and it counts for nothing. Teachers will find the outline in the Faculty Edition: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#paper" target="_blank" rel="noopener">A common formative paper</a>.</p></div>
 </section>
 
-<section id="writing" hidden>
+<section id="writing" hidden data-h="3120d08ff6">
 <h2 style="margin-top:14px">Answer-writing practice</h2>
 <p class="muted" style="max-width:76ch">Write answers the way the exam marks them. Pick a question, plan it in two minutes, write it on paper against the clock, then mark it against the checklist and note where the marks went. Your notebook shows what to work on first.</p>
 <div class="grid2" style="align-items:start">
@@ -186,7 +188,7 @@
 <p class="small muted" style="margin-top:14px">Lost marks for the same reason twice? Note it in your <a href="#mistakes">mistake notebook</a>.</p>
 </section>
 
-<section id="cards" hidden>
+<section id="cards" hidden data-h="2499f9b65d">
 <h2>My question cards</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:70ch">Write your own questions and answers. A card you get right comes back later; a card you miss comes back tomorrow.</p>
 <div id="cdWhy" aria-live="polite"></div>
@@ -208,7 +210,7 @@
 <div data-stamp="cards" data-what="My question cards"></div>
 </section>
 
-<section id="mistakes" hidden>
+<section id="mistakes" hidden data-h="f4f1231600">
 <h2>Mistake notebook</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:70ch">A wrong answer helps only if you know why it went wrong. Note the reason, not the marks. After a few notes the notebook shows which reason keeps coming back, and the next step for it.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">When you miss a viva card, a loop question or one of your own cards, the toolkit asks why. Those answers are kept here, and you can add notes by hand. A note is about one answer on one day. It says nothing about your ability, and nobody else sees it. The count covers the last 30 days. This notebook is for learning: an error that affected a patient goes to your senior, not here.</p></div>
@@ -227,7 +229,7 @@
 <div data-stamp></div>
 </section>
 
-<section id="contribute" hidden>
+<section id="contribute" hidden data-h="b4bd4dbafd">
 <h2 style="margin-top:12px">Share and import</h2>
 <div class="grid2" style="align-items:start">
 <div class="panel kit">
@@ -261,18 +263,18 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="learn.js?v=0.25"></script>
-<script src="curriculum.js?v=0.25"></script>
-<script src="atlas.js?v=0.25"></script>
-<script src="mistakes.js?v=0.25"></script>
-<script src="cards.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="learn.js?v=0.26"></script>
+<script src="curriculum.js?v=0.26"></script>
+<script src="atlas.js?v=0.26"></script>
+<script src="mistakes.js?v=0.26"></script>
+<script src="cards.js?v=0.26"></script>
 </body>
 </html>

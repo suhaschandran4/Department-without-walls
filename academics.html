@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .modes{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
@@ -67,6 +67,8 @@
 .sylrow{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .bign{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:34px;line-height:1;color:var(--accent);margin:0 0 6px}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -93,7 +95,7 @@
 <a href="#calendar">Calendar</a><a href="#library">Library</a><a href="#formats">Running a session</a><a href="#prepare">Prepare a presentation</a><a href="#reading">How to study</a><a href="#teach">Teaching as a resident</a><a href="#circles">Batch Circles</a><a href="#openclinic">Open Clinic</a>
 <a href="#stats">Statistics in a paper</a><a href="#conf">Conferences</a></nav>
 
-<section id="calendar">
+<section id="calendar" data-h="1e8830994c">
 <div class="modes">
 <div><div class="small muted" style="font-weight:600;margin-bottom:4px">Follow the calendar by</div>
 <div class="seg" role="group" aria-label="Calendar mode"><button type="button" data-mode="batch" aria-pressed="true">My residency month</button><button type="button" data-mode="dept" aria-pressed="false">Department cycle</button></div></div>
@@ -109,7 +111,7 @@
 <div class="kitbox" id="kitCal"></div>
 </section>
 
-<section id="library" hidden>
+<section id="library" hidden data-h="d8c2fc5924">
 <div class="row" style="margin:12px 0"><div style="flex:1 1 260px"><label for="q">Search all sessions</label><input id="q" type="search" placeholder="For example: lithium, catatonia, MHCA"></div></div>
 <div class="filters row" id="libF" role="group" aria-label="Filter" style="margin-bottom:12px">
 <button type="button" class="small" data-f="all" aria-pressed="true">All</button><button type="button" class="small" data-f="s" aria-pressed="false">Seminars</button><button type="button" class="small" data-f="j" aria-pressed="false">Journal club</button><button type="button" class="small" data-f="c" aria-pressed="false">Case conferences</button><button type="button" class="small" data-f="k" aria-pressed="false">Skills hour</button><button type="button" class="small" data-f="I" aria-pressed="false">Paper I</button><button type="button" class="small" data-f="II" aria-pressed="false">Paper II</button><button type="button" class="small" data-f="III" aria-pressed="false">Paper III</button><button type="button" class="small" data-f="IV" aria-pressed="false">Paper IV</button>
@@ -120,7 +122,7 @@
 </div>
 </section>
 
-<section id="formats" hidden>
+<section id="formats" hidden data-h="131865c07b">
 <h2 style="margin-top:12px">Running a session, with or without a teacher</h2>
 <p class="muted" style="max-width:70ch">Every session has four roles. Rotate them so that everyone presents, chairs, keeps time and writes the notes. A teacher who chairs adds the most, but a prepared group of residents can run every format here.</p>
 <div class="grid4" style="margin:14px 0 22px">
@@ -144,7 +146,7 @@
 </div>
 </section>
 
-<section id="prepare" hidden>
+<section id="prepare" hidden data-h="3d8f0b46e3">
 <h2 style="margin-top:12px">Prepare a presentation</h2>
 <p class="muted" style="max-width:74ch">A seminar, journal club, case conference or grand rounds coming up? Enter the date. You get a plan worked back from it, the steps in your calendar and in My 36 Months, and the logbook entry for afterwards.</p>
 <div class="grid2" style="align-items:start">
@@ -162,7 +164,7 @@
 <div id="ppOut" style="margin-top:16px"></div>
 </section>
 
-<section id="reading" hidden>
+<section id="reading" hidden data-h="14e696aacc">
 <h2 style="margin-top:12px">How to study psychiatry</h2>
 <p class="muted" style="max-width:74ch">Most residents have enough to read. The harder questions are what to read, how much, and how to remember it. This is a plan for ordinary weeks with duties in them.</p>
 <div class="grid3" style="margin-top:14px">
@@ -196,13 +198,13 @@
 <p class="small muted" style="margin:8px 0 0">Use the latest editions. Follow two journals: the Indian Journal of Psychiatry and the Indian Journal of Psychological Medicine. Every kit names its own reading.</p></div>
 </section>
 
-<section id="teach" hidden>
+<section id="teach" hidden data-h="e8bbcd7c40">
 <h2 style="margin-top:12px">Teaching as a resident</h2>
 <p class="muted" style="max-width:76ch">Residents teach every day: interns, MBBS and nursing students, and each other. Teaching is a skill that can be learned, and it makes you a better psychiatrist. Built from Dr Suhas Chandran's talk Teaching postgraduates how to teach.</p>
 <div id="teachOut"></div>
 </section>
 
-<section id="circles" hidden>
+<section id="circles" hidden data-h="a17f95e3ea">
 <h2 style="margin-top:12px">Batch Circles</h2>
 <p class="lead" style="font-size:17px">Eight to ten residents of the same year, from at least three colleges, meeting online for an hour a week. The circle follows this calendar, so every member covers the same syllabus in the same order, wherever they train.</p>
 <div class="grid2" style="margin-top:18px">
@@ -244,7 +246,7 @@
 </div>
 </section>
 
-<section id="stats" hidden>
+<section id="stats" hidden data-h="f61dd4152e">
 <h2>The statistics in a paper</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">For journal club you do not redo the analysis. You find a few numbers in the paper and say what each one means. This page shows where they are, what the words mean and what to say.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">An unreviewed draft. Ask your guide or a statistician about anything that does not match what you were taught.</p></div>
@@ -273,7 +275,7 @@
 <div data-stamp="lab.jcstats" data-what="The statistics in a paper"></div>
 </section>
 
-<section id="conf" hidden>
+<section id="conf" hidden data-h="9499e03451">
 <h2>Conferences</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">A conference teaches something only if you decide beforehand what you want from it, and check afterwards what you were told.</p>
 <div class="grid2" style="align-items:start">
@@ -302,7 +304,7 @@
 <div data-stamp="ac.conf" data-what="Conferences"></div>
 </section>
 
-<section id="openclinic" hidden>
+<section id="openclinic" hidden data-h="85affaeebf">
 <h2 style="margin-top:12px">Open Clinic</h2>
 <p class="lead" style="font-size:17px">One hour a month on video, for the questions your own department could not settle. Residents present, three teachers think aloud, and everyone else listens. It follows the hub-and-spoke pattern that NIMHANS uses for tele-mentoring.</p>
 <div class="note" id="ocNext" style="max-width:80ch;margin:12px 0 4px"></div>
@@ -360,22 +362,22 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="learn.js?v=0.25"></script>
-<script src="curriculum.js?v=0.25"></script>
-<script src="clinical.js?v=0.25"></script>
-<script src="academics.js?v=0.25"></script>
-<script src="guides.js?v=0.25"></script>
-<script src="pdata.js?v=0.25"></script>
-<script src="forms.js?v=0.25"></script>
-<script src="extras.js?v=0.25"></script>
-<script src="abscount.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="learn.js?v=0.26"></script>
+<script src="curriculum.js?v=0.26"></script>
+<script src="clinical.js?v=0.26"></script>
+<script src="academics.js?v=0.26"></script>
+<script src="guides.js?v=0.26"></script>
+<script src="pdata.js?v=0.26"></script>
+<script src="forms.js?v=0.26"></script>
+<script src="extras.js?v=0.26"></script>
+<script src="abscount.js?v=0.26"></script>
 </body>
 </html>

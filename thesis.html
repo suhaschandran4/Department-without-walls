@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -54,6 +54,8 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 .stk>div{padding-bottom:14px}
 .stno{border-left:4px solid var(--accent);padding:4px 0 4px 12px;font-weight:600;margin:8px 0}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -91,7 +93,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <a href="#feasibility">Feasibility check</a><a href="#design">Choose a design</a><a href="#sample-size">Sample size</a><a href="#protocol">Protocol builder</a><a href="#ethics">Ethics checklist</a><a href="#recruitment">Recruitment tracker</a><a href="#tests">Which test?</a><a href="#paper">Thesis to paper</a><a href="#small">Poster, letter, case report</a><a href="#clinic">Thesis Clinic form</a><a href="#stuck">Troubleshooting</a>
 <a href="#journal">Journals and reviewers</a><a href="#viva">Thesis viva</a></nav>
 
-<section id="feasibility">
+<section id="feasibility" data-h="e4a9b7dd68">
 <h3>Will it finish in time?</h3>
 <p class="muted" style="max-width:70ch">Most theses that overrun were never feasible. Put in honest numbers from your OPD or ward registers.</p>
 <div class="calc">
@@ -125,14 +127,14 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
-<section id="design" hidden>
+<section id="design" hidden data-h="5dc884f58a">
 <h3>Choose a design</h3>
 <p class="muted" style="max-width:70ch">Start from what you want to find out. Each design shows what it can and cannot tell you, what it needs, and how well it fits the time a thesis allows. Then take your choice to your guide.</p>
 <div class="field" style="max-width:640px"><label for="dQ">I want to find out</label><select id="dQ"></select></div>
 <div id="dOut"></div>
 </section>
 
-<section id="sample-size" hidden>
+<section id="sample-size" hidden data-h="4ed5272cb9">
 <h3>Sample size</h3>
 <p class="muted" style="max-width:70ch">Choose your design, enter assumptions from published studies, and copy the worked sum into your protocol. Show it to a statistician before you freeze it.</p>
 <div class="calc">
@@ -152,7 +154,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
-<section id="protocol" hidden>
+<section id="protocol" hidden data-h="d2ba22054b">
 <h3>Protocol builder</h3>
 <p class="muted" style="max-width:70ch">Write each section here. It saves as you type, on this device. Download a Word file (Times New Roman 12, 1.5 spacing) when you are ready to send it to your guide. Follow your university's format where it differs.</p>
 <div class="row" style="margin:8px 0 4px"><button class="primary" type="button" id="pWord">Download Word file</button><button type="button" id="pCopy">Copy all</button><button type="button" id="pSS">Insert sample size text</button><button type="button" id="pTime">Insert timeline</button><span class="small muted" id="pCount"></span></div>
@@ -164,13 +166,13 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </details>
 </section>
 
-<section id="ethics" hidden>
+<section id="ethics" hidden data-h="267af2acf7">
 <h3>Before you submit to the ethics committee</h3>
 <p class="muted" style="max-width:70ch">Based on the ICMR National Ethical Guidelines (2017) and the Mental Healthcare Act, 2017. Your committee's own list comes first; most ask for these.</p>
 <div class="panel"><div id="iecList"></div><p class="small muted" id="iecCount" style="margin:8px 0 0"></p></div>
 </section>
 
-<section id="recruitment" hidden>
+<section id="recruitment" hidden data-h="3c434223ab">
 <h3>Recruitment tracker</h3>
 <p class="muted" style="max-width:70ch">Log recruits every week. The chart shows your plan, your progress and where your current pace will take you.</p>
 <div class="calc">
@@ -192,7 +194,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
-<section id="tests" hidden>
+<section id="tests" hidden data-h="31f0b82967">
 <h3>Which test?</h3>
 <p class="muted" style="max-width:70ch">Answer a few questions about one objective. Repeat for each objective. This is a starting point for the conversation with your guide or statistician.</p>
 <div class="calc">
@@ -201,7 +203,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
-<section id="paper" hidden>
+<section id="paper" hidden data-h="6a27f3c535">
 <h3>Turn the thesis into a paper</h3>
 <p class="muted" style="max-width:70ch">PGMER-2023 counts a first-author paper, published or accepted, towards exam eligibility. A thesis of 80 pages becomes a paper of about 3,000 words. Here is how the pieces map.</p>
 <div class="scroll"><table class="stack">
@@ -249,7 +251,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
-<section id="small" hidden>
+<section id="small" hidden data-h="d83bd9c8c6">
 <h2 style="margin-top:14px">First poster, first letter, first case report</h2>
 <p class="muted" style="max-width:76ch">Small pieces teach the habits of publishing before the thesis does: one message, the journal's rules, consent, an agreed author list. Each form below is a place to draft. Nothing is sent anywhere.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">Ask your guide before you start, and agree the authors at the beginning. For a case report, get the patient's written consent for publication before you write, and remove everything that could identify them. Never type a patient's name, number or address into these forms.</p></div>
@@ -263,7 +265,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <div data-stamp="thesis.small" data-what="First poster, letter and case report"></div>
 </section>
 
-<section id="clinic" hidden>
+<section id="clinic" hidden data-h="9cd96ad415">
 <h3>Thesis Clinic feedback form</h3>
 <p class="muted" style="max-width:70ch">For your department's research forum, or the monthly IToP Thesis Clinic once IToP starts one (proposed in this draft). The reviewer fills it in while the resident presents, then copies it to the resident.</p>
 <form class="panel" id="clinicForm" novalidate>
@@ -282,7 +284,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </form>
 </section>
 </section>
-<section id="journal" hidden>
+<section id="journal" hidden data-h="7ee13238b7">
 <h2 style="margin-top:14px">Journals and reviewers</h2>
 <p class="muted" style="max-width:76ch">Two things nobody teaches: how to choose where to send a paper, and how to answer the reviewers when it comes back.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0"><b>Journals that take a fee and publish anything.</b> They often write to you first, promise acceptance in days, and name indexes they are not in. Check the index's own website, ask your guide, and use the checklist at Think. Check. Submit. The ICMJE Recommendations set out what authorship and disclosure require. Reporting guidelines for each study design are collected by the EQUATOR Network.</p></div>
@@ -294,7 +296,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <div data-stamp="thesis.journal" data-what="Journals and reviewers"></div>
 </section>
 
-<section id="viva" hidden>
+<section id="viva" hidden data-h="87566bcae9">
 <h2>Thesis viva</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">Examiners ask about the thesis in the viva, and often begin there. Thirty questions they commonly ask, five at a time, against a two-minute clock.</p>
 <div class="panel" id="tvBox"><div class="row"><button type="button" class="primary" id="tvGo">Draw five questions</button><span class="small muted">Answer aloud. Nothing is recorded or kept.</span></div><div id="tvOut" aria-live="polite" style="margin-top:12px"></div></div>
@@ -310,7 +312,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <div data-stamp="th.viva" data-what="Thesis viva"></div>
 </section>
 
-<section id="stuck" hidden>
+<section id="stuck" hidden data-h="7034a681d1">
 <h3>Troubleshooting</h3>
 <p class="muted" style="max-width:70ch">Most thesis problems are common, and most have a fix if you act early. Open the one that fits. Each ends with the one thing never to do.</p>
 <div id="stOut" style="max-width:860px"></div>
@@ -329,19 +331,19 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="learn.js?v=0.25"></script>
-<script src="thesis.js?v=0.25"></script>
-<script src="thesis2.js?v=0.25"></script>
-<script src="pdata.js?v=0.25"></script>
-<script src="forms.js?v=0.25"></script>
-<script src="more19.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="learn.js?v=0.26"></script>
+<script src="thesis.js?v=0.26"></script>
+<script src="thesis2.js?v=0.26"></script>
+<script src="pdata.js?v=0.26"></script>
+<script src="forms.js?v=0.26"></script>
+<script src="more19.js?v=0.26"></script>
 </body>
 </html>

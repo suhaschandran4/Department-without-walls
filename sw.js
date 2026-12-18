@@ -1,8 +1,8 @@
 /* Offline use: fresh from the network when online, from the saved copy when not. */
-var V = '0.25';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.26';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dww-v' + V;
 var PAGES = ['./', 'index.html', 'planner.html', 'thesis.html', 'academics.html', 'cases.html', 'postings.html', 'atlas.html', 'record.html', 'teachers.html', 'common.html', 'review.html', 'start.html', 'about.html', 'seen.html', 'practice.html', 'labs.html'];
-var CODE = ['forms.js', 'pdata.js', 'cards.js', 'mistakes.js', 'mutate.js', 'extras.js', 'pins.js', 'chart.js', 'draw.js', 'fulltext.js', 'more19.js', 'abscount.js', 'qr.js', 'exercises.js', 'ipsawards.js', 'health.js', 'review.js', 'reviewmap.js', 'styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'seen.js', 'practice.js', 'planner.js', 'catchup.js', 'thesis.js', 'thesis2.js', 'academics.js', 'cases.js', 'cases2.js', 'postings.js', 'atlas.js', 'record.js', 'labs.js', 'guides.js', 'passport.js'];
+var CODE = ['sechash.js', 'forms.js', 'pdata.js', 'cards.js', 'mistakes.js', 'mutate.js', 'extras.js', 'pins.js', 'chart.js', 'draw.js', 'fulltext.js', 'more19.js', 'abscount.js', 'qr.js', 'exercises.js', 'ipsawards.js', 'health.js', 'review.js', 'reviewmap.js', 'styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'seen.js', 'practice.js', 'planner.js', 'catchup.js', 'thesis.js', 'thesis2.js', 'academics.js', 'cases.js', 'cases2.js', 'postings.js', 'atlas.js', 'record.js', 'labs.js', 'guides.js', 'passport.js'];
 var OTHER = ['fonts/barlow400.woff2', 'fonts/barlow500.woff2', 'fonts/barlow600.woff2', 'fonts/barlow700.woff2', 'fonts/barlowcondensed600.woff2', 'fonts/barlowcondensed700.woff2',
   'stjohns.png', 'itop.png', 'icon-192.png', 'icon-512.png', 'manifest.json'];
 var FILES = PAGES.concat(CODE.map(function (f) { return f + '?v=' + V; }), OTHER);
@@ -16,6 +16,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var r = e.request; if (r.method !== 'GET') return;
   var u = new URL(r.url); if (u.origin !== location.origin) return;
+  if (/\.(mp4|webm|m4v)$/i.test(u.pathname) || r.headers.has('range')) return;   /* films stream from the server in pieces: never through this worker, never into its store */
   /* pages are always checked with the server, so a page never pairs with code from another release */
   var net = r.mode === 'navigate' ? fetch(r.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' }) : fetch(r);
   e.respondWith(net.then(function (res) {

@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 details.lab{margin:0}
 .labs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
@@ -52,6 +52,8 @@ details.lab summary .lt{font-weight:700}
 .phr{columns:2 22em;column-gap:28px;margin:8px 0 0;padding-left:22px}
 .phr li{break-inside:avoid;margin-bottom:6px}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -78,43 +80,43 @@ details.lab summary .lt{font-weight:700}
 <a href="#judgment">Clinical judgement</a><a href="#talk">Hard conversations</a><a href="#skills">Therapy micro-skills</a><a href="#ward">A ward morning</a><a href="#year">One patient, one year</a><a href="#rx">Prescribing reasoning</a><a href="#research">Research in miniature</a><a href="#culture">Language and culture</a>
 <a href="#exam">Beyond the interview</a><a href="#sensitive">Sensitive interviewing</a><a href="#ethics">Ethics in ten situations</a></nav>
 
-<section id="judgment">
+<section id="judgment" data-h="f9a2bf65d0">
 <h2 style="margin-top:14px">Clinical judgement</h2>
 <p class="muted" style="max-width:76ch">Each case comes in parts. Write what you think before you open the next part: your hypotheses, what would change your mind, and what needs a senior. The cases include a diagnosis that should stay open, a medical cause behind a psychiatric label, two experienced consultants who disagree, and a textbook plan that cannot happen where you work.</p>
 <div class="labs" id="cjList"></div>
 </section>
 
-<section id="talk" hidden>
+<section id="talk" hidden data-h="8136728c92">
 <h2 style="margin-top:14px">Hard conversations</h2>
 <p class="muted" style="max-width:76ch">Eight conversations residents find hard. Each shows a version that goes less well and one that helps, how each may feel to the patient or family, and a five-minute exercise for two or three people. Practise aloud: reading a good sentence is not the same as saying it.</p>
 <div class="labs" id="tkList"></div>
 </section>
 
-<section id="skills" hidden>
+<section id="skills" hidden data-h="faf2b1c551">
 <h2 style="margin-top:14px">Therapy micro-skills</h2>
 <p class="muted" style="max-width:76ch">Ten small skills that good therapy is built from. Choose the response you would give, then read why each one helps or not. These exercises add to supervised therapy; they do not count as therapy hours.</p>
 <div class="labs" id="msList"></div>
 </section>
 
-<section id="ward" hidden>
+<section id="ward" hidden data-h="784766e3c2">
 <h2 style="margin-top:14px">A ward morning</h2>
 <p class="muted" style="max-width:76ch">Ten things land on you at nine o'clock. Decide what each one needs, then compare. In some situations the right answer is to ask for help, and that is part of the skill.</p>
 <div id="wdOut"></div>
 </section>
 
-<section id="year" hidden>
+<section id="year" hidden data-h="c4ef61e19f">
 <h2 style="margin-top:14px">One patient, one year</h2>
 <p class="muted" style="max-width:76ch">Most case teaching stops after the first assessment. Here you follow one fictional patient through six visits over a year: side effects, family, a relapse, new information that changes the diagnosis, and the question of stopping treatment.</p>
 <div class="labs" id="yrList"></div>
 </section>
 
-<section id="rx" hidden>
+<section id="rx" hidden data-h="a8657dead4">
 <h2 style="margin-top:14px">Prescribing reasoning</h2>
 <p class="muted" style="max-width:76ch">Exercises in how to think about medicines, not what to prescribe. None of them gives doses: check those in your textbook, your formulary and your unit protocol, and decide changes with your consultant.</p>
 <div class="labs" id="rxList"></div>
 </section>
 
-<section id="research" hidden>
+<section id="research" hidden data-h="66401c50f3">
 <h2 style="margin-top:14px">Research in miniature</h2>
 <p class="muted" style="max-width:76ch">A small, made-up dataset with mistakes planted in it, and eight tasks that take you from a question to a table and a discussion. Do it before your own thesis data arrive. Below it are eight short cases on research integrity.</p>
 <div id="rsOut"></div>
@@ -122,14 +124,14 @@ details.lab summary .lt{font-weight:700}
 <div class="labs" id="riList"></div>
 </section>
 
-<section id="culture" hidden>
+<section id="culture" hidden data-h="b8d5c3abfa">
 <h2 style="margin-top:14px">Language and culture</h2>
 <p class="muted" style="max-width:76ch">Many residents train far from home and interview patients in a language that is not their own. This section covers interviewing through an interpreter, finding out what a patient's words mean, the patient's own explanation of the illness, and telling a shared belief from a delusion.</p>
 <div id="ccOut"></div>
 </section>
 
 <p class="small muted" style="margin-top:22px;max-width:80ch">For learning. Every case here is fictional, and the discussion points are drafts awaiting review by teachers. Patient care follows your consultant's decisions and your institution's protocols.</p>
-<section id="exam" hidden>
+<section id="exam" hidden data-h="7776238ea4">
 <h2>Beyond the interview</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">The examination that psychiatrists are tempted to skip: the body, the nervous system, bedside thinking tests, the laboratory sheet and the psychologist's report. What to look for, why, and when to ask someone else.</p>
 <div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> It states clinical facts. It is a guide to what to look for and why, not a protocol: your unit's protocols and your consultant decide what is done.</p></div>
@@ -167,7 +169,7 @@ details.lab summary .lt{font-weight:700}
 <div data-stamp="lab.exam" data-what="Beyond the interview"></div>
 </section>
 
-<section id="sensitive" hidden>
+<section id="sensitive" hidden data-h="fed981cf5a">
 <h2>Sensitive interviewing</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">The questions residents leave out because they are hard to ask: sex, violence at home, what happened in childhood, money, and what will be kept private. A way to begin each, what to avoid, and what to do with the answer.</p>
 <div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> The opening lines are in English, as examples of tone. Say them in your patient's language, in words a teacher in your unit has checked. Do not use machine translation for these conversations.</p></div>
@@ -183,7 +185,7 @@ details.lab summary .lt{font-weight:700}
 <div data-stamp="lab.sensitive" data-what="Sensitive interviewing"></div>
 </section>
 
-<section id="ethics" hidden>
+<section id="ethics" hidden data-h="f6f9db60aa">
 <h2>Ethics in ten situations</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">Ten requests that reach a resident before anyone has taught the law. For each: what is really being asked, what pulls each way, and whom to ask before you act.</p>
 <div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> The situations are fictional. This page gives no legal answers. It names the question and sends you to the person who can answer it.</p></div>
@@ -199,16 +201,16 @@ details.lab summary .lt{font-weight:700}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="learn.js?v=0.25"></script>
-<script src="labs.js?v=0.25"></script>
-<script src="extras.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="learn.js?v=0.26"></script>
+<script src="labs.js?v=0.26"></script>
+<script src="extras.js?v=0.26"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -90,6 +90,8 @@
 .patrow label{margin:0;min-width:9.5em;font-weight:500}
 .patrow input{width:5.2em}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -121,7 +123,7 @@
 <a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a><a href="#after">After residency</a>
 <a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a><a href="#awards">IPS awards</a></nav>
 
-<section id="plan">
+<section id="plan" data-h="2dfda09b4b">
 <section style="margin-top:14px" aria-labelledby="hStatus">
 <h2 id="hStatus" class="sr" style="position:absolute;left:-9999px">Where you are</h2>
 <div class="status">
@@ -161,6 +163,7 @@
 <section class="band" id="details" style="padding-top:20px">
 <h2>Your details</h2>
 <p class="muted" style="max-width:66ch">Dates marked "university" vary. Ask your department office for the synopsis deadline, the thesis deadline and the exam month, and enter them here.</p>
+<p class="howrow noprint"><a class="howlink" href="howdates.mp4" data-film="dates"><span><b>Watch how to set your dates</b><small>19 seconds, silent, 0.6 MB, loaded only when you tap</small></span></a></p>
 <form id="fDetails" class="panel" novalidate>
 <div class="fields">
 <div class="field"><label for="dName">Your name<span class="hint">Optional. Stays on this device.</span></label><input id="dName" autocomplete="name"></div>
@@ -224,7 +227,7 @@
 </section>
 </section>
 
-<section id="catchup" hidden>
+<section id="catchup" hidden data-h="cafdf1c929">
 <h2 style="margin-top:14px">Plans for the weeks ahead</h2>
 <p class="muted" style="max-width:72ch">Choose the plan you need and answer a few questions. You get a week-by-week plan that puts the urgent things first, fits the hours you really have, and leaves out what can wait.</p>
 <div class="grid2" style="align-items:start">
@@ -260,7 +263,7 @@
 <div id="cuOut" style="margin-top:18px"></div>
 </section>
 
-<section id="gaps" hidden>
+<section id="gaps" hidden data-h="9656f22e85">
 <h2 style="margin-top:14px">My training map</h2>
 <p class="muted" style="max-width:72ch">Departments differ in what they can offer, and no department has everything. Mark what you can reach where you train. The toolkit then shows what to use here for the rest, and what you might ask your teachers for. It stays on your device, and it is not a rating of your department. Take a request for a posting or a supervisor to your mentor or your guide first. If you are not sure how to put it, they or your PG representative can help.</p>
 <div class="grid2" style="align-items:start">
@@ -269,7 +272,7 @@
 </div>
 </section>
 
-<section id="nmc" hidden>
+<section id="nmc" hidden data-h="3a8e2a723a">
 <h2>What the NMC asks, and where this toolkit helps</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">The National Medical Commission's guideline for the MD in Psychiatry lists what a resident has to complete. Each item is set beside the tool that helps with it.</p>
 <div class="note warn" style="max-width:82ch"><p style="margin:0">Taken from the NMC "Guidelines for Competency Based Postgraduate Training Programme for M.D. in Psychiatry", dated 5 August 2022, as read on 13 December 2026. The Post-Graduate Medical Education Regulations 2023 came later, and your university has its own rules: where they differ, they decide. This toolkit is not an NMC document, and it does not replace the official logbook.</p></div>
@@ -290,7 +293,7 @@
 <div data-stamp="nmc" data-what="What the NMC asks"></div>
 </section>
 
-<section id="two" hidden>
+<section id="two" hidden data-h="6cd2600112">
 <h2>A two-year course</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">For residents on the two-year DNB that follows a diploma, on a DPM, or on another two-year course. The 36-month planner does not fit you. This lays out 24 months from your own joining date.</p>
 <div class="note warn" style="max-width:82ch"><p style="margin:0">The suggestions for each quarter are a starting plan written by this toolkit. They do not come from any regulation. The two thesis dates for the DNB after a diploma are from the NBEMS notice of 2023 and may have changed: check the current notice. For a DPM or any other course, enter the dates your university or board gives you.</p></div>
@@ -314,7 +317,7 @@
 <div data-stamp="pl.two" data-what="A two-year course"></div>
 </section>
 
-<section id="apply" hidden>
+<section id="apply" hidden data-h="40a07e831b">
 <h2>Applications</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">A senior resident post, a fellowship, an award, a first job, a practice of your own. Nobody teaches how to apply, and most first applications fail on a missing letter. Five sheets to plan with.</p>
 <div class="grid2" style="align-items:start">
@@ -338,7 +341,7 @@
 <div data-stamp="pl.apply" data-what="Applications"></div>
 </section>
 
-<section id="awards" hidden>
+<section id="awards" hidden data-h="3dc1fe8f06">
 <h2>Awards of the Indian Psychiatric Society</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">What a resident can enter at the national conference, what waits for the first years after the course, and what your zone offers. Each with a link to the Society's own page.</p>
 <div class="note warn" style="max-width:84ch"><p style="margin:0"><b>An unreviewed list, first in the review queue.</b> Read from the Society's own pages on 13 December 2026 and put into plain words. The Society's page is the rule, and this page is not. Rules, age limits and dates change: read the current call before you write a word, and ask the Awards Committee where a line is unclear. Nothing here was checked with the Society.</p></div>
@@ -348,7 +351,7 @@
 <div data-stamp="awards" data-what="IPS awards"></div>
 </section>
 
-<section id="after" hidden>
+<section id="after" hidden data-h="e16b97fe2a">
 <h2 style="margin-top:14px">After residency</h2>
 <p class="muted" style="max-width:72ch">Questions to settle in the last months of residency, and a plan for the first hundred days after the result. Tick what you have done; it stays on this device.</p>
 <div id="afterOut"></div>
@@ -356,23 +359,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="learn.js?v=0.25"></script>
-<script src="curriculum.js?v=0.25"></script>
-<script src="planner.js?v=0.25"></script>
-<script src="extras.js?v=0.25"></script>
-<script src="pdata.js?v=0.25"></script>
-<script src="forms.js?v=0.25"></script>
-<script src="more19.js?v=0.25"></script>
-<script src="ipsawards.js?v=0.25"></script>
-<script src="guides.js?v=0.25"></script>
-<script src="catchup.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="learn.js?v=0.26"></script>
+<script src="curriculum.js?v=0.26"></script>
+<script src="planner.js?v=0.26"></script>
+<script src="extras.js?v=0.26"></script>
+<script src="pdata.js?v=0.26"></script>
+<script src="forms.js?v=0.26"></script>
+<script src="more19.js?v=0.26"></script>
+<script src="ipsawards.js?v=0.26"></script>
+<script src="guides.js?v=0.26"></script>
+<script src="catchup.js?v=0.26"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .rvroom{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px}
 .rvroom>summary{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;min-height:48px}
@@ -24,6 +24,8 @@
 .rvout{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:14px;background:var(--panel)}
 @media(max-width:640px){.rvrow{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -48,7 +50,7 @@
 
 <nav class="tabs" id="tabs" data-auto aria-label="Common room sections"><a href="#super">Good supervision</a><a href="#observe">Be observed</a><a href="#goal">A learning goal</a><a href="#first30">First 30 days</a><a href="#after">After a serious event</a><a href="#review">Case review</a><a href="#well">What went well</a><a href="#voice">Feedback upward</a><a href="#group">A case group</a><a href="#audit">First audit</a><a href="#handbook">Handbook</a><a href="#online">AI and groups</a><a href="#shelf">Open shelf</a></nav>
 
-<section id="super">
+<section id="super" data-h="767d2efbda">
 <h2>What good supervision looks like</h2>
 <p class="lead2">What you can expect from supervision, feedback and appraisal, and what you bring to them.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Supervision</h3><ul><li>You know whom to call at any hour, and when you must call.</li><li>You watch a task before you do it, and you are watched before you do it alone.</li><li>A regular time with a teacher. If it has to move, it is moved, and it is not dropped.</li><li>Your questions are welcome at night as well.</li></ul></div><div class="panel"><h3 style="margin-top:0">Feedback</h3><ul><li>Soon after the event, and in private.</li><li>You speak first.</li><li>It describes what was seen and heard.</li><li>It ends with one or two things to try.</li><li>You can ask for it: "What is one thing I should do differently?"</li></ul></div></div><div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Appraisal</h3><ul><li>It draws on several teachers and several occasions.</li><li>You see what is written, and you can respond.</li><li>It notes what chances you have had: postings, patients and teaching.</li><li>It ends in a plan for the next quarter.</li><li>It does not label you.</li></ul></div><div class="panel"><h3 style="margin-top:0">What you bring</h3><ul><li>Ask to be observed.</li><li>Say what you find hard.</li><li>Try what was suggested, and report back.</li><li>Keep your logbook honest.</li><li>Give your teachers feedback when they ask for it.</li></ul></div></div>
@@ -61,7 +63,7 @@
 <div data-stamp="cm.super" data-what="What good supervision looks like"></div>
 </section>
 
-<section id="observe" hidden>
+<section id="observe" hidden data-h="464ade6835">
 <h2>Be observed</h2>
 <p class="lead2">Ask a teacher to watch you interview a patient, three times a year. It is the quickest way to find out what to work on.</p>
 <p>You are watched presenting cases every week. You are rarely watched talking to a patient, which is the skill your patients meet. In the United States a psychiatrist cannot sit the board examination without three interviews observed during training. No rule asks for this here, so you have to ask.</p>
@@ -73,7 +75,7 @@
 <div data-stamp="cm.observe" data-what="Be observed"></div>
 </section>
 
-<section id="goal" hidden>
+<section id="goal" hidden data-h="fe3e8e1351">
 <h2>A learning goal</h2>
 <p class="lead2">One thing to work on, the practice for it, and a date to be watched again.</p>
 <p>Feedback helps only when something follows it. After a teacher has watched you, agree one goal, practise, and ask to be watched again. Your teacher may send you this sheet as a file: open it here with "Open a shared file". Or start one yourself and take it to them.</p>
@@ -85,7 +87,7 @@
 <div data-stamp="cm.goal" data-what="A learning goal"></div>
 </section>
 
-<section id="first30" hidden>
+<section id="first30" hidden data-h="e5b4ef760b">
 <h2>My first 30 days</h2>
 <p class="lead2">What to be shown, what to know for safety, and what to have done by the end of the first month.</p>
 <p>Residents join in several rounds, and the welcome talk may have happened before you arrived. This list is the same whenever you join. Tick what has happened, and ask for what has not.</p>
@@ -93,7 +95,7 @@
 <div data-stamp="cm.first30" data-what="My first 30 days"></div>
 </section>
 
-<section id="after" hidden>
+<section id="after" hidden data-h="641a4280bb">
 <h2>After a serious event</h2>
 <p class="lead2">What to do, and what to leave to your seniors, when a patient dies by suicide, when you are hurt or threatened, when a complaint names you, or when you make a serious error.</p>
 <div data-held="cm.after"><div class="note  warn"><p>Your consultant's instructions and your hospital's procedures come first. This page is general guidance for the first hours and days.</p></div>
@@ -108,7 +110,7 @@
 <div data-stamp="cm.after" data-what="After a serious event"></div>
 </section>
 
-<section id="review" hidden>
+<section id="review" hidden data-h="76303c3827">
 <h2>Presenting a case for review</h2>
 <p class="lead2">How to prepare a case for a meeting that asks what the unit can learn.</p>
 <p>A case review looks at how the thinking went and at what made the right thing harder to do. It is not a trial, and the presenter is often the person who learned most. Some departments call it a morbidity and mortality meeting.</p>
@@ -118,7 +120,7 @@
 <div data-stamp="cm.review" data-what="Presenting a case for review"></div>
 </section>
 
-<section id="well" hidden>
+<section id="well" hidden data-h="7e4059ef9e">
 <h2>What went well</h2>
 <p class="lead2">A two-line note when a colleague does something well.</p>
 <p>Hospitals record errors. Few record good work. At Birmingham Children's Hospital, staff began in 2014 to send short reports when a colleague did something well, so that good practice could be noticed and learned from too.</p>
@@ -126,7 +128,7 @@
 <div data-stamp="cm.well" data-what="What went well"></div>
 </section>
 
-<section id="voice" hidden>
+<section id="voice" hidden data-h="74ed76a606">
 <h2>Feedback to your department</h2>
 <p class="lead2">How a batch can tell its teachers what is working and what is not.</p>
 <p>You depend on your teachers for marks, references and signatures, so honest feedback is hard to give alone. It is easier, and more useful, from a batch.</p>
@@ -135,7 +137,7 @@
 <div data-stamp="cm.voice" data-what="Feedback to your department"></div>
 </section>
 
-<section id="group" hidden>
+<section id="group" hidden data-h="98653b7dfb">
 <h2>A case group</h2>
 <p class="lead2">A regular hour in which residents talk about how a patient has affected them.</p>
 <p>Some patients stay on your mind after the notes are written. A case discussion group, in the tradition that Michael Balint began, is a place to think about that with colleagues. In the United Kingdom, trainees in core psychiatry are given protected time to attend one.</p>
@@ -146,7 +148,7 @@
 <div data-stamp="cm.group" data-what="A case group"></div>
 </section>
 
-<section id="audit" hidden>
+<section id="audit" hidden data-h="739c7702d6">
 <h2>My first audit</h2>
 <p class="lead2">Check one small thing against a standard, change something, and check again.</p>
 <p>An audit asks whether your unit does what it has agreed to do. It is smaller and quicker than a thesis, it improves care, and it teaches you to measure.</p>
@@ -160,7 +162,7 @@
 <div data-stamp="cm.audit" data-what="My first audit"></div>
 </section>
 
-<section id="handbook" hidden>
+<section id="handbook" hidden data-h="1b89982ad9">
 <h2>Handbook for the next batch</h2>
 <p class="lead2">Write down what you wish you had known on the first day of each posting.</p>
 <p>Every posting has things nobody tells you: where the register is kept, which day the consultant does rounds, what to read first. Each batch learns them again. One page for each posting, written in your last week there and handed down, saves the next resident a fortnight.</p>
@@ -170,7 +172,7 @@
 <div data-stamp="cm.handbook" data-what="Handbook for the next batch"></div>
 </section>
 
-<section id="online" hidden>
+<section id="online" hidden data-h="d0a518cb93">
 <h2>AI, groups and social media</h2>
 <p class="lead2">Three places where a resident can harm a patient, or their own standing, without meaning to.</p>
 <div data-held="cm.online"><div class="note  warn"><p>General guidance. Your university, your institution and the law decide what is allowed. Indian law on personal data, the Mental Healthcare Act, 2017 on confidentiality, and the regulations on professional conduct all apply to what you share about patients.</p></div><div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">AI tools for study and writing</h3><ul><li>Ask first. Your university, your guide and the journal decide what is allowed for a thesis or a paper.</li><li>Say that you used it, and for what. Journals that follow the ICMJE recommendations ask authors to disclose it, and do not accept an AI tool as an author.</li><li>Never enter anything about a patient: no history, no report, no photograph, even without the name.</li><li>Check every reference against the source. AI tools produce references that look real and do not exist.</li><li>You answer for every sentence that goes out under your name.</li><li>Do not rely on an AI translation for a sensitive clinical conversation. Use an interpreter.</li></ul></div><div class="panel"><h3 style="margin-top:0">Before you post a case in a group</h3><ul><li>Could you ask the question without the case? Usually you can.</li><li>Would the patient, or someone from the patient's town, recognise it? Take out the name, exact age, place, dates, occupation and any unusual detail.</li><li>No photographs of patients, prescriptions, case sheets or screens.</li><li>Who is in the group? Groups grow, and messages are forwarded.</li><li>For urgent advice about a patient, telephone your senior.</li><li>If you posted something you should not have, delete it and tell your consultant.</li></ul></div></div><div style="margin-top:16px"><div class="panel"><h3 style="margin-top:0">Social media</h3><ul><li>No patient stories, even without names.</li><li>Do not give individual medical advice in comments or messages.</li><li>A request to connect from a patient or a relative: decline politely, and follow your department's policy.</li><li>What you post about your college, your teachers and your colleagues will be read by them.</li><li>If a journalist asks you about a patient or an incident, pass the request to your institution.</li></ul></div></div>
@@ -179,7 +181,7 @@
 <div data-stamp="cm.online" data-what="AI, groups and social media"></div>
 </section>
 
-<section id="shelf" hidden>
+<section id="shelf" hidden data-h="4049821c5a">
 <h2>Open shelf</h2>
 <p class="lead2">A short, checked list of free material for self-study.</p>
 <p>Free material from elsewhere, for teaching your own department cannot give. Each link opens another website in a new tab. Nothing from those sites loads inside this toolkit, and the toolkit has no connection with them.</p>
@@ -189,16 +191,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="learn.js?v=0.25"></script>
-<script src="pdata.js?v=0.25"></script>
-<script src="forms.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="learn.js?v=0.26"></script>
+<script src="pdata.js?v=0.26"></script>
+<script src="forms.js?v=0.26"></script>
 </body>
 </html>

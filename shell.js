@@ -242,6 +242,11 @@
     ["Genogram: three generations on one page, roles only", "cases.html#genogram", "Tool", "genogram pedigree family tree family history three generations consanguinity relatives draw drawing"],
     ["Life chart: the course of a mood disorder on one line", "cases.html#lifechart", "Tool", "life chart mood chart bipolar course episodes timeline longitudinal relapse draw drawing"],
     ["Show me around: a tour in five stops", "index.html?tour=1", "Tool", "tour show me around new here first visit how to use guide help start"],
+    ["The 45-second film: what this toolkit is", "index.html?film=1", "Film", "film video teaser watch introduction launch what is this minute"],
+    ["Pocket cards for on call: the two-minute ward round, SBAR, I-PASS, when to call a senior", "cases.html#present", "Tool", "pocket card cards print printable on call oncall handover hand over sbar ipass ward round restraint first on-call white coat"],
+    ["How to set your dates: a 20-second film", "planner.html?how=dates#details", "Film", "film video how to dates joining date deadline synopsis set up details my 36 months"],
+    ["How to draw a genogram: a 20-second film", "cases.html?how=genogram#genogram", "Film", "film video how to genogram draw family tree"],
+    ["How to keep a backup: a 20-second film", "about.html?how=backup#data", "Film", "film video how to backup back up save restore new phone move device copy"],
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
@@ -415,7 +420,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases cells chain chance chances charged charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clues coarse coast codes coincidence committed compilation compliant concert consolation contend contest contract convert convictions coped copes coping costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth destination directors distract distraction doing drags drama drawn drift drums dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeling fight filed fines finger firms fiver flame flaws fleet flood flour formication fraud freed froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hardy heading heard heart heating herring hindu homer hopelessness ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening intro inverted invested invitations isaac lager laser latter layer leading leaned learnt least libel license liking lining listed litter lived livest locking locks loner loses lover loves loving loyal magic marking master masters mayor meant median mediation merry messed messing metal mined misled moaning modal modes moher monkey morality mouth mutter mutters neher never nodes norman noses novice paces packs paint palace panel pants papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs point polite porter posing posted powder preventing projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor seven shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm streak struck sweep sweet swore tablet taken taker tapes tasting teams testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty triad tribal trick tried truck tying undid unite users vague valve valves verses vital waist waiting white woken woods wording world worlds worms wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases cells chain chance chances charged charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clues coarse coast codes coincidence committed compilation compliant concert consolation contend contest contract convert convictions coped copes coping costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth destination devise directors distract distraction doing drags drama drawn drift drums dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeling fight filed filmv fines finger firms fiver flame flaws fleet flood flour formication fraud freed froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hardy heading heard heart heating herring hindu homer hopelessness ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac lager laser latter layer leading leaned learnt least libel license liking lining listed litter lived livest locking locks loner loses lover loves loving loyal lunch magic marking master masters mayor meant median mediation merry messed messing metal mined misled moaning modal modes moher monkey morality mouth movie mutter mutters neher never nodes norman noses novice oneline paces packet packs paint palace panel pants papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs point polite porter posing posted powder preventing projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor seven shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm streak struck sweep sweet swore tablet taken taker tapes tasting teams teased testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty triad tribal trick tried truck tying undid unite users vague valve valves verses vital waist waiting while woken woods wording world worlds worms wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -1341,7 +1346,7 @@
     if (ftP) return ftP;
     ftP = new Promise(function (res) {
       var s = document.createElement('script'); s.src = 'fulltext.js?v=' + (CFG.version || '');
-      s.onload = function () { var X = window.DWW_FT; if (X && X.v && X.p && X.t) { FT = { v: X.v.split(' '), p: X.p.split(' '), t: X.t }; } res(FT); };
+      s.onload = function () { var X = window.DWW_FT; if (X && X.v && X.p && X.t) { FT = { v: X.v.split(' '), p: X.p.split(' '), q: String(X.q || '').split(' '), t: X.t }; } res(FT); };
       s.onerror = function () { res(null); };
       document.head.appendChild(s);
     });
@@ -1349,32 +1354,36 @@
   };
   function words(q) { return String(q || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && !SKIP[w]; }); }
   function lower(v, w) { var a = 0, b = v.length; while (a < b) { var m = (a + b) >> 1; if (v[m] < w) a = m + 1; else b = m; } return a; }
-  /* The sections whose text holds every word of the question (a word may be the start of a longer one). Best first: whole-word matches, then the order of the rooms. */
+  /* The sections whose text holds every word of the question (a word may be the start of a longer one). Best first: whole-word matches, then the order of the rooms.
+     Since 0.26 (Faculty 0.18) a word may also be found inside a tool: on a card, in a case, behind a choice. Such a section is listed after those whose text shows the word, and marked "In a tool". */
   D.ftFind = function (q) {
     if (!FT) return [];
     var ws = words(q); if (!ws.length) return [];
-    var score = null;
+    var score = null, tool = {};
     ws.forEach(function (w) {
       var got = {}, i = lower(FT.v, w), n = 0;
       for (; i < FT.v.length && FT.v[i].indexOf(w) === 0 && n < 400; i++, n++) {
-        var p = FT.p[i], exact = FT.v[i] === w ? 2 : 1;
-        for (var k = 0; k < p.length; k += 2) { var t = parseInt(p.substr(k, 2), 36); if (!(got[t] >= exact)) got[t] = exact; }
+        var p = FT.p[i], q = (FT.q && FT.q[i]) || '', exact = FT.v[i] === w ? 2 : 1, k, t;
+        for (k = 0; k < p.length; k += 2) { t = parseInt(p.substr(k, 2), 36); if (!(got[t] >= exact)) got[t] = exact; }
+        for (k = 0; k < q.length; k += 2) { t = parseInt(q.substr(k, 2), 36); if (!(got[t] >= exact / 4)) got[t] = exact / 4; }   /* only inside a tool: found, but after the sections that show it */
       }
+      Object.keys(got).forEach(function (t) { if (got[t] < 1) tool[t] = 1; });
       if (score === null) score = got;
       else { Object.keys(score).forEach(function (t) { if (got[t]) score[t] += got[t]; else delete score[t]; }); }
     });
     var held = !!CFG.withhold;
     return Object.keys(score || {}).map(Number).filter(function (t) { return !(held && FT.t[t][4]); })
       .sort(function (a, b) { return (score[b] - score[a]) || (a - b); }).slice(0, 8)
-      .map(function (t) { var x = FT.t[t]; return { url: x[0] + '?find=' + encodeURIComponent(ws.join(' ')) + (x[1] ? '#' + x[1] : ''), bare: x[0] + (x[1] ? '#' + x[1] : ''), room: x[2], title: x[3] }; });
+      .map(function (t) { var x = FT.t[t]; return { url: x[0] + '?find=' + encodeURIComponent(ws.join(' ')) + (x[1] ? '#' + x[1] : ''), bare: x[0] + (x[1] ? '#' + x[1] : ''), room: x[2], title: x[3], tool: !!tool[t] }; });
   };
   /* The lines for the search box: sections that mention the words and are not already listed above. */
   D.ftList = function (ft, hits) {
     var have = {}; (hits || []).forEach(function (e) { have[String(e[1]).split(':')[0]] = 1; });
     var L = (ft || []).filter(function (x) { return !have[x.bare]; });
     if (!L.length) return '';
-    return '<li class="muted sft">' + (hits && hits.length ? 'Also mentioned in the text' : 'Mentioned in the text') + '</li>' +
-      L.map(function (x) { return '<li><a href="' + esc(x.url) + '"><span>' + esc(x.room === x.title || !x.title ? x.room : x.room + ': ' + x.title) + '</span><small>Text</small></a></li>'; }).join('');
+    var inTools = L.some(function (x) { return x.tool; });
+    return '<li class="muted sft">' + (hits && hits.length ? 'Also mentioned in the text' : 'Mentioned in the text') + (inTools ? ' and the tools' : '') + '</li>' +
+      L.map(function (x) { return '<li><a href="' + esc(x.url) + '"><span>' + esc(x.room === x.title || !x.title ? x.room : x.room + ': ' + x.title) + '</span><small>' + (x.tool ? 'In a tool' : 'Text') + '</small></a></li>'; }).join('');
   };
 
   /* ================= 2. Arriving from a search of the text: mark the words ================= */
@@ -1383,11 +1392,15 @@
     for (var i = 0; i < secs.length; i++) { if (!secs[i].hidden && shown(secs[i])) { root = secs[i]; break; } }
     root = root || document.querySelector('main'); if (!root) return 0;
     var re = new RegExp('(^|[^A-Za-z0-9])(' + ws.map(function (w) { return w.replace(/[^a-z0-9]/g, ''); }).filter(Boolean).join('|') + ')[A-Za-z0-9]*', 'i');
-    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n, count = 0;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), cand = [], nodes, n, count = 0, opened = [];
     while ((n = tw.nextNode())) {
       var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|BUTTON|MARK)$/.test(p.nodeName)) continue;
-      if (n.nodeValue.length > 2 && re.test(n.nodeValue)) nodes.push(n);
+      if (n.nodeValue.length > 2 && re.test(n.nodeValue)) cand.push(n);
     }
+    /* a word inside a closed fold: the fold opens, so the reader sees it. Words in a hidden answer are not marked; a fold that held only those closes again. */
+    cand.forEach(function (node) { var d = node.parentNode.closest('details:not([open])'); while (d) { if (opened.indexOf(d) < 0) { d.open = true; opened.push(d); } d = d.parentElement && d.parentElement.closest('details:not([open])'); } });
+    nodes = cand.filter(function (node) { return node.parentNode.getClientRects().length > 0 && !node.parentNode.closest('[hidden]'); });
+    opened.forEach(function (d) { if (!nodes.some(function (node) { return d.contains(node); })) d.open = false; });
     nodes.slice(0, 60).forEach(function (node) {
       var m = re.exec(node.nodeValue); if (!m) return;
       var start = m.index + m[1].length, len = m[0].length - m[1].length;
@@ -1402,7 +1415,18 @@
     var m = /[?&]find=([^&#]+)/.exec(location.search); if (!m) return;
     var ws; try { ws = words(decodeURIComponent(m[1].replace(/\+/g, ' '))); } catch (e) { return; }
     if (!ws.length) return;
-    var tries = 0, go = function () { tries++; if (!markWords(ws) && tries < 4) setTimeout(go, 500); };
+    var tries = 0, go = function () {
+      tries++; if (markWords(ws)) return;
+      if (tries < 4) { setTimeout(go, 500); return; }
+      /* nothing on the screen holds the words: they are inside a tool here (since 0.26 and Faculty 0.18 the search reads the tools too) */
+      var root = null, secs = document.querySelectorAll('main section[id]');
+      for (var i = 0; i < secs.length; i++) { if (!secs[i].hidden && shown(secs[i])) { root = secs[i]; break; } }
+      root = root || document.querySelector('main'); if (!root || root.querySelector('.ftnote')) return;
+      var nt = document.createElement('p'); nt.className = 'ftnote'; nt.setAttribute('role', 'status');
+      nt.innerHTML = 'The words you searched for, <b>' + esc(ws.join(' ')) + '</b>, are inside a tool in this part of the page: on one of its cards, in a case, or behind one of its choices or buttons. <button type="button" class="link">Close this note</button>';
+      var h = root.querySelector('h2'); if (h && h.parentNode === root) root.insertBefore(nt, h.nextSibling); else root.insertBefore(nt, root.firstChild);
+      nt.querySelector('button').addEventListener('click', function () { nt.remove(); });
+    };
     window.addEventListener('load', function () { setTimeout(go, 350); });
   })();
 
@@ -1494,13 +1518,13 @@
   var STOPS = [
     { sel: ['[data-bb="search"]', '.top .srch'], h: 'Search finds it',
       t: 'Type a task, a topic or an abbreviation: discharge summary, catatonia, sample size. A misspelt word is forgiven, and the whole text is searched. On a keyboard, press / or Ctrl+K.' },
-    FA ? { sel: ['#taskQ', '[data-bb="rooms"]', '.top .nav'], h: 'Start from what you need to do',
+    FA ? { sel: ['#taskQ', '[data-bb="rooms"]', '.top .nav'], h: 'Start from what you need to do', film: 'form',
            t: 'Say what you are about to do, such as give feedback or plan a seminar, and the toolkit points to the tool. The rooms hold the rest: teaching, supervision, assessment, mentoring and the department.' }
-       : { sel: ['[data-bb="rooms"]', '.top .nav'], h: 'The department, room by room',
+       : { sel: ['[data-bb="rooms"]', '.top .nav'], h: 'The department, room by room', film: 'dates',
            t: 'Each room holds one part of residency: the plan and its deadlines, the thesis, seminars, cases, practice and the examination. The floor plan shows them all.' },
     { sel: ['.devbar', '.foot .wrap > div:last-child'], h: 'Your work stays with you',
       t: 'Nothing you type leaves this phone or computer. Say whether the device is your own: on a shared one, nothing is kept after you close the tab. Never enter a patient\'s name or number.' },
-    { sel: ['.foot a[href="about.html#data"]'], h: 'Keep a copy',
+    { sel: ['.foot a[href="about.html#data"]'], h: 'Keep a copy', film: 'backup',
       t: 'Your notes live only in this browser. Save a backup file now and then, and before you change phones. The same file carries your work to another device.' },
     { sel: ['.foot [data-report]'], h: 'Tell us what is wrong',
       t: 'This is a draft that teachers are still checking. If something is wrong or unclear, report it from the foot of any page. Where the toolkit differs from your department, follow your department.' }
@@ -1508,7 +1532,7 @@
   var tour = null;
   function pick(list) { for (var i = 0; i < list.length; i++) { var e = document.querySelector(list[i]); if (shown(e)) return e; } return null; }
   function place() {
-    if (!tour) return;
+    if (!tour || tour.paused) return;   // a film is playing over the page (since 0.26 and Faculty 0.18)
     var s = STOPS[tour.i], el = tour.el, ring = tour.ring, card = tour.card;
     if (!el || !shown(el)) { ring.hidden = true; card.classList.remove('up'); return; }
     var r = el.getBoundingClientRect(), pad = 6;
@@ -1520,7 +1544,9 @@
   function stop(i) {
     if (!tour) return;
     tour.i = i; var s = STOPS[i], el = pick(s.sel); tour.el = el;
+    var fm = s.film && D.film && D.film.how && D.film.how[s.film];   /* a short film that shows this stop, where the site has it (since 0.26 and Faculty 0.18) */
     tour.card.innerHTML = '<p class="tourn">Stop ' + (i + 1) + ' of ' + STOPS.length + '</p><h2 id="tourH">' + esc(s.h) + '</h2><p>' + esc(s.t) + '</p>' +
+      (fm ? '<p class="tourfilm"><button type="button" class="link" data-tour="film">' + esc(fm.label || 'Watch how') + ' (' + (fm.secs || 20) + ' seconds)</button></p>' : '') +
       '<div class="row"><button type="button" class="small" data-tour="back"' + (i ? '' : ' disabled') + '>Back</button><button type="button" class="primary small" data-tour="next">' + (i === STOPS.length - 1 ? 'Finish' : 'Next') + '</button><button type="button" class="link" data-tour="end">End the tour</button></div>';
     if (el) { var fixed = el.closest('.botbar, .top, .devbar'); if (!fixed) { try { el.scrollIntoView({ block: 'center' }); } catch (e) { el.scrollIntoView(); } } }
     setTimeout(place, 60); setTimeout(place, 400);
@@ -1543,12 +1569,22 @@
     tour = { i: 0, ring: ring, card: card, from: from || null, el: null };
     card.addEventListener('click', function (e) {
       var b = e.target.closest('[data-tour]'); if (!b || !tour) return; var a = b.getAttribute('data-tour');
+      if (a === 'film') { film(); return; }
       if (a === 'end') endTour(); else if (a === 'back') stop(Math.max(0, tour.i - 1)); else if (tour.i >= STOPS.length - 1) endTour(); else stop(tour.i + 1);
     });
     window.addEventListener('scroll', place, true); window.addEventListener('resize', place);
     stop(0);
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tour) endTour(); });
+  /* the film of a stop plays over the page while the tour waits, and the tour comes back at the same stop when the film is closed */
+  function film() {
+    var k = tour && STOPS[tour.i].film, fm = k && D.film && D.film.how && D.film.how[k]; if (!fm) return;
+    tour.filming = 1; tour.paused = 1; tour.ring.hidden = true; tour.card.hidden = true;
+    D.film.open(fm.src, { title: fm.title, says: fm.says, poster: fm.poster, how: 1, onclose: function () {
+      if (!tour) return; tour.paused = 0; tour.card.hidden = false; setTimeout(function () { if (tour) tour.filming = 0; }, 80); place();
+      var b = tour.card.querySelector('[data-tour="film"]') || tour.card.querySelector('[data-tour="next"]'); if (b) b.focus();
+    } });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tour && !tour.filming) endTour(); });
   D.tour = { start: startTour, end: endTour, stops: STOPS.length };
   /* where the tour is offered: a line on the home page until it has been taken or declined, and a link at the foot of every page */
   var footCol = document.querySelector('.foot .wrap > div:last-child');
@@ -1659,4 +1695,300 @@
     try { new MutationObserver(soon).observe(main, { childList: true, subtree: true }); } catch (x) {}
     D.stampAll = pass;
   })();
+  /* ---- The 45-second film: a card on the front door and the home pages opens it in a dialogue box.
+     Nothing is fetched until it is asked for; it does not start by itself when the device asks for less motion;
+     closing the box stops it and lets go of the file. The text alternative says everything the film shows. ---- */
+  (function () {
+    var SAYS = ['A resident\u2019s week: When is my thesis due? Whom do I call at 2 am? How do I present a long case in twenty minutes?',
+      'And a teacher\u2019s: How do I give feedback that changes something? How do I guide a first thesis?',
+      'Department Without Walls. Free, for every college: a toolkit for psychiatry residents and their teachers in India, for MD, DNB and DPM.',
+      'For residents: My 36 Months, Seminar in a Box, Thesis Navigator, Case Studio, Practice toolkit, Skills Lab, Posting guides and the Past Paper Atlas.',
+      'For teachers: Teaching Studio, Supervision Room, Assessment Lab, Examiner\u2019s Room, Mentoring Room, Research Guides\u2019 Desk, Safe Learning and the Tools desk.',
+      'No login. Nothing you type leaves your phone. It does not rank you. It is a draft: teachers are still checking the content, and every section says whether it has been checked.',
+      'Free for every psychiatry department, with a QR code for the start page and the logos of St. John\u2019s Medical College and the Indian Teachers of Psychiatry: an initiative of the Department of Psychiatry, St. John\u2019s Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).'];
+    var watching = null, after = null;
+    function stop() {
+      if (!watching) return;
+      try { watching.pause(); watching.removeAttribute('src'); watching.load(); } catch (x) {}
+      if (watching.parentNode) watching.parentNode.removeChild(watching);
+      watching = null;
+    }
+    /* o (since 0.26 and Faculty 0.18, for the short how-to films): { title, says, poster, how, onclose } */
+    function openFilm(src, o) {
+      o = o || {};
+      if (!D.modal) { location.href = src; return; }
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, says = o.says || SAYS;
+      var m = D.modal(o.title || 'Department Without Walls in 45 seconds',
+        '<video class="filmv' + (o.how ? ' howv' : '') + '" controls playsinline muted preload="auto"' + (still ? '' : ' autoplay') + ' poster="' + D.esc(o.poster || 'film.jpg') + '" src="' + D.esc(src) + '" aria-describedby="filmSays"></video>' +
+        '<details class="filmtext" id="filmSays"><summary>What the film ' + (o.how ? 'shows' : 'says') + '</summary><ol>' + says.map(function (x) { return '<li>' + D.esc(x) + '</li>'; }).join('') + '</ol></details>',
+        [{ label: 'Close', primary: true }]);
+      watching = m && m.querySelector('video.filmv'); after = o.onclose || null;
+      if (m && !m._filmWatch) {
+        m._filmWatch = true;
+        try { new MutationObserver(function () { if (!m.classList.contains('open')) { stop(); var f = after; after = null; if (f) setTimeout(f, 0); } }).observe(m, { attributes: true, attributeFilter: ['class'] }); } catch (x) {}
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-film]') : null;
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var key = a.getAttribute('data-film'), how = key && D.film && D.film.how && D.film.how[key];
+      e.preventDefault(); openFilm(a.getAttribute('href'), how ? { title: how.title, says: how.says, poster: how.poster, how: 1 } : null);
+    });
+    if (/[?&]film=1(&|$)/.test(location.search) && document.querySelector('a[data-film]')) setTimeout(function () { openFilm('film.mp4'); }, 350);
+    D.film = { open: openFilm, stop: stop, says: SAYS, how: (D.film && D.film.how) || {} };
+  })();
+})();
+/* ---- MORE26: added in PG 0.26 and Faculty 0.18. Changed since you last read it; Listen; pocket cards from Case Studio; short how-to films; a soft change between tabs; the app's shortcuts.
+   Home-made; nothing is loaded from another website, and nothing leaves the device. Search inside the tools is in MORE25 and build/ft25.py. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var CFG = D.CFG || {}, file = (location.pathname.split('/').pop() || 'index.html') || 'index.html', VER = CFG.version || '';
+  var edEl = document.querySelector('.top .edition'), FA = !!(edEl && /faculty/i.test(edEl.textContent));
+  function esc(s) { return D.esc ? D.esc(s) : String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function still() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function own() { try { return !!(D.store && D.device && D.device() === 'own'); } catch (e) { return false; } }
+  function day(iso) { try { var d = D.parseD(iso); return d ? D.fmt(d) : ''; } catch (e) { return ''; } }
+  function later(fn) { if (document.readyState === 'complete') setTimeout(fn, 0); else window.addEventListener('load', function () { setTimeout(fn, 0); }); }
+  /* the section a tab shows now; on a page without tabs, the page */
+  function openTab() {
+    var L = document.querySelectorAll('nav.tabs a[href^="#"]');
+    for (var i = 0; i < L.length; i++) { var s = document.getElementById(L[i].getAttribute('href').slice(1)); if (s && !s.hidden) return s; }
+    return null;
+  }
+
+  /* ================= 1. Changed since you last read it =================
+     When a section is opened on the reader's own device, the fingerprint of its text (data-h, made when the site is built) is kept with the date.
+     When a later version changes that text, the section says so at its top, its tab carries a mark, and the home page lists it. Nothing is kept on a shared device. */
+  var RK = 'readh';
+  function readMap() { var R = D.store ? D.store.get(RK, {}) : {}; return R && typeof R === 'object' && !Array.isArray(R) ? R : {}; }
+  function marked() { var s = openTab(); if (s && s.hasAttribute('data-h')) return s; if (!document.querySelector('nav.tabs')) return document.querySelector('main[data-h]'); return null; }
+  function keyOf(el) { return el.tagName === 'MAIN' ? file : file + '#' + el.id; }
+  function note(el, when) {
+    if (el.querySelector('.chgnote')) return;
+    var p = document.createElement('p'); p.className = 'chgnote'; p.setAttribute('role', 'note');
+    p.innerHTML = '<b>Changed since you last read it</b>' + (when ? ' on ' + esc(day(when)) : '') + '. <a href="about.html#changes">See what changed</a>';
+    if (el.tagName === 'MAIN') { var a = el.querySelector('.favrow') || el.querySelector('.pagehead'); if (a && a.parentNode) { a.parentNode.insertBefore(p, a.nextSibling); return; } }
+    var f = el.firstElementChild;
+    if (f && /^H[1-3]$/.test(f.tagName)) el.insertBefore(p, f.nextSibling); else el.insertBefore(p, f);
+  }
+  function dots(R) {
+    Array.prototype.forEach.call(document.querySelectorAll('nav.tabs a[href^="#"]'), function (a) {
+      var sid = a.getAttribute('href').slice(1), s = document.getElementById(sid), h = s && s.getAttribute('data-h'), r = R[file + '#' + sid];
+      var on = !!(h && r && r[0] && r[0] !== h), d = a.querySelector('.chgdot');
+      if (on && !d) { d = document.createElement('span'); d.className = 'chgdot'; d.innerHTML = '<span class="sr-only"> (changed since you last read it)</span>'; a.appendChild(d); a.title = 'Changed since you last read it'; }
+      else if (!on && d) { d.parentNode.removeChild(d); a.removeAttribute('title'); }
+    });
+  }
+  function visit() {
+    if (!own()) return;
+    var R = readMap(), el = marked();
+    if (el) {
+      var k = keyOf(el), h = el.getAttribute('data-h'), old = R[k];
+      if (old && old[0] && old[0] !== h) note(el, old[1]);
+      R[k] = [h, D.iso(D.today())]; D.store.set(RK, R);
+    }
+    dots(R);
+  }
+  later(visit);
+  window.addEventListener('hashchange', function () { setTimeout(visit, 0); });
+  /* the home page: the sections that have changed since they were last read here */
+  if (file === 'index.html') later(function () {
+    if (!own()) return;
+    var R = readMap(); if (!Object.keys(R).length) return;   // nothing read yet on this device: nothing to compare
+    var s = document.createElement('script'); s.src = 'sechash.js?v=' + encodeURIComponent(VER);
+    s.onload = function () {
+      var SH = window.DWW_SH; if (!SH || !SH.h) return;
+      var L = Object.keys(SH.h).filter(function (k) { var r = R[k]; return r && r[0] && r[0] !== SH.h[k][0]; });
+      if (!L.length || document.getElementById('chgList')) return;
+      var MAX = 8, name = function (k) { var x = SH.h[k]; return '<a href="' + esc(k) + '">' + esc(x[2] ? x[1] + ': ' + x[2] : x[1]) + '</a>'; };
+      var p = document.createElement('p'); p.className = 'resume chgl'; p.id = 'chgList';
+      p.innerHTML = '<b>Changed since you last read ' + (L.length === 1 ? 'it' : 'them') + ':</b> ' + L.slice(0, MAX).map(name).join(', ') +
+        (L.length > MAX ? ', and <a href="about.html#changes">' + (L.length - MAX) + ' more</a>' : '') + '. <button type="button" class="link" id="chgDone">Mark ' + (L.length === 1 ? 'it' : 'them') + ' as read</button>';
+      var at = document.getElementById('resume') || document.querySelector('.hero .lead');
+      if (!at || !at.parentNode) return;
+      at.parentNode.insertBefore(p, at.nextSibling);
+      document.getElementById('chgDone').addEventListener('click', function () {
+        var R2 = readMap(), t = D.iso(D.today()); L.forEach(function (k) { R2[k] = [SH.h[k][0], t]; }); D.store.set(RK, R2);
+        if (p.parentNode) p.parentNode.removeChild(p); if (D.toast) D.toast('Marked as read.');
+      });
+    };
+    document.head.appendChild(s);
+  });
+
+  /* ================= 2. A soft change between tabs =================
+     The same short fade as between pages (styles.css, since 0.24), drawn by the browser. Off when the device asks for less motion, or the browser does not offer it. */
+  if (document.startViewTransition) {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || still()) return;
+      var a = e.target && e.target.closest ? e.target.closest('nav.tabs a[href^="#"]') : null; if (!a) return;
+      var h = a.getAttribute('href'), s = document.getElementById(h.slice(1));
+      if (!s || !s.hidden || h === location.hash) return;   // only when another section is about to be shown
+      e.preventDefault();
+      try {
+        var vt = document.startViewTransition(function () {
+          return new Promise(function (res) {
+            var done = false, fin = function () { if (!done) { done = true; res(); } };
+            window.addEventListener('hashchange', function () { setTimeout(fin, 0); }, { once: true });
+            setTimeout(fin, 300);   // never hold the page if the change does not come
+            location.hash = h;
+          });
+        });
+        ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (vt && vt[k] && vt[k].catch) vt[k].catch(function () {}); });
+      } catch (x) { location.hash = h; }
+    });
+  }
+
+  /* ================= 3. The installed app's shortcuts: Search opens the search box ================= */
+  if (/[?&]search=1(&|$)/.test(location.search)) later(function () { if (D.openSearch) D.openSearch(); });
+
+  /* ================= 4. Listen: the open section read aloud by the device's own voices =================
+     Only voices that run on the device are used (localService), so no text goes to a speech service. Where the device has none in English, the button does not appear. */
+  (function () {
+    var S = window.speechSynthesis, row = document.querySelector('.favrow');
+    if (!S || !window.SpeechSynthesisUtterance || !row) return;
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'small'; btn.id = 'lisBtn'; btn.textContent = 'Listen'; btn.hidden = true;
+    var stopB = document.createElement('button'); stopB.type = 'button'; stopB.className = 'small'; stopB.id = 'lisStop'; stopB.textContent = 'Stop'; stopB.hidden = true;
+    var cls = document.getElementById('clsBtn');
+    row.insertBefore(btn, cls ? cls.nextSibling : row.firstChild); row.insertBefore(stopB, btn.nextSibling);
+    var voice = null, q = [], cur = '', on = false, paused = false, run = 0;
+    function pick() {
+      var vs = []; try { vs = S.getVoices() || []; } catch (e) {}
+      var loc = vs.filter(function (v) { return v.localService && /^en/i.test(v.lang || ''); });
+      voice = loc.filter(function (v) { return /^en[-_]IN/i.test(v.lang); })[0] || loc.filter(function (v) { return v.default; })[0] || loc[0] || null;
+      btn.hidden = !voice; if (!voice && on) end();
+    }
+    var SKIPS = 'script, style, noscript, template, button, input, select, textarea, nav, svg, canvas, [data-stamp], .stamp, .wrapstamp, .favrow, .filmrow, .howrow, .chgnote, .ftnote, .noprint, .sr-only, [aria-hidden="true"]';
+    function textOf() {
+      var el = openTab() || document.querySelector('main') || document.body, c = el.cloneNode(true);
+      Array.prototype.forEach.call(c.querySelectorAll(SKIPS), function (x) { x.parentNode.removeChild(x); });
+      var box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-9999px;top:0;width:760px'; c.hidden = false; box.appendChild(c); document.body.appendChild(box);
+      var t = box.innerText || ''; document.body.removeChild(box); return t;
+    }
+    /* short pieces at the ends of sentences: long ones stop early in some browsers */
+    function pieces(t) {
+      var out = [];
+      String(t).split(/\n+/).forEach(function (para) {
+        para = para.replace(/\s+/g, ' ').trim(); if (!para) return;
+        var bits = para.replace(/([.!?;:])\s+/g, '$1\n').split('\n'), buf = '';
+        bits.forEach(function (b) {
+          while (b.length > 230) { var cut = b.lastIndexOf(', ', 220); if (cut < 80) cut = b.lastIndexOf(' ', 220); if (cut < 40) cut = 220; if (buf) { out.push(buf); buf = ''; } out.push(b.slice(0, cut + 1).trim()); b = b.slice(cut + 1).trim(); }
+          if ((buf + ' ' + b).length > 230) { if (buf) out.push(buf); buf = b; } else buf = buf ? buf + ' ' + b : b;
+        });
+        if (buf) out.push(buf);
+      });
+      return out.filter(function (x) { return /[a-z0-9]/i.test(x); });
+    }
+    function paint() { btn.textContent = !on ? 'Listen' : paused ? 'Go on reading' : 'Pause'; btn.classList.toggle('on', on && !paused); stopB.hidden = !on; }
+    function say(id) {
+      if (id !== run || !on || paused) return;
+      cur = q.shift(); if (!cur) { end(); return; }
+      var u = new SpeechSynthesisUtterance(cur); u.voice = voice; u.lang = voice.lang; u.rate = 1;
+      u.onend = function () { say(id); }; u.onerror = function () { say(id); };
+      try { S.speak(u); } catch (e) { end(); }
+    }
+    function start() { q = pieces(textOf()); if (!q.length || !voice) return; on = true; paused = false; run++; try { S.cancel(); } catch (e) {} paint(); say(run); }
+    function end() { on = false; paused = false; q = []; cur = ''; run++; try { S.cancel(); } catch (e) {} paint(); }
+    /* a pause stops after the words being said and goes on from them: pause() itself does nothing on some phones */
+    btn.addEventListener('click', function () {
+      if (!on) start();
+      else if (!paused) { paused = true; run++; if (cur) q.unshift(cur); try { S.cancel(); } catch (e) {} paint(); }
+      else { paused = false; run++; paint(); say(run); }
+    });
+    stopB.addEventListener('click', function () { end(); btn.focus(); });
+    window.addEventListener('hashchange', function () { if (on) end(); });
+    window.addEventListener('pagehide', function () { if (on) end(); });
+    pick(); try { S.addEventListener('voiceschanged', pick); } catch (e) { S.onvoiceschanged = pick; }
+    D.listen = { start: start, end: end, pieces: pieces, text: textOf, state: function () { return { on: on, paused: paused, left: q.length, voice: voice && voice.name }; } };
+  })();
+
+  /* ================= 5. Pocket cards (Case Studio, Presentations): the on-call lists, eight to an A4 sheet =================
+     Made from the page's own current text when the button is pressed, so a correction to the page is on the next sheet printed. */
+  var pcB = document.getElementById('pcBtn');
+  if (pcB) pcB.addEventListener('click', function () {
+    var sec = document.getElementById('present'); if (!sec) return;
+    function panelOf(title) {
+      var hs = sec.querySelectorAll('.panel h3');
+      for (var i = 0; i < hs.length; i++) if (hs[i].textContent.trim().indexOf(title) === 0) return hs[i].closest('.panel');
+      return null;
+    }
+    function body(pn, keep) {
+      var c = pn.cloneNode(true);
+      Array.prototype.forEach.call(c.querySelectorAll('h3, button, .row, .noprint, [data-stamp]'), function (x) { x.parentNode.removeChild(x); });
+      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+      Array.prototype.forEach.call(c.querySelectorAll('p'), function (x) { if (keep && !keep(x)) x.parentNode.removeChild(x); });
+      return c.innerHTML;
+    }
+    var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. An unreviewed draft: follow your hospital\u2019s policy.</p>';
+    var DEF = [
+      ['Two-minute ward round', 'Two-minute ward round', null],
+      ['Before you call the consultant', 'Before you call: SBAR', function (p) { return !/small/.test(p.className) || /Write it down/.test(p.textContent); }],
+      ['Call a senior at once if', 'Call a senior at once if', function (p) { return !/restrain/i.test(p.textContent) || !/section 97/.test(p.textContent); }],
+      ['Call a senior at once if', 'Restraint, within the law', 'restraint'],
+      ['Handing over', 'Handing over: I-PASS', null],
+      ['Your first on-call', 'Your first on-call', null]
+    ];
+    var cards = [];
+    DEF.forEach(function (d) {
+      var pn = panelOf(d[0]); if (!pn) return;
+      var html;
+      if (d[2] === 'restraint') {
+        var ps = pn.querySelectorAll('p'), law = null; for (var i = 0; i < ps.length; i++) if (/section 97/.test(ps[i].textContent)) law = ps[i];
+        if (!law) return; html = '<p>' + law.innerHTML + '</p>';
+      } else html = body(pn, d[2]);
+      cards.push('<div class="pcard"><h3>' + esc(d[1]) + '</h3>' + html + foot + '</div>');
+    });
+    if (!cards.length) return;
+    cards.push('<div class="pcard pcqr"><h3>The full page</h3><div id="pcQr" aria-hidden="true"></div><p>Case Studio, Presentations: the formats for presenting a case, and these lists with their sources.</p>' + foot + '</div>');
+    cards.push('<div class="pcard"><h3>About these cards</h3><p>Learning formats from Department Without Walls, printed from the page as it stood on ' + esc(now) + '. No teacher has checked them yet.</p>' +
+      '<p>Where your hospital\u2019s policy, the Mental Healthcare Act, 2017, or your consultant\u2019s instruction says otherwise, follow them.</p><p>The cards carry no patient details. Real patient records and tasks stay in your hospital\u2019s own systems.</p>' + foot + '</div>');
+    var old = document.getElementById('pcards'); if (old) old.parentNode.removeChild(old);
+    var box = document.createElement('div'); box.id = 'pcards'; box.innerHTML = cards.slice(0, 8).join(''); document.body.appendChild(box);
+    var H = document.documentElement, done = false;
+    function clean() { if (done) return; done = true; H.classList.remove('pcprint'); if (box.parentNode) box.parentNode.removeChild(box); window.removeEventListener('afterprint', clean); }
+    function go() {
+      H.classList.add('pcprint'); window.addEventListener('afterprint', clean);
+      try { window.print(); } catch (e) {}
+      setTimeout(function () { if (!(window.matchMedia && matchMedia('print').matches)) clean(); }, 1500);   // where afterprint does not come
+    }
+    var url = (FA ? 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/' : 'https://suhaschandran4.github.io/Department-without-walls/') + 'cases.html#present';
+    function qr() { try { var c = window.qrcode(0, 'M'); c.addData(url); c.make(); document.getElementById('pcQr').innerHTML = c.createSvgTag({ cellSize: 3, margin: 1, scalable: true }); } catch (e) {} go(); }
+    if (window.qrcode) qr(); else { var sc = document.createElement('script'); sc.src = 'qr.js?v=' + encodeURIComponent(VER); sc.onload = qr; sc.onerror = go; document.head.appendChild(sc); }
+  });
+
+  /* ================= 6. Short how-to films =================
+     About twenty seconds each, silent, filmed from the toolkit itself with made-up entries. A link sits in the part of the page each one shows, and the tour offers them.
+     HOWON: the films this copy of the site has, with their length in seconds; the build fills it in (build/p26.py). */
+  var HOWON = {"backup": 16, "dates": 19, "genogram": 18};
+  var HOW = {
+    dates: { label: 'Watch how to set your dates', title: 'Set your dates in My 36 Months', src: 'howdates.mp4', poster: 'howdates.jpg', says: [
+      'My 36 Months opens with an invented example plan. Press Make it mine to put in your own details.',
+      'Enter the date you joined residency. The film uses 1 August 2026.',
+      'Choose your course: MD Psychiatry or DNB Psychiatry.',
+      'Add the synopsis, thesis and examination dates your department office gives you, where they differ from the usual ones.',
+      'Press Save my details. The plan for all three years appears, with every deadline and the posting for each month. It stays on this device.'] },
+    genogram: { label: 'Watch how to draw a genogram', title: 'Draw a genogram in Case Studio', src: 'howgeno.mp4', poster: 'howgeno.jpg', says: [
+      'Open Case Studio and choose Genogram: three generations on one page.',
+      'Start from the made-up example, or from a blank page.',
+      'Each person is a row, by role only: never a name and never initials. Tick Illness and say which, in a few words. The film adds depression for the mother.',
+      'The drawing follows the rows. Save it as a picture for the case you present.',
+      'It is an unreviewed draft: where your department draws a symbol differently, follow your department.'] },
+    backup: { label: 'Watch how to keep a backup', title: 'Keep a backup of your work', src: 'howbackup.mp4', poster: 'howbackup.jpg', says: [
+      'Your work is kept only in this browser, on this device.',
+      'At the foot of any page, tap Back up your data, then Save a backup file. The file goes to your downloads.',
+      'Keep the file where only you can open it. Never send it to a group.',
+      'On a new phone or laptop, open the same place and choose the file under Restore from a backup file.',
+      'Save a new backup once a month, and before you change phones.'] },
+    form: { label: 'Watch how to fill the two-minute card', title: 'Give feedback with the two-minute card', src: 'howform.mp4', poster: 'howform.jpg', says: [
+      'On the home page, start from what you need to do: I need to give feedback on what I just saw.',
+      'In the two-minute card, say what you watched and how you saw it.',
+      'Write one thing done well and one thing to change, each from what you saw.',
+      'Agree the next step and when you will look again.',
+      'Press Copy to send, and paste it into a message to the resident. Nothing typed here is saved, and the card asks for no patient or resident names.'] }
+  };
+  var how = (D.film && D.film.how) || {};
+  Object.keys(HOW).forEach(function (k) { if (HOWON[k]) { how[k] = HOW[k]; how[k].secs = HOWON[k]; } });
+  if (D.film) D.film.how = how;
+  var mh = /[?&]how=([a-z]+)/.exec(location.search);
+  if (mh && how[mh[1]] && D.film) later(function () { var x = how[mh[1]]; D.film.open(x.src, { title: x.title, says: x.says, poster: x.poster, how: 1 }); });
 })();
