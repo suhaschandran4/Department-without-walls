@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.23">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -90,6 +90,7 @@
 .patrow label{margin:0;min-width:9.5em;font-weight:500}
 .patrow input{width:5.2em}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -180,7 +181,7 @@
 <div class="patrow"><label for="dSn">Short questions</label><input id="dSn" type="number" min="0" max="30" inputmode="numeric" aria-label="Number of short questions"><span>of</span><input id="dSm" type="number" min="0" max="100" inputmode="numeric" aria-label="Marks for each short question"><span>marks each</span></div>
 </fieldset>
 <div class="note" id="uniNote" style="margin:4px 0 12px" hidden></div>
-<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>On a two-year course?</b> This planner is built for the three-year MD and DNB. If you are on the two-year DNB that follows a diploma, or on a DPM, the 36-month layout does not fit you. Enter your own examination, protocol and thesis dates here, and mark what does not apply to you in the list of dates. NBEMS sets separate, earlier thesis dates for the two-year DNB (in its 2023 notice: the protocol within 90 days of joining and the thesis within 15 months). Check the current NBEMS notice and your institution's rules. The other rooms, such as Seen today, the Case Studio and the Practice toolkit, apply to you as they are. <b>A plan laid out over 24 months is in <a href="#two">A two-year course</a>.</b></p></div>
+<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>On a two-year course?</b> This planner is built for the three-year MD and DNB. On the three-year DNB, NBEMS and not the NMC sets your protocol and thesis dates, and they can fall earlier than the defaults here: read the current NBEMS notice and enter your own dates. If you are on the two-year DNB that follows a diploma, or on a DPM, the 36-month layout does not fit you. Enter your own examination, protocol and thesis dates here, and mark what does not apply to you in the list of dates. NBEMS sets separate, earlier thesis dates for the two-year DNB (in its 2023 notice: the protocol within 90 days of joining and the thesis within 15 months). Check the current NBEMS notice and your institution's rules. The other rooms, such as Seen today, the Case Studio and the Practice toolkit, apply to you as they are. <b>A plan laid out over 24 months is in <a href="#two">A two-year course</a>.</b></p></div>
 <p class="small muted" id="formMsg" role="status"></p>
 <div class="row"><button class="primary" type="submit">Save my details</button><button type="button" id="resetDates">Reset dates to defaults</button></div>
 </form>
@@ -274,13 +275,13 @@
 <div class="note warn" style="max-width:82ch"><p style="margin:0">Taken from the NMC "Guidelines for Competency Based Postgraduate Training Programme for M.D. in Psychiatry", dated 5 August 2022, as read on 13 December 2026. The Post-Graduate Medical Education Regulations 2023 came later, and your university has its own rules: where they differ, they decide. This toolkit is not an NMC document, and it does not replace the official logbook.</p></div>
 <div data-held="nmc">
 <table class="stack" style="margin-top:16px"><thead><tr><th>What the guideline asks</th><th>Where this toolkit helps</th></tr></thead><tbody>
-<tr><td data-l="Asked"><b>A thesis.</b> Compulsory, submitted at least six months before the examinations, and accepted before you may sit them.</td><td data-l="Helps"><a href="thesis.html">Thesis Navigator</a>; the deadlines in <a href="planner.html#plan">My 36 Months</a></td></tr>
+<tr><td data-l="Asked"><b>A thesis.</b> Compulsory, and submitted at least six months before the examinations. The guideline also asks that it be accepted before you sit them. Universities apply this differently, so check your university's ordinance.</td><td data-l="Helps"><a href="thesis.html">Thesis Navigator</a>; the deadlines in <a href="planner.html#plan">My 36 Months</a></td></tr>
 <tr><td data-l="Asked"><b>A log book</b> of cases presented, procedures, seminars and reviews of articles, signed by the teacher and the head of department. The Post-Graduate Medical Education Regulations 2023 add an e-log book, which the resident updates every week and the guide authenticates every month.</td><td data-l="Helps"><a href="record.html#log">My record</a>; <a href="seen.html#log">What I have seen</a>. These support the official logbook.</td></tr>
 <tr><td data-l="Asked"><b>Psychological interventions.</b> At least 100 supervised hours.</td><td data-l="Helps"><a href="cases.html#therapy">Psychotherapy log</a>; <a href="labs.html#skills">Therapy micro-skills</a></td></tr>
 <tr><td data-l="Asked"><b>Postings over 36 months.</b> Ward and OPD 18 months; neurology 2; emergency or internal medicine 1; consultation-liaison 3; psychiatric hospital and forensic psychiatry 1; clinical psychology 1; addiction 3; child and adolescent 3; community 2; an elective 2. The guideline lets departments modify these.</td><td data-l="Helps"><a href="postings.html">Posting guides</a>; <a href="planner.html#gaps">My training map</a></td></tr>
 <tr><td data-l="Asked"><b>Assessment every quarter</b> in six areas: journal-based learning; patient-based and skill-based learning; self-directed learning and teaching; departmental activities; outreach and CMEs; professionalism and teamwork.</td><td data-l="Helps"><a href="record.html#summary">Quarterly summary</a>; <a href="seen.html#feedback">Feedback and meetings</a>; <a href="common.html#goal">A learning goal</a></td></tr>
 <tr><td data-l="Asked"><b>Before the examination:</b> one poster, one paper read at a state or national conference, and one research paper published, accepted or submitted. At least two CME programmes in three years.</td><td data-l="Helps"><a href="thesis.html#small">First poster, letter and case report</a>; <a href="academics.html#conf">Conferences</a>; <a href="thesis.html#journal">Journals and reviewers</a></td></tr>
-<tr><td data-l="Asked"><b>Theory:</b> four papers of three hours. Basic sciences as related to psychiatry; clinical psychiatry; psychiatric specialties; recent advances.</td><td data-l="Helps"><a href="atlas.html#mock">Mock theory paper</a>; <a href="atlas.html#writing">Answer-writing practice</a>; <a href="academics.html#stats">The statistics in a paper</a></td></tr>
+<tr><td data-l="Asked"><b>Theory:</b> four papers of three hours. Paper I, basic sciences as related to psychiatry; Paper II, clinical psychiatry; Paper III, psychiatric theory and psychiatric specialties; Paper IV, neurology and general medicine as related to psychiatry. Some universities name their papers differently: check your ordinance.</td><td data-l="Helps"><a href="atlas.html#mock">Mock theory paper</a>; <a href="atlas.html#writing">Answer-writing practice</a>; <a href="academics.html#stats">The statistics in a paper</a></td></tr>
 <tr><td data-l="Asked"><b>Practical:</b> a long case in psychiatry, a neurology short case, a short case in psychiatry, and a viva.</td><td data-l="Helps"><a href="cases.html#timer">Long-case timer</a>; <a href="cases.html#play">Play the patient</a>; <a href="cases.html#viva">Viva practice</a>; <a href="cases.html#mock">Mock exam rubric</a></td></tr>
 </tbody></table>
 <p class="small muted" style="margin-top:12px">The guideline also says that departments should encourage e-learning. For a two-year course, see the note in <a href="planner.html#plan">My 36 Months</a>.</p>
@@ -355,23 +356,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.23, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.23"></script>
-<script src="core.js?v=0.23"></script>
-<script src="shell.js?v=0.23"></script>
-<script src="learn.js?v=0.23"></script>
-<script src="curriculum.js?v=0.23"></script>
-<script src="planner.js?v=0.23"></script>
-<script src="extras.js?v=0.23"></script>
-<script src="pdata.js?v=0.23"></script>
-<script src="forms.js?v=0.23"></script>
-<script src="more19.js?v=0.23"></script>
-<script src="ipsawards.js?v=0.23"></script>
-<script src="guides.js?v=0.23"></script>
-<script src="catchup.js?v=0.23"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="learn.js?v=0.25"></script>
+<script src="curriculum.js?v=0.25"></script>
+<script src="planner.js?v=0.25"></script>
+<script src="extras.js?v=0.25"></script>
+<script src="pdata.js?v=0.25"></script>
+<script src="forms.js?v=0.25"></script>
+<script src="more19.js?v=0.25"></script>
+<script src="ipsawards.js?v=0.25"></script>
+<script src="guides.js?v=0.25"></script>
+<script src="catchup.js?v=0.25"></script>
 </body>
 </html>

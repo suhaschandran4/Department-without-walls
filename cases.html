@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.23">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
 .caselist{position:sticky;top:80px}
@@ -62,6 +62,7 @@ ul.pl{list-style:none;margin:0;padding:0}
 ul.pl li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
 ul.pl li:first-child{border-top:0}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -87,7 +88,7 @@ ul.pl li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Case Studio sections" style="margin-top:14px">
 <a href="#record">Case record</a><a href="#formulation">Formulation</a><a href="#present">Presentations</a><a href="#reasoning">Reasoning cases</a><a href="#change">A case that changes</a><a href="#phenomenology">Phenomenology</a><a href="#timer">Long-case timer</a><a href="#viva">Viva practice</a><a href="#play">Play the patient</a><a href="#mock">Mock exam rubric</a><a href="#therapy">Psychotherapy log</a>
-<a href="#chart">The fragmented chart</a></nav>
+<a href="#chart">The fragmented chart</a><a href="#genogram">Genogram</a><a href="#lifechart">Life chart</a></nav>
 
 <section id="record">
 <div class="split">
@@ -171,7 +172,7 @@ ul.pl li:first-child{border-top:0}
 <li>alcohol withdrawal is severe, or a patient with catatonia is not eating or drinking;</li>
 <li>a patient is missing from the ward;</li>
 <li>there is an allegation of abuse or assault, or a death.</li>
-</ul><p class="small">Restraint is lawful only as the sole way to prevent imminent harm, must be authorised by the psychiatrist in charge, and the nominated representative must be told within 24 hours (Mental Healthcare Act, 2017, section 97).</p></div>
+</ul><p class="small">Physical restraint is lawful only as the sole way to prevent imminent and immediate harm, on the authority of the psychiatrist in charge of the patient's treatment, and for no longer than is needed. The method, the reason and the duration are recorded at once, the nominated representative is told within 24 hours, and every instance goes in the monthly report to the Board. Seclusion and solitary confinement are not permitted (Mental Healthcare Act, 2017, section 97).</p></div>
 </div>
 <div class="grid2" style="margin-top:14px;align-items:start">
 <div class="panel"><h3 style="margin-top:0">Handing over</h3><p>I-PASS gives a handover a fixed order (Starmer and colleagues, 2014):</p><ul>
@@ -201,8 +202,8 @@ ul.pl li:first-child{border-top:0}
 
 <section id="change" hidden>
 <h2 style="margin-top:14px">A case that changes</h2>
-<p class="muted" style="max-width:76ch">One fictional case, and a set of single facts to change: the age, the duration, a substance, a medical clue, what a relative says. Each time, write what changes in your reasoning and what stays the same, then open the notes. It is practice in holding a diagnosis open.</p>
-<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These two cases and their notes are unreviewed drafts, written for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
+<p class="muted" style="max-width:76ch">Four fictional cases, each with a set of single facts to change: the age, the duration, a substance, a medical clue, what a relative says. Each time, write what changes in your reasoning and what stays the same, then open the notes. It is practice in holding a diagnosis open.</p>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These four cases and their notes are unreviewed drafts, written for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="mutOut"></div>
 <div data-stamp></div>
 </section>
@@ -218,6 +219,34 @@ ul.pl li:first-child{border-top:0}
 <li>End with what is not known, and who is finding out.</li></ul>
 <p class="small muted">The same skill, written as one line for a telephone call: <a href="practice.html#oneline">The one-line summary</a>. For teachers, in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#observe">observation forms</a>.</p>
 <div data-stamp="rc.chart" data-what="The fragmented chart"></div>
+</section>
+
+<section id="genogram" hidden>
+<h2 style="margin-top:14px">Genogram</h2>
+<p class="muted" style="max-width:76ch">Three generations on one page: who is in the family, who lives with the patient, who has been ill and who has died. Fill in the rows and the drawing builds itself. Use roles such as father or older sister. Never a name, and never initials.</p>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> The symbols follow common usage and no teacher has checked them yet. Your department may draw some of them differently: follow your department. The example is invented.</p></div>
+<div id="genoBox" class="noab"></div>
+<h3 style="margin-top:26px">Presenting a genogram</h3>
+<ul style="max-width:76ch"><li>Start with the patient, then the parents, then brothers and sisters in order of birth.</li><li>Say who lives in the home before you say who has been ill.</li>
+<li>For each illness in the family, say how you know: seen by you, told by a relative, or written in an old record.</li>
+<li>Ask about suicide, alcohol and drug use, epilepsy and intellectual disability by name. Families often leave them out unless asked.</li>
+<li>A marriage between relatives, an adoption and a second marriage all change the drawing. Ask, do not assume.</li></ul>
+<p class="small muted">Sources: Jolly W, Froom J, Rosen MG. The genogram. J Fam Pract. 1980;10(2):251-5.</p>
+<div data-stamp="rc.genogram" data-what="Genogram"></div>
+</section>
+
+<section id="lifechart" hidden>
+<h2 style="margin-top:14px">Life chart</h2>
+<p class="muted" style="max-width:76ch">The course of a mood disorder on one line: episodes above and below, how severe, how long, which treatment was running, and what happened in the patient's life. Time is entered as the patient's age, never as dates.</p>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> A teaching aid for presenting a case. It is not a clinical record and not a rating scale, and it is not the NIMH Life Chart Method. The example is invented.</p></div>
+<div id="lifeBox" class="noab"></div>
+<h3 style="margin-top:26px">What a life chart is for</h3>
+<ul style="max-width:76ch"><li>It shows the pattern that a list of admissions hides: how often, how long, and how long between.</li>
+<li>Put the treatments under the episodes and ask what happened after each change. An episode soon after a medicine was stopped deserves a second look.</li>
+<li>Mark life events, then be careful: an event before an episode is not proof that it caused the episode.</li>
+<li>Chart what you know and say where it came from: the patient, a relative or old records. A gap in the chart is a gap in the history, not a period of health.</li></ul>
+<p class="small muted">Sources: Post RM, Roy-Byrne PP, Uhde TW. Graphic representation of the life course of illness in patients with affective disorder. Am J Psychiatry. 1988;145(7):844-8. <a href="https://doi.org/10.1176/ajp.145.7.844" target="_blank" rel="noopener">doi:10.1176/ajp.145.7.844</a>. Denicoff KD, Smith-Jackson EE, Disney ER, Suddath RL, Leverich GS, Post RM. Preliminary evidence of the reliability and validity of the prospective life-chart methodology (LCM-p). J Psychiatr Res. 1997;31(5):593-603. <a href="https://doi.org/10.1016/s0022-3956(96)00027-1" target="_blank" rel="noopener">doi:10.1016/s0022-3956(96)00027-1</a>.</p>
+<div data-stamp="rc.lifechart" data-what="Life chart"></div>
 </section>
 
 <section id="phenomenology" hidden>
@@ -374,20 +403,21 @@ ul.pl li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.23, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.23"></script>
-<script src="core.js?v=0.23"></script>
-<script src="shell.js?v=0.23"></script>
-<script src="learn.js?v=0.23"></script>
-<script src="clinical.js?v=0.23"></script>
-<script src="cases.js?v=0.23"></script>
-<script src="cases2.js?v=0.23"></script>
-<script src="mutate.js?v=0.23"></script>
-<script src="extras.js?v=0.23"></script>
-<script src="chart.js?v=0.23"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="learn.js?v=0.25"></script>
+<script src="clinical.js?v=0.25"></script>
+<script src="cases.js?v=0.25"></script>
+<script src="cases2.js?v=0.25"></script>
+<script src="mutate.js?v=0.25"></script>
+<script src="extras.js?v=0.25"></script>
+<script src="chart.js?v=0.25"></script>
+<script src="draw.js?v=0.25"></script>
 </body>
 </html>

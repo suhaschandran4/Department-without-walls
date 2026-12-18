@@ -12,12 +12,13 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.23">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
 .qa h3{font-size:19px;margin-top:18px}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -46,10 +47,26 @@
 <p><b>An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).</b></p>
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
-<p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content is checked against the sources listed below before release.</p>
-<p id="status"><b>Version 0.23.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
+<p id="status"><b>Version 0.25.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="review.html">Reviewing this draft? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.23</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.25</summary><div><ul>
+<li>Case Studio, Genogram: three generations drawn from a short form. Roles only, never a name or initials. Save it as a picture, or copy the family history as text.</li>
+<li>Case Studio, Life chart: the course of a mood disorder on one line, with episodes, treatments and life events. Time is entered as the patient's age, never as dates.</li>
+<li>Search now reads every word of every section, not only titles and keywords. A result marked Text opens the section with the words marked. Questions and cards inside the tools are not searched yet.</li>
+<li>Show me around: a tour in five stops, offered on a first visit and from the foot of every page.</li>
+<li>Abbreviations explain themselves. The first time one appears in a section it carries a dotted line: tap it to see what it stands for.</li>
+<li>The front door page no longer has the Home button floating over its cards on a phone.</li>
+<li>Keyboard and screen reader: Skip to the content is the first stop on every page, a dialogue box keeps the focus until it is closed and then returns it, and headings and regions are named.</li>
+<li>After a fresh reading of every section on 18 December 2026: the restraint summary gives the whole of section 97 and says that seclusion is not permitted; the planner names the four theory papers as the NMC guideline does and uses one wording on thesis acceptance; the lithium, alcohol withdrawal, correlation and authorship exercises were corrected. No teacher has checked these changes yet.</li>
+<li>Every section now carries a review stamp. Sections that had none say that they await review.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.24</summary><div><ul>
+<li>Search forgives a misspelt word. When a word finds nothing, the nearest word the toolkit knows is searched in its place, and the search says which word it used. Written for this toolkit; no outside code was added.</li>
+<li>Moving from one page to the next: a soft fade, drawn by the browser itself where the browser can. It is off when your device asks for less motion.</li>
+<li>Every dialogue box now carries its heading as its name, so a screen reader announces it.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.23</summary><div><ul>
 <li>Common room, AI and groups: Find the fault, twelve answers of the kind a chatbot gives, each with one fault to find. They were written for this toolkit; no chatbot runs here.</li>
 <li>Clinic desk, Say what you saw: two more exercises, on the five sources a note draws on, and on a note copied forward from the day before.</li>
 <li>Skills labs, A ward morning: The interrupted hour, an exercise in not losing a task.</li>
@@ -145,7 +162,7 @@
 <li>Faculty room: one department's semester-by-semester formative assessment and teachers' proposals for the thesis and the examination (Quarterly appraisal), and a reading list (Department self-check).</li>
 </ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.11</summary><div><ul>
-<li>A new room, the Skills Lab, with eight sections built on fictional cases: clinical judgment (four cases in parts), hard conversations (eight to practise), therapy micro-skills (ten), a ward morning, one patient followed over a year, prescribing reasoning (four exercises), research in miniature (a practice dataset with planted errors, and eight cases on research integrity), and language and culture.</li>
+<li>A new room, the Skills Lab, with eight sections built on fictional cases: clinical judgement (four cases in parts), hard conversations (eight to practise), therapy micro-skills (ten), a ward morning, one patient followed over a year, prescribing reasoning (four exercises), research in miniature (a practice dataset with planted errors, and eight cases on research integrity), and language and culture.</li>
 <li>Teaching as a resident, in the Seminar hall: a three-year teaching plan, five scripts for short teaching moments, two feedback forms and a private teaching log, built from Dr Suhas Chandran's talk Teaching postgraduates how to teach.</li>
 <li>Two new sections in Seen today: Things nobody tells you, and When the training is the hard part, with first steps and who can help in thirteen situations, from workload to harassment to an examination result.</li>
 <li>A competency passport in My record: ten everyday tasks, with what you record and a supervisor's review kept apart. It does not certify competence.</li>
@@ -290,9 +307,9 @@
 <div class="grid2">
 <div>
 <h3>Is it research-proven?</h3>
-<p>Not yet. It is new. Its content rests on the NMC curriculum, PGMER-2023, Indian law and standard textbooks and guidelines, listed below. IToP plans to evaluate it with its first users by tracking on-time thesis submission, exam eligibility, first-attempt results and first-author papers.</p>
+<p>Not yet. It is new. Its content rests on the NMC curriculum, PGMER-2023, Indian law and standard textbooks and guidelines, listed below. IToP plans to evaluate it with its first users, with their consent, by asking them about on-time thesis submission, exam eligibility, first-attempt results and first-author papers. The toolkit itself collects nothing.</p>
 <h3>Has anyone used it?</h3>
-<p>Not yet. Version 0.12 is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
+<p>Not yet. This version is a draft for a first round of review by teachers and residents before it is offered widely. Tell us what breaks.</p>
 <h3>Who has checked the content?</h3>
 <p>So far, the author. Review comes in two tiers. The first is everything that could mislead in a way that matters: the 62 answer cards, the reasoning cases, risk and on-call content, statements about the law, rules and dates, and the pages written for a resident in difficulty. These say "Not yet checked by a teacher" until one has. The second tier is structure: objectives, reading lists, questions and formats, which say "Awaiting faculty review". When a teacher from another college has checked a part against its sources, it carries that teacher's name and the date. Until then, treat it as a draft and check it against a textbook.</p>
 <h3>I am a DNB trainee. Is it for me?</h3>
@@ -341,7 +358,7 @@
 <p>Department Without Walls was conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, as an initiative of the department and of the Indian Teachers of Psychiatry. The ideas, the choices and the responsibility for what is here are his.</p>
 <p>It was built with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. That is why every section carries a review stamp, and why nothing counts as checked until a teacher has read it. The toolkit itself contains no AI: nothing you type is sent to one.</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.23, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.25, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used. This is a draft, and it changes.</p>
 <h2 id="phone" style="margin-top:30px">Keeping your work safe on a phone</h2>
 <p><b>On an iPhone or iPad,</b> Safari can clear what a website has saved if the site is not opened for seven days. Adding this site to your Home Screen avoids that: press the Share button, then Add to Home Screen. On any phone, save a backup file now and then.</p>
@@ -514,15 +531,15 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.23, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.23"></script>
-<script src="core.js?v=0.23"></script>
-<script src="shell.js?v=0.23"></script>
-<script src="learn.js?v=0.23"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="learn.js?v=0.25"></script>
 <script>
 {
   const D = window.DWW;

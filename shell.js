@@ -109,7 +109,7 @@
   ];
   D.ROOMS = ROOMS;
   function openPlan() {
-    D.modal('Floor plan', '<a class="fdesk' + (here === 'seen.html' ? ' on' : '') + '" href="seen.html"><small>Front desk</small><b>Seen today</b><span>Start from a patient you saw. Five minutes.</span>' + (here === 'seen.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'practice.html' ? ' on' : '') + '" href="practice.html"><small>Duty room</small><b>Practice toolkit</b><span>Notes, handover, calls to a senior, timelines and letters.</span>' + (here === 'practice.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'labs.html' ? ' on' : '') + '" href="labs.html"><small>Skills lab</small><b>Skills Lab</b><span>Judgment, conversations, therapy skills and more, on fictional cases.</span>' + (here === 'labs.html' ? '<em>You are here</em>' : '') + '</a><div class="fplan">' + ROOMS.map(function (r) {
+    D.modal('Floor plan', '<a class="fdesk' + (here === 'seen.html' ? ' on' : '') + '" href="seen.html"><small>Front desk</small><b>Seen today</b><span>Start from a patient you saw. Five minutes.</span>' + (here === 'seen.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'practice.html' ? ' on' : '') + '" href="practice.html"><small>Duty room</small><b>Practice toolkit</b><span>Notes, handover, calls to a senior, timelines and letters.</span>' + (here === 'practice.html' ? '<em>You are here</em>' : '') + '</a><a class="fdesk' + (here === 'labs.html' ? ' on' : '') + '" href="labs.html"><small>Skills lab</small><b>Skills Lab</b><span>Judgement, conversations, therapy skills and more, on fictional cases.</span>' + (here === 'labs.html' ? '<em>You are here</em>' : '') + '</a><div class="fplan">' + ROOMS.map(function (r) {
       var on = r[0] === here;
       return '<a href="' + r[0] + '"' + (on ? ' class="on" aria-current="page"' : '') + '><small>' + D.esc(r[1]) + '</small><b>' + D.esc(r[2]) + '</b>' + (on ? '<em>You are here</em>' : '') + '</a>';
     }).join('') + '</div><p class="small" style="margin:14px 0 0"><a href="index.html">Home</a> · <a href="about.html">About, safeguards and sources</a> · <a href="about.html#data">Back up your data</a></p>');
@@ -239,6 +239,9 @@
     ["Five sources, not three, and a note copied forward", "practice.html?at=dr-sources#words", "Tool", "documentation collateral relative copy forward not assessed notes exercise sources"],
     ["The interrupted hour: not losing a task", "labs.html?at=dr-hour#ward", "Tool", "interrupt interruption handover task list unfinished loop ward exercise"],
     ["A decision log for your thesis", "thesis.html?at=dr-decide#stuck", "Tool", "thesis decision amendment sample size change protocol log record"],
+    ["Genogram: three generations on one page, roles only", "cases.html#genogram", "Tool", "genogram pedigree family tree family history three generations consanguinity relatives draw drawing"],
+    ["Life chart: the course of a mood disorder on one line", "cases.html#lifechart", "Tool", "life chart mood chart bipolar course episodes timeline longitudinal relapse draw drawing"],
+    ["Show me around: a tour in five stops", "index.html?tour=1", "Tool", "tour show me around new here first visit how to use guide help start"],
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
@@ -263,7 +266,7 @@
     ["Reviewer's route", 'review.html', 'Tool', 'review reviewer verdict comment feedback on this draft'],
     ['Practice toolkit: notes, calls, timelines and letters', 'practice.html', 'Tool', 'practice duty room everyday documentation paperwork nobody taught'],
     ['Skills Lab: practise on fictional cases', 'labs.html', 'Tool', 'skills lab simulation practice fictional cases'],
-    ['Clinical judgment: cases in parts', 'labs.html#judgment', 'Tool', 'reasoning diagnosis uncertainty anchoring premature closure delirium bipolar borderline differential'],
+    ['Clinical judgement: cases in parts', 'labs.html#judgment', 'Tool', 'reasoning diagnosis uncertainty anchoring premature closure delirium bipolar borderline differential'],
     ['Hard conversations: eight to practise', 'labs.html#talk', 'Tool', 'communication breaking diagnosis family violence ipv sexual side effects possession autism angry cost criticism'],
     ['Therapy micro-skills', 'labs.html#skills', 'Tool', 'psychotherapy silence reflection goals automatic thoughts rupture boundaries supervision'],
     ['A ward morning: what comes first', 'labs.html#ward', 'Tool', 'prioritisation prioritization triage delegation ward workload'],
@@ -408,18 +411,71 @@
     return out.slice(0, 14).map(function (x) { return x[1]; });
   }
   D.runSearch = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q); };
+  /* A misspelt word. When a search finds nothing, each word that matches nothing by itself is swapped for the nearest word the toolkit knows, and the search says which word it used. Written for this toolkit; no outside library.
+     The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
+     The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
+     Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases cells chain chance chances charged charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clues coarse coast codes coincidence committed compilation compliant concert consolation contend contest contract convert convictions coped copes coping costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth destination directors distract distraction doing drags drama drawn drift drums dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeling fight filed fines finger firms fiver flame flaws fleet flood flour formication fraud freed froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hardy heading heard heart heating herring hindu homer hopelessness ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening intro inverted invested invitations isaac lager laser latter layer leading leaned learnt least libel license liking lining listed litter lived livest locking locks loner loses lover loves loving loyal magic marking master masters mayor meant median mediation merry messed messing metal mined misled moaning modal modes moher monkey morality mouth mutter mutters neher never nodes norman noses novice paces packs paint palace panel pants papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs point polite porter posing posted powder preventing projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor seven shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm streak struck sweep sweet swore tablet taken taker tapes tasting teams testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty triad tribal trick tried truck tying undid unite users vague valve valves verses vital waist waiting white woken woods wording world worlds worms wright writer';
+  var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
+  function vocab() {
+    if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
+    var seen = {}; VOCAB = {}; VOCAB_OF = INDEX;
+    var add = function (s) { String(s || '').toLowerCase().split(/[^a-z]+/).forEach(function (w) { if (w.length < 4 || STOP[w]) return; if (seen[w]) seen[w][1]++; else { seen[w] = [w, 1]; (VOCAB[w.charAt(0)] = VOCAB[w.charAt(0)] || []).push(seen[w]); } }); };
+    HAY = INDEX.map(function (e) { add(e[0]); add(e[3]); return ' ' + e[0].toLowerCase() + ' ' + (e[3] || '').toLowerCase(); });
+    Object.keys(SYN).forEach(add);
+    if (!REAL) { REAL = {}; REAL_WORDS.split(' ').forEach(function (w) { if (w) REAL[w] = 1; }); }
+    return VOCAB;
+  }
+  /* The fewest slips (a letter wrong, missing, extra, or two letters swapped) between a typed word and a known word. More than max gives 9. */
+  function slips(a, b, max) {
+    var n = a.length, m = b.length, i, j, p2 = null, p1 = [], cur, low, v;
+    if (Math.abs(n - m) > max) return 9;
+    for (j = 0; j <= m; j++) p1[j] = j;
+    for (i = 1; i <= n; i++) {
+      cur = [i]; low = i;
+      for (j = 1; j <= m; j++) {
+        v = Math.min(p1[j] + 1, cur[j - 1] + 1, p1[j - 1] + (a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1));
+        if (i > 1 && j > 1 && a.charCodeAt(i - 1) === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) v = Math.min(v, p2[j - 2] + 1);
+        cur[j] = v; if (v < low) low = v;
+      }
+      if (low > max) return 9;
+      p2 = p1; p1 = cur;
+    }
+    return p1[m];
+  }
+  function respell(q, raw) {
+    if (!INDEX) return '';   /* the search entries are still loading: say nothing yet */
+    var words = q.toLowerCase().replace(/[?!.,;:"]/g, ' ').split(/\s+/).filter(Boolean), V = vocab(), changed = false;
+    var out = words.map(function (w) {
+      if (STOP[w] || w.length < 5 || !/^[a-z]+$/.test(w) || (!raw && REAL[w])) return w;
+      var al = alts(w); if (HAY.some(function (h) { return al.some(function (t) { return h.indexOf(t) >= 0; }); })) return w;
+      var max = w.length < 11 ? 1 : 2, best = null, bk = null;
+      (V[w.charAt(0)] || []).forEach(function (x) {
+        var k = x[0], d = slips(w, k, max); if (d > max) return;
+        var key = [d, -x[1], k.length], c = 0, i;   /* fewest slips; then the commonest word; then the shortest */
+        if (bk) for (i = 0; i < key.length && !c; i++) c = key[i] - bk[i];
+        if (!bk || c < 0) { bk = key; best = k; }
+      });
+      if (best && best !== w) { changed = true; return best; }
+      return w;
+    });
+    return changed ? out.join(' ') : '';
+  }
+  D.spell = function (q, raw) { if (!INDEX) buildIndex(window.DWW_DATA); return respell(q, raw); };
   function openSearch() {
     D.modal('Search the toolkit', '<input id="sq" type="search" placeholder="What are you trying to do?" autocomplete="off" aria-label="Search"><ul class="sres" id="sres" aria-live="polite"><li class="muted">A task, a topic or a tool. For example: discharge summary, catatonia, sample size.</li></ul>');
     var q = document.getElementById('sq'), r = document.getElementById('sres');
     var show = function () {
       var v = q.value.trim(); if (!v) { r.innerHTML = '<li class="muted">A task, a topic or a tool. For example: discharge summary, catatonia, sample size.</li>'; return; }
-      var hits = runSearch(v);
-      r.innerHTML = hits.length ? hits.map(function (e) { return '<li><a href="' + e[1] + '"><span>' + D.esc(e[0]) + '</span><small>' + D.esc(e[2]) + '</small></a></li>'; }).join('') : '<li class="muted">Nothing found. Try a shorter word.</li>';
+      var hits = runSearch(v), used = '', ft = D.ftFind ? D.ftFind(v) : [];
+      if (!hits.length && !ft.length) { used = respell(v); hits = used ? runSearch(used) : []; if (!hits.length) used = ''; else if (D.ftFind) ft = D.ftFind(used); }
+      r.innerHTML = (hits.length || ft.length) ? (used ? '<li class="muted sfix">No match for <b>' + D.esc(v) + '</b>. Showing <b>' + D.esc(used) + '</b> instead.</li>' : '') + hits.map(function (e) { return '<li><a href="' + e[1] + '"><span>' + D.esc(e[0]) + '</span><small>' + D.esc(e[2]) + '</small></a></li>'; }).join('') + (D.ftList ? D.ftList(ft, hits) : '') : '<li class="muted">Nothing found. Try a shorter word.</li>';
     };
     q.addEventListener('input', show);
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = r.querySelector('a'); if (a) location.href = a.getAttribute('href'); } });
     r.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) { D.closeModal(); var h = a.getAttribute('href'); if (h.split('#')[0] === here) { setTimeout(function () { location.href = h; if (h.indexOf('#') < 0) location.reload(); }, 0); } } });
     loadData().then(function (X) { buildIndex(X); show(); });
+    if (D.ftLoad) D.ftLoad().then(function () { if (document.getElementById('sq') === q) show(); });
     q.focus();
   }
   D.openSearch = openSearch;
@@ -1121,7 +1177,7 @@
     { m: 'Psychomotor retardation.', c: 3, x: 'A conclusion drawn from what was seen. It needs the observation beside it.' },
     { m: 'No past psychiatric history.', c: 4, x: 'As written, nobody can tell who said so. Better: "He and his wife report none. Old records not available."' },
     { m: 'Alcohol: nil.', c: 4, x: 'Was he asked, or was it not asked? "Says he does not drink" and "not asked" are different facts.' },
-    { m: 'Poor insight.', c: 3, x: 'An interpretation. Write what he said about his illness, then the judgment.' },
+    { m: 'Poor insight.', c: 3, x: 'An interpretation. Write what he said about his illness, then the judgement.' },
     { m: 'Thoughts of suicide were not asked about today, because his wife was in the room.', c: 4, x: 'Not assessed, and the note says so. That is honest and useful: the next doctor knows what is left to do.' }
   ] };
   var COPY = { q: 'Does today\'s information support this line?', opts: ['Yes, from what was found today', 'No: carried forward, not checked today'], items: [
@@ -1265,4 +1321,342 @@
   function run() { try { place(); } catch (e) { /* an exercise that fails must never break a room */ } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); }); else setTimeout(run, 0);
   window.addEventListener('hashchange', function () { setTimeout(run, 0); });
+})();
+
+/* ---- MORE25: added in PG 0.25 and Faculty 0.17. A first-visit tour, search of every word in the toolkit, a highlight on arrival, and abbreviations that explain themselves. Home-made; nothing is loaded from another website. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var CFG = D.CFG || {}, file = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
+  var edEl = document.querySelector('.top .edition'), FA = !!(edEl && /faculty/i.test(edEl.textContent));
+  var UI = D.ui || (D.ui = (D.store && D.store.get('ui', null)) || {});
+  function esc(s) { return D.esc ? D.esc(s) : String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shown(e) { if (!e) return false; var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }
+
+  /* ================= 1. Search every word =================
+     fulltext.js is made when the site is built: every word of every section, and where it occurs. It is fetched the first time the search box opens, and kept for offline use with the rest. */
+  var FT = null, ftP = null;
+  var SKIP = { the: 1, and: 1, for: 1, how: 1, what: 1, with: 1, from: 1, that: 1, this: 1, are: 1, you: 1, your: 1, can: 1, not: 1, does: 1, when: 1, where: 1, why: 1, which: 1, who: 1, should: 1, write: 1, find: 1, need: 1, want: 1, about: 1, have: 1, has: 1, was: 1, will: 1, there: 1, their: 1, any: 1, all: 1, into: 1 };
+  D.ftLoad = function () {
+    if (ftP) return ftP;
+    ftP = new Promise(function (res) {
+      var s = document.createElement('script'); s.src = 'fulltext.js?v=' + (CFG.version || '');
+      s.onload = function () { var X = window.DWW_FT; if (X && X.v && X.p && X.t) { FT = { v: X.v.split(' '), p: X.p.split(' '), t: X.t }; } res(FT); };
+      s.onerror = function () { res(null); };
+      document.head.appendChild(s);
+    });
+    return ftP;
+  };
+  function words(q) { return String(q || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && !SKIP[w]; }); }
+  function lower(v, w) { var a = 0, b = v.length; while (a < b) { var m = (a + b) >> 1; if (v[m] < w) a = m + 1; else b = m; } return a; }
+  /* The sections whose text holds every word of the question (a word may be the start of a longer one). Best first: whole-word matches, then the order of the rooms. */
+  D.ftFind = function (q) {
+    if (!FT) return [];
+    var ws = words(q); if (!ws.length) return [];
+    var score = null;
+    ws.forEach(function (w) {
+      var got = {}, i = lower(FT.v, w), n = 0;
+      for (; i < FT.v.length && FT.v[i].indexOf(w) === 0 && n < 400; i++, n++) {
+        var p = FT.p[i], exact = FT.v[i] === w ? 2 : 1;
+        for (var k = 0; k < p.length; k += 2) { var t = parseInt(p.substr(k, 2), 36); if (!(got[t] >= exact)) got[t] = exact; }
+      }
+      if (score === null) score = got;
+      else { Object.keys(score).forEach(function (t) { if (got[t]) score[t] += got[t]; else delete score[t]; }); }
+    });
+    var held = !!CFG.withhold;
+    return Object.keys(score || {}).map(Number).filter(function (t) { return !(held && FT.t[t][4]); })
+      .sort(function (a, b) { return (score[b] - score[a]) || (a - b); }).slice(0, 8)
+      .map(function (t) { var x = FT.t[t]; return { url: x[0] + '?find=' + encodeURIComponent(ws.join(' ')) + (x[1] ? '#' + x[1] : ''), bare: x[0] + (x[1] ? '#' + x[1] : ''), room: x[2], title: x[3] }; });
+  };
+  /* The lines for the search box: sections that mention the words and are not already listed above. */
+  D.ftList = function (ft, hits) {
+    var have = {}; (hits || []).forEach(function (e) { have[String(e[1]).split(':')[0]] = 1; });
+    var L = (ft || []).filter(function (x) { return !have[x.bare]; });
+    if (!L.length) return '';
+    return '<li class="muted sft">' + (hits && hits.length ? 'Also mentioned in the text' : 'Mentioned in the text') + '</li>' +
+      L.map(function (x) { return '<li><a href="' + esc(x.url) + '"><span>' + esc(x.room === x.title || !x.title ? x.room : x.room + ': ' + x.title) + '</span><small>Text</small></a></li>'; }).join('');
+  };
+
+  /* ================= 2. Arriving from a search of the text: mark the words ================= */
+  function markWords(ws) {
+    var root = null, secs = document.querySelectorAll('main section[id]');
+    for (var i = 0; i < secs.length; i++) { if (!secs[i].hidden && shown(secs[i])) { root = secs[i]; break; } }
+    root = root || document.querySelector('main'); if (!root) return 0;
+    var re = new RegExp('(^|[^A-Za-z0-9])(' + ws.map(function (w) { return w.replace(/[^a-z0-9]/g, ''); }).filter(Boolean).join('|') + ')[A-Za-z0-9]*', 'i');
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n, count = 0;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|BUTTON|MARK)$/.test(p.nodeName)) continue;
+      if (n.nodeValue.length > 2 && re.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.slice(0, 60).forEach(function (node) {
+      var m = re.exec(node.nodeValue); if (!m) return;
+      var start = m.index + m[1].length, len = m[0].length - m[1].length;
+      var mid = node.splitText(start); mid.splitText(len);
+      var mk = document.createElement('mark'); mk.className = 'hit'; mid.parentNode.insertBefore(mk, mid); mk.appendChild(mid); count++;
+    });
+    var first = root.querySelector('mark.hit');
+    if (first) { try { first.scrollIntoView({ block: 'center' }); } catch (e) { first.scrollIntoView(); } }
+    return count;
+  }
+  (function () {
+    var m = /[?&]find=([^&#]+)/.exec(location.search); if (!m) return;
+    var ws; try { ws = words(decodeURIComponent(m[1].replace(/\+/g, ' '))); } catch (e) { return; }
+    if (!ws.length) return;
+    var tries = 0, go = function () { tries++; if (!markWords(ws) && tries < 4) setTimeout(go, 500); };
+    window.addEventListener('load', function () { setTimeout(go, 350); });
+  })();
+
+  /* ================= 3. Abbreviations that explain themselves =================
+     The first time an abbreviation appears in a section it is underlined with dots. Tap it, or move to it with the keyboard and press Enter, to see what it stands for. Unreviewed draft, like the rest. */
+  var AB = {
+    'MSE': 'Mental state examination', 'ECT': 'Electroconvulsive therapy', 'OCD': 'Obsessive-compulsive disorder', 'ADHD': 'Attention deficit hyperactivity disorder',
+    'PTSD': 'Post-traumatic stress disorder', 'NMS': 'Neuroleptic malignant syndrome', 'EPS': 'Extrapyramidal symptoms', 'SSRI': 'Selective serotonin reuptake inhibitor',
+    'CBT': 'Cognitive behavioural therapy', 'DBT': 'Dialectical behaviour therapy', 'IPT': 'Interpersonal psychotherapy', 'EEG': 'Electroencephalogram', 'ECG': 'Electrocardiogram',
+    'MRI': 'Magnetic resonance imaging', 'CPK': 'Creatine phosphokinase', 'HIV': 'Human immunodeficiency virus', 'BMI': 'Body mass index',
+    'MMSE': 'Mini Mental State Examination', 'HMSE': 'Hindi Mental State Examination', 'ACE-III': 'Addenbrooke\'s Cognitive Examination, third version',
+    'PHQ-9': 'Patient Health Questionnaire, nine items', 'GAD-7': 'Generalised Anxiety Disorder scale, seven items', 'PANSS': 'Positive and Negative Syndrome Scale',
+    'BPRS': 'Brief Psychiatric Rating Scale', 'AIMS': 'Abnormal Involuntary Movement Scale', 'CIWA': 'Clinical Institute Withdrawal Assessment (for alcohol)',
+    'COWS': 'Clinical Opiate Withdrawal Scale', 'HAM-D': 'Hamilton Depression Rating Scale', 'HDRS': 'Hamilton Depression Rating Scale',
+    'MADRS': 'Montgomery-Asberg Depression Rating Scale', 'YMRS': 'Young Mania Rating Scale', 'Y-BOCS': 'Yale-Brown Obsessive Compulsive Scale',
+    'EPDS': 'Edinburgh Postnatal Depression Scale', 'CDSS': 'Calgary Depression Scale for Schizophrenia', 'C-SSRS': 'Columbia Suicide Severity Rating Scale',
+    'SDQ': 'Strengths and Difficulties Questionnaire', 'CAM': 'Confusion Assessment Method', 'CGI': 'Clinical Global Impression', 'GAF': 'Global Assessment of Functioning',
+    'GDS': 'Geriatric Depression Scale', 'ISI': 'Insomnia Severity Index', 'PSQI': 'Pittsburgh Sleep Quality Index',
+    'ISAA': 'Indian Scale for Assessment of Autism', 'INDT-ASD': 'INCLEN Diagnostic Tool for Autism Spectrum Disorder', 'IDEAS': 'Indian Disability Evaluation and Assessment Scale',
+    'SCID-5': 'Structured Clinical Interview for DSM-5', 'PMDD': 'Premenstrual dysphoric disorder', 'ARFID': 'Avoidant/restrictive food intake disorder', 'ODD': 'Oppositional defiant disorder',
+    'GABA': 'Gamma-aminobutyric acid', 'NSAID': 'Non-steroidal anti-inflammatory drug',
+    'ICD-11': 'International Classification of Diseases, 11th revision', 'ICD-10': 'International Classification of Diseases, 10th revision',
+    'DSM-5-TR': 'Diagnostic and Statistical Manual of Mental Disorders, fifth edition, text revision', 'DSM-5': 'Diagnostic and Statistical Manual of Mental Disorders, fifth edition',
+    'CDDR': 'Clinical Descriptions and Diagnostic Requirements (the ICD-11 manual for mental disorders)', 'CTP': 'Comprehensive Textbook of Psychiatry (Kaplan and Sadock)',
+    'NMC': 'National Medical Commission', 'NBEMS': 'National Board of Examinations in Medical Sciences', 'PGMER': 'Postgraduate Medical Education Regulations',
+    'IPS': 'Indian Psychiatric Society', 'IToP': 'Indian Teachers of Psychiatry', 'OPD': 'Outpatient department', 'HOD': 'Head of department',
+    'DNB': 'Diplomate of National Board', 'DPM': 'Diploma in Psychological Medicine', 'INI': 'Institutes of National Importance',
+    'NIMHANS': 'National Institute of Mental Health and Neuro Sciences, Bengaluru', 'AIIMS': 'All India Institute of Medical Sciences', 'ICMR': 'Indian Council of Medical Research',
+    'CTRI': 'Clinical Trials Registry, India', 'WHO': 'World Health Organization', 'NICE': 'National Institute for Health and Care Excellence (United Kingdom)',
+    'ICMJE': 'International Committee of Medical Journal Editors', 'CPG': 'Clinical practice guideline', 'CME': 'Continuing medical education', 'CBME': 'Competency-based medical education',
+    'MHCA': 'Mental Healthcare Act, 2017', 'NDPS': 'Narcotic Drugs and Psychotropic Substances (Act, 1985)', 'POCSO': 'Protection of Children from Sexual Offences (Act, 2012)',
+    'RPwD': 'Rights of Persons with Disabilities (Act, 2016)', 'NMHP': 'National Mental Health Programme',
+    'OSCE': 'Objective structured clinical examination', 'OSPE': 'Objective structured practical examination', 'OSLER': 'Objective Structured Long Examination Record',
+    'mini-CEX': 'Mini clinical evaluation exercise', 'DOPS': 'Direct observation of procedural skills', 'MCQ': 'Multiple-choice question',
+    'SBAR': 'Situation, Background, Assessment, Recommendation', 'PICO': 'Population, Intervention, Comparison, Outcome', 'FINER': 'Feasible, Interesting, Novel, Ethical, Relevant',
+    'CONSORT': 'Consolidated Standards of Reporting Trials', 'STROBE': 'Strengthening the Reporting of Observational Studies in Epidemiology',
+    'STARD': 'Standards for Reporting of Diagnostic Accuracy Studies', 'SQUIRE': 'Standards for Quality Improvement Reporting Excellence', 'SRQR': 'Standards for Reporting Qualitative Research',
+    'IQR': 'Interquartile range', 'ANOVA': 'Analysis of variance', 'ROC': 'Receiver operating characteristic', 'DOI': 'Digital object identifier',
+    'CANMAT': 'Canadian Network for Mood and Anxiety Treatments', 'ISBD': 'International Society for Bipolar Disorders', 'ANCIPS': 'Annual National Conference of the Indian Psychiatric Society',
+    'ACGME': 'Accreditation Council for Graduate Medical Education (United States)', 'DALY': 'Disability-adjusted life year', 'MERSQI': 'Medical Education Research Study Quality Instrument',
+    'SPARC': 'Student Psychiatry Audit and Research Collaborative', 'BCME': 'Basic Course in Medical Education'
+  };
+  var abKeys = Object.keys(AB).sort(function (a, b) { return b.length - a.length; });
+  var abRe = new RegExp('(^|[^A-Za-z0-9-])(' + abKeys.map(function (k) { return k.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'); }).join('|') + ')(s?)(?![A-Za-z0-9-])');
+  var abDone = typeof WeakMap === 'function' ? new WeakMap() : null, abPop = null, abOpen = null;
+  function abbrPass() {
+    if (!abDone) return;
+    var roots = [], secs = document.querySelectorAll('main section[id]');
+    for (var i = 0; i < secs.length; i++) if (!secs[i].hidden && shown(secs[i])) roots.push(secs[i]);
+    if (!roots.length) { var mn = document.querySelector('main'); if (mn) roots.push(mn); }
+    roots.forEach(function (root) {
+      var seen = abDone.get(root); if (!seen) { seen = {}; abDone.set(root, seen); }
+      var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = tw.nextNode())) { if (n.nodeValue.length > 2 && /[A-Z]{2}|mini-CEX|IToP|RPwD/.test(n.nodeValue)) nodes.push(n); }
+      nodes.forEach(function (node) {
+        var p = node.parentNode; if (!p || !p.closest) return;
+        if (p.closest('a, button, input, textarea, select, option, label, summary, code, pre, script, style, abbr, mark, h1, h2, h3, h4, nav, svg, [contenteditable], .noab, .stamp, [data-stamp], .ev, .refs, .drawbox')) return;
+        var m = abRe.exec(node.nodeValue); if (!m) return;
+        var key = m[2]; if (seen[key]) return; seen[key] = 1;
+        var start = m.index + m[1].length, mid = node.splitText(start); mid.splitText(key.length);
+        var a = document.createElement('abbr'); a.className = 'ab'; a.title = AB[key]; a.tabIndex = 0; a.setAttribute('data-ab', key);
+        mid.parentNode.insertBefore(a, mid); a.appendChild(mid);
+      });
+    });
+  }
+  function abClose() { if (abPop) abPop.hidden = true; if (abOpen) { abOpen.removeAttribute('aria-describedby'); abOpen = null; } }
+  function abShow(a) {
+    if (abOpen === a) { abClose(); return; }
+    abClose();
+    if (!abPop) { abPop = document.createElement('div'); abPop.id = 'abpop'; abPop.className = 'abpop noprint'; abPop.setAttribute('role', 'tooltip'); document.body.appendChild(abPop); }
+    var k = a.getAttribute('data-ab'); abPop.innerHTML = '<b>' + esc(k) + '</b> ' + esc(AB[k] || '');
+    abPop.hidden = false; abOpen = a; a.setAttribute('aria-describedby', 'abpop');
+    var r = a.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 16); abPop.style.maxWidth = w + 'px';
+    var pr = abPop.getBoundingClientRect(), left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + window.innerWidth - pr.width - 8));
+    abPop.style.left = left + 'px'; abPop.style.top = (r.bottom + window.scrollY + 6) + 'px';
+  }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('abbr.ab'); if (a) { e.preventDefault(); abShow(a); } else if (abOpen) abClose(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && abOpen) { abClose(); return; }
+    var a = e.target && e.target.closest && e.target.closest('abbr.ab'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abShow(a); }
+  });
+  var abT = 0, abLater = function (ms) { clearTimeout(abT); abT = setTimeout(abbrPass, ms); };
+  window.addEventListener('load', function () { abLater(450); });
+  window.addEventListener('hashchange', function () { abClose(); abLater(350); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('main') && !e.target.closest('abbr.ab')) abLater(700); });
+  D.abbr = { list: AB, pass: abbrPass };
+
+  /* ================= 4. A first-visit tour: five stops, a minute ================= */
+  var STOPS = [
+    { sel: ['[data-bb="search"]', '.top .srch'], h: 'Search finds it',
+      t: 'Type a task, a topic or an abbreviation: discharge summary, catatonia, sample size. A misspelt word is forgiven, and the whole text is searched. On a keyboard, press / or Ctrl+K.' },
+    FA ? { sel: ['#taskQ', '[data-bb="rooms"]', '.top .nav'], h: 'Start from what you need to do',
+           t: 'Say what you are about to do, such as give feedback or plan a seminar, and the toolkit points to the tool. The rooms hold the rest: teaching, supervision, assessment, mentoring and the department.' }
+       : { sel: ['[data-bb="rooms"]', '.top .nav'], h: 'The department, room by room',
+           t: 'Each room holds one part of residency: the plan and its deadlines, the thesis, seminars, cases, practice and the examination. The floor plan shows them all.' },
+    { sel: ['.devbar', '.foot .wrap > div:last-child'], h: 'Your work stays with you',
+      t: 'Nothing you type leaves this phone or computer. Say whether the device is your own: on a shared one, nothing is kept after you close the tab. Never enter a patient\'s name or number.' },
+    { sel: ['.foot a[href="about.html#data"]'], h: 'Keep a copy',
+      t: 'Your notes live only in this browser. Save a backup file now and then, and before you change phones. The same file carries your work to another device.' },
+    { sel: ['.foot [data-report]'], h: 'Tell us what is wrong',
+      t: 'This is a draft that teachers are still checking. If something is wrong or unclear, report it from the foot of any page. Where the toolkit differs from your department, follow your department.' }
+  ];
+  var tour = null;
+  function pick(list) { for (var i = 0; i < list.length; i++) { var e = document.querySelector(list[i]); if (shown(e)) return e; } return null; }
+  function place() {
+    if (!tour) return;
+    var s = STOPS[tour.i], el = tour.el, ring = tour.ring, card = tour.card;
+    if (!el || !shown(el)) { ring.hidden = true; card.classList.remove('up'); return; }
+    var r = el.getBoundingClientRect(), pad = 6;
+    ring.hidden = false;
+    ring.style.left = Math.max(2, r.left - pad) + 'px'; ring.style.top = Math.max(2, r.top - pad) + 'px';
+    ring.style.width = Math.min(window.innerWidth - 4, r.width + pad * 2) + 'px'; ring.style.height = (r.height + pad * 2) + 'px';
+    card.classList.toggle('up', r.top + r.height / 2 > window.innerHeight * 0.5);   /* the thing shown is low on the screen: put the card at the top */
+  }
+  function stop(i) {
+    if (!tour) return;
+    tour.i = i; var s = STOPS[i], el = pick(s.sel); tour.el = el;
+    tour.card.innerHTML = '<p class="tourn">Stop ' + (i + 1) + ' of ' + STOPS.length + '</p><h2 id="tourH">' + esc(s.h) + '</h2><p>' + esc(s.t) + '</p>' +
+      '<div class="row"><button type="button" class="small" data-tour="back"' + (i ? '' : ' disabled') + '>Back</button><button type="button" class="primary small" data-tour="next">' + (i === STOPS.length - 1 ? 'Finish' : 'Next') + '</button><button type="button" class="link" data-tour="end">End the tour</button></div>';
+    if (el) { var fixed = el.closest('.botbar, .top, .devbar'); if (!fixed) { try { el.scrollIntoView({ block: 'center' }); } catch (e) { el.scrollIntoView(); } } }
+    setTimeout(place, 60); setTimeout(place, 400);
+    var nx = tour.card.querySelector('[data-tour="next"]'); if (nx) nx.focus();
+  }
+  function endTour() {
+    if (!tour) return;
+    window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place);
+    tour.ring.remove(); tour.card.remove(); var back = tour.from; tour = null;
+    UI.tour = 1; if (D.store) D.store.set('ui', UI);
+    var ask = document.getElementById('tourAsk'); if (ask) ask.remove();
+    if (back && back.focus && document.contains(back)) back.focus();
+  }
+  function startTour(from) {
+    if (tour) return;
+    if (D.closeModal) { try { D.closeModal(); } catch (e) {} }
+    var ring = document.createElement('div'); ring.className = 'tourring noprint'; ring.setAttribute('aria-hidden', 'true');
+    var card = document.createElement('div'); card.className = 'tourcard noprint'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-labelledby', 'tourH');
+    document.body.appendChild(ring); document.body.appendChild(card);
+    tour = { i: 0, ring: ring, card: card, from: from || null, el: null };
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tour]'); if (!b || !tour) return; var a = b.getAttribute('data-tour');
+      if (a === 'end') endTour(); else if (a === 'back') stop(Math.max(0, tour.i - 1)); else if (tour.i >= STOPS.length - 1) endTour(); else stop(tour.i + 1);
+    });
+    window.addEventListener('scroll', place, true); window.addEventListener('resize', place);
+    stop(0);
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tour) endTour(); });
+  D.tour = { start: startTour, end: endTour, stops: STOPS.length };
+  /* where the tour is offered: a line on the home page until it has been taken or declined, and a link at the foot of every page */
+  var footCol = document.querySelector('.foot .wrap > div:last-child');
+  if (footCol) {
+    var tb = document.createElement('div'); tb.innerHTML = '<button type="button" class="link" data-tourgo style="padding-left:0">Show me around</button>'; footCol.appendChild(tb);
+  }
+  if (file === 'index.html' && !UI.tour) {
+    var lead = document.querySelector('.hero .lead');
+    if (lead) {
+      var ask = document.createElement('p'); ask.className = 'resume'; ask.id = 'tourAsk';
+      ask.innerHTML = '<b>New here?</b> <button type="button" class="link" data-tourgo>Take the one-minute tour</button> <button type="button" class="link" data-tourno>Not now</button>';
+      lead.parentNode.insertBefore(ask, lead.nextSibling);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-tourgo]');
+    if (g) { e.preventDefault(); if (file === 'index.html') startTour(g); else location.href = 'index.html?tour=1'; return; }
+    var no = e.target.closest && e.target.closest('[data-tourno]');
+    if (no) { UI.tour = 1; if (D.store) D.store.set('ui', UI); var a = document.getElementById('tourAsk'); if (a) a.remove(); }
+  });
+  if (file === 'index.html' && /[?&]tour=1/.test(location.search)) window.addEventListener('load', function () { setTimeout(function () { startTour(null); }, 500); });
+
+  /* ================= 5. The front door: no floating Home button over its cards ================= */
+  if (file === 'start.html') document.body.classList.add('nofab');
+
+  /* ================= 6. For screen readers (found by a sweep with every rule set, December 2026) =================
+     The strip that names the two institutions becomes a named region. A heading that skips a level (h2 then h4) is announced one level down from the heading before it; its look does not change. An empty corner cell of a table stops claiming to be a heading. */
+  var ib = document.querySelector('.initbar');
+  if (ib && !ib.getAttribute('role')) { ib.setAttribute('role', 'region'); ib.setAttribute('aria-label', 'Whose toolkit this is'); }
+  var dbar = document.querySelector('.draftbar');
+  if (dbar) { dbar.setAttribute('role', 'region'); dbar.setAttribute('aria-label', 'Status of this draft'); }
+  function tidy() {
+    var hs = document.querySelectorAll('h1, h2, h3, h4, h5, h6'), prev = 0;
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i]; if (h.offsetParent === null && getComputedStyle(h).position !== 'fixed') continue;
+      if (h.getAttribute('data-hl')) { h.removeAttribute('aria-level'); h.removeAttribute('role'); h.removeAttribute('data-hl'); }
+      var lvl = +h.nodeName.charAt(1), eff = lvl;
+      if (lvl > prev + 1 && prev > 0) { eff = prev + 1; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', String(eff)); h.setAttribute('data-hl', '1'); }
+      prev = eff;
+    }
+    var ths = document.querySelectorAll('main th');
+    for (var j = 0; j < ths.length; j++) {
+      var th = ths[j]; if (th.childNodes.length || th.getAttribute('aria-label')) continue;
+      var td = document.createElement('td'); td.className = th.className; if (th.getAttribute('style')) td.setAttribute('style', th.getAttribute('style')); if (th.colSpan > 1) td.colSpan = th.colSpan; if (th.rowSpan > 1) td.rowSpan = th.rowSpan;
+      th.parentNode.replaceChild(td, th);
+    }
+  }
+  var tidyT = 0, tidyLater = function (ms) { clearTimeout(tidyT); tidyT = setTimeout(tidy, ms); };
+  window.addEventListener('load', function () { tidyLater(500); });
+  window.addEventListener('hashchange', function () { tidyLater(400); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('main, .modal')) tidyLater(750); });
+  D.tidy = tidy;
+
+  /* ================= 7. For the keyboard (found by walking every page with Tab, December 2026) =================
+     A dialog keeps the focus inside it until it is closed, and then gives it back to where it was. The first Tab stop on every page is a way past the menu. */
+  function openModal() { return document.querySelector('.modal.open'); }
+  function canFocus(m) { return Array.prototype.filter.call(m.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'), function (e) { return !e.disabled && shown(e); }); }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return; var m = openModal(); if (!m) return;
+    var f = canFocus(m); if (!f.length) { e.preventDefault(); return; }
+    var first = f[0], last = f[f.length - 1], at = document.activeElement;
+    if (!m.contains(at)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+  }, true);
+  var lastOut = null, opener = null, watch = null;
+  document.addEventListener('focusin', function (e) {
+    var m = document.querySelector('.modal');
+    if (m && !watch && typeof MutationObserver === 'function') {
+      watch = new MutationObserver(function () {
+        if (m.classList.contains('open') || !opener) return; var o = opener; opener = null;
+        setTimeout(function () { var at = document.activeElement; if (!openModal() && document.contains(o) && o.focus && (!at || at === document.body || m.contains(at))) o.focus(); }, 40);
+      });
+      watch.observe(m, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (m && m.classList.contains('open') && m.contains(e.target)) { if (!opener) opener = lastOut; }
+    else if (!tour || !tour.card.contains(e.target)) lastOut = e.target;
+  });
+  var mainEl = document.querySelector('main'), host = document.querySelector('.initbar .wrap') || document.querySelector('.initbar');
+  if (mainEl && host && !document.querySelector('.skip')) {
+    var sk = document.createElement('button'); sk.type = 'button'; sk.className = 'skip'; sk.textContent = 'Skip to the content';
+    sk.addEventListener('click', function () { if (!mainEl.hasAttribute('tabindex')) mainEl.setAttribute('tabindex', '-1'); mainEl.focus(); try { mainEl.scrollIntoView({ block: 'start' }); } catch (x) { mainEl.scrollIntoView(); } });
+    host.insertBefore(sk, host.firstChild);
+  }
+  /* ---- A review stamp on every section of the PG Edition. The About page says each section carries one.
+     A section whose own script draws a stamp keeps that one; the others get the page's default,
+     which says plainly that no teacher has checked it yet. ---- */
+  (function () {
+    var file = (location.pathname.split('/').pop() || 'index.html');
+    if (FA || !D.stamp || /^(index|about|start|review|teachers)\.html$/.test(file)) return;
+    var main = document.querySelector('main'); if (!main || !main.querySelector('section[id]')) return;
+    var room = ((document.querySelector('h1') || {}).textContent || document.title || '').trim(), busy = 0;
+    function pass() {
+      busy = 0;
+      [].forEach.call(main.querySelectorAll('section[id]'), function (s) {
+        if (s.parentNode && s.parentNode.closest && s.parentNode.closest('section[id]')) return;   /* a panel inside a tab is covered by the tab's stamp */
+        var own = s.querySelector('.stamp:not(.stampdef)'), def = null;
+        [].forEach.call(s.children, function (c) { if (c.classList && c.classList.contains('stampdef')) def = c; });
+        if (own && def) { def.parentNode.removeChild(def); return; }
+        if (own || def || s.querySelector('[data-stamp]')) return;
+        var tab = document.querySelector('#tabs a[href="#' + s.id + '"]'), what = room + (tab ? ': ' + tab.textContent.trim() : '');
+        var box = document.createElement('div'); box.innerHTML = D.stamp(D.tier(s.id) === 1 ? s.id : 'page.' + file, what);
+        var el = box.firstChild; if (!el) return; el.classList.add('stampdef'); s.appendChild(el);
+      });
+    }
+    function soon() { if (!busy) busy = setTimeout(pass, 60); }
+    document.addEventListener('DOMContentLoaded', soon); setTimeout(soon, 0);
+    try { new MutationObserver(soon).observe(main, { childList: true, subtree: true }); } catch (x) {}
+    D.stampAll = pass;
+  })();
 })();

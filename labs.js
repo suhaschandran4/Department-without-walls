@@ -1,4 +1,4 @@
-/* Skills Lab: fictional cases for clinical judgment, hard conversations, therapy micro-skills, a ward morning,
+/* Skills Lab: fictional cases for clinical judgement, hard conversations, therapy micro-skills, a ward morning,
    one patient over a year, prescribing reasoning, a small research exercise, and interviewing across languages.
    Every discussion point here is a draft awaiting review by teachers. Nothing is sent anywhere. */
 (function () {
@@ -14,7 +14,7 @@
   const dlg = (a) => '<ul class="dlg">' + a.map(([w, l]) => '<li><b>' + esc(w) + '</b><span>' + esc(l) + '</span></li>').join('') + '</ul>';
   let openId = '';
 
-  /* ====================== clinical judgment ====================== */
+  /* ====================== clinical judgement ====================== */
   const CJ = [
     { id: 'cj1', t: 'Two accounts of the same young man', tag: 'Keeping a diagnosis open',
       lead: 'Conflicting histories, a substance, and a family that wants a final answer.',
@@ -151,7 +151,7 @@
         'Diarrhoea, vomiting, a coarse tremor, unsteadiness and slowed thinking in someone taking lithium suggest toxicity. This needs medical assessment the same day: follow your hospital protocol and involve the medical team.',
         'Routine monitoring includes regular lithium levels, kidney and thyroid function, and calcium. Your guideline gives the intervals.',
         'Give patients and families a written list of warning signs, and ask them to tell every doctor who prescribes for them that they take lithium.'],
-      senior: 'Whether to stop or reduce lithium, and the medical plan for possible toxicity.' },
+      senior: 'Whether to restart, reduce or stop lithium, and the medical plan for possible toxicity. Until a senior has reviewed the patient, the next dose is not given.' },
     { id: 'rx4', t: 'Seven medicines', tag: 'Reviewing a long list',
       lead: 'An older woman, two falls, and a prescription that has grown over the years.',
       stages: [
@@ -288,7 +288,7 @@
   const RI = [
     { id: 'ri1', t: 'Who is an author?', sc: 'Your head of department asks to be added as an author on your case report. He did not see the patient or read the draft.',
       q: ['Who qualifies as an author?', 'How could you raise this politely?'],
-      pts: ['The ICMJE recommends four criteria, all of which an author must meet: a substantial contribution to the conception or design, or to the data; drafting or critically revising the work; approving the final version; and agreeing to be accountable for it.', 'People who helped but do not meet all four go in the acknowledgements.', 'A polite route: ask what part they would like to take, for example a critical review of the draft and approval of the final version, so that their name is earned.'] },
+      pts: ['The ICMJE recommends four criteria, all of which an author must meet: a substantial contribution to the conception or design, or to the data; drafting or critically revising the work; approving the final version; and agreeing to be accountable for it.', 'People who helped but do not meet all four go in the acknowledgements.', 'A polite route: ask what part they would like to take. To be an author they would need to contribute to the work itself, for example the interpretation of the case, as well as revising the draft, approving the final version and accepting accountability. If not, offer an acknowledgement.'] },
     { id: 'ri2', t: 'A journal that accepts in seven days', sc: 'An email invites you to publish in an international journal of advanced psychiatry, with acceptance in seven days and a fee payable on acceptance.',
       q: ['What would you check before submitting?'],
       pts: ['Check for yourself whether the journal is indexed where it claims to be, who publishes it, who is on the editorial board, and whether its fees are stated openly before submission.', 'Very fast acceptance usually means little or no peer review.', 'Ask your guide, and check which journals your university counts.'] },
@@ -366,7 +366,7 @@
   /* ====================== a ward morning ====================== */
   const WB = ['Now', 'Before the 11 o\'clock round', 'Later today, at a time you give', 'Later this week', 'Delegate, then check', 'Ask a senior now'];
   const WT = [
-    ['Bed 4: the nurse says Mr L\'s lithium level has come back high, and he has vomited twice this morning.', 0, 'Possible lithium toxicity. Assess him now, arrange same-day medical review by your hospital protocol, and tell your consultant.'],
+    ['Bed 4: the nurse says Mr L\'s lithium level has come back high, and he has vomited twice this morning.', 0, 'Possible lithium toxicity. Assess him now, and hold the next dose of lithium until a senior has reviewed him. Send an urgent lithium level with kidney function and electrolytes, arrange same-day medical review by your hospital protocol, and tell your consultant.'],
     ['Bed 9: Ms F refused breakfast and is pacing near the door, saying she must leave.', 0, 'Risk of leaving and of harm. See her now, and ask the nurse to keep her in sight until you arrive.'],
     ['The medical ward has sent a referral: patient agitated, please see.', 0, 'Agitation on a medical ward may be delirium or withdrawal. Phone the team for the key facts now and go as soon as beds 4 and 9 are safe; if you cannot, see the last item.'],
     ['Seven inpatients to review before the consultant\'s round at 11.', 1, 'Needed for the round. Start with the sickest, and keep each review short and focused.'],
@@ -383,7 +383,7 @@
     out.innerHTML = '<div class="casebox"><p>It is nine o\'clock. You are the only resident on the ward this morning; your senior is in the OPD and can be phoned. This is what lands on you.</p></div>' +
       '<ol class="wtasks">' + WT.map(([t, b, why], i) => '<li><span>' + esc(t) + '</span><select data-wd="' + i + '" aria-label="When: ' + esc(t) + '"><option value="">Choose</option>' + WB.map((x, k) => '<option value="' + k + '"' + (String(p[i]) === String(k) ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' +
         (shown ? '<span class="sg"><b>Suggested: ' + esc(WB[b]) + '.</b> ' + esc(why) + '</span>' : '') + '</li>').join('') + '</ol>' +
-      (shown ? '<div class="debrief"><h4>The tenth decision</h4>' + DRAFT + '<p>Three items need you now: bed 4, bed 9 and the referral. One person cannot do all three at once, and that is the moment to call your senior. For example: I have a possible lithium toxicity in bed 4, a patient trying to leave in bed 9 and an agitated referral on the medical ward. Which do you want me to take first, and can someone help?</p>' +
+      (shown ? '<div class="debrief"><h4>The eleventh decision</h4>' + DRAFT + '<p>Three items need you now: bed 4, bed 9 and the referral. One person cannot do all three at once, and that is the moment to call your senior. For example: I have a possible lithium toxicity in bed 4, a patient trying to leave in bed 9 and an agitated referral on the medical ward. Which do you want me to take first, and can someone help?</p>' +
         ul(['Sort by risk first, then by time.', 'Tell people when you will see them; do not leave them waiting without information.', 'Delegate with a closing check: ask to be told, and make sure you were.', 'Asking for help when two urgent tasks collide is a safe decision, not a weakness.', 'Learning time belongs later in the week, not in place of safety this morning.']) +
         '<p style="margin:10px 0 0"><button type="button" class="small" data-act="wreset" data-id="ward">Start again</button></p></div>'
         : '<button type="button" class="primary" data-act="wshow" data-id="ward" style="margin-top:12px">Compare with a suggested plan</button>') +
@@ -413,10 +413,10 @@
     'For each problem, decide whether to correct it from the source record, mark it as missing, or exclude the participant, and write down why.',
     'Choose a test for the relation between sleep hours and PHQ-9 score, and justify it. Look at the distributions first.',
     'Which variable could confound that relation? How would you deal with it?',
-    'Suppose you find r = -0.25 with p = 0.04. Is that clinically important? What would you write?',
+    'Suppose you find r = -0.27 with p = 0.04. Is that clinically important? What would you write?',
     'Make Table 1, describing the sample, and write three sentences of discussion, including one limitation of a cross-sectional design.'];
   const KEY = ['P007: age 230, probably 23. Check the source record.', 'P012: PHQ-9 of 31, but the maximum possible score is 27.', 'Rows 18 and 19 share the id P018.', 'P023: PHQ-9 is blank.', 'P041: sleep hours of 999, a missing-value code that must not enter the analysis as a number.', 'Sex is coded F and M, but also female (P005), Female (P033) and M followed by a space (P050).', 'P029: illness duration of 2.5, where whole months are expected. Probably years entered in the wrong unit.', 'P044: zero hours of sleep with a PHQ-9 of 3. Implausible; check the source.', 'P056: 25 years of education at the age of 19. Implausible.'];
-  const KEY2 = ['Task 5: check the distributions. If sleep or PHQ-9 is clearly skewed, a rank correlation (Spearman) is safer than Pearson.', 'Task 6: antidepressant use can affect both sleep and mood, and so can illness duration. Report the relation within each group, or adjust for them in a regression.', 'Task 7: r = -0.25 means sleep accounts for about 6% of the variation in PHQ-9 scores. That is statistically significant here but small; say so, and give the confidence interval.', 'Task 8: a cross-sectional study cannot show which came first, poor sleep or depressive symptoms.', 'A model dictionary: id (text, unique); age_years (whole number, 18 to 90); sex (F or M); education_years (whole number, 0 to 20); sleep_hours (number, hours a night, plausible 2 to 14); phq9 (whole number, 0 to 27); on_antidepressant (yes or no); illness_months (whole number, months).'];
+  const KEY2 = ['Task 5: check the distributions. If sleep or PHQ-9 is clearly skewed, a rank correlation (Spearman) is safer than Pearson.', 'Task 6: antidepressant use can affect both sleep and mood, and so can illness duration. Report the relation within each group, or adjust for them in a regression.', 'Task 7: r = -0.27 means sleep accounts for about 7% of the variation in PHQ-9 scores. That is statistically significant here but small; say so, and give the confidence interval.', 'Task 8: a cross-sectional study cannot show which came first, poor sleep or depressive symptoms.', 'A model dictionary: id (text, unique); age_years (whole number, 18 to 90); sex (F or M); education_years (whole number, 0 to 20); sleep_hours (number, hours a night, plausible 2 to 14); phq9 (whole number, 0 to 27); on_antidepressant (yes or no); illness_months (whole number, months).'];
   function research() {
     const out = $('rsOut'); if (!out) return;
     const r = S.research = S.research || {}, done = r.done || {};
