@@ -112,9 +112,9 @@
     const late = D.milestones(P).filter((m) => D.msStatus(m, P, t) === 'late').length;
     const nG = GAPQ.filter(([k]) => c.gaps[k]).length;
     $('cuSources').innerHTML = '<h3 style="margin-top:0">What the plan uses</h3><dl class="kv">' +
-      '<dt>Your dates</dt><dd>' + (isEx ? 'The example resident. <a href="#plan">Save your details</a> first to make it yours.' : 'Month ' + Math.max(1, D.monthOf(P, t)) + ' of 36. ' + late + ' date' + (late === 1 ? '' : 's') + ' passed.') + '</dd>' +
+      '<dt>Your dates</dt><dd>' + (isEx ? 'The example resident. <a href="#plan">Save your details</a> first to make it yours.' : 'Month ' + Math.max(1, D.monthOf(P, t)) + ' of ' + D.courseMonths(P) + '. ' + late + ' date' + (late === 1 ? '' : 's') + ' passed.') + '</dd>' +
       '<dt>Thesis</dt><dd>' + D.esc(THS[c.stage] || 'Done') + (c.inferred ? ' (worked out from your ticked deadlines; <a href="thesis.html">set it</a> for a better plan)' : '') + (c.target ? '. Recruited ' + c.got + ' of ' + c.target : '') + '</dd>' +
-      '<dt>Psychotherapy</dt><dd>' + c.hrs.toFixed(1) + ' of 100 supervised hours; ' + c.cases + ' case' + (c.cases === 1 ? '' : 's') + '</dd>' +
+      '<dt>Psychotherapy</dt><dd>' + c.hrs.toFixed(1) + (D.courseOf(P) === 'md' ? ' of 100 supervised hours; ' : ' supervised hours (the NMC asks MD residents for 100); ') + c.cases + ' case' + (c.cases === 1 ? '' : 's') + '</dd>' +
       '<dt>Your college</dt><dd>' + (nG ? nG + ' of ' + GAPQ.length + ' answered' : '<a href="#gaps">Not answered yet</a>') + '</dd>' +
       '<dt>Question bank</dt><dd>' + (c.bank.length ? c.bank.length + ' questions, used to rank topics' : 'Empty, so topics follow the calendar') + '</dd></dl>';
   }

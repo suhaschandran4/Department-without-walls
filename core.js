@@ -78,6 +78,29 @@ window.DWW = (function () {
     { n: 'Elective', k: 'elect', s: 28, d: 2 },
     { n: 'General psychiatry (ward and OPD)', k: 'gen', s: 30, d: 7 }
   ];
+  /* Two-year courses (DNB after a diploma, DPM): a common 24-month pattern. The department sets the real one. (0.28) */
+  var ROTA2 = [
+    { n: 'General psychiatry (ward and OPD)', k: 'gen', s: 1, d: 5 },
+    { n: 'Clinical psychology', k: 'psy', s: 6, d: 1 },
+    { n: 'Emergency and internal medicine', k: 'med', s: 7, d: 1 },
+    { n: 'Neurology', k: 'neuro', s: 8, d: 1 },
+    { n: 'Child and adolescent psychiatry', k: 'cap', s: 9, d: 2 },
+    { n: 'Addiction psychiatry', k: 'add', s: 11, d: 2 },
+    { n: 'Consultation-liaison psychiatry', k: 'cl', s: 13, d: 2 },
+    { n: 'Community psychiatry', k: 'comm', s: 15, d: 1 },
+    { n: 'Psychiatric hospital and forensic psychiatry', k: 'foren', s: 16, d: 1 },
+    { n: 'Elective', k: 'elect', s: 17, d: 1 },
+    { n: 'General psychiatry (ward and OPD)', k: 'gen', s: 18, d: 7 }
+  ];
+  /* The four courses (0.28). by: who sets the course's rules. Dates: NMC for MD (PGMER-2023 and the MD Psychiatry guidelines); NBEMS notice of November 2023 for DNB
+     (protocol 180 days and thesis 26 months for three years; 90 days and 15 months for two years after a diploma); a DPM's are set by its university or board. */
+  var COURSES = { md: { n: 'MD Psychiatry', m: 36, by: 'NMC' }, dnb: { n: 'DNB Psychiatry', m: 36, by: 'NBEMS' }, dnb2: { n: 'DNB Psychiatry after a diploma', m: 24, by: 'NBEMS' }, dpm: { n: 'DPM', m: 24, by: 'university or board' } };
+  function courseOf(p) { var c = p && p.course; return COURSES[c] ? c : 'md'; }
+  function courseMonths(p) { return COURSES[courseOf(p)].m; }
+  function courseName(p) { return COURSES[courseOf(p)].n; }
+  function isNB(p) { var c = courseOf(p); return c === 'dnb' || c === 'dnb2'; }
+  function protoFor(j, c) { return c === 'dnb' ? addDays(j, 180) : c === 'dnb2' ? addDays(j, 90) : addDays(addMonths(j, 6), -1); }
+  function thesisFor(j, c, exam) { return c === 'dnb' ? addMonths(j, 26) : c === 'dnb2' ? addMonths(j, 15) : addMonths(new Date(exam.getFullYear(), exam.getMonth(), 1), -6); }
   var POSTING_KINDS = [
     ['gen', 'General psychiatry'], ['cap', 'Child and adolescent'], ['add', 'Addiction'], ['cl', 'Consultation-liaison'],
     ['neuro', 'Neurology'], ['comm', 'Community'], ['elect', 'Elective'], ['med', 'Emergency and medicine'],
@@ -86,13 +109,14 @@ window.DWW = (function () {
 
   function profileDefaults(join, course) {
     var j = join || new Date(today().getFullYear(), today().getMonth(), 1);
-    var exam = addMonths(j, 35), dnb = course === 'dnb';
+    var c = COURSES[course] ? course : 'md', len = COURSES[c].m;
+    var exam = addMonths(j, len - 1);
     return {
-      name: '', university: '', college: '', course: dnb ? 'dnb' : 'md', uniType: '', internal: '', pat: null,
-      join: iso(j), exam: ym(exam), drpSem: '4', drpStart: '',
-      protocolDue: dnb ? iso(addDays(j, 180)) : iso(addDays(addMonths(j, 6), -1)),
-      thesisDue: dnb ? iso(addMonths(j, 26)) : iso(addMonths(new Date(exam.getFullYear(), exam.getMonth(), 1), -6)),
-      rota: ROTA.map(function (r) { return { n: r.n, k: r.k, s: r.s, d: r.d }; }),
+      name: '', university: '', college: '', course: c, uniType: '', internal: '', pat: null,
+      join: iso(j), exam: ym(exam), drpSem: len === 36 ? '4' : '', drpStart: '',
+      protocolDue: iso(protoFor(j, c)),
+      thesisDue: iso(thesisFor(j, c, exam)),
+      rota: (len === 36 ? ROTA : ROTA2).map(function (r) { return { n: r.n, k: r.k, s: r.s, d: r.d }; }),
       done: {}, custom: []
     };
   }
@@ -323,13 +347,14 @@ window.DWW = (function () {
     var s = p.drpStart ? parseD(p.drpStart) : (p.drpSem ? addMonths(j, (+p.drpSem - 1) * 6) : addMonths(j, 18));
     return { start: s, end: addDays(addMonths(s, 3), -1) };
   }
-  function examDate(p) { var j = parseD(p.join); return (p.exam ? parseD(p.exam) : null) || addMonths(j, 35); }
+  function examDate(p) { var j = parseD(p.join); return (p.exam ? parseD(p.exam) : null) || addMonths(j, courseMonths(p) - 1); }
   function milestones(p, all) {
     if (!all && p.na) { var na = p.na; return milestones(p, true).filter(function (m) { return !na[m.id]; }); }   // what does not apply to this resident is left out everywhere but the planner's own lists
     var j = parseD(p.join); if (!j) return [];
     var exam = examDate(p);
-    var thesisDue = parseD(p.thesisDue) || addMonths(exam, -6);
-    var protocolDue = parseD(p.protocolDue) || addDays(addMonths(j, 6), -1);
+    var thesisDue = parseD(p.thesisDue) || thesisFor(j, courseOf(p), exam);
+    var protocolDue = parseD(p.protocolDue) || protoFor(j, courseOf(p));
+    var LEN = courseMonths(p), sc = function (k) { return LEN === 36 ? k : Math.max(1, Math.round(k * LEN / 36)); };   /* a two-year course paces the suggestions over 24 months; first-year rules stay at month 12 */
     function endOf(k) { return addDays(addMonths(j, k), -1); }
     var iec = addMonths(protocolDue, 1), dcStart = addDays(iec, 14), dcEnd = addMonths(thesisDue, -4);
     var midT = (dcStart.getTime() + dcEnd.getTime()) / 2, mid = new Date(midT); mid = new Date(mid.getFullYear(), mid.getMonth(), mid.getDate());
@@ -339,7 +364,7 @@ window.DWW = (function () {
       { id: 'guide', t: 'Meet your thesis guide and agree how often you will meet', d: addDays(j, 14), ty: 'sug', a: 'thesis' },
       { id: 'topic', t: 'Thesis topic agreed with your guide', d: endOf(3), ty: 'sug', a: 'thesis' },
       { id: 'ptstart', t: 'Start your first supervised psychotherapy case', d: endOf(3), ty: 'con', a: 'therapy', n: 'IPS and IToP consensus on psychotherapy training (2025): training should begin within the first few months of residency.' },
-      { id: 'mentor', t: 'A faculty mentor assigned for your three years', d: addDays(j, 84), ty: 'con', a: 'clinical', n: 'IPS and IToP consensus on faculty mentorship (2026): mentoring should begin at induction, within 8 to 12 weeks of joining, with the same mentor for three years and protected one-to-one time. Your thesis guide is your research mentor. Where a department is short of mentors, faculty from another college, or retired senior faculty, with at least ten years of experience can take part.' },
+      { id: 'mentor', t: 'A faculty mentor assigned for your ' + (LEN === 36 ? 'three' : 'two') + ' years', d: addDays(j, 84), ty: 'con', a: 'clinical', n: 'IPS and IToP consensus on faculty mentorship (2026): mentoring should begin at induction, within 8 to 12 weeks of joining, with the same mentor for three years and protected one-to-one time. Your thesis guide is your research mentor. Where a department is short of mentors, faculty from another college, or retired senior faculty, with at least ten years of experience can take part.' },
       { id: 'rc', t: 'Protocol to the department or institutional research committee', d: addMonths(protocolDue, -1), ty: 'sug', a: 'thesis' },
       { id: 'protocol', t: 'Protocol (synopsis) submitted to the university', d: protocolDue, ty: 'uni', a: 'thesis', n: 'Universities set different deadlines. Enter yours in your details.' },
       { id: 'iec', t: 'Ethics committee approval received', d: iec, ty: 'sug', a: 'thesis', n: 'No participant can be enrolled before approval.' },
@@ -354,12 +379,12 @@ window.DWW = (function () {
       { id: 'ethics', t: 'Ethics course (Good Clinical Practice) certificate', d: endOf(12), ty: 'rule', a: 'courses', n: 'PGMER-2023: ideally in the first year. You need the certificate to sit the final exam.' },
       { id: 'bcls', t: 'BCLS and ACLS certificates', d: endOf(12), ty: 'rule', a: 'courses', n: 'PGMER-2023: ideally in the first year. You need them to sit the final exam.' },
       { id: 'pt30', t: '30 supervised psychotherapy hours logged', d: endOf(12), ty: 'sug', a: 'therapy', n: 'Pacing towards the NMC minimum of 100 supervised hours.' },
-      { id: 'poster', t: 'Poster at a state, zonal or national conference', d: endOf(18), ty: 'sug', a: 'research', n: 'Any one of a poster, a podium talk or an accepted first-author paper meets the PGMER-2023 requirement. Aim for more than one.' },
+      { id: 'poster', t: 'Poster at a state, zonal or national conference', d: endOf(sc(18)), ty: 'sug', a: 'research', n: 'Any one of a poster, a podium talk or an accepted first-author paper meets the PGMER-2023 requirement. Aim for more than one.' },
       { id: 'drp', t: 'District Residency Programme begins', d: drp.start, ty: 'rule', a: 'drp', n: 'PGMER-2023: three months in a district hospital in the 3rd, 4th or 5th semester. You need the completion certificate to sit the final exam.' },
       { id: 'drpend', t: 'District Residency ends: collect your completion certificate', d: drp.end, ty: 'rule', a: 'drp' },
-      { id: 'papersub', t: 'First-author paper submitted to a journal', d: endOf(24), ty: 'sug', a: 'research' },
-      { id: 'pt65', t: '65 supervised psychotherapy hours logged', d: endOf(24), ty: 'sug', a: 'therapy' },
-      { id: 'podium', t: 'Podium presentation at a conference', d: endOf(30), ty: 'sug', a: 'research' },
+      { id: 'papersub', t: 'First-author paper submitted to a journal', d: endOf(sc(24)), ty: 'sug', a: 'research' },
+      { id: 'pt65', t: '65 supervised psychotherapy hours logged', d: endOf(sc(24)), ty: 'sug', a: 'therapy' },
+      { id: 'podium', t: 'Podium presentation at a conference', d: endOf(sc(30)), ty: 'sug', a: 'research' },
       { id: 'revision', t: 'Start structured revision for the final exam', d: addDays(thesisDue, 14), ty: 'sug', a: 'exam' },
       { id: 'mock1', t: 'Mock exam 1: long case and viva', d: addMonths(exam, -4), ty: 'sug', a: 'exam' },
       { id: 'eligible', t: 'Eligibility check: poster, podium talk or accepted first-author paper', d: addMonths(exam, -3), ty: 'rule', a: 'research', n: 'PGMER-2023 needs at least one of the three before the final exam. Some universities ask for more.' },
@@ -370,13 +395,23 @@ window.DWW = (function () {
       { id: 'exam', t: 'Final university examination', d: exam, ty: 'uni', a: 'exam', n: 'Set the month your university announces.' }
     ];
     var inter = +p.internal || 0;
-    if (inter) { for (var km = inter; km <= 30; km += inter) L.push({ id: 'int' + km, t: 'Internal examination, month ' + km, d: endOf(km), ty: 'uni', a: 'exam', n: 'Your college or university sets the real date. Add it under My own deadlines and tick this one off.' }); }
-    if (p.course === 'dnb') L.forEach(function (m) {
+    if (inter) { for (var km = inter; km <= LEN - 6; km += inter) L.push({ id: 'int' + km, t: 'Internal examination, month ' + km, d: endOf(km), ty: 'uni', a: 'exam', n: 'Your college or university sets the real date. Add it under My own deadlines and tick this one off.' }); }
+    if (isNB(p)) L.forEach(function (m) {
       if (m.id === 'exam') { m.t = 'DNB final examination'; m.n = 'NBEMS announces the session and its dates. Set the month in your details.'; return; }
       if (m.id === 'protocol') { m.t = 'Thesis protocol submitted to NBEMS'; m.ty = 'uni'; m.n = 'This date is 180 days from joining, from the NBEMS notice of November 2023. NBEMS revised its provisions in 2026: for the 2025 admission session onwards, the protocol is reported to be due within one year of the scheduled last date of joining. The earlier date is kept here so that nothing is missed. Read the current notice for your batch and change the date in your details.'; return; }
       if (m.id === 'thesis') { m.t = 'Thesis submitted to NBEMS'; m.ty = 'uni'; m.n = 'Within 26 months of joining for three-year courses (NBEMS notices of November 2023 and 2026). Trainees admitted from 2025 complete the Basic Course in Biomedical Research before submitting. An NBEMS notice of 2 July 2026 also sets outer limits: the thesis no later than two years after the scheduled end of training, accepted within two years of submission, and the course completed within seven years. Check the latest notice and the information bulletin for your exam session.'; return; }
       if (m.ty === 'rule') { m.ty = 'uni'; m.n = 'For MD, the rule is: ' + (m.n || 'set by the NMC.') + ' NBEMS sets its own requirements for DNB trainees. Check its information bulletin and your institution, then change this date or tick it off.'; }
     });
+    if (courseOf(p) === 'dnb2') L.forEach(function (m) {   /* the two-year DNB after a diploma (0.28) */
+      if (m.id === 'protocol' && m.n) m.n = m.n.replace('180 days from joining, from the NBEMS notice of November 2023', '90 days from joining, from the NBEMS notice of November 2023 for the two-year course after a diploma');
+      if (m.id === 'thesis' && m.n) m.n = m.n.replace('Within 26 months of joining for three-year courses', 'Within 15 months of joining for the two-year course after a diploma');
+    });
+    if (courseOf(p) === 'dpm') L.forEach(function (m) {   /* the DPM (0.28): its university or board sets its rules */
+      if (m.id === 'exam') { m.t = 'DPM final examination'; m.n = 'Your university or board sets the date. Set the month in your details.'; return; }
+      if (m.id === 'protocol' || m.id === 'thesis') { m.ty = 'uni'; m.n = 'Whether your diploma needs a thesis or dissertation, and when, is set by your university or board. If it needs none, tick My course has no thesis in your details.'; return; }
+      if (m.ty === 'rule') { m.ty = 'uni'; m.n = 'For MD, the rule is: ' + (m.n || 'set by the NMC.') + ' Your university or board sets the diploma\u2019s own requirements. Check them, then change this date or mark it as not applying, with your reason.'; }
+    });
+    if (p.noThesis) L = L.filter(function (m) { return m.a !== 'thesis'; });   /* the resident said the course has no thesis (0.28) */
     (p.custom || []).forEach(function (c) { var d = parseD(c.d); if (d && c.t) L.push({ id: 'c_' + c.id, t: c.t, d: d, ty: 'own', a: 'own' }); });
     L.sort(function (a, b) { return a.d - b.d; });
     return L;
@@ -404,6 +439,7 @@ window.DWW = (function () {
     THESIS_STAGES: THESIS_STAGES, drpWindow: drpWindow, examDate: examDate, milestones: milestones, msStatus: msStatus,
     store: store, esc: esc, parseD: parseD, iso: iso, ym: ym, ymd: ymd, addDays: addDays, addMonths: addMonths, today: today, days: days,
     fmt: fmt, fmtMY: fmtMY, fmtM: fmtM, MON: MON, ROTA: ROTA, POSTING_KINDS: POSTING_KINDS,
+    ROTA2: ROTA2, COURSES: COURSES, courseOf: courseOf, courseMonths: courseMonths, courseName: courseName, isNB: isNB, protoFor: protoFor, thesisFor: thesisFor,
     profileDefaults: profileDefaults, exampleProfile: exampleProfile, getProfile: getProfile, monthOf: monthOf, monthStart: monthStart, monthEnd: monthEnd, postingAt: postingAt,
     toast: toast, modal: modal, closeModal: closeModal, confirmBox: confirmBox, showText: showText, copy: copy, saveFile: saveFile, printPage: printPage, inClaude: inClaude,
     ics: ics, gcal: gcal, docx: docx, toCSV: toCSV, parseCSV: parseCSV, backupText: backupText, restoreText: restoreText, hashArg: hashArg, readFile: readFile, tabs: tabs,

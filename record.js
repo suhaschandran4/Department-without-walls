@@ -117,7 +117,7 @@
   }
   function head() {
     const k = P ? D.monthOf(P, t0) : null;
-    return [P && P.name ? P.name : 'Resident', P && P.college ? P.college : '', k ? 'Month ' + Math.max(1, Math.min(36, k)) + ' of 36' : ''].filter(Boolean).join(' · ');
+    return [P && P.name ? P.name : 'Resident', P && P.college ? P.college : '', k ? 'Month ' + Math.max(1, Math.min(D.courseMonths(P), k)) + ' of ' + D.courseMonths(P) : ''].filter(Boolean).join(' · ');
   }
   let NOTE = get('recordNote', '');
   function sRender() {

@@ -21,7 +21,7 @@
   const POSTMAP = { other: ['gen'], med: ['emer', 'cl'], drp: ['comm'], elect: [] };
   const PN = { gen: 'General adult psychiatry', emer: 'Emergency and on-call', cap: 'Child and adolescent psychiatry', add: 'Addiction psychiatry', cl: 'Consultation-liaison', neuro: 'Neurology', geri: 'Old age psychiatry', comm: 'Community psychiatry', foren: 'Forensic psychiatry', psy: 'Clinical psychology and psychotherapy' };
   let nowPost = [], nowName = '';
-  if (P && P.join) { const k = D.monthOf(P, t0); const post = D.postingAt(P, Math.min(Math.max(k, 1), 36)); if (post) { nowPost = POSTMAP[post.k] || [post.k]; nowName = post.n; } }
+  if (P && P.join) { const k = D.monthOf(P, t0); const post = D.postingAt(P, Math.min(Math.max(k, 1), D.courseMonths(P))); if (post) { nowPost = POSTMAP[post.k] || [post.k]; nowName = post.n; } }
   const save = () => { D.store.set('seen', SEEN); D.store.set('seenSR', SR); };
   const cnt = (id) => SEEN.filter((x) => x.e === id).length;
 
@@ -363,8 +363,10 @@
     e.preventDefault();
     const txt = $('fbT').value.trim();
     if (!txt) { $('fbMsg').textContent = 'Write what was said first.'; $('fbT').focus(); return; }
-    FB.push({ id: 'f' + Date.now().toString(36), d: iso0, txt: txt, area: $('fbA').value, from: $('fbW').value, obj: '', st: 'open', n: 0 });
-    fbSave(); $('fbT').value = ''; $('fbMsg').textContent = 'Saved. Now give it one next step, in the list below.'; fbRender(); D.toast('Saved');
+    const card = D.teacherCard ? D.teacherCard(txt) : null;   /* a teacher's two-minute card from the Faculty Edition: its next step and the day to look again come with it (0.27) */
+    FB.push(card ? { id: 'f' + Date.now().toString(36), d: card.d || iso0, txt: card.txt || txt, area: $('fbA').value, from: $('fbW').value, obj: card.next || '', rd: card.next ? D.iso(D.addDays(t0, card.days)) : undefined, st: 'open', n: 0 }
+      : { id: 'f' + Date.now().toString(36), d: iso0, txt: txt, area: $('fbA').value, from: $('fbW').value, obj: '', st: 'open', n: 0 });
+    fbSave(); $('fbT').value = ''; $('fbMsg').textContent = card && card.next ? 'Saved, with your teacher\u2019s next step and a day to look again.' : 'Saved. Now give it one next step, in the list below.'; fbRender(); D.toast('Saved');
     const first = $('fbOpen').querySelector('input'); if (first) first.focus();
   });
   $('feedback').addEventListener('click', (e) => {
@@ -404,7 +406,7 @@
   function mtLines() {
     const want = (MT.want || []).filter(Boolean), L = ['Meeting sheet, ' + D.fmt(t0)];
     const real = P && P.join && !P.example;
-    if (real) { const k = D.monthOf(P, t0), post = D.postingAt(P, Math.min(Math.max(k, 1), 36)); L.push([P.name || '', k >= 1 && k <= 36 ? 'month ' + k + ' of 36' : '', post ? post.n : ''].filter(Boolean).join(', ')); }
+    if (real) { const k = D.monthOf(P, t0), post = D.postingAt(P, Math.min(Math.max(k, 1), D.courseMonths(P))); L.push([P.name || '', k >= 1 && k <= D.courseMonths(P) ? 'month ' + k + ' of ' + D.courseMonths(P) : '', post ? post.n : ''].filter(Boolean).join(', ')); }
     L.push('', 'What I want from this meeting:'); if (want.length) want.forEach((w, i) => L.push((i + 1) + '. ' + w)); else L.push('1.');
     const ask = DB.filter((x) => x.q && x.st !== 'done' && x.ask);
     if (ask.length) { L.push('', 'Questions I could not answer:'); ask.forEach((x) => L.push('- ' + x.q)); }

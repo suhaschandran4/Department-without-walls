@@ -1,5 +1,5 @@
 /* Offline use: fresh from the network when online, from the saved copy when not. */
-var V = '0.26';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.28';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dww-v' + V;
 var PAGES = ['./', 'index.html', 'planner.html', 'thesis.html', 'academics.html', 'cases.html', 'postings.html', 'atlas.html', 'record.html', 'teachers.html', 'common.html', 'review.html', 'start.html', 'about.html', 'seen.html', 'practice.html', 'labs.html'];
 var CODE = ['sechash.js', 'forms.js', 'pdata.js', 'cards.js', 'mistakes.js', 'mutate.js', 'extras.js', 'pins.js', 'chart.js', 'draw.js', 'fulltext.js', 'more19.js', 'abscount.js', 'qr.js', 'exercises.js', 'ipsawards.js', 'health.js', 'review.js', 'reviewmap.js', 'styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'seen.js', 'practice.js', 'planner.js', 'catchup.js', 'thesis.js', 'thesis2.js', 'academics.js', 'cases.js', 'cases2.js', 'postings.js', 'atlas.js', 'record.js', 'labs.js', 'guides.js', 'passport.js'];

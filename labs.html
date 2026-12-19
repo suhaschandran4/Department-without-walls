@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.26">
+<link rel="stylesheet" href="styles.css?v=0.28">
 <style>
 details.lab{margin:0}
 .labs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
@@ -77,7 +77,7 @@ details.lab summary .lt{font-weight:700}
 </div>
 
 <nav class="tabs" id="tabs" aria-label="Skills Lab sections">
-<a href="#judgment">Clinical judgement</a><a href="#talk">Hard conversations</a><a href="#skills">Therapy micro-skills</a><a href="#ward">A ward morning</a><a href="#year">One patient, one year</a><a href="#rx">Prescribing reasoning</a><a href="#research">Research in miniature</a><a href="#culture">Language and culture</a>
+<a href="#judgment">Clinical judgement</a><a href="#talk">Hard conversations</a><a href="#skills">Therapy micro-skills</a><a href="#ward">A ward morning</a><a href="#year">One patient, one year</a><a href="#rx">Prescribing reasoning</a><a href="#research">Research in miniature</a><a href="#claims">Check the claim</a><a href="#culture">Language and culture</a>
 <a href="#exam">Beyond the interview</a><a href="#sensitive">Sensitive interviewing</a><a href="#ethics">Ethics in ten situations</a></nav>
 
 <section id="judgment" data-h="f9a2bf65d0">
@@ -116,7 +116,7 @@ details.lab summary .lt{font-weight:700}
 <div class="labs" id="rxList"></div>
 </section>
 
-<section id="research" hidden data-h="66401c50f3">
+<section id="research" hidden data-h="0517647616">
 <h2 style="margin-top:14px">Research in miniature</h2>
 <p class="muted" style="max-width:76ch">A small, made-up dataset with mistakes planted in it, and eight tasks that take you from a question to a table and a discussion. Do it before your own thesis data arrive. Below it are eight short cases on research integrity.</p>
 <div id="rsOut"></div>
@@ -124,7 +124,7 @@ details.lab summary .lt{font-weight:700}
 <div class="labs" id="riList"></div>
 </section>
 
-<section id="culture" hidden data-h="b8d5c3abfa">
+<section id="culture" hidden data-h="8f2c5914aa">
 <h2 style="margin-top:14px">Language and culture</h2>
 <p class="muted" style="max-width:76ch">Many residents train far from home and interview patients in a language that is not their own. This section covers interviewing through an interpreter, finding out what a patient's words mean, the patient's own explanation of the illness, and telling a shared belief from a delusion.</p>
 <div id="ccOut"></div>
@@ -198,19 +198,33 @@ details.lab summary .lt{font-weight:700}
 <p class="small muted">Related: <a href="practice.html#paperwork">Paperwork</a>, <a href="#sensitive">Sensitive interviewing</a> and <a href="common.html#online">AI, groups and social media</a>. The Acts are named, and their sections are not quoted, because this toolkit has not checked them against the current text. Your hospital's procedures and the law come first.</p>
 <div data-stamp="lab.ethics" data-what="Ethics in ten situations"></div>
 </section>
+<section id="claims" hidden data-h="012737994b">
+<h2 style="margin-top:14px">Check the claim</h2>
+<p class="muted" style="max-width:76ch">Eight claims of the kind found in abstracts, press releases and chatbot answers. Each has one main fault. Choose what you think it is, then read why. All of them are fictional and were written for this exercise; none reports a real study.</p>
+<div class="panel" style="max-width:82ch"><h3 style="margin-top:0">Six questions for any claim</h3><ol style="margin:0;padding-left:1.3em">
+<li>Compared with what? Without a comparison group, improvement may have happened anyway.</li>
+<li>How much, in absolute terms? Ask for the risk in each group and the number needed to treat.</li>
+<li>Measured how? An outcome that patients feel, or a marker in the blood?</li>
+<li>Was this the question the study set out to answer, or a subgroup or an outcome found afterwards?</li>
+<li>Does it show cause, or only that two things go together?</li>
+<li>Can you find the source and read it yourself? If you cannot, do not use it.</li>
+</ol></div>
+<div id="ckBox" style="margin-top:16px"></div>
+<p class="small muted">More practice: twelve chatbot answers with one fault each, in <a href="common.html#online">AI and groups</a>, and a paper's statistics, read line by line, in <a href="academics.html#stats">Statistics in a paper</a>.</p>
+</section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.26"></script>
-<script src="core.js?v=0.26"></script>
-<script src="shell.js?v=0.26"></script>
-<script src="learn.js?v=0.26"></script>
-<script src="labs.js?v=0.26"></script>
-<script src="extras.js?v=0.26"></script>
+<script src="config.js?v=0.28"></script>
+<script src="core.js?v=0.28"></script>
+<script src="shell.js?v=0.28"></script>
+<script src="learn.js?v=0.28"></script>
+<script src="labs.js?v=0.28"></script>
+<script src="extras.js?v=0.28"></script>
 </body>
 </html>

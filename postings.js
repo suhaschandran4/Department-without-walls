@@ -164,9 +164,9 @@
   let ST = D.store.get('postings', null) || {};
   const P = D.getProfile();
   let now = null;
-  if (P && P.join) { const k = D.monthOf(P, D.today()); const post = D.postingAt(P, Math.min(Math.max(k, 1), 36)); if (post) now = ALIAS[post.k] || post.k; }
+  if (P && P.join) { const k = D.monthOf(P, D.today()); const post = D.postingAt(P, Math.min(Math.max(k, 1), D.courseMonths(P))); if (post) now = ALIAS[post.k] || post.k; }
   let span = null;
-  if (P && P.join) { const k0 = Math.min(Math.max(D.monthOf(P, D.today()), 1), 36); const post0 = D.postingAt(P, k0); if (post0) span = { s: D.monthStart(P, +post0.s), e: D.monthEnd(P, +post0.s + +post0.d - 1) }; }
+  if (P && P.join) { const k0 = Math.min(Math.max(D.monthOf(P, D.today()), 1), D.courseMonths(P)); const post0 = D.postingAt(P, k0); if (post0) span = { s: D.monthStart(P, +post0.s), e: D.monthEnd(P, +post0.s + +post0.d - 1) }; }
   /* How far a resident has got with each "Do" item. An old tick, made before the ladder, reads as performed under supervision. */
   const LV = ['Not yet', 'Observed', 'Can explain it', 'Practised in simulation', 'Performed under supervision', 'Assessed by a supervisor'];
   const naOf = (st, f) => ((st || {}).na || {})[f] || {};

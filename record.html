@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.26">
+<link rel="stylesheet" href="styles.css?v=0.28">
 <style>
 .rsec{border-top:1px solid var(--line);padding:12px 0}
 .rsec:first-of-type{border-top:0}
@@ -59,10 +59,11 @@ button.yc[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
 <p class="lead">What you do in this toolkit gathers here, sorted the way the NMC quarterly appraisal asks. Take the summary to your guide before each appraisal.</p>
 </div>
 <nav class="tabs" id="tabs" aria-label="My record sections" style="margin-top:14px">
-<a href="#summary">Summary</a><a href="#syllabus">Syllabus map</a><a href="#log">Log an activity</a><a href="#portfolio">Portfolio</a><a href="#passport">Competency passport</a>
+<a href="#summary">Summary</a><a href="#syllabus">Syllabus map</a><a href="#log">Log an activity</a><a href="#portfolio">Portfolio</a><a href="#passport">Competency passport</a><a href="#activities">Activities</a>
 <a href="#pins">Pin board</a></nav>
 
-<section id="summary" data-h="037ca2c795">
+<section id="summary" data-h="5e59e7f050">
+<p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
 <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:8px">
 <div class="field" style="margin:0;max-width:260px"><label for="sPeriod">Period</label><select id="sPeriod"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12">Last 12 months</option><option value="all">Everything so far</option></select></div>
 <div class="row noprint"><button type="button" class="primary" id="sWord">Download Word file</button><button type="button" id="sCopy">Copy</button><button type="button" id="sPrint">Print</button></div>
@@ -84,9 +85,10 @@ button.yc[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
 </div>
 </section>
 
-<section id="log" hidden data-h="47bf4e5a24">
+<section id="log" hidden data-h="d7c2002f24">
 <h2 style="margin-top:14px">Log an activity</h2>
 <p class="muted" style="max-width:72ch">Seminars, cases, therapy hours and practice are picked up from the other tools. Add here what the toolkit cannot see: conferences, posters, papers, CMEs and teaching.</p>
+<div class="note" style="max-width:82ch;margin:6px 0 14px"><p style="margin:0"><b>Three records, kept apart.</b> Your official e-log book is the record that counts: the NMC asks you to update it every week, and your guide to authenticate it every month. A learning log, like this one, is for you: what you did, saw and learnt, and what to read next. Evidence for assessment is what a teacher watched and signed. Copy into the official e-log book what belongs there, and never record anything you did not do or see.</p></div>
 <div class="grid2" style="align-items:start">
 <div class="panel">
 <div class="fields">
@@ -101,7 +103,7 @@ button.yc[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
 </div>
 </section>
 
-<section id="pins" hidden data-h="f276806f1f">
+<section id="pins" hidden data-h="4ef8dff5de">
 <h2>Pin board and this week's goals</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">A point from rounds, a viva question, a paper someone mentioned: pin it in ten seconds, and read the board before an examination. Residents asked for this.</p>
 <div class="grid2" style="align-items:start">
@@ -123,9 +125,10 @@ button.yc[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
 <div data-stamp></div>
 </section>
 
-<section id="portfolio" hidden data-h="861c0ed680">
+<section id="portfolio" hidden data-h="4348226531">
 <h2 style="margin-top:14px">Residency portfolio</h2>
 <p class="muted" style="max-width:76ch">One Word file that gathers what you have done here: your record, the clinical topics you logged, your questions and answers, your psychotherapy cases, your thesis, your presentations and your activities. Add a few lines of your own and it is ready for a fellowship, a senior residency or a first post. It is self-reported. The signature lines at the end are for your guide and your HOD.</p>
+<p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
 <div class="grid2" style="align-items:start">
 <div class="panel">
 <div class="field"><label for="pfInt">My clinical and academic interests</label><textarea id="pfInt" style="min-height:80px"></textarea></div>
@@ -138,26 +141,35 @@ button.yc[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
 </div>
 </section>
 
-<section id="passport" hidden data-h="6abff21e93">
+<section id="passport" hidden data-h="b77af532a7">
 <h2 style="margin-top:14px">Competency passport</h2>
 <p class="muted" style="max-width:74ch">How far you have got with ten everyday tasks of a psychiatrist, from understanding the principles to a supervisor's review. What you record and what a supervisor reviewed are kept apart. It is yours, kept on this device; it does not certify competence, and nothing here rates you.</p>
+<p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
 <div id="ppOut"></div>
+</section>
+<section id="activities" hidden data-h="7bc399ae5b">
+<h2 style="margin-top:14px">Activities and exposure</h2>
+<p class="muted" style="max-width:76ch">What a psychiatrist is trusted to do, and how far you have got with each. For every activity, mark the furthest step so far: watched, practised, done under supervision, or feedback acted on. Not available where you train is a fact about your setting, not about you. Kept on this device only.</p>
+<p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
+<div id="xpBox"></div>
+<div class="note" style="max-width:82ch;margin-top:16px"><p style="margin:0"><b>Where the list comes from.</b> These are 44 of the activities that Chauhan and colleagues, at the Armed Forces Medical College, Pune, class as vital for the MD in Psychiatry, reworded and grouped by the sections of their paper. The paper lists 167 activities in all, each with milestones, and its authors expect departments to adapt them; yours may use another list. Who may do what alone is decided by your department, never by this page. Ten everyday tasks are followed step by step, with a supervisor's review, in the <a href="#passport">Competency passport</a>. Teachers see the same list, with a way to observe each activity, in the Faculty Edition's <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#activities" target="_blank" rel="noopener">Assessment Lab</a>.</p></div>
+<p class="small muted">Source: Chauhan VS, Chatterjee K, Prakash J, Singh YM, Dangi A, Dubey A, et al. Identifying entrustable professional activities for postgraduation in psychiatry: what should a psychiatrist be able to do? Ind Psychiatry J. 2022;31(1):49-55. <a href="https://doi.org/10.4103/ipj.ipj_124_21" target="_blank" rel="noopener">doi:10.4103/ipj.ipj_124_21</a></p>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.26"></script>
-<script src="core.js?v=0.26"></script>
-<script src="shell.js?v=0.26"></script>
-<script src="learn.js?v=0.26"></script>
-<script src="curriculum.js?v=0.26"></script>
-<script src="record.js?v=0.26"></script>
-<script src="passport.js?v=0.26"></script>
-<script src="pins.js?v=0.26"></script>
+<script src="config.js?v=0.28"></script>
+<script src="core.js?v=0.28"></script>
+<script src="shell.js?v=0.28"></script>
+<script src="learn.js?v=0.28"></script>
+<script src="curriculum.js?v=0.28"></script>
+<script src="record.js?v=0.28"></script>
+<script src="passport.js?v=0.28"></script>
+<script src="pins.js?v=0.28"></script>
 </body>
 </html>

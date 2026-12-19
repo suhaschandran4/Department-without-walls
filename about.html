@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.26">
+<link rel="stylesheet" href="styles.css?v=0.28">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -50,9 +50,35 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.26.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.28.</b> This is a draft for review by IToP faculty. No part has been checked by a reviewer yet, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p><b>Reviewers.</b> None yet. Reviewers and contributors will be named here with each release. <a href="review.html">Reviewing this draft? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.26</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.28</summary><div><ul>
+<li>Why it is free, and the story of the toolkit, on this page, with a line on the home page.</li>
+<li>Four courses, each with its own plan: MD (three years, NMC), DNB after MBBS (three years, NBEMS), DNB after a diploma (two years, NBEMS) and DPM (two years, your university or board). A two-year course gets 24 months: the month count, the posting order, the internal examinations and the paced suggestions follow it. DNB dates follow the NBEMS notices, and a course with no thesis can leave the thesis dates out.</li>
+<li>Does not apply to me now asks why, and shows a requirement as not confirmed until you add where it was confirmed. It is never counted as done.</li>
+<li>Every date that comes from a rule says who sets it, from what, for whom, and when the toolkit last checked it.</li>
+<li>My record, Activities: 44 activities a psychiatrist is trusted with, from the published Indian list, with a private record of how far you have got with each, what to do where one is not available, and what practice here cannot replace.</li>
+<li>Case Studio, Reasoning sheet: questions to ask of any case, and eleven ways reasoning goes wrong, each with the question that catches it.</li>
+<li>Case Studio, Reasoning sheet: When the ideal plan is not possible here, five questions for a hospital without the bed, the test or the service the textbook assumes, with a fictional example.</li>
+<li>Skills Lab, Check the claim: eight fictional claims from abstracts and chatbot answers, each with one main fault.</li>
+<li>Past Paper Atlas, Answer writing: what a complete answer covers, for eight kinds of topic.</li>
+<li>Fit it to your training: two minutes of questions on the home page that suggest a starting set of rooms. It never asks for the name of your college.</li>
+<li>On a phone, Seen today is in the bar at the foot of every page. On the home page, one line gives your month, your posting, your next date and any dates that have passed.</li>
+<li>Every Word file, printed page and CSV log says that what it records is self-reported and not verified. Records of progress say that missing evidence is not a sign of incompetence.</li>
+<li>Each review stamp gives its risk class: higher, moderate or lower. This page says what the classes mean.</li>
+<li>Where the toolkit differs from your department or university, follow them; the law and binding regulations come first. Your data explains the web address that several toolkits share.</li>
+<li>Search knows more of the words people use: viva and oral, thesis and dissertation, DPM and diploma, entrustment and exposure.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.27</summary><div><ul>
+<li>Show of phones (With your teachers): when a teacher asks the room a question, choose your answer and hold your phone up. The screen fills with one large letter, its colour and its shape. Nothing is sent or saved.</li>
+<li>Your department can set up your toolkit with one link or QR code: your university, course, dates, the theory paper, internal examinations, the District Residency semester and the posting order. You see each change and choose what to use; your name and your own entries stay as they are.</li>
+<li>Ask for a two-minute card (Be observed): a request with a link that opens your teacher's card in the Faculty Edition with what to watch already filled in. Pasted into Seen today, the card brings its next step and the day to look again with it.</li>
+<li>Keeping your work safe: a save that fails is said at once, with a button to save a backup; on your own device the browser is asked to keep the site's data when space runs short; About, Your data says how much room your work takes and can send the backup to yourself through the share sheet; a page opened inside Instagram, Facebook or LinkedIn says that work saved there can vanish.</li>
+<li>Listen marks the part being read, so that your eye can follow the voice.</li>
+<li>Presenting it on a screen (About): show your clicks and pointer to the audience, page after page.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.26</summary><div><ul>
 <li>Changed since you last read it: a section whose text has changed since you last opened it says so at its top, its tab carries a mark, and the home page lists such sections. Kept on your own device only.</li>
 <li>Search now also reads the text inside the tools: question cards, viva cards, cases and their variations, and the items behind each choice.</li>
 <li>Listen: a button beside Save this place reads the open section aloud with your device's own voices. Nothing is sent to a speech service.</li>
@@ -303,6 +329,7 @@
 <p class="howrow noprint"><a class="howlink" href="howbackup.mp4" data-film="backup"><span><b>Watch how to keep a backup</b><small>16 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
 <p>No page here asks any other server for anything. The scripts, the typeface and the images all come from this site, and links to other websites open only when you tap them.</p>
 <p class="small muted" id="storeState"></p>
+<p class="small" id="originNote"><b>One web address for several toolkits.</b> Both editions, and other toolkits by the same author, are served from one web address, suhaschandran4.github.io. A browser keeps what every page at one address saves in one place. Each toolkit uses its own names for what it saves, and the Clear button here clears only this edition’s work, but the names are not a security boundary. So do not clear the browser’s data for this whole address unless you mean to clear all of them, and keep a backup.</p>
 </div>
 <div class="panel stack">
 <div class="row"><button class="primary" id="bSave" type="button">Save a backup file</button><button id="bCopy" type="button">Copy backup text</button></div>
@@ -370,9 +397,17 @@
 <h2 id="made">Who made this</h2>
 <p>Department Without Walls was conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, as an initiative of the department and of the Indian Teachers of Psychiatry. The ideas, the choices and the responsibility for what is here are his.</p>
 <p>It was built with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. That is why every section carries a review stamp, and why nothing counts as checked until a teacher has read it. The toolkit itself contains no AI: nothing you type is sent to one.</p>
+<h2 id="free" style="margin-top:30px">Why it is free</h2>
+<p>I made Department Without Walls because many colleges in India have too few psychiatry teachers, or no regular academic sessions, and their residents still have to plan their training, write a thesis, present cases and sit the same examination as everyone else. I had built toolkits for families and professionals in autism care, and the same idea seemed worth trying for residents and the people who teach them. It began in December 2026, and teachers and residents have shaped it since.</p>
+<p>It is free because I do not want money from it. I want it to help. It is an academic project of the Department of Psychiatry, St. John's Medical College, and the Indian Teachers of Psychiatry, in the way a department publishes a paper or runs a CME. Everything you type stays on your own device, so there is nothing to sell; and with no fees and no sponsor, only residents and teachers decide what goes into it.</p>
+<p>It does not replace teaching, coaching or courses, paid or free. They give what a website cannot: live teaching, an examiner's eye, a mentor who knows you. Use it alongside them.</p>
+<p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
+<p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.26, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.28, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used. This is a draft, and it changes.</p>
+<h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
+<p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
 <h2 id="phone" style="margin-top:30px">Keeping your work safe on a phone</h2>
 <p><b>On an iPhone or iPad,</b> Safari can clear what a website has saved if the site is not opened for seven days. Adding this site to your Home Screen avoids that: press the Share button, then Add to Home Screen. On any phone, save a backup file now and then.</p>
 <p><b>What the browser is told.</b> On the public website, every page tells your browser to refuse any request to another server. If a mistake in the code ever tried to send something elsewhere, the browser would block it.</p>
@@ -544,15 +579,15 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.26"></script>
-<script src="core.js?v=0.26"></script>
-<script src="shell.js?v=0.26"></script>
-<script src="learn.js?v=0.26"></script>
+<script src="config.js?v=0.28"></script>
+<script src="core.js?v=0.28"></script>
+<script src="shell.js?v=0.28"></script>
+<script src="learn.js?v=0.28"></script>
 <script>
 {
   const D = window.DWW;
