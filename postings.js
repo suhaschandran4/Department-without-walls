@@ -64,7 +64,7 @@
       doo: ['A disability assessment with the IDEAS, and a certificate under the RPwD Act with your consultant', 'A training talk for health workers', 'A camp or outreach clinic', 'A psychoeducation group for families', 'A referral letter to a primary care doctor with a clear plan'],
       make: 'A short report on one community service: what it does, its gaps and one improvement.',
       traps: ['Plans the family cannot afford or reach', 'No named person for follow-up', 'Forgetting benefits the patient is entitled to'],
-      re: /community|rehabilit|stigma|public health|recovery|disabil|epidemiolog/i, links: [['academics.html#formats', 'Resource-limited rounds format']] },
+      re: /community|rehabilit|stigma|public health|recovery|disabil|epidemiolog/i, links: [['academics.html#formats', 'Resource-limited rounds format'], ['labs.html#year', 'The day after: what it costs to stay at work']] },
     { k: 'drp', n: 'District Residency Programme', sub: 'Three months in a district hospital',
       aims: ['See how a district hospital runs its mental health service', 'Manage common disorders with supervision at a distance', 'Learn the DMHP, the essential drug list and the referral routes', 'Keep your thesis and reading moving'],
       see: ['The district psychiatrist\'s OPD', 'A DMHP outreach clinic', 'Emergency referrals and how they are transferred', 'Medico-legal and disability certification work', 'What drugs are in stock, and what happens when they run out'],

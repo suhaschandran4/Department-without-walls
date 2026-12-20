@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.28">
+<link rel="stylesheet" href="styles.css?v=0.29">
 <style>
 .modes{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
@@ -122,7 +122,7 @@
 </div>
 </section>
 
-<section id="formats" hidden data-h="131865c07b">
+<section id="formats" hidden data-h="663b6892bb">
 <h2 style="margin-top:12px">Running a session, with or without a teacher</h2>
 <p class="muted" style="max-width:70ch">Every session has four roles. Rotate them so that everyone presents, chairs, keeps time and writes the notes. A teacher who chairs adds the most, but a prepared group of residents can run every format here.</p>
 <div class="grid4" style="margin:14px 0 22px">
@@ -137,7 +137,12 @@
 <p>Most journal clubs end when the slides close. This one starts from a question the ward could not answer, reads two or three studies against each other, and ends with one page that the next resident can use. A teacher checks the page before it is shared. Over a few years a department, or IToP, builds a shelf of them.</p>
 <div class="row"><button type="button" class="primary small" id="ebWord">Download the one-page template</button><button type="button" class="small" id="ebCopy">Copy the headings</button></div></div>
 <div class="grid2" style="margin-top:20px">
-<div class="panel"><h3>When a session is cancelled</h3><p>Do not drop it. Run it as a peer session with the four roles, or study it alone:</p><ol><li>Read the core reading in the kit.</li><li>Write answers to the three discussion questions.</li><li>Say the two viva answers aloud, against the clock.</li><li>Write three take-home points and one question for a teacher.</li><li>Answer the questions again two weeks later.</li></ol></div>
+<div class="panel"><h3 id="lefttrial">Would this patient have entered the trial?</h3>
+<p class="muted" style="max-width:76ch">For any journal club on a treatment trial. Copy the paper's main eligibility criteria, then decide for each of seven fictional patients, of the kind you see every week, whether they would have been included. It shows how far the paper speaks to your own patients.</p>
+<div id="lfBox"></div>
+<h4 style="margin:14px 0 4px">For the discussion</h4><ul><li>What can we conclude from this paper with confidence?</li><li>Which questions does it leave unanswered for our patients?</li><li>How might this treatment work in our setting?</li><li>What resources does the study take for granted?</li><li>How will we explain the limits of the evidence to a patient?</li><li>Does a group's absence from a trial justify withholding the treatment from them?</li></ul><p class="small muted" style="max-width:80ch">The gap is well documented. When the eligibility criteria typical of trials were applied to a national US sample of adolescents with depression, about three in four of those who had sought treatment would have been excluded from a typical medication trial, and about half from a psychotherapy trial; a significant risk of suicide was the commonest reason. Keep your notes in the department's evidence folder, and over a year they become a small library of what applies here.</p><p class="small muted">Sources: Blanco C, Hoertel N, Franco S, Olfson M, He JP, López S, et al. Generalizability of clinical trial results for adolescent major depressive disorder. Pediatrics. 2017;140(6):e20161701. doi:10.1542/peds.2016-1701. <a href="https://doi.org/10.1542/peds.2016-1701" target="_blank" rel="noopener">doi:10.1542/peds.2016-1701</a>.</p><h3 style="margin-top:22px" id="reverseres">If your department holds reverse grand rounds</h3>
+<p class="muted" style="max-width:76ch">A patient or family member tells the room what care was like from their side. Your part is to listen.</p><ul><li>Come to listen, not to explain or defend.</li><li>Ask questions through the host, and never about the person's diagnosis unless they raise it.</li><li>Keep what you hear in the room.</li><li>Afterwards, write three lines: what you heard that you had not heard in a clinic, where it could happen in your own work, and one thing you will do differently this month.</li></ul>
+<h3>When a session is cancelled</h3><p>Do not drop it. Run it as a peer session with the four roles, or study it alone:</p><ol><li>Read the core reading in the kit.</li><li>Write answers to the three discussion questions.</li><li>Say the two viva answers aloud, against the clock.</li><li>Write three take-home points and one question for a teacher.</li><li>Answer the questions again two weeks later.</li></ol></div>
 <div class="panel"><h3>Close every session the same way</h3><ul><li>Three take-home points.</li><li>One way to use it on the ward this week.</li><li>Two questions to answer again in a fortnight.</li><li>One question nobody could settle, for a teacher.</li></ul><p class="small muted">The scribe sends these to the group the same day.</p></div>
 </div>
 <div class="grid2" style="margin-top:20px">
@@ -362,22 +367,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.28"></script>
-<script src="core.js?v=0.28"></script>
-<script src="shell.js?v=0.28"></script>
-<script src="learn.js?v=0.28"></script>
-<script src="curriculum.js?v=0.28"></script>
-<script src="clinical.js?v=0.28"></script>
-<script src="academics.js?v=0.28"></script>
-<script src="guides.js?v=0.28"></script>
-<script src="pdata.js?v=0.28"></script>
-<script src="forms.js?v=0.28"></script>
-<script src="extras.js?v=0.28"></script>
-<script src="abscount.js?v=0.28"></script>
+<script src="config.js?v=0.29"></script>
+<script src="core.js?v=0.29"></script>
+<script src="shell.js?v=0.29"></script>
+<script src="library.js?v=0.29"></script>
+<script src="learn.js?v=0.29"></script>
+<script src="curriculum.js?v=0.29"></script>
+<script src="clinical.js?v=0.29"></script>
+<script src="academics.js?v=0.29"></script>
+<script src="guides.js?v=0.29"></script>
+<script src="pdata.js?v=0.29"></script>
+<script src="forms.js?v=0.29"></script>
+<script src="extras.js?v=0.29"></script>
+<script src="abscount.js?v=0.29"></script>
 </body>
 </html>

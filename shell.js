@@ -263,6 +263,20 @@
     ["Risk classes on the review stamps", "about.html#riskclass", "Page", "risk class classes higher moderate lower review stamp reviewed withhold held back unreviewed"],
     ["Three records: the e-log book, a learning log and evidence for assessment", "record.html#log", "Tool", "logbook log book e-log elog official record learning log evidence assessment authenticate"],
     ["When the ideal plan is not possible here: five questions", "cases.html#rsheet", "Tool", "resource limited constrained no bed no test district hospital refer defer essential ideal low resource"],
+    ["The missing question: five angles on twelve presentations", "cases.html#rsheet", "Tool", "missing question what have i missed challenge my diagnosis challenge my management patient perspective examiner ask presentation angles"],
+    ["Test this plan in another setting: eight changed circumstances", "cases.html#rsheet", "Tool", "stress test plan setting no psychologist far away cost afford literacy caregiver district dnb resource limited"],
+    ["One case, three years: the tasks for each year", "cases.html#onecase", "Tool", "one case three years first year second year third year longitudinal progression tasks good answer"],
+    ["Three accounts of the same story: patient, informant and you", "cases.html#record", "Tool", "three histories accounts informant patient account discrepancy family view collateral"],
+    ["The examiner's other question: what each question tests", "cases.html#viva", "Tool", "examiner question viva what it tests weak adequate strong answer competencies follow up"],
+    ["Contradictions: twenty situations that seem not to fit", "labs.html#contra", "Tool", "contradiction contradictions paradox does not fit inconsistent insight declines cheerful avoidance informant discrepancy"],
+    ["The identical patient: one detail changed", "labs.html#judgment", "Tool", "identical patient bias gender occupation label anchoring interpreter language referral vignette assumption"],
+    ["The journey of a recommendation: what the patient understood", "labs.html#talk", "Tool", "journey prescription discharge explanation understood teach back adherence communication family"],
+    ["When treatment is not working: seven explanations", "labs.html#rx", "Tool", "treatment not working non compliance noncompliance non adherence resistant treatment resistant failure when help hurts harm"],
+    ["The day after: what it costs to stay at work", "labs.html#year", "Tool", "return to work back to work employment functioning recovery rehabilitation sustain"],
+    ["Come back to this: what happened later", "seen.html#debrief", "Tool", "come back follow up what happened outcome calibration calibrate prediction later review"],
+    ["Kinds of experience: beyond counting diagnoses", "seen.html#log", "Tool", "kinds experience family meeting transition recovery goals supported decision exposure gaps"],
+    ["Would this patient have entered the trial?", "academics.html#formats", "Tool", "journal club trial eligibility inclusion exclusion criteria applicability generalisability generalizability representative"],
+    ["Reverse grand rounds: how to take part", "academics.html#formats", "Tool", "reverse grand rounds patient family lived experience listen"],
     ['Common room: routines you share with your teachers', 'common.html', 'Tool', 'common room teachers together supervision'],
     ["What good supervision looks like", 'common.html#super', 'Tool', "supervision feedback appraisal teachers expect"],
     ["Be observed", 'common.html#observe', 'Tool', "observed interview watch feedback sheet three a year"],
@@ -437,7 +451,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases cells chain chance chances charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coincidence committed compilation compliant concert consolation contend contest contract convert convictions coped copes coping costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth destination deter devise directors distract distraction doing drags drama drawn drift drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeds feeling feels fight filed filmv fines finger firms fiver flame flames flaws fleet flood flour formication fraud froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heart heating herring hindu homer hopelessness ileal imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac lager laser latter layer leading leaned learnt least libel license liking lining listed litter lived livest locking locks loner loses lover loves loving loyal lunch magic marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning modal modes moher monkey morality mouth movie mutter mutters neher never nodes norman noses novice oneline paces packet packs paint palace panel pants papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs polite porter posing posted powder preventing pride prime prince printer prite prize projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor settling seven shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm streak struck swamp swamps sweep sweet swore tablet taken taker tapes tasting teams teased testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty trendy triad tribal trick tried truck tying undid unite users vague valve valves verses vital voter waist waiting while woken woods wording world worlds worms wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases celebration cells chain chance chances charged charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coincidence committed compilation compliant concert consolation contend contest contract convert convictions coped copes coping costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth derail destination deter devise directors distract distraction doing drags drama drawn drift drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeds feeling feels fight filed filmv fines finger firms fiver flame flames flaws fleet flood flour formication fraud froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heart heating herring hindu homer hopelessness hunts ileal imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning modal modes moher monkey morality mouth movie mutter mutters neher never nodes norman novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs polite porter posing posted powder prespective preventing pride prime prince printer prite prize projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm stray streak string struck swamp swamps sweep sweet swore tablet tacks taken taker tanks tapes tasting teams teased testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty trendy triad tribal trick tried truck tying undid unite users vague valve valves verses vital voter waist waiting while woken woods wording world worlds worms wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -3134,6 +3148,406 @@
       var m = /^ck(\d+)$/.exec(e.target.name || ''); if (!m) return;
       var i = +m[1], c = CLAIMS[i], j = +e.target.value, out = $('cko' + i);
       out.innerHTML = '<p style="margin:8px 0 4px"><b>' + (j === c.c ? 'Yes.' : 'Not the main problem.') + '</b> ' + (j === c.c ? '' : 'The main one: ' + esc(c.o[c.c]) + '.') + '</p><p class="small" style="margin:0">' + esc(c.e) + '</p>';
+    });
+  });
+})();
+/* ---- MORE29: added in PG 0.29 and Faculty 0.21, from the review of 20 December 2026.
+   One shared library (library.js) that both editions read, each in its own way: the missing question, twenty contradictions,
+   the identical patient, one case over three years, the examiner's other question, the journey of a recommendation,
+   a plan tested in another setting, coming back to a case, kinds of experience, would this patient have entered the trial,
+   three accounts of one story, and a ready activity for the time a teacher has. Nothing is loaded from another website,
+   nothing is scored, and nothing leaves the device unless the reader sends it. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var CFG = D.CFG || {}, file = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
+  var edEl = document.querySelector('.top .edition'), FA = !!(edEl && /faculty/i.test(edEl.textContent));
+  var PG_URL = FA ? (CFG.pg || 'https://suhaschandran4.github.io/Department-without-walls/') : '';
+  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  function esc(s) { return D.esc ? D.esc(s) : String(s); }
+  function $(id) { return document.getElementById(id); }
+  function toast(t) { if (D.toast) D.toast(t); }
+  function own() { try { return !!(D.store && D.device && D.device() === 'own'); } catch (e) { return false; } }
+  function later(fn) { if (document.readyState === 'complete') setTimeout(fn, 0); else window.addEventListener('load', function () { setTimeout(fn, 0); }); }
+  function idBad(t) { return IDS.test(String(t || '')); }
+  function get(k, d) { try { var v = D.store.get(k, d); return v === undefined || v === null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { D.store.set(k, v); } catch (e) {} }
+  function L() { return window.DWW_LIB || null; }
+  function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function opts(list, val) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function isoAdd(days) { var d = D.today ? D.today() : new Date(); d = new Date(d.getTime() + days * 864e5); return D.iso ? D.iso(d) : d.toISOString().slice(0, 10); }
+  function todayIso() { return D.iso ? D.iso(D.today ? D.today() : new Date()) : new Date().toISOString().slice(0, 10); }
+  function fmtD(s) { var d = D.parseD ? D.parseD(s) : null; return d && D.fmt ? D.fmt(d) : String(s || ''); }
+  function word(name, blocks) { if (D.docx && D.saveFile) D.saveFile(name, D.docx(blocks)); }
+
+  /* ================= 1. The missing question: PG Case Studio, Reasoning sheet ================= */
+  if (!FA) later(function () {
+    var box = $('mqBox'), lib = L(); if (!box || !lib) return;
+    var M = lib.mq;
+    box.innerHTML = '<div class="field" style="max-width:38rem"><label for="mqSel">What the patient came with</label><select id="mqSel"><option value="">Choose a presentation</option>' +
+      M.list.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.t) + '</option>'; }).join('') + '</select></div><div id="mqOut" aria-live="polite"></div>';
+    function draw() {
+      var id = $('mqSel').value, out = $('mqOut'), p = null;
+      M.list.forEach(function (x) { if (x.id === id) p = x; });
+      if (!p) { out.innerHTML = ''; return; }
+      var k = M.list.indexOf(p);
+      out.innerHTML = '<h4 style="margin:14px 0 6px">Five angles on ' + esc(p.t.toLowerCase()) + '</h4><dl class="mqdims">' + M.dims.map(function (d) {
+        return '<dt>' + esc(d[1]) + '</dt><dd>' + esc(d[0] === 'prof' ? M.prof[k % M.prof.length] : p[d[0]][0]) + '</dd>';
+      }).join('') + '</dl><p class="small muted" style="margin:10px 0 6px">Go further:</p><div class="row mqbtns">' + M.buttons.map(function (b) {
+        return '<button type="button" data-mq="' + esc(b[0]) + '" aria-pressed="false">' + esc(b[1]) + '</button>';
+      }).join('') + '</div><div id="mqMore" class="mqmore" aria-live="polite"></div><p class="small muted" style="margin:10px 0 0">They are questions, not answers. Ask them of yourself, or with your senior, before you settle on a plan.</p>';
+    }
+    box.addEventListener('change', function (e) { if (e.target.id === 'mqSel') draw(); });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mq]'); if (!b) return;
+      var p = null, id = $('mqSel').value; M.list.forEach(function (x) { if (x.id === id) p = x; }); if (!p) return;
+      [].forEach.call(box.querySelectorAll('[data-mq]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var key = b.getAttribute('data-mq'), qs = p[key].slice();
+      if (key === 'c') qs.push(p.d[0]);
+      $('mqMore').innerHTML = '<p style="margin:10px 0 4px"><b>' + esc(b.textContent) + '</b></p>' + ul(qs);
+    });
+  });
+
+  /* ================= 2. Test this plan in another setting: PG Case Studio, after the five questions ================= */
+  if (!FA) later(function () {
+    var box = $('stBox'), lib = L(); if (!box || !lib) return;
+    var S = lib.stress, i = -1;
+    box.innerHTML = '<div class="row"><button type="button" id="stNext" class="primary">Change the setting</button></div><div id="stOut" class="stout" aria-live="polite"></div>';
+    box.addEventListener('click', function (e) {
+      if (e.target.id !== 'stNext') return;
+      i = (i + 1) % S.length; var s = S[i];
+      $('stOut').innerHTML = '<p class="small muted" style="margin:10px 0 2px">' + (i + 1) + ' of ' + S.length + '</p><p style="margin:0 0 4px"><b>' + esc(s[0]) + '</b></p><p style="margin:0">' + esc(s[1]) + '</p>';
+      e.target.textContent = i === S.length - 1 ? 'Start again' : 'Change it again';
+    });
+  });
+
+  /* ================= 3. The examiner's other question: PG Case Studio, Viva practice ================= */
+  if (!FA) later(function () {
+    var box = $('exqBox'), lib = L(); if (!box || !lib) return;
+    var Q = lib.exq;
+    box.innerHTML = '<div class="field" style="max-width:38rem"><label for="exqSel">The examiner asks</label><select id="exqSel">' + Q.map(function (q, i) { return '<option value="' + i + '">' + esc(q.q) + '</option>'; }).join('') + '</select></div><div id="exqOut" aria-live="polite"></div>';
+    function draw() {
+      var q = Q[+$('exqSel').value] || Q[0];
+      $('exqOut').innerHTML = '<p class="small muted" style="margin:8px 0 4px">What it tests</p><p class="tchips">' + q.tests.map(function (t) { return '<span class="tchip">' + esc(t) + '</span>'; }).join(' ') + '</p>' +
+        '<p class="small" style="margin:8px 0">Answer it aloud first, in under a minute. Then compare.</p><div class="row"><button type="button" id="exqShow">Show three answers</button></div><div id="exqAns" hidden>' +
+        '<dl class="exqdl"><dt>Weak</dt><dd>' + esc(q.weak) + '</dd><dt>Adequate</dt><dd>' + esc(q.ok) + '</dd><dt>Strong</dt><dd>' + esc(q.strong) + '</dd></dl></div>';
+    }
+    box.addEventListener('change', function (e) { if (e.target.id === 'exqSel') draw(); });
+    box.addEventListener('click', function (e) { if (e.target.id === 'exqShow') { var a = $('exqAns'); a.hidden = !a.hidden; e.target.textContent = a.hidden ? 'Show three answers' : 'Hide the answers'; } });
+    draw();
+  });
+
+  /* ================= 4. Three accounts of one story: PG Case Studio, Case record. Nothing is kept. ================= */
+  if (!FA) later(function () {
+    var box = $('thBox'), lib = L(); if (!box || !lib) return;
+    var R = lib.three.rows, C = lib.three.cols;
+    box.innerHTML = R.map(function (r, i) {
+      return '<fieldset class="throw"><legend>' + esc(r) + '</legend><div class="thgrid">' + C.map(function (c, j) {
+        return '<div class="field"><label for="th' + i + '_' + j + '">' + esc(c) + '</label><textarea id="th' + i + '_' + j + '" rows="2"></textarea></div>';
+      }).join('') + '</div></fieldset>';
+    }).join('') + '<p class="small muted" id="thWarn" role="status"></p><div class="row"><button type="button" id="thCopy">Copy as text</button><button type="button" id="thClear">Clear</button></div>';
+    function text() {
+      var out = []; R.forEach(function (r, i) { var row = []; C.forEach(function (c, j) { var v = ($('th' + i + '_' + j).value || '').trim(); if (v) row.push(c + ': ' + v); }); if (row.length) out.push(r + '\n  ' + row.join('\n  ')); });
+      return out.join('\n');
+    }
+    box.addEventListener('input', function () { $('thWarn').textContent = idBad(text()) ? 'Something you typed looks like a hospital number or another identifier. Take it out before you copy.' : ''; });
+    box.addEventListener('click', function (e) {
+      if (e.target.id === 'thCopy') { var t = text(); if (!t) { toast('Nothing written yet'); return; } if (idBad(t)) { toast('Take out the identifier first'); return; } D.copy('Three accounts\n' + t); }
+      if (e.target.id === 'thClear') { R.forEach(function (r, i) { C.forEach(function (c, j) { $('th' + i + '_' + j).value = ''; }); }); $('thWarn').textContent = ''; }
+    });
+  });
+
+  /* ================= 5. One case, three years: PG Case Studio and Faculty Teaching Studio ================= */
+  later(function () {
+    var box = $(FA ? 'ocFa' : 'ocBox'), lib = L(); if (!box || !lib) return;
+    var O = lib.onecase, y = 1;
+    function story(upto) {
+      return O.parts.filter(function (p) { return p.y <= upto; }).map(function (p) {
+        return '<div class="ocpart"><p class="small muted" style="margin:0 0 4px">Year ' + p.y + ': ' + esc(p.when) + '</p>' + p.story.map(function (s) { return '<p style="margin:0 0 6px">' + esc(s) + '</p>'; }).join('') + '</div>';
+      }).join('');
+    }
+    function draw() {
+      var part = O.parts[y - 1], t = O.teacher[y - 1], h = '<div class="row ocyears" role="group" aria-label="Year of training">' + [1, 2, 3].map(function (k) {
+        return '<button type="button" data-ocy="' + k + '" aria-pressed="' + (k === y ? 'true' : 'false') + '"' + (k === y ? ' class="primary"' : '') + '>Year ' + k + '</button>';
+      }).join('') + '</div>' + story(y);
+      if (FA) {
+        h += '<h4 style="margin:16px 0 6px">For the teacher: year ' + y + '</h4><dl class="mqdims"><dt>The aim</dt><dd>' + esc(t.aim) + '</dd><dt>Listen for</dt><dd>' + ul(t.listen) + '</dd><dt>Common errors</dt><dd>' + ul(t.errors) +
+          '</dd><dt>One line of feedback</dt><dd>' + esc(t.feedback) + '</dd><dt>Look again</dt><dd>' + esc(t.again) + '</dd></dl><p class="small muted" style="margin:10px 0 4px">The resident\'s tasks for year ' + y + '</p>' + ul(part.tasks.map(function (x) { return x[0]; })) +
+          '<p class="small"><a href="' + esc(PG_URL) + 'cases.html#onecase" target="_blank" rel="noopener">The same case in the PG Edition</a>, where residents work through it.</p>';
+      } else {
+        h += '<h4 style="margin:16px 0 6px">Your tasks in year ' + y + '</h4>' + part.tasks.map(function (x, i) {
+          return '<details class="octask"><summary><b>' + (i + 1) + '. ' + esc(x[0]) + '</b> <span class="small muted">Try it first, then open</span></summary><p class="small muted" style="margin:6px 0 2px">A good answer includes</p>' + ul(x[1]) + '</details>';
+        }).join('');
+      }
+      box.innerHTML = h;
+    }
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-ocy]'); if (!b) return; y = +b.getAttribute('data-ocy'); draw(); var f = box.querySelector('[data-ocy="' + y + '"]'); if (f) f.focus(); });
+    draw();
+  });
+
+  /* ================= 6. The identical patient: PG Skills Lab, Clinical judgement. A QR code from a teacher opens one version alone. ================= */
+  if (!FA) later(function () {
+    var box = $('twPG'), lib = L(); if (!box || !lib) return;
+    var T = lib.twins;
+    function card(t, i, only) {
+      return '<div class="panel twcard" data-tw="' + esc(t.id) + '"><p class="small muted" style="margin:0 0 6px">Case ' + (i + 1) + ' of ' + T.length + ' \u00b7 fictional</p>' +
+        (only ? '' : '<div class="row"><button type="button" data-twv="a">Read version A</button><button type="button" data-twv="b">Read version B</button></div>') +
+        '<blockquote class="ckx twtext"' + (only ? '' : ' hidden') + '>' + (only ? esc(t[only]) : '') + '</blockquote><p class="twq"' + (only ? '' : ' hidden') + '><b>' + esc(t.q) + '</b></p>' +
+        '<div class="field twans"' + (only ? '' : ' hidden') + '><label for="twa' + i + '">Your answer<span class="hint">Kept only on this screen. Write it before you go on.</span></label><textarea id="twa' + i + '" rows="3"></textarea></div>' +
+        '<div class="row twrev"' + (only ? '' : ' hidden') + '><button type="button" data-twr="1">' + (only ? 'The teacher has shown the difference' : 'Show what was different') + '</button></div><div class="twout" aria-live="polite"></div></div>';
+    }
+    function reveal(c) {
+      var t = null, id = c.getAttribute('data-tw'); T.forEach(function (x) { if (x.id === id) t = x; }); if (!t) return;
+      c.querySelector('.twout').innerHTML = '<p style="margin:10px 0 4px"><b>What changed: ' + esc(t.var.toLowerCase()) + '.</b> Everything else was the same.</p>' +
+        '<p class="small muted" style="margin:6px 0 2px">Version A</p><blockquote class="ckx">' + esc(t.a) + '</blockquote><p class="small muted" style="margin:6px 0 2px">Version B</p><blockquote class="ckx">' + esc(t.b) + '</blockquote>' +
+        '<p style="margin:8px 0 4px"><b>When the difference is justified.</b> ' + esc(t.fair) + '</p><p style="margin:0 0 8px"><b>When it may be an assumption.</b> ' + esc(t.watch) + '</p>' + ul(lib.twinDebrief);
+    }
+    var m = /^#judgment:tw=([a-z]+)-([ab])$/.exec(location.hash || '');
+    if (m) {
+      var hit = -1; T.forEach(function (x, i) { if (x.id === m[1]) hit = i; });
+      if (hit >= 0) {
+        box.innerHTML = '<div class="note" style="max-width:80ch"><p style="margin:0">Your teacher sent you this case. Read it, write your answer, and wait: the room will discuss it together.</p></div>' + card(T[hit], hit, m[2]) +
+          '<p class="small"><a href="#judgment">See all eight cases</a></p>';
+        setTimeout(function () { try { box.scrollIntoView({ block: 'start' }); } catch (e) {} }, 150);
+      }
+    } else box.innerHTML = T.map(function (t, i) { return card(t, i, ''); }).join('');
+    box.addEventListener('click', function (e) {
+      var c = e.target.closest('.twcard'); if (!c) return;
+      var v = e.target.getAttribute('data-twv');
+      if (v) {
+        var t = null; T.forEach(function (x) { if (x.id === c.getAttribute('data-tw')) t = x; }); if (!t) return;
+        var q = c.querySelector('.twtext'); q.textContent = t[v]; q.hidden = false;
+        [].forEach.call(c.querySelectorAll('.twq, .twans, .twrev'), function (x) { x.hidden = false; });
+        [].forEach.call(c.querySelectorAll('[data-twv]'), function (x) { x.setAttribute('aria-pressed', x === e.target ? 'true' : 'false'); });
+      }
+      if (e.target.getAttribute('data-twr')) reveal(c);
+    });
+    window.addEventListener('hashchange', function () { if (/^#judgment:tw=/.test(location.hash)) location.reload(); });
+  });
+
+  /* ================= 7. The journey of a recommendation: PG Skills Lab, Hard conversations ================= */
+  if (!FA) later(function () {
+    var box = $('jnBox'), lib = L(); if (!box || !lib) return;
+    box.innerHTML = lib.journeys.map(function (j, i) {
+      return '<div class="panel jncard"><p class="small muted" style="margin:0 0 6px">Fictional</p><h4 style="margin:0 0 8px">' + esc(j.t) + '</h4><ol class="jnsteps">' + j.steps.map(function (s) {
+        return '<li><b>' + esc(s[0]) + '</b><br>' + esc(s[1]) + '</li>';
+      }).join('') + '</ol><p class="small" style="margin:8px 0">Where did the meaning change? Decide before you look.</p><div class="row"><button type="button" data-jn="' + i + '">Show where it changed</button></div><div class="jnout" hidden>' +
+        '<p style="margin:8px 0 4px"><b>Where it changed</b></p>' + ul(j.where) + '<p style="margin:8px 0 4px"><b>Say it better</b></p><p style="margin:0">' + esc(j.better) + '</p>' +
+        '<p class="small muted" style="margin:8px 0 0">Practise it aloud with a batchmate as the patient, who tells it back to you. Then swap.</p></div></div>';
+    }).join('');
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-jn]'); if (!b) return; var o = b.closest('.jncard').querySelector('.jnout'); o.hidden = !o.hidden; b.textContent = o.hidden ? 'Show where it changed' : 'Hide'; });
+  });
+
+  /* ================= 8. Come back to this: PG Seen today. Three lines now; five when the date comes. On your own device only. ================= */
+  if (!FA) later(function () {
+    var box = $('cbBox'), lib = L(); if (!box || !lib) return;
+    var K = 'comeback', NOW = lib.cbNow, LATER = lib.cbLater, mine = own();
+    function load() { var a = get(K, []); return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object' && x.id; }).map(function (x) {
+      return { id: String(x.id).slice(0, 20), p: String(x.p || '').slice(0, 120), n: (Array.isArray(x.n) ? x.n : []).slice(0, 3).map(function (s) { return String(s || '').slice(0, 600); }),
+        due: String(x.due || '').slice(0, 10), made: String(x.made || '').slice(0, 10), l: (Array.isArray(x.l) ? x.l : []).slice(0, 5).map(function (s) { return String(s || '').slice(0, 600); }), done: String(x.done || '').slice(0, 10) };
+    }) : []; }
+    var A = load();
+    function save() { put(K, A); }
+    var pres = lib.mq.list.map(function (p) { return [p.t, p.t]; }).concat([['Something else', 'Something else']]);
+    function form() {
+      return '<div class="fform cbform"><div class="field"><label for="cbP">What the patient came with<span class="hint">The presentation only. No name, initials, bed or hospital number.</span></label><select id="cbP">' + opts(pres, '') + '</select></div>' +
+        '<div class="field"><label for="cbX">A few words, if needed<span class="hint">Optional. For example: a young man, second admission.</span></label><input id="cbX" maxlength="80"></div>' +
+        NOW.map(function (q, i) { return '<div class="field"><label for="cbN' + i + '">' + esc(q) + '</label><textarea id="cbN' + i + '" rows="2"></textarea></div>'; }).join('') +
+        '<div class="field"><label for="cbDue">Look again on</label><input type="date" id="cbDue" value="' + isoAdd(30) + '"></div><p class="small muted" id="cbWarn" role="status"></p>' +
+        '<div class="row"><button type="button" class="primary" id="cbSave"' + (mine ? '' : ' disabled') + '>Save on this device</button></div>' +
+        (mine ? '' : '<p class="small muted" style="margin:6px 0 0">Saving needs a device you have marked as your own (About, Your data). On a shared device nothing is kept.</p>') + '</div>';
+    }
+    function item(x) {
+      var dueNow = !x.done && x.due && x.due <= todayIso();
+      return '<li class="cbitem' + (dueNow ? ' cbdue' : '') + '" data-cb="' + esc(x.id) + '"><p style="margin:0 0 4px"><b>' + esc(x.p) + '</b> <span class="small muted">written ' + esc(fmtD(x.made)) + (x.done ? ', looked at again ' + esc(fmtD(x.done)) : ', look again ' + esc(fmtD(x.due))) + '</span></p>' +
+        '<dl class="mqdims">' + NOW.map(function (q, i) { return x.n[i] ? '<dt>' + esc(q) + '</dt><dd>' + esc(x.n[i]) + '</dd>' : ''; }).join('') + (x.done ? LATER.map(function (q, i) { return x.l[i] ? '<dt>' + esc(q) + '</dt><dd>' + esc(x.l[i]) + '</dd>' : ''; }).join('') : '') + '</dl>' +
+        (dueNow ? '<div class="cblater">' + LATER.map(function (q, i) { return '<div class="field"><label for="cbL' + esc(x.id) + i + '">' + esc(q) + '</label><textarea id="cbL' + esc(x.id) + i + '" rows="2"></textarea></div>'; }).join('') +
+          '<div class="row"><button type="button" class="primary" data-cbdone="' + esc(x.id) + '">Save what I learnt</button></div></div>' : '') +
+        '<div class="row"><button type="button" data-cbdel="' + esc(x.id) + '">Delete</button></div></li>';
+    }
+    function draw() {
+      var due = A.filter(function (x) { return !x.done && x.due && x.due <= todayIso(); }), wait = A.filter(function (x) { return !x.done && !(x.due && x.due <= todayIso()); }), done = A.filter(function (x) { return x.done; });
+      box.innerHTML = form() + (A.length ? '<h4 style="margin:18px 0 6px">' + (due.length ? 'Time to look again: ' + due.length : 'Waiting') + '</h4>' : '') +
+        (due.length ? '<ul class="cblist">' + due.map(item).join('') + '</ul>' : '') + (wait.length ? (due.length ? '<h4 style="margin:14px 0 6px">Waiting</h4>' : '') + '<ul class="cblist">' + wait.map(item).join('') + '</ul>' : '') +
+        (done.length ? '<details style="margin-top:12px"><summary><b>What I learnt (' + done.length + ')</b></summary><ul class="cblist">' + done.map(item).join('') + '</ul></details>' : '') +
+        (A.length ? '<div class="row" style="margin-top:10px"><button type="button" id="cbWord">Download Word file</button></div>' : '');
+    }
+    box.addEventListener('click', function (e) {
+      var t = e.target, w = $('cbWarn');
+      if (t.id === 'cbSave') {
+        var n = NOW.map(function (q, i) { return ($('cbN' + i).value || '').trim().slice(0, 600); }), x = ($('cbX').value || '').trim(), p = $('cbP').value + (x ? ': ' + x : '');
+        if (!n.join('')) { toast('Write at least one of the three lines'); return; }
+        if (idBad(n.join(' ') + ' ' + x)) { w.textContent = 'Something you typed looks like a hospital number or another identifier. Take it out first.'; return; }
+        var due = $('cbDue').value || isoAdd(30);
+        A.push({ id: 'c' + Date.now().toString(36), p: p, n: n, due: due, made: todayIso(), l: [], done: '' }); save(); draw(); toast('Saved. This page will ask you on ' + fmtD(due) + '.'); return;
+      }
+      var dn = t.getAttribute('data-cbdone');
+      if (dn) {
+        var it = null; A.forEach(function (x) { if (x.id === dn) it = x; }); if (!it) return;
+        var l = LATER.map(function (q, i) { var el = $('cbL' + dn + i); return el ? (el.value || '').trim().slice(0, 600) : ''; });
+        if (!l.join('')) { toast('Write at least one line first'); return; }
+        if (idBad(l.join(' '))) { toast('Take out the identifier first'); return; }
+        it.l = l; it.done = todayIso(); save(); draw(); toast('Saved under What I learnt'); return;
+      }
+      var dl = t.getAttribute('data-cbdel');
+      if (dl) { A = A.filter(function (x) { return x.id !== dl; }); save(); draw(); return; }
+      if (t.id === 'cbWord') {
+        var B = [{ h: 1, t: 'Come back to this' }];
+        A.forEach(function (x) { B.push({ h: 2, t: x.p + (x.done ? ' (looked at again)' : '') }); NOW.forEach(function (q, i) { if (x.n[i]) B.push({ kv: [q, x.n[i]] }); }); LATER.forEach(function (q, i) { if (x.l[i]) B.push({ kv: [q, x.l[i]] }); }); });
+        word('Come back to this.docx', B);
+      }
+    });
+    box.addEventListener('input', function (e) { if (e.target.closest('.cbform')) $('cbWarn').textContent = ''; });
+    draw();
+    var dueN = A.filter(function (x) { return !x.done && x.due && x.due <= todayIso(); }).length, tip = $('cbDueTip');
+    if (tip && dueN && mine) { tip.hidden = false; tip.innerHTML = '<a href="#debrief">' + (dueN === 1 ? 'One case to look at again' : dueN + ' cases to look at again') + '</a>: what happened, and what you would now do differently.'; }
+  });
+
+  /* ================= 9. Kinds of experience: PG Seen today, What I have seen ================= */
+  if (!FA) later(function () {
+    var box = $('kdBox'), lib = L(); if (!box || !lib) return;
+    var KN = lib.kinds, mine = own(), S = get('seen', []), K = get('kinds', {});
+    if (!K || typeof K !== 'object' || Array.isArray(K)) K = {};
+    var topics = {}; (Array.isArray(S) ? S : []).forEach(function (x) { if (x && x.e) topics[String(x.e)] = String(x.t || x.e).slice(0, 80); });
+    var keys = Object.keys(topics).sort(function (a, b) { return topics[a].localeCompare(topics[b]); });
+    if (!keys.length) { box.innerHTML = '<p class="small muted">Log a patient in Seen today first. Then come back here to note what kind of experience it gave you.</p>'; return; }
+    box.innerHTML = '<div class="field" style="max-width:38rem"><label for="kdSel">A topic you have logged</label><select id="kdSel">' + keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(topics[k]) + '</option>'; }).join('') + '</select></div>' +
+      '<fieldset class="fitq"><legend>Kinds of experience you have had with it</legend><ul class="napick" id="kdList"></ul></fieldset><p class="small" id="kdSum" aria-live="polite"></p>' +
+      (mine ? '' : '<p class="small muted">On a shared device your ticks are not kept.</p>');
+    function draw() {
+      var k = $('kdSel').value, have = Array.isArray(K[k]) ? K[k] : [];
+      $('kdList').innerHTML = KN.map(function (n, i) { return '<li><label for="kd' + i + '"><input type="checkbox" id="kd' + i + '" data-kd="' + i + '"' + (have.indexOf(i) >= 0 ? ' checked' : '') + '> <span>' + esc(n) + '</span></label></li>'; }).join('');
+      var any = {}; keys.forEach(function (t) { (Array.isArray(K[t]) ? K[t] : []).forEach(function (i) { any[i] = 1; }); });
+      var never = KN.filter(function (n, i) { return !any[i]; });
+      $('kdSum').textContent = never.length ? 'Not yet had with any topic: ' + never.join('; ') + '. Ask for these in your next posting, or with your teacher.' : 'You have had every kind of experience with at least one topic.';
+    }
+    box.addEventListener('change', function (e) {
+      if (e.target.id === 'kdSel') { draw(); return; }
+      var i = e.target.getAttribute('data-kd'); if (i === null) return; i = +i;
+      var k = $('kdSel').value, have = Array.isArray(K[k]) ? K[k].slice() : [];
+      if (e.target.checked) { if (have.indexOf(i) < 0) have.push(i); } else have = have.filter(function (x) { return x !== i; });
+      K[k] = have; if (mine) put('kinds', K); draw(); var f = $('kd' + i); if (f) f.focus();
+    });
+    draw();
+  });
+
+  /* ================= 10. Would this patient have entered the trial? PG Seminar in a Box, journal club. Nothing is kept. ================= */
+  if (!FA) later(function () {
+    var box = $('lfBox'), lib = L(); if (!box || !lib) return;
+    var P = lib.left, CH = ['Included', 'Excluded', 'The paper does not say'];
+    box.innerHTML = '<div class="fform"><div class="field"><label for="lfT">The paper</label><input id="lfT" maxlength="200"></div>' +
+      '<div class="field"><label for="lfI">Its main inclusion criteria</label><textarea id="lfI" rows="2"></textarea></div><div class="field"><label for="lfE">Its main exclusion criteria</label><textarea id="lfE" rows="2"></textarea></div>' +
+      P.map(function (p, i) { return '<fieldset class="fitq lfp"><legend>' + esc(p) + '</legend><ul class="napick lfrow">' + CH.map(function (c, j) {
+        return '<li><label for="lf' + i + '_' + j + '"><input type="radio" name="lf' + i + '" id="lf' + i + '_' + j + '" value="' + j + '"> <span>' + esc(c) + '</span></label></li>'; }).join('') + '</ul></fieldset>'; }).join('') +
+      '<div class="field"><label for="lfW">What this paper can tell us about our own patients</label><textarea id="lfW" rows="3"></textarea></div><p class="small muted" id="lfWarn" role="status"></p>' +
+      '<div class="row"><button type="button" id="lfCopy">Copy as text</button><button type="button" id="lfWord">Download Word file</button><button type="button" id="lfClear">Clear</button></div></div>';
+    function rows() { return P.map(function (p, i) { var r = box.querySelector('input[name="lf' + i + '"]:checked'); return [p, r ? CH[+r.value] : 'Not decided']; }); }
+    function bad() { var all = ['lfT', 'lfI', 'lfE', 'lfW'].map(function (k) { return $(k).value; }).join(' '); if (idBad(all)) { $('lfWarn').textContent = 'Something you typed looks like a hospital number or another identifier. Take it out first.'; return true; } $('lfWarn').textContent = ''; return false; }
+    box.addEventListener('click', function (e) {
+      var id = e.target.id;
+      if (id === 'lfCopy' || id === 'lfWord') {
+        if (bad()) return;
+        var t = ($('lfT').value || '').trim(); if (!t) { toast('Name the paper first'); return; }
+        if (id === 'lfCopy') { D.copy('Applicability note: ' + t + '\nInclusion: ' + $('lfI').value.trim() + '\nExclusion: ' + $('lfE').value.trim() + '\n' + rows().map(function (r) { return '- ' + r[0] + ': ' + r[1]; }).join('\n') + '\nFor our patients: ' + $('lfW').value.trim()); return; }
+        word('Applicability note.docx', [{ h: 1, t: 'Applicability note' }, { kv: ['The paper', t] }, { kv: ['Inclusion criteria', $('lfI').value.trim()] }, { kv: ['Exclusion criteria', $('lfE').value.trim()] }, { h: 2, t: 'Would these patients have entered the trial?' }].concat(rows().map(function (r) { return { kv: r }; })).concat([{ h: 2, t: 'What this paper can tell us about our patients' }, { p: $('lfW').value.trim() || ' ' }]));
+      }
+      if (id === 'lfClear') { ['lfT', 'lfI', 'lfE', 'lfW'].forEach(function (k) { $(k).value = ''; }); [].forEach.call(box.querySelectorAll('input[type=radio]'), function (r) { r.checked = false; }); $('lfWarn').textContent = ''; $('lfT').focus(); }
+    });
+    box.addEventListener('input', function () { bad(); });
+  });
+
+  /* ================= 11. The question that fits the year: Faculty Teaching Studio, Ward and OPD ================= */
+  if (FA) later(function () {
+    var box = $('mqFa'), lib = L(); if (!box || !lib) return;
+    var M = lib.mq;
+    box.innerHTML = '<div class="field" style="max-width:38rem"><label for="mqfSel">What the patient came with</label><select id="mqfSel"><option value="">Choose a presentation</option>' + M.list.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.t) + '</option>'; }).join('') + '</select></div><div id="mqfOut" aria-live="polite"></div>';
+    box.addEventListener('change', function (e) {
+      if (e.target.id !== 'mqfSel') return;
+      var p = null; M.list.forEach(function (x) { if (x.id === e.target.value) p = x; });
+      if (!p) { $('mqfOut').innerHTML = ''; return; }
+      var spec = { 1: p.c[0], 2: p.d[1], 3: p.m[2] };
+      $('mqfOut').innerHTML = '<table class="rub mqyears"><thead><tr><th scope="col">Year</th><th scope="col">Ask</th><th scope="col">Then, for this presentation</th></tr></thead><tbody>' + ['1', '2', '3'].map(function (k) {
+        return '<tr><th scope="row">' + k + '</th><td>' + esc(M.years[k]) + '</td><td>' + esc(spec[k]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<p class="small muted" style="margin:10px 0 4px">To probe further, ask from another angle</p><dl class="mqdims">' + M.dims.filter(function (d) { return d[0] !== 'prof'; }).map(function (d) { return '<dt>' + esc(d[1]) + '</dt><dd>' + esc(p[d[0]][0]) + '</dd>'; }).join('') + '</dl>' +
+        '<p class="small"><a href="' + esc(PG_URL) + 'cases.html#rsheet" target="_blank" rel="noopener">Residents have the same questions</a>, under The missing question in the Case Studio.</p>';
+    });
+  });
+
+  /* ================= 12. A ready activity for the time you have: Faculty Teaching Studio ================= */
+  if (FA) later(function () {
+    var box = $('tpBox'), lib = L(); if (!box || !lib) return;
+    var M = lib.mq, Y = [['1', 'First year'], ['2', 'Second year'], ['3', 'Third year'], ['m', 'A mixed group']];
+    box.innerHTML = '<div class="fform tpform"><div class="thgrid"><div class="field"><label for="tpT">Time you have</label><select id="tpT">' + lib.times.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label for="tpY">Who is there</label><select id="tpY">' + opts(Y, '2') + '</select></div>' +
+      '<div class="field"><label for="tpP">Topic</label><select id="tpP"><option value="">Any</option>' + M.list.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.t) + '</option>'; }).join('') + '</select></div></div>' +
+      '<fieldset class="fitq"><legend>Is there a patient you can use?</legend><ul class="napick"><li><label for="tpYes"><input type="radio" name="tpPt" id="tpYes" value="1" checked> <span>Yes, one the residents have seen</span></label></li><li><label for="tpNo"><input type="radio" name="tpPt" id="tpNo" value="0"> <span>No</span></label></li></ul></fieldset>' +
+      '<div class="row"><button type="button" class="primary" id="tpGo">Give me an activity</button></div></div><div id="tpOut" aria-live="polite"></div>';
+    function mqItem() { var id = $('tpP').value, p = null; M.list.forEach(function (x) { if (x.id === id) p = x; }); return p || pick(M.list); }
+    function yr() { var v = $('tpY').value; return v === 'm' ? '2' : v; }
+    function make() {
+      var t = +$('tpT').value, pt = !!box.querySelector('#tpYes:checked'), y = yr(), c;
+      if (t <= 10 && pt) {
+        var p = mqItem(), ang = t >= 5 ? (t >= 10 ? ['d', 'm', 'p'] : ['d']) : [];
+        c = { t: 'The missing question: ' + p.t.toLowerCase(), obj: 'The resident names what is still missing in their understanding of the patient, and one thing they will check.',
+          open: M.years[y], seq: ['Ask the opening question about the patient they have just seen, and wait.', 'Listen to the whole answer before you add anything.'].concat(ang.map(function (k) { return 'Then ask: ' + p[k][0]; })).concat(['Ask what they will check before the next round, and when.']),
+          err: ['Answering the question for them', 'Asking three questions at once', 'Moving on before they have named one thing to check'], exp: [p.c[0], p.d[0], p.m[0]],
+          close: 'What will you check before the next round?', fb: 'Name one thing they did well, and one question to ask themselves next time.', link: ['teaching.html#ward', 'The question that fits the year'] };
+      } else if (t <= 10) {
+        var x = pick(lib.contra), short = t < 10;
+        c = { t: 'A contradiction: ' + x.t, obj: 'The resident makes sense of an apparent contradiction without forcing it shut (' + x.area.toLowerCase() + ').', open: x.t + ' How can that be?',
+          seq: short ? ['State the contradiction.', 'Ask: what are we assuming?', 'Take one answer, and add one explanation: ' + x.expl[0], t >= 5 ? 'Ask what would tell the explanations apart.' : 'Stop there.'] :
+            ['One minute: state it.', 'Two minutes in pairs: what are we assuming?', 'Three minutes: possible explanations.', 'Two minutes: what would tell them apart?', 'Two minutes: what it means for practice.'],
+          err: ['Settling on one explanation too early', 'Treating the contradiction as the patient\'s fault'], exp: x.expl.concat([x.tell[0]]),
+          close: 'What would you look for to tell these explanations apart?', fb: 'Thank them for any explanation you had not thought of.', link: ['lab.html#contra', 'All twenty contradictions'] };
+      } else if (t === 15) {
+        var j = pick(lib.journeys);
+        c = { t: 'The journey of a recommendation: ' + j.t.toLowerCase(), obj: 'The resident explains a treatment plan so that it survives the journey home.', open: 'Here is what the doctor said, and what happened at home. Where did the meaning change?',
+          seq: ['Two minutes: read the journey aloud.', 'Three minutes: where did the meaning change?', 'Seven minutes: in pairs, one explains the plan and the other, as the patient, tells it back.', 'Three minutes: what will you say differently?'],
+          err: ['Explaining more instead of checking understanding', 'Leaving out the person who manages medicines at home'], exp: j.where,
+          close: 'What one sentence will you add to every explanation at discharge?', fb: 'Use the observation rubric in the Assessment Lab for one of the pairs.', link: ['assessment.html#observe', 'The observation rubric'] };
+      } else if (t === 30) {
+        var o = lib.onecase, k = +y, part = o.parts[k - 1], tt = o.teacher[k - 1];
+        c = { t: 'One case, year ' + k + ': ' + part.when.toLowerCase(), obj: tt.aim, open: part.tasks[0][0] + '.',
+          seq: ['Five minutes: read the case to year ' + k + '.', 'Fifteen minutes: the resident works through the tasks aloud.', 'Five minutes: compare with what a good answer includes.', 'Five minutes: one line of feedback and the next step.'],
+          err: tt.errors, exp: tt.listen, close: 'What would you do differently with a real patient like this?', fb: tt.feedback, link: ['teaching.html#onecase', 'One case, three years'] };
+      } else {
+        var mo = new Date().getMonth(), r = null, rid = lib.roundsYear[mo][1]; lib.rounds.forEach(function (x) { if (x.id === rid) r = x; });
+        c = { t: r.t + ', for ' + lib.roundsYear[mo][0], obj: 'The department learns from a question it seldom asks: ' + r.q.charAt(0).toLowerCase() + r.q.slice(1), open: r.q,
+          seq: ['Before: ' + r.prep + '.', 'Twenty minutes: ' + r.who.charAt(0).toLowerCase() + r.who.slice(1) + '.', 'Twenty minutes: questions and discussion.', 'Ten minutes: residents reflect in pairs.', 'Ten minutes: what will change, who will do it, and by when.'],
+          err: [r.avoid, 'Ending without agreeing what will change'], exp: ['Specific examples, not general impressions', 'At least one change the department can make'],
+          close: 'What will we change, who will do it, and by when?', fb: 'Tell the presenter afterwards what changed because of the session.', link: ['department.html#rounds', 'Alternative rounds'] };
+      }
+      $('tpOut').innerHTML = '<div class="panel tpcard"><p class="small muted" style="margin:0 0 4px">' + esc(lib.times.filter(function (x) { return x[0] === t; })[0][1]) + ' \u00b7 ' + esc(Y.filter(function (x) { return x[0] === $('tpY').value; })[0][1].toLowerCase()) + '</p>' +
+        '<h4 style="margin:0 0 8px">' + esc(c.t) + '</h4><dl class="mqdims"><dt>Aim</dt><dd>' + esc(c.obj) + '</dd><dt>Opening question</dt><dd>' + esc(c.open) + '</dd><dt>How it runs</dt><dd><ol>' + c.seq.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></dd>' +
+        '<dt>Common errors</dt><dd>' + ul(c.err) + '</dd><dt>What good reasoning includes</dt><dd>' + ul(c.exp) + '</dd><dt>Closing question</dt><dd>' + esc(c.close) + '</dd><dt>Feedback</dt><dd>' + esc(c.fb) + '</dd></dl>' +
+        '<p class="small" style="margin:8px 0 0"><a href="' + esc(c.link[0]) + '">' + esc(c.link[1]) + '</a></p><div class="row" style="margin-top:8px"><button type="button" id="tpAgain">Another one</button><button type="button" id="tpCopy">Copy the card</button></div></div>';
+      box.dataset.card = c.t + '\nAim: ' + c.obj + '\nOpening question: ' + c.open + '\nHow it runs:\n' + c.seq.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n') + '\nCommon errors: ' + c.err.join('; ') + '\nClosing question: ' + c.close + '\nFeedback: ' + c.fb;
+    }
+    box.addEventListener('click', function (e) { if (e.target.id === 'tpGo' || e.target.id === 'tpAgain') make(); if (e.target.id === 'tpCopy' && box.dataset.card) D.copy(box.dataset.card); });
+  });
+
+  /* ================= 13. The identical patient, for teachers: two QR codes for the two halves of the room ================= */
+  if (FA) later(function () {
+    var box = $('twFa'); if (!box) return;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-twqr]'); if (!b) return;
+      var id = b.getAttribute('data-twqr'), name = b.getAttribute('data-twn') || '';
+      function svg(u, lab) { try { var q = window.qrcode(0, 'M'); q.addData(u); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace('<svg ', '<svg role="img" aria-label="' + esc(lab) + '" '); } catch (x) { return '<p class="small">' + esc(u) + '</p>'; } }
+      var ua = PG_URL + 'labs.html#judgment:tw=' + id + '-a', ub = PG_URL + 'labs.html#judgment:tw=' + id + '-b';
+      D.modal('Scan the code for your side', '<p class="small muted" style="margin-top:0">' + esc(name) + '. The left side of the room scans the first code, the right side the second. In an online session, send each link to one half instead.</p><div class="twqr"><figure><figcaption><b>Left side</b></figcaption>' + svg(ua, 'QR code for the left side of the room') +
+        '</figure><figure><figcaption><b>Right side</b></figcaption>' + svg(ub, 'QR code for the right side of the room') + '</figure></div><p class="small muted" style="margin:6px 0 0">The codes open the case in the PG Edition. Nothing is sent back, and no answer is collected.</p>', [{ label: 'Copy the left link', fn: function () { D.copy(ua); return true; } }, { label: 'Copy the right link', fn: function () { D.copy(ub); return true; } }, { label: 'Close', primary: true }]);
+    });
+  });
+
+  /* ================= 14. Contradictions: open one at random (both editions) ================= */
+  later(function () {
+    var b = $('ctRandom'); if (!b) return;
+    b.addEventListener('click', function () {
+      var all = document.querySelectorAll('details.ctd'); if (!all.length) return;
+      [].forEach.call(all, function (d) { d.open = false; });
+      var d = all[Math.floor(Math.random() * all.length)]; d.open = true;
+      try { d.scrollIntoView({ block: 'center' }); } catch (x) {} var s = d.querySelector('summary'); if (s) s.focus();
     });
   });
 })();

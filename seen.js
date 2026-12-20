@@ -4,7 +4,7 @@
   const esc = D.esc;
   const get = (k, d) => { const v = D.store.get(k, null); return v === null || v === undefined ? d : v; };
   const t0 = D.today(), iso0 = D.iso(t0);
-  let SEEN = get('seen', []);      // { id, e, t, d, set }
+  let SEEN = get('seen', []); if (!Array.isArray(SEEN)) SEEN = [];      // { id, e, t, d, set }
   let SR = get('seenSR', {});      // { topic id: { r: reviews done, n: next date } }
   let DB = get('debrief', []);     // { id, d, q, act, st, ans, ask, actDone }
   const GAP = [3, 14, 42, 120];
