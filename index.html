@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.30">
+<link rel="stylesheet" href="styles.css?v=0.32">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -89,14 +89,26 @@
 <h1>Department Without Walls</h1>
 <p class="tagline">No resident left behind. No resident held back.</p>
 <p class="lead">Everything a good psychiatry department does around the lectures: the plan, the deadlines, the thesis, case practice and the exam. Free for every psychiatry resident in India, MD, DNB or DPM, wherever you train. <a class="herolink" href="about.html#free">Why it is free</a></p>
+<div class="now" id="now">
+<h2 id="nowH">What do you need right now?</h2>
+<ul class="nowlist" aria-labelledby="nowH">
+<li><a href="practice.html"><b>I need help on duty</b><span>The duty room: notes, handovers, calls and letters, as blank templates.</span></a></li>
+<li><a href="practice.html#calls"><b>I need to call my senior</b><span>What to have ready before you call, and how to say it.</span></a></li>
+<li><a href="practice.html#notes"><b>I need to write a clinical note</b><span>What the reader of the note needs, and a template to start from.</span></a></li>
+<li><a href="seen.html"><b>I have five minutes to practise</b><span>One topic from today becomes questions to answer aloud.</span></a></li>
+<li><a href="planner.html"><b>I need to check a deadline</b><span>Synopsis, thesis and examination dates for your course, to confirm with your department.</span></a></li>
+<li><a href="seen.html#hard"><b>I need personal support</b><span>When the training is the hard part: first steps, and who can help.</span></a></li>
+</ul>
+<p class="nowmore"><a href="#needs" id="nowMore">More needs, each with a first step</a></p>
+</div>
 <p class="filmrow onhero"><a class="film" href="film.mp4" data-film><img src="film.jpg" alt="" width="45" height="80" decoding="async"><span><b>Watch the 45-second film</b><small>Silent. 0.7 MB, loaded only when you tap.</small></span></a></p>
 
 <div id="first3">
 <h2>Three things for a first visit</h2>
-<div class="f3"><span class="fn">1</span><div><h3>When did you join?</h3><p>Every deadline of your residency is worked out from this one date.</p><div id="f3join"></div></div></div>
+<div class="f3"><span class="fn">1</span><div><h3>When did you join?</h3><p>Choose your course and joining date to draft a plan. Confirm official dates with your department.</p><div id="f3join"></div></div></div>
 <div class="f3"><span class="fn">2</span><div><h3>What did you see today?</h3><p>One topic from the ward becomes five minutes of questions. Enter the topic, never the patient.</p><div id="f3desk"></div></div></div>
 <div class="f3"><span class="fn">3</span><div><h3>Open this week's kit</h3><p>One seminar, with its objectives, its reading and its questions.</p><a class="btn" href="academics.html">This week's sessions</a></div></div>
-<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">I am a teacher</a><a class="btn" href="review.html">I am reviewing this draft</a><a class="btn" href="seen.html#restart">Plan a focused week</a></div>
+<div class="row" style="margin-top:14px"><button type="button" id="showAll">Show all rooms</button><a class="btn" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">I am a teacher</a><a class="btn" href="review.html">I am a reviewer</a><a class="btn" href="seen.html#restart">Plan a focused week</a></div>
 </div>
 
 <form class="desk" id="deskForm" role="search" novalidate>
@@ -113,7 +125,7 @@
 <p class="resume"><button type="button" class="link fitbtn" id="fitBtn">Fit it to your training: two minutes</button></p>
 <div class="panel fitout" id="fitOut" hidden></div>
 <div class="needs" id="needs">
-<h2>Or say what you need right now</h2>
+<h2>More needs, each with a first step</h2>
 <div class="chips" id="needChips" role="group" aria-label="What do you need right now?"></div>
 <div class="needout" id="needOut" hidden aria-live="polite"></div>
 </div>
@@ -190,7 +202,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India: MD, DNB and DPM</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.30, draft for review</div>
+<div>Revision</div><div>0.32</div>
 </div>
 </div>
 </div>
@@ -202,7 +214,7 @@
 <div class="wrap mine" id="mine">
 <div>
 <h2>Start with your joining date</h2>
-<p>Enter the day you joined, MD or DNB, and your exam month in My 36 Months. The toolkit works out every deadline from there: the year-one certificates, your district residency, the thesis stages, the conference work and the exam. Then it shows you this week's seminar topic and where your thesis should be.</p>
+<p>Enter the day you joined, MD or DNB, and your exam month in My 36 Months. The toolkit drafts every deadline from there, for you to confirm with your department: the year-one certificates, your district residency, the thesis stages, the conference work and the exam. Then it shows you this week's seminar topic and where your thesis should be.</p>
 <span id="qsMark" hidden></span><div id="qsBox"><form class="qs" id="qsForm" novalidate><div class="field"><label for="qsJoin">The day you joined your residency</label><input type="date" id="qsJoin"></div><div class="field" style="min-width:120px;flex:0 1 150px"><label for="qsCourse">Course</label><select id="qsCourse"><option value="md">MD</option><option value="dnb">DNB after MBBS</option><option value="dnb2">DNB after a diploma</option><option value="dpm">DPM</option></select></div><button class="primary" type="submit">Build my plan</button></form>
 <p class="small muted" id="qsMsg" style="margin:0 0 10px">It takes ten seconds. You can change every date later.</p></div>
 <div class="row"><a class="btn" href="planner.html">See an example plan</a><a class="btn" href="academics.html">See this week's sessions</a></div>
@@ -232,7 +244,7 @@
 <section class="band full" id="programme">
 <div class="wrap">
 <h2>How the department meets</h2>
-<p class="muted" style="max-width:68ch">The tools work on their own. These five meetings bring in the people: residents from different colleges and IToP teachers who give a little time each month. They are proposals in this draft. IToP will announce dates and how to join. Until then, any group of residents can start a Batch Circle with the guide.</p>
+<p class="muted" style="max-width:68ch">The tools work on their own. These five meetings bring in the people: residents from different colleges and IToP teachers who give a little time each month. They are proposals, not yet running. IToP will announce dates and how to join. Until then, any group of residents can start a Batch Circle with the guide.</p>
 <div class="grid3" style="margin-top:18px">
 <div class="card"><h3>Batch Circles</h3><p>Eight to ten residents of the same year from different colleges. One hour a week online, a rotating presenter, the Seminar in a Box calendar, and one IToP mentor who joins once a month.</p><div class="meta">Weekly</div><a href="academics.html#circles">Circle guide</a></div>
 <div class="card"><h3>Thesis Clinic</h3><p>Four residents present their protocol or progress. Two IToP faculty give structured feedback and one change to make before next month.</p><div class="meta">Monthly</div><a href="thesis.html#clinic">Clinic feedback form</a></div>
@@ -297,16 +309,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.30"></script>
-<script src="core.js?v=0.30"></script>
-<script src="shell.js?v=0.30"></script>
-<script src="learn.js?v=0.30"></script>
-<script src="curriculum.js?v=0.30"></script>
-<script src="clinical.js?v=0.30"></script>
+<script src="config.js?v=0.32"></script>
+<script src="core.js?v=0.32"></script>
+<script src="shell.js?v=0.32"></script>
+<script src="learn.js?v=0.32"></script>
+<script src="curriculum.js?v=0.32"></script>
+<script src="clinical.js?v=0.32"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -328,6 +340,8 @@
   }
   setFirst(!joined() && !(D.ui || {}).all);
   document.getElementById('showAll').addEventListener('click', () => { D.ui.all = true; D.store.set('ui', D.ui); setFirst(false); document.getElementById('needs').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  /* 0.32: the link under the six first tasks opens the rest of the page on a first visit, as Show all rooms does */
+  document.getElementById('nowMore').addEventListener('click', (e) => { if (H.hasAttribute('data-first')) { e.preventDefault(); document.getElementById('showAll').click(); } });
   /* front desk */
   const C0 = window.DWW_CLIN;
   if (C0) document.getElementById('deskList').innerHTML = C0.ENC.map((e) => '<option value="' + D.esc(e.t) + '">').join('');

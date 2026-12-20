@@ -29,11 +29,12 @@
   const PAPER_NAMES = ['I', 'II', 'III', 'IV'];
 
   function saveSt() { st.mode = mode; D.store.set('acad', st); }
+  const LENB = () => (mode === 'batch' && D.courseMonths ? D.courseMonths(prof) : 36);   /* 0.31: a resident's own months stop where the course does; the department cycle keeps all 36 */
   function elapsedMonths(s, t) { return (t.getFullYear() - s.getFullYear()) * 12 + (t.getMonth() - s.getMonth()) - (t.getDate() < s.getDate() ? 1 : 0); }
   function nowMonth() {
     const t = D.today();
     if (mode === 'dept') { const s = D.parseD(st.dept); if (!s) return 1; const e = elapsedMonths(s, t); return e < 0 ? 1 : (e % 36) + 1; }
-    return Math.min(Math.max(D.monthOf(prof, t), 1), 36);
+    return Math.min(Math.max(D.monthOf(prof, t), 1), LENB());
   }
   function weekStart(k, w) {
     if (mode === 'dept') {
@@ -44,7 +45,7 @@
     return D.addDays(D.monthStart(prof, k), 7 * (w - 1));
   }
   function drpMonths() {
-    if (mode !== 'batch' || !prof.join) return [];
+    if (mode !== 'batch' || !prof.join || (LENB() === 24 && !prof.drpSem && !prof.drpStart)) return [];
     const w = D.drpWindow(prof); const a = D.monthOf(prof, w.start), b = D.monthOf(prof, w.end); const out = [];
     for (let k = a; k <= b; k++) out.push(k); return out;
   }
@@ -103,10 +104,10 @@
       plan.map((r) => { const ws = weekStart(k, r.w); return '<tr><td class="wk">Week ' + r.w + (ws ? '<small>from ' + D.esc(D.fmt(ws)) + '</small>' : '') + '</td><td>' + slot(r.a, sel) + '</td><td>' + slot(r.b, sel) + '</td><td>' + slot(r.c, sel) + '</td></tr>'; }).join('') +
       '</tbody></table></div>';
     $('mLabel').textContent = 'Month ' + k;
-    $('prevM').disabled = k <= 1; $('nextM').disabled = k >= 36;
-    $('strip').innerHTML = Array.from({ length: 36 }, (_, i) => i + 1).map((m) => '<button type="button" data-m="' + m + '" class="' + (m === now ? 'now ' : '') + (drp.indexOf(m) >= 0 ? 'drp' : '') + '" aria-pressed="' + (m === k) + '" aria-label="Month ' + m + (m === now ? ', this month' : '') + '">' + m + '</button>').join('');
+    $('prevM').disabled = k <= 1; $('nextM').disabled = k >= LENB();
+    $('strip').innerHTML = Array.from({ length: LENB() }, (_, i) => i + 1).map((m) => '<button type="button" data-m="' + m + '" class="' + (m === now ? 'now ' : '') + (drp.indexOf(m) >= 0 ? 'drp' : '') + '" aria-pressed="' + (m === k) + '" aria-label="Month ' + m + (m === now ? ', this month' : '') + '">' + m + '</button>').join('');
     let note = '';
-    if (mode === 'batch') note = P ? 'Months follow your joining date in My 36 Months.' : 'Showing an example resident in month ' + now + '. <a href="planner.html#details">Set your joining date</a> to follow your own months.';
+    if (mode === 'batch') note = P ? 'Months follow your joining date in My ' + LENB() + ' Months.' + (LENB() === 24 ? ' Your course has 24 months, so the calendar stops there. The order was written for a three-year course: the 24 kits of months 25 to 32 (' + X.seminars.filter((x) => x.m > 24).slice(0, 3).map((x) => D.esc(x.t)).join('; ') + ', and others) have no date here and are in the <a href="#library">Library</a>. Ask your teachers which of them to bring forward.' : '') : 'Showing an example resident in month ' + now + '. <a href="planner.html#details">Set your joining date</a> to follow your own months.';
     else note = 'The department cycle runs all 36 months in order from the start date and then repeats, so residents of every year share one programme.';
     $('modeNote').innerHTML = note;
   }
@@ -208,7 +209,7 @@
   function openItem(id, where) {
     const f = find(id); if (!f || !f.x) return;
     if (where === 'lib') { libSel = id; $('kitLib').innerHTML = kitHTML(id); renderLib(); return; }
-    if (f.x.m) curM = f.x.m;
+    if (f.x.m && f.x.m <= LENB()) curM = f.x.m;
     sel = id; renderSheet(); $('kitCal').innerHTML = kitHTML(id);
     setTimeout(() => $('kitCal').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   }
@@ -260,7 +261,7 @@
   $('deptStart').value = st.dept;
   $('deptStart').addEventListener('change', () => { st.dept = $('deptStart').value; saveSt(); curM = nowMonth(); renderSheet(); });
   $('prevM').addEventListener('click', () => { if (curM > 1) { curM--; sel = null; $('kitCal').innerHTML = ''; renderSheet(); } });
-  $('nextM').addEventListener('click', () => { if (curM < 36) { curM++; sel = null; $('kitCal').innerHTML = ''; renderSheet(); } });
+  $('nextM').addEventListener('click', () => { if (curM < LENB()) { curM++; sel = null; $('kitCal').innerHTML = ''; renderSheet(); } });
   $('strip').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; curM = +b.dataset.m; sel = null; $('kitCal').innerHTML = ''; renderSheet(); });
   $('sheet').addEventListener('click', (e) => { const b = e.target.closest('.slot[data-id]'); if (!b) return; openItem(b.dataset.id, 'cal'); });
 
@@ -357,7 +358,7 @@
     $('ocWord').addEventListener('click', () => { const o = ready(); if (o) D.saveFile('Open Clinic case.docx', D.docx([{ h: 1, t: 'Open Clinic: case for discussion' }, { p: 'No patient identifiers. For teaching only. The treating consultant decides the patient\'s care.' }].concat(F.filter((k) => o[k]).map((k) => ({ kv: [LAB[k], o[k]] }))))); });
     $('ocClear').addEventListener('click', async () => { if (!(await D.confirmBox('Clear the form?', 'This empties the case sheet on this device.', 'Clear'))) return; F.forEach((k) => { $(k).value = $(k).tagName === 'SELECT' ? $(k).options[0].value : ''; }); D.store.del('clinicCase'); $('ocMsg').textContent = ''; });
     const c = (D.CFG || {}).clinic || {}; const nd = D.parseD(c.next);
-    $('ocNext').innerHTML = nd ? '<b>Next clinic: ' + D.esc(D.fmt(nd)) + (c.time ? ', ' + D.esc(c.time) : '') + '.</b> ' + (c.link ? '<a href="' + D.esc(c.link) + '" target="_blank" rel="noopener">Join link</a>. ' : '') + (c.contact ? 'Send your case sheet to ' + D.esc(c.contact) + ' a week before.' : '') : '<b>Proposed in this draft.</b> IToP has not announced dates yet. Until it does, use the case sheet below for your own case conference or Batch Circle.';
+    $('ocNext').innerHTML = nd ? '<b>Next clinic: ' + D.esc(D.fmt(nd)) + (c.time ? ', ' + D.esc(c.time) : '') + '.</b> ' + (c.link ? '<a href="' + D.esc(c.link) + '" target="_blank" rel="noopener">Join link</a>. ' : '') + (c.contact ? 'Send your case sheet to ' + D.esc(c.contact) + ' a week before.' : '') : '<b>Proposed: not running.</b> IToP has not announced dates yet. Until it does, use the case sheet below for your own case conference or Batch Circle.';
   }
 
   /* ---------- evidence brief ---------- */

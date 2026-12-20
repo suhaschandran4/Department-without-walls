@@ -55,12 +55,12 @@
       '<div class="field"><label for="rpFix">What it should say</label><textarea id="rpFix" style="min-height:70px"></textarea></div>' +
       '<div class="field"><label for="rpSrc">Source<span class="hint">A textbook, guideline, rule or paper</span></label><input id="rpSrc"></div>' +
       '<div class="field"><label for="rpWho">Your name and college<span class="hint">Optional. Reviewers are credited by name.</span></label><input id="rpWho" autocomplete="name"></div>' +
-      (CFG.feedback.email || CFG.feedback.form ? '' : '<p class="small muted" style="margin:0">Copy the report and send it to your IToP representative or the toolkit team.</p>'),
+      (CFG.feedback.email ? '<p class="small muted" id="rpTo" style="margin:0">This opens your own mail app, addressed to ' + D.esc(CFG.feedback.email) + '. Nothing is sent until you send it. The report is copied as well, in case no mail app opens.</p>' : CFG.feedback.form ? '' : '<p class="small muted" style="margin:0">Copy the report and send it to your IToP representative or the toolkit team.</p>'),
       [{ label: 'Cancel' }, { label: CFG.feedback.email ? 'Open in email' : (CFG.feedback.form ? 'Copy and open the form' : 'Copy the report'), primary: true, fn: function () {
         var g = function (i) { return (document.getElementById(i).value || '').trim(); };
         if (!g('rpWhat')) { D.toast('Say what is wrong first'); return true; }
         var txt = ['Department Without Walls, version ' + (CFG.version || ''), 'Error report', '', 'Page: ' + title.trim() + ' (' + here + (location.hash || '') + ')', part ? 'Part: ' + part : '', 'What is wrong: ' + g('rpWhat'), 'What it should say: ' + g('rpFix'), 'Source: ' + g('rpSrc'), 'From: ' + g('rpWho'), 'Date: ' + D.iso(D.today())].filter(function (l, i) { return l !== '' || i === 2; }).join('\n');
-        if (CFG.feedback.email) { location.href = 'mailto:' + CFG.feedback.email + '?subject=' + encodeURIComponent('Department Without Walls: error report') + '&body=' + encodeURIComponent(txt); }
+        if (CFG.feedback.email) { D.copy(txt); location.href = 'mailto:' + CFG.feedback.email + '?subject=' + encodeURIComponent('Department Without Walls: error report') + '&body=' + encodeURIComponent(txt); }
         else { D.copy(txt); if (CFG.feedback.form) { try { window.open(CFG.feedback.form, '_blank', 'noopener'); } catch (e) {} } }
       } }]);
     setTimeout(function () { var x = document.getElementById('rpWhat'); if (x) x.focus(); }, 50);
@@ -203,6 +203,7 @@
 
   /* ---------- search ---------- */
   var STATIC = [
+    ["When the training is the hard part: support for you", "seen.html#hard", "Tool", "distress distressed struggling support overwhelmed crying cope coping stressed burnout help for me low anxious"], ["Your senior is not answering: who to call next, and what to say", "practice.html#calls", "Tool", "senior not answering unreachable no answer cannot reach consultant backup escalate escalation second on call call a senior"], ["Thesis deadlines: your synopsis and thesis dates in My 36 Months", "planner.html#details", "Tool", "thesis deadline deadlines synopsis protocol due date dates submission change edit"], ["Ask to be observed: an interview, a procedure or a task (DOPS, mini-CEX)", "common.html#observe", "Tool", "dops observed procedure procedural assessment mini-cex minicex workplace assessment observation request be observed"], ["Feedback from several people about you (360, multisource): reading it", "seen.html#feedback", "Tool", "360 msf multisource multi-source feedback from several nurses colleagues team"], ["Feedback from the batch to the department (not about one resident)", "common.html#voice", "Tool", "feedback upward batch department 360 multisource report a problem"], 
     ['The fragmented chart: one story from six notes that disagree', 'cases.html#chart', 'Tool', 'fragmented chart synthesis longitudinal summary conflicting records collateral discrepancy old notes discharge summary reconstruct chronology provenance'],
     ['The one-line summary, before you call a senior', 'practice.html#oneline', 'Tool', 'one line summary problem representation sbar call consultant handover concise present telephone'],
     ['Rating scales: a directory', 'practice.html#scales', 'Tool', 'rating scale scales panss hamd ham-d madrs ymrs ybocs phq gad mmse moca hmse aims ciwa bprs cgi copyright licence permission questionnaire instrument tool thesis'],
@@ -417,6 +418,7 @@
   }
   /* What residents type on the ward: abbreviations and other names for the same thing. A word listed here is searched as its alternatives. */
   var SYN = {
+    dops: ['observed procedure', 'be observed', 'observed interview'], minicex: ['observed interview', 'be observed'], '360': ['feedback from several', 'multisource', 'feedback upward'], msf: ['feedback from several', 'multisource'], multisource: ['feedback from several', 'multisource'], distress: ['distress', 'hard part', 'needs support'], distressed: ['distress', 'hard part'], struggling: ['hard part', 'needs support', 'struggl'], overwhelmed: ['hard part', 'heavy week'], suicidal: ['suicid'], unreachable: ['not answering', 'call a senior'], answering: ['not answering', 'call a senior', 'calls and referrals'], deadline: ['deadline', 'dates'], deadlines: ['deadline', 'dates'], casualty: ['emergency', 'on-call', 'on call'], jr: ['junior', 'resident'], sr: ['senior'], pgy: ['year'],   /* 0.31 */
     wba: ['observed', 'passport', 'feedback i was'], wpba: ['observed', 'passport', 'feedback i was'], cbd: ['case review', 'case-based'], epa: ['passport', 'entrust'], ai: [' ai ', ' ai,', 'chatbot'], chatgpt: ['chatbot', ' ai ', ' ai,'], chatbot: ['chatbot', ' ai ', ' ai,'], coach: ['coach'], coaching: ['coach'], interrupted: ['interrupt'], interruption: ['interrupt'], papers: ['papers say', 'paper'], evidence: ['papers say', 'evidence'], decision: ['decision'], hallucination: ['find the fault', 'chatbot'],
     ocd: ['obsessive'], ect: ['electroconvulsive', ' ect'], mse: ['mental status', 'mental state', 'mse'], nms: ['neuroleptic malignant'], mhca: ['mental healthcare act', 'the act'], mha: ['mental healthcare act'],
     cbt: ['cognitive behav', 'cbt'], adhd: ['adhd', 'attention-deficit', 'attention deficit'], asd: ['autis'], autism: ['autis'], idd: ['intellectual disab'], sld: ['learning disorder', 'learning disab'],
@@ -431,6 +433,7 @@
     burnout: ['burnout', 'wellbeing', 'heavy week', 'needs support', 'some support'], tired: ['heavy week', 'wellbeing', 'rest'], leave: ['leave'], logbook: ['logbook', 'log '], roster: ['roster', 'rota'], rota: ['roster', 'rota']
   };
   function alts(t) { var s = SYN[t]; return s ? (s.indexOf(t) < 0 && t.length > 4 ? s.concat([t]) : s) : [t]; }
+  D.searchAlts = alts;
   /* Small words dropped from a search typed as a sentence, so that "I do not know how to start my thesis" finds the thesis tools. */
   var STOP = {}; "i i'm im a an the to my me do don't dont does not no how what when where why is am are was can can't cant cannot could need want have has had with for of in on at and or it this that these know should would we our be been get got about some any just very really please help".split(' ').forEach(function (w) { STOP[w] = 1; });
   function runSearch(q) {
@@ -447,11 +450,12 @@
     return out.slice(0, 14).map(function (x) { return x[1]; });
   }
   D.runSearch = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q); };
+  D.searchReady = function () { return loadData().then(function (X) { buildIndex(X); return true; }); };   /* 0.31 */
   /* A misspelt word. When a search finds nothing, each word that matches nothing by itself is swapped for the nearest word the toolkit knows, and the search says which word it used. Written for this toolkit; no outside library.
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases celebration cells chain chance chances charged charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coincidence committed compilation compliant concert consolation contend contest contract convert convictions coped copes coping costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth derail destination deter devise directors distract distraction doing drags drama drawn drift drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeds feeling feels fight filed filmv fines finger firms fiver flame flames flaws fleet flood flour formication fraud froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heart heating herring hindu homer hopelessness hunts ileal imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning modal modes moher monkey morality mouth movie mutter mutters neher never nodes norman novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs polite porter posing posted powder prespective preventing pride prime prince printer prite prize projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm stray streak string struck swamp swamps sweep sweet swore tablet tacks taken taker tanks tapes tasting teams teased testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty trendy triad tribal trick tried truck tying undid unite users vague valve valves verses vital voter waist waiting while woken woods wording world worlds worms wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody booth boring brien brush built cabled cakes caller calmed carer carter caste castes casts causal cease ceases celebration cells chain chance chances charged charges chari charm chars chase chases cheek choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence coming committed compilation compliant concert consolation contend contest contract convert convictions costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode depth derail destination deter devise directors distract distraction doing drags drama drawn drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory factory fatness feeds feeling feels fight filed filmv fines finger firms fiver flame flames flaws fleet flood flour formication fraud froom garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heart heating herring hindu homer hopelessness hunts ileal imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning modal modes moher monkey morality mouth movie mutter mutters neher never nodes norman novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party paste patent patil peace plainer plane planes plant plants plates plots plugs polite porter posing posted powder prespective preventing pride prime prince printer prite prize projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed rending repent resort resorting resorts rises rolls roots routs ruining ruler rulers sales scare scared scares scaring scope scoping scorers scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak snores spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock stores storing storm stray streak string struck swamp swamps sweep sweet swore tablet tacks taken taker tanks tapes tasting teased testes thanking theme thick thinks threat threw ticks tiger tiring toddy trade trail trailing trails transaction tread treaty trendy triad tribal trick tried truck tying undid unite users vague valve valves verses vital voter waist waiting while woken woods wording world worlds worms wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -547,8 +551,10 @@
     var room = ((document.querySelector('h1') || {}).textContent || document.title || '').trim();
     return { u: file + (full ? (h ? '#' + h : '') : (tab ? '#' + id : '')), t: (room + (tab ? ': ' + tab.textContent.trim() : '')).slice(0, 120) };
   }
+  var PRIVATE = ['seen.html#hard', 'common.html#after'];   /* 0.31: a visit to a support page is not kept among recent places */
   function note() {
     var p = place(true);
+    if (PRIVATE.indexOf(p.u) >= 0 || PRIVATE.indexOf(place(false).u) >= 0) return;
     UI.last = { u: p.u, t: p.t, d: D.iso(D.today()) };
     var q = place(false);
     UI.recent = [q].concat((Array.isArray(UI.recent) ? UI.recent : []).filter(function (x) { return x && x.u !== q.u; })).slice(0, 6);
@@ -887,7 +893,7 @@
   var classOn = function () {
     if (HTML.classList.contains('classroom')) return;
     var p = place(false), bar = document.createElement('div'); bar.className = 'clsbar'; bar.id = 'clsBar';
-    bar.innerHTML = '<span class="clst"><b>Department Without Walls</b> ' + D.esc(p.t) + '</span><span class="clsd">Draft for review</span><span class="clsbtns"><button type="button" id="clsQrT" aria-pressed="true">Hide the QR code</button><button type="button" id="clsExit">Leave classroom view</button></span>';
+    bar.innerHTML = '<span class="clst"><b>Department Without Walls</b> ' + D.esc(p.t) + '</span>' + ((window.DWW_CONFIG || {}).draft !== false ? '<span class="clsd">Draft for review</span>' : '') + '<span class="clsbtns"><button type="button" id="clsQrT" aria-pressed="true">Hide the QR code</button><button type="button" id="clsExit">Leave classroom view</button></span>';
     document.body.insertBefore(bar, document.body.firstChild);
     var q = document.createElement('div'); q.className = 'clsqr'; q.id = 'clsQr'; q.innerHTML = '<div id="clsQrPic"></div><p>Open this on your phone</p>';
     document.body.appendChild(q);
@@ -1559,7 +1565,7 @@
     { sel: ['.foot a[href="about.html#data"]'], h: 'Keep a copy', film: 'backup',
       t: 'Your notes live only in this browser. Save a backup file now and then, and before you change phones. The same file carries your work to another device.' },
     { sel: ['.foot [data-report]'], h: 'Tell us what is wrong',
-      t: 'This is a draft that teachers are still checking. If something is wrong or unclear, report it from the foot of any page. Where the toolkit differs from your department, follow your department; the law and binding regulations come first.' }
+      t: 'Teachers are still checking the content. If something is wrong or unclear, report it from the foot of any page. Where the toolkit differs from your department, follow your department; the law and binding regulations come first.' }
   ];
   var tour = null;
   function pick(list) { for (var i = 0; i < list.length; i++) { var e = document.querySelector(list[i]); if (shown(e)) return e; } return null; }
@@ -1628,7 +1634,7 @@
     if (lead) {
       var ask = document.createElement('p'); ask.className = 'resume'; ask.id = 'tourAsk';
       ask.innerHTML = '<b>New here?</b> <button type="button" class="link" data-tourgo>Take the one-minute tour</button> <button type="button" class="link" data-tourno>Not now</button>';
-      lead.parentNode.insertBefore(ask, lead.nextSibling);
+      var fr32 = document.querySelector('.hero .filmrow'); if (fr32) fr32.parentNode.insertBefore(ask, fr32); else lead.parentNode.insertBefore(ask, lead.nextSibling);
     }
   }
   document.addEventListener('click', function (e) {
@@ -1736,7 +1742,7 @@
       'Department Without Walls. Free, for every college: a toolkit for psychiatry residents and their teachers in India, for MD, DNB and DPM.',
       'For residents: My 36 Months, Seminar in a Box, Thesis Navigator, Case Studio, Practice toolkit, Skills Lab, Posting guides and the Past Paper Atlas.',
       'For teachers: Teaching Studio, Supervision Room, Assessment Lab, Examiner\u2019s Room, Mentoring Room, Research Guides\u2019 Desk, Safe Learning and the Tools desk.',
-      'No login. Nothing you type leaves your phone. It does not rank you. It is a draft: teachers are still checking the content, and every section says whether it has been checked.',
+      'No login. Nothing you type leaves your phone. It does not rank you. Teachers are still checking the content, and every section says whether it has been checked.',
       'Free for every psychiatry department, with a QR code for the start page and the logos of St. John\u2019s Medical College and the Indian Teachers of Psychiatry: an initiative of the Department of Psychiatry, St. John\u2019s Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).'];
     var watching = null, after = null;
     function stop() {
@@ -1976,7 +1982,7 @@
       Array.prototype.forEach.call(c.querySelectorAll('p'), function (x) { if (keep && !keep(x)) x.parentNode.removeChild(x); });
       return c.innerHTML;
     }
-    var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. An unreviewed draft: follow your hospital\u2019s policy.</p>';
+    var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. Not yet checked by a teacher: follow your hospital\u2019s policy.</p>';
     var DEF = [
       ['Two-minute ward round', 'Two-minute ward round', null],
       ['Before you call the consultant', 'Before you call: SBAR', function (p) { return !/small/.test(p.className) || /Write it down/.test(p.textContent); }],
@@ -2016,7 +2022,7 @@
   /* ================= 6. Short how-to films =================
      About twenty seconds each, silent, filmed from the toolkit itself with made-up entries. A link sits in the part of the page each one shows, and the tour offers them.
      HOWON: the films this copy of the site has, with their length in seconds; the build fills it in (build/p26.py). */
-  var HOWON = {"backup": 16, "dates": 19, "genogram": 18};
+  var HOWON = {"backup": 16, "dates": 18, "genogram": 18};
   var HOW = {
     dates: { label: 'Watch how to set your dates', title: 'Set your dates in My 36 Months', src: 'howdates.mp4', poster: 'howdates.jpg', says: [
       'My 36 Months opens with an invented example plan. Press Make it mine to put in your own details.',
@@ -2029,7 +2035,7 @@
       'Start from the made-up example, or from a blank page.',
       'Each person is a row, by role only: never a name and never initials. Tick Illness and say which, in a few words. The film adds depression for the mother.',
       'The drawing follows the rows. Save it as a picture for the case you present.',
-      'It is an unreviewed draft: where your department draws a symbol differently, follow your department.'] },
+      'No teacher has checked it yet: where your department draws a symbol differently, follow your department.'] },
     backup: { label: 'Watch how to keep a backup', title: 'Keep a backup of your work', src: 'howbackup.mp4', poster: 'howbackup.jpg', says: [
       'Your work is kept only in this browser, on this device.',
       'At the foot of any page, tap Back up your data, then Save a backup file. The file goes to your downloads.',
@@ -2328,7 +2334,7 @@
   D.pocketCards = function (defs, opt) {
     opt = opt || {};
     return pages(defs).then(function (docs) {
-      var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. An unreviewed draft: follow your institution\u2019s rules.</p>', cards = [], miss = [];
+      var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. Not yet checked by a teacher: follow your institution\u2019s rules.</p>', cards = [], miss = [];
       defs.forEach(function (d) {
         var doc = docs[d[0]], html = null;
         if (d[2].charAt(0) === '#') html = formCard(d[2].slice(1));
@@ -2479,16 +2485,33 @@
   function clean(x) {   // only what is known, in its expected form; anything else is dropped
     if (!x || typeof x !== 'object' || x.v !== 1) return null;
     var o = { u: okText(x.u), c: okText(x.c), k: crs(x.k), t: UNI.hasOwnProperty(x.t) ? x.t : '', j: okDate(x.j), e: okMonth(x.e), p: okDate(x.p), h: okDate(x.h), i: ['', '6', '12'].indexOf(String(x.i || '')) >= 0 ? String(x.i || '') : '',
-      s: ['', '3', '4', '5'].indexOf(String(x.s || '')) >= 0 ? String(x.s || '') : '', b: okDate(x.b), q: null, r: null };
+      s: ['', '3', '4', '5'].indexOf(String(x.s || '')) >= 0 ? String(x.s || '') : '', b: okDate(x.b), m: okDate(x.m), q: null, r: null, bad: [] };
     if (Array.isArray(x.q) && x.q.length === 4) { var q = x.q.map(function (n) { return Math.max(0, Math.min(100, Math.round(+n || 0))); }); if ((q[0] && q[1]) || (q[2] && q[3])) o.q = q; }
     if (Array.isArray(x.r) && x.r.length) {
       var keys = KINDS.map(function (k) { return k[0]; });
       o.r = x.r.filter(Array.isArray).slice(0, 30).map(function (r) { return { n: okText(r[0], 80) || 'Posting', k: keys.indexOf(r[1]) >= 0 ? r[1] : 'other', s: Math.max(1, Math.min(36, Math.round(+r[2] || 1))), d: Math.max(1, Math.min(36, Math.round(+r[3] || 1))) }; });
       if (!o.r.length) o.r = null;
     }
-    return o.j ? o : null;
+    if (!o.j) return null;
+    /* 0.31: each date is checked against the course once more, here, so that a mistake in one link cannot reach a whole batch */
+    var len = CRS[o.k][1], j = D.parseD(o.j), end = D.addMonths(j, len), fm = function (d) { return D.fmt(d); };
+    if (o.e) { var ex = D.parseD(o.e + '-01'); if (!(ex > j)) { o.bad.push('the examination month (' + D.fmtMY(ex) + ') is not after the joining date'); o.e = ''; } }
+    if (o.p && D.parseD(o.p) < j) { o.bad.push('the protocol date (' + fm(D.parseD(o.p)) + ') is before the joining date'); o.p = ''; }
+    if (o.h && (D.parseD(o.h) < j || (o.p && D.parseD(o.h) < D.parseD(o.p)))) { o.bad.push('the thesis date (' + fm(D.parseD(o.h)) + ') is before the ' + (D.parseD(o.h) < j ? 'joining date' : 'protocol date')); o.h = ''; }
+    if (o.h && o.e && D.parseD(o.h) > D.addDays(D.addMonths(D.parseD(o.e + '-01'), 1), -1)) { o.bad.push('the thesis date (' + fm(D.parseD(o.h)) + ') is after the examination month'); o.h = ''; }
+    if (o.s && +o.s > len / 6) { o.bad.push('District Residency in semester ' + o.s + ' (a ' + (len === 24 ? 'two' : 'three') + '-year course has ' + (len / 6) + ' semesters)'); o.s = ''; }
+    if (o.b && (D.parseD(o.b) < j || D.parseD(o.b) >= end)) { o.bad.push('the District Residency start date (' + fm(D.parseD(o.b)) + ') is outside the ' + len + ' months of the course'); o.b = ''; }
+    if (o.r) { var over = o.r.filter(function (r) { return r.s + r.d - 1 > len; }); if (over.length) { o.bad.push('the posting order (' + over[0].n + ' runs past month ' + len + ')'); o.r = null; } }
+    return o;
   }
-  D.deptLink = { encode: b64e, decode: function (s) { try { return clean(b64d(s)); } catch (e) { return null; } }, rota: ROTA, rota2: ROTA2, kinds: KINDS, courses: CRS };
+  /* what stands in the way of a link, as the teacher fills the form: [field id, message] */
+  function linkProblems(x) {
+    var c = clean(x), out = []; if (!c) return out;
+    var ids = [['examination month', 'dlExam'], ['protocol date', 'dlProto'], ['thesis date', 'dlThesis'], ['District Residency in', 'dlDrp'], ['District Residency start', 'dlDrpStart'], ['posting order', 'dlUseRota']];
+    c.bad.forEach(function (b) { var f = ids.filter(function (i) { return b.indexOf(i[0]) >= 0; })[0]; out.push([f ? f[1] : 'dlJoin', b.charAt(0).toUpperCase() + b.slice(1) + '.']); });
+    return out;
+  }
+  D.deptLink = { encode: b64e, problems: linkProblems, decode: function (s) { try { return clean(b64d(s)); } catch (e) { return null; } }, rota: ROTA, rota2: ROTA2, kinds: KINDS, courses: CRS };
   /* ---- the teacher's side ---- */
   var dl = $('dlForm');
   if (dl) {
@@ -2502,27 +2525,53 @@
     function readRota() { return Array.prototype.map.call($('dlRota').querySelectorAll('tr'), function (tr) { var f = tr.querySelectorAll('[data-f]'); return [f[0].value.trim(), f[1].value, +f[2].value || 1, +f[3].value || 1]; }); }
     function defaults() {
       var j = D.parseD($('dlJoin').value); if (!j) return;
-      var c = CRS[crs($('dlCourse').value)], ex = $('dlExam').value || D.ym(D.addMonths(j, c[1] - 1)); $('dlExam').value = ex;
+      var c = CRS[crs($('dlCourse').value)], ex = (TYPED.dlExam && $('dlExam').value) || D.ym(D.addMonths(j, c[1] - 1)); $('dlExam').value = ex;
       var e = D.parseD(ex + '-01'), r = function (s) { return s === 'p6' ? D.addDays(D.addMonths(j, 6), -1) : s === 'e6' ? D.addMonths(e, -6) : s.charAt(0) === 'd' ? D.addDays(j, +s.slice(1)) : D.addMonths(j, +s.slice(1)); };
-      $('dlProto').value = D.iso(r(c[2])); $('dlThesis').value = D.iso(r(c[3]));
+      if (!(TYPED.dlProto && $('dlProto').value)) $('dlProto').value = D.iso(r(c[2]));
+      if (!(TYPED.dlThesis && $('dlThesis').value)) $('dlThesis').value = D.iso(r(c[3]));
+    }
+    function keptNote(lead) {   /* say which dates were left as typed, and which no longer fit */
+      var names = { dlExam: 'the examination month', dlProto: 'the protocol date', dlThesis: 'the thesis date' }, kept = Object.keys(names).filter(function (id) { return TYPED[id] && $(id).value; }).map(function (id) { return names[id]; });
+      var probs = linkProblems(readForm());
+      $('dlMsg').textContent = lead + (kept.length ? ' Left as you typed ' + (kept.length === 1 ? 'it' : 'them') + ': ' + kept.join(', ') + '.' : '') + (probs.length ? ' Check: ' + probs.map(function (p) { return p[1]; }).join(' ') : '');
+    }
+    function readForm() {
+      var q = ['dlLn', 'dlLm', 'dlSn', 'dlSm'].map(function (id) { return +$(id).value || 0; });
+      return { v: 1, u: $('dlUni').value.trim(), c: $('dlCollege').value.trim(), k: $('dlCourse').value, t: $('dlType').value, j: $('dlJoin').value, e: $('dlExam').value, p: $('dlProto').value, h: $('dlThesis').value,
+        i: $('dlInternal').value, s: $('dlDrp').value, b: $('dlDrpStart').value, q: ((q[0] && q[1]) || (q[2] && q[3])) ? q : null, r: $('dlUseRota').checked ? readRota() : null };
     }
     var saved = D.store.get(DK, null);
+    var TYPED = {};   /* 0.31: a date typed by hand is kept when the course or the joining date changes; a date worked out here follows them */
+    ['dlExam', 'dlProto', 'dlThesis'].forEach(function (id) { $(id).addEventListener('input', function () { TYPED[id] = !!$(id).value; }); });
+    function drpOpts() {   /* a two-year course has four semesters */
+      var two = CRS[crs($('dlCourse').value)][1] === 24, o5 = $('dlDrp').querySelector('option[value="5"]');
+      if (o5) { o5.disabled = two; o5.hidden = two; }
+      if (two && $('dlDrp').value === '5') { $('dlDrp').value = ''; return true; }
+      return false;
+    }
     function put(o) {
       $('dlUni').value = o.u || ''; $('dlCollege').value = o.c || ''; $('dlCourse').value = o.k || 'md'; $('dlType').value = o.t || ''; $('dlJoin').value = o.j || ''; $('dlExam').value = o.e || '';
       $('dlProto').value = o.p || ''; $('dlThesis').value = o.h || ''; $('dlInternal').value = o.i || ''; $('dlDrp').value = o.s || ''; $('dlDrpStart').value = o.b || '';
       ['dlLn', 'dlLm', 'dlSn', 'dlSm'].forEach(function (id, n) { $(id).value = o.q ? o.q[n] : ''; });
       $('dlUseRota').checked = !!o.r; $('dlRotaBox').hidden = !o.r; rotaRows((o.r || ROTA).map(function (r) { return Array.isArray(r) ? r : [r.n, r.k, r.s, r.d]; }));
+      TYPED = { dlExam: !!o.e, dlProto: !!o.p, dlThesis: !!o.h }; drpOpts();   /* dates in a saved link were settled by the teacher */
     }
     function rotaFor() { return CRS[crs($('dlCourse').value)][1] === 24 ? ROTA2 : ROTA; }
-    if (saved) put(saved); else rotaRows(ROTA);
-    $('dlJoin').addEventListener('change', function () { if (!$('dlProto').value || !$('dlThesis').value) defaults(); });
+    if (saved) put(saved); else { rotaRows(ROTA); drpOpts(); }
+    $('dlJoin').addEventListener('change', function () { if (!$('dlJoin').value) return; defaults(); keptNote('The dates worked out from the joining date now follow it.'); });
     $('dlCourse').addEventListener('change', function () {
-      var k = $('dlCourse').value; if (k === 'dnb' || k === 'dnb2') $('dlType').value = 'nbems';
+      var k = $('dlCourse').value; if (k === 'dnb' || k === 'dnb2') $('dlType').value = 'nbems'; else if ($('dlType').value === 'nbems') $('dlType').value = '';   /* 0.31: NBEMS does not stay behind on an MD or a DPM */
       var R = readRota(), same = function (A) { return JSON.stringify(R) === JSON.stringify(A); };
       if (same(ROTA) || same(ROTA2)) rotaRows(rotaFor());   // the usual order follows the course's length, unless it was changed by hand
-      if ($('dlJoin').value) { $('dlExam').value = ''; $('dlProto').value = ''; $('dlThesis').value = ''; defaults(); }
+      var dropped = drpOpts();
+      if ($('dlJoin').value) defaults();
+      keptNote('The course is changed.' + (dropped ? ' District Residency is back to Not assigned: a two-year course has four semesters.' : ''));
     });
-    $('dlDefaults').addEventListener('click', function () { if (!$('dlJoin').value) { $('dlMsg').textContent = 'Enter the joining date first.'; $('dlJoin').focus(); return; } defaults(); $('dlMsg').textContent = 'The usual dates are filled in. Change any that your university sets differently.'; });
+    var nb = $('dlNew'); if (nb) nb.addEventListener('click', function () {   /* the next batch: the same university, paper and posting order, new dates */
+      ['dlJoin', 'dlExam', 'dlProto', 'dlThesis', 'dlDrpStart'].forEach(function (id) { $(id).value = ''; }); TYPED = {}; $('dlOut').hidden = true;
+      $('dlMsg').textContent = 'A new batch: the dates are cleared, and the university, the course, the paper and the posting order are kept. Enter the joining date.'; $('dlJoin').focus();
+    });
+    $('dlDefaults').addEventListener('click', function () { if (!$('dlJoin').value) { $('dlMsg').textContent = 'Enter the joining date first.'; $('dlJoin').focus(); return; } TYPED = {}; defaults(); $('dlMsg').textContent = 'The usual dates are filled in. Change any that your university sets differently.'; });
     $('dlUseRota').addEventListener('change', function () { $('dlRotaBox').hidden = !$('dlUseRota').checked; });
     $('dlAdd').addEventListener('click', function () { var R = readRota(); R.push(['New posting', 'other', 1, 1]); rotaRows(R); });
     $('dlRotaReset').addEventListener('click', function () { rotaRows(rotaFor()); });
@@ -2530,17 +2579,26 @@
     dl.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!$('dlJoin').value) { $('dlMsg').textContent = 'Enter the batch\u2019s joining date. Everything else is worked out from it.'; $('dlJoin').focus(); return; }
-      var q = ['dlLn', 'dlLm', 'dlSn', 'dlSm'].map(function (id) { return +$(id).value || 0; });
-      var o = { v: 1, u: $('dlUni').value.trim(), c: $('dlCollege').value.trim(), k: $('dlCourse').value, t: $('dlType').value, j: $('dlJoin').value, e: $('dlExam').value, p: $('dlProto').value, h: $('dlThesis').value,
-        i: $('dlInternal').value, s: $('dlDrp').value, b: $('dlDrpStart').value, q: ((q[0] && q[1]) || (q[2] && q[3])) ? q : null, r: $('dlUseRota').checked ? readRota() : null };
+      var o = readForm(); o.m = D.iso(D.today());
+      var probs = linkProblems(o);
+      if (probs.length) {   /* 0.31: no link until every date fits the course */
+        $('dlOut').hidden = true; $('dlMsg').innerHTML = '<b>No link was made.</b> ' + probs.map(function (p) { return esc(p[1]); }).join(' ') + ' Correct ' + (probs.length === 1 ? 'it' : 'them') + ', or press Fill in the usual dates.';
+        var f1 = $(probs[0][0]); if (f1 && f1.focus) f1.focus(); return;
+      }
       var all = [o.u, o.c].concat(o.r ? o.r.map(function (r) { return r[0]; }) : []).join(' ');
       if (D.idCheck && D.idCheck(all)) { $('dlMsg').textContent = 'That looks like a phone, hospital or ID number. The link carries settings only: take it out.'; return; }
       var c = clean(o); if (!c) { $('dlMsg').textContent = 'Some dates are not valid. Check them and try again.'; return; }
+      var before = D.store.get(DK, null), ch = [];
+      if (before && before.j) {   /* what is different from the last link made on this device, so that an old QR code is not left on the board by mistake */
+        var lab = { u: 'university', c: 'college', k: 'course', t: 'type of university', j: 'joining date', e: 'examination month', p: 'protocol date', h: 'thesis date', i: 'internal examinations', s: 'District Residency semester', b: 'District Residency start', q: 'theory paper', r: 'posting order' };
+        Object.keys(lab).forEach(function (key) { if (JSON.stringify(before[key] || '') !== JSON.stringify(o[key] || '')) ch.push(lab[key]); });
+      }
       D.store.set(DK, o);
       var link = PG_URL + 'start.html#dept:' + b64e(o);
+      var cb = $('dlChanged'); if (cb) { cb.hidden = !before || !before.j; cb.textContent = !before || !before.j ? '' : ch.length ? 'Different from the last link you made here: ' + ch.join(', ') + '. Residents who used the old link keep its settings until they open this one, so take the old QR code down.' : 'The same settings as the last link you made here.'; }
       $('dlOut').hidden = false; $('dlLink').value = link; $('dlOpen').href = link;
       try { var qc = window.qrcode(0, 'M'); qc.addData(link); qc.make(); $('dlQr').innerHTML = qc.createSvgTag({ cellSize: 3, margin: 2, scalable: true }); } catch (er) { $('dlQr').textContent = ''; }
-      $('dlMsg').textContent = 'The link is ready. It holds these settings and nothing else: no names, and nothing about any resident.';
+      $('dlMsg').textContent = 'The link is ready, dated today. It holds these settings and nothing else: no names, and nothing about any resident.';
       $('dlLink').focus(); $('dlLink').select();
     });
     $('dlCopy').addEventListener('click', function () { copy($('dlLink').value); });
@@ -2564,7 +2622,10 @@
         (o.i ? (o.q ? '; ' : '') + 'internal examinations every ' + (o.i === '6' ? 'six months' : 'year') : '') + (o.s ? ((o.q || o.i) ? '; ' : '') + 'District Residency in semester ' + o.s + (o.b ? ', from ' + dt(o.b) : '') : ''), ''],
       ['rota', 'The posting order', o.r ? o.r.length + (o.r.length === 1 ? ' posting' : ' postings') + ', starting with ' + o.r.slice().sort(function (a, b) { return a.s - b.s; })[0].n + ' for ' + o.r.slice().sort(function (a, b) { return a.s - b.s; })[0].d + ' month' + (o.r.slice().sort(function (a, b) { return a.s - b.s; })[0].d === 1 ? '' : 's') : '', mine && P.rota ? P.rota.length + ' postings now' : '']
     ].filter(function (g) { return g[2]; });
-    var html = '<p>Your department has sent the settings for your batch. Choose what to use; nothing is sent anywhere, and you can change any of it later in My 36 Months.</p>' +
+    var older = mine && P.deptMade && o.m && o.m < P.deptMade;
+    var html = '<p>Your department has sent the settings for your batch' + (o.m ? ', in a link made on ' + esc(dt(o.m)) : '') + '. Choose what to use; nothing is sent anywhere, and you can change any of it later in My 36 Months.</p>' +
+      (older ? '<p class="note warn"><b>This link is older than the one you have already used</b> (made on ' + esc(dt(P.deptMade)) + '). Ask your department which is current before you use it.</p>' : '') +
+      (o.bad && o.bad.length ? '<p class="note warn"><b>Left out, because ' + (o.bad.length === 1 ? 'it does' : 'they do') + ' not fit the course:</b> ' + esc(o.bad.join('; ')) + '. Tell whoever sent the link.</p>' : '') +
       (own() ? '' : '<p class="small"><b>This device is not marked as yours,</b> so the settings will last only until you close this tab.</p>') +
       '<ul class="dlpick">' + G.map(function (g) { return '<li><label><input type="checkbox" data-g="' + g[0] + '" checked> <b>' + esc(g[1]) + '</b><span class="hint">' + esc(g[2]) + (g[3] && g[3] !== g[2] ? '<br>Now: ' + esc(g[3]) : '') + '</span></label></li>'; }).join('') + '</ul>' +
       (mine ? '<p class="small muted">Your name, the steps you have ticked off and your own entries stay as they are.</p>' : '');
@@ -2572,10 +2633,18 @@
       var pick = {}; Array.prototype.forEach.call(document.querySelectorAll('.dlpick input[data-g]'), function (c) { pick[c.getAttribute('data-g')] = c.checked; });
       var base = mine ? JSON.parse(JSON.stringify(P)) : D.profileDefaults(j, o.k);
       if (pick.uni) { base.university = o.u || base.university || ''; base.college = o.c || base.college || ''; if (o.t) base.uniType = o.t; }
-      if (pick.dates) { base.course = o.k; base.join = o.j; if (o.e) base.exam = o.e; if (o.p) { base.protocolDue = o.p; base.protoCustom = true; } if (o.h) { base.thesisDue = o.h; base.thesisCustom = true; } }
+      if (pick.dates) {
+        var lenWas = D.courseMonths(base), lenNow = CRS[o.k][1], fd = {};
+        base.course = o.k; base.join = o.j;
+        if (o.e) { base.exam = o.e; base.examCustom = true; fd.exam = 1; } else if (!base.examCustom || lenWas !== lenNow) { base.exam = D.ym(D.addMonths(j, lenNow - 1)); base.examCustom = false; }
+        if (o.p) { base.protocolDue = o.p; base.protoCustom = true; fd.proto = 1; } else if (!base.protoCustom) base.protocolDue = D.iso(D.protoFor(j, o.k));
+        if (o.h) { base.thesisDue = o.h; base.thesisCustom = true; fd.thesis = 1; } else if (!base.thesisCustom) base.thesisDue = D.iso(D.thesisFor(j, o.k, D.examDate(base)));
+        base.fromDept = fd;
+        if (lenNow === 24 && base.drpSem === '5') base.drpSem = '';
+      }
       if (pick.exam) { if (o.q) base.pat = { ln: o.q[0] && o.q[1] ? o.q[0] : 0, lm: o.q[0] && o.q[1] ? o.q[1] : 0, sn: o.q[2] && o.q[3] ? o.q[2] : 0, sm: o.q[2] && o.q[3] ? o.q[3] : 0 }; if (o.i) base.internal = o.i; if (o.s) base.drpSem = o.s; if (o.b) base.drpStart = o.b; }
       if (pick.rota && o.r) base.rota = o.r.map(function (r) { return { n: r.n, k: r.k, s: r.s, d: r.d }; });
-      delete base.example; base.dept = D.iso(D.today());
+      delete base.example; base.dept = D.iso(D.today()); if (o.m) base.deptMade = o.m;
       D.store.set('profile', base); clear();
       toast('Done. Your plan follows your department\u2019s settings.');
       setTimeout(function () { if (file === 'planner.html') location.reload(); else location.href = 'planner.html'; }, 700);   // to the plan, to see it
@@ -2712,7 +2781,7 @@
     var main = document.querySelector('main'); if (!main || $('pfoot') || file === 'start.html') return;
     var p = document.createElement('div'); p.id = 'pfoot'; p.className = 'printonly pfoot';
     function fill() {
-      p.textContent = 'Printed from Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' Edition ' + VER + ', on ' + D.fmt(D.today()) + '. Its guidance is a draft for review: the stamp on each section of the page says who drafted it and who, if anyone, has reviewed it. ' +
+      p.textContent = 'Printed from Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' Edition ' + VER + ', on ' + D.fmt(D.today()) + '. The stamp on each section of the page says who drafted it and who, if anyone, has reviewed it. ' +
         (FA ? 'What its user typed is their own and' : 'What its user typed is self-reported and') + ' has not been verified by the toolkit. It is not an NMC, NBEMS or university document; the law and binding regulations come first.';
     }
     fill(); main.appendChild(p); window.addEventListener('beforeprint', fill);
@@ -3602,5 +3671,78 @@
     top.addEventListener('input', function () { fill(false); });
     top.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fill(true); } });
     if (go) go.addEventListener('click', function () { fill(true); });
+  });
+})();
+
+/* ---- MORE31: added in PG 0.31 and Faculty 0.23 ---- */
+(function () {
+  var D = window.DWW; if (!D) return;
+  var FA = false, $ = function (id) { return document.getElementById(id); };
+  var file = (location.pathname.split('/').pop() || 'index.html');
+  /* forms that the other edition can open: made at build time from the two lists of forms */
+  D.FORM_PEERS = ["applplan", "auditplan", "casereview", "confplan", "cvcheck", "excnote", "intprep", "journalpick", "lgoal", "obsint", "oppfit", "pilotfb", "revresp"];
+
+  /* When a search is about a person's safety, help comes before reading. The words are matched on this device and are never kept. */
+  var HELP = FA ? [
+    [/suicid|self[- ]?harm|kill (him|her|them)sel|want(s)? to die|overdos/i, 'If a resident may be at risk now', 'Stay with the person or make sure someone is, and use your hospital\u2019s emergency route. This toolkit does not provide care or a helpline.', [['safe.html#distress', 'A resident in distress: what to do first'], ['safe.html#after', 'After a serious incident']]],
+    [/distress|burn(t|ed)? ?out|breaking down|not coping|crying/i, 'A resident who is struggling', '', [['safe.html#distress', 'A resident in distress'], ['development.html#stalls', 'When progress stalls']]]
+  ] : [
+    [/suicid|self[- ]?harm|kill myself|want to die|end my life|overdos/i, 'If this is about you, or someone near you, now', 'Tell a person you trust today, or go to your hospital\u2019s emergency department. This toolkit does not provide care or a helpline. The page below lists people to turn to and what to say.', [['seen.html#hard', 'When the training is the hard part']]],
+    [/(senior|consultant|sr|boss|faculty)\b.*(not|n.t|no|un)\s*(answer|pick|reach|respond|reply|available)|unreachable|no (answer|reply|response)|can.?t reach|cannot reach/i, 'Your senior is not answering', 'For a patient who cannot wait, use your unit\u2019s next contact now; this page is for rehearsal and for afterwards.', [['practice.html#calls', 'Calls and referrals: who to call next, and what to say'], ['seen.html#first', 'Before your first night on call']]]
+  ];
+  D.searchHelp = function (q) {
+    q = String(q || ''); var m = null;
+    HELP.forEach(function (h) { if (!m && h[0].test(q)) m = h; });
+    return m ? { title: m[1], text: m[2], links: m[3] } : null;
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function helpHTML(h) {
+    return '<div class="note warn srhelp" role="note"><b>' + esc(h.title) + '</b>' + (h.text ? '<p style="margin:4px 0 6px">' + esc(h.text) + '</p>' : '') +
+      '<ul style="margin:6px 0 0 18px">' + h.links.map(function (l) { return '<li><a href="' + l[0] + '">' + esc(l[1]) + '</a></li>'; }).join('') + '</ul></div>';
+  }
+  /* the search box in the bar at the top: the help box goes above the results */
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || t.id !== 'sq') return;
+    var res = $('sres'); if (!res) return;
+    setTimeout(function () {
+      var old = res.parentNode.querySelector('.srhelp'); if (old) old.parentNode.removeChild(old);
+      var h = D.searchHelp(t.value); if (h) res.insertAdjacentHTML('beforebegin', helpHTML(h));
+    }, 0);
+  });
+
+  /* A filter on one page that finds nothing looks in the whole edition before it says so. */
+  function everywhere(input, host, label) {
+    if (!input || !host) return;
+    var box = document.createElement('div'); box.className = 'everywhere'; box.setAttribute('aria-live', 'polite'); host.parentNode.insertBefore(box, host.nextSibling);
+    var run = function () {
+      var q = input.value.trim(), h = q ? D.searchHelp(q) : null, shown = host.querySelectorAll(label), none = q.length >= 2 && !Array.prototype.some.call(shown, function (x) { return !x.hidden && x.offsetParent !== null; });
+      var hits = none && D.runSearch ? D.runSearch(q).slice(0, 6) : [];
+      box.innerHTML = (h ? helpHTML(h) : '') + (none ? '<p class="small" style="margin:10px 0 4px"><b>Nothing on this page matches.</b> ' + (hits.length ? 'From the rest of the ' + (FA ? 'Faculty Edition' : 'PG Edition') + ':' : 'Nothing else in the ' + (FA ? 'Faculty Edition' : 'PG Edition') + ' matches either. Try another word, or the search in the bar at the top.') + '</p>' +
+        (hits.length ? '<ul class="small" style="margin:0 0 0 18px">' + hits.map(function (e) { return '<li><a href="' + esc(e[1]) + '">' + esc(e[0]) + '</a> <span class="muted">' + esc(e[2] || '') + '</span></li>'; }).join('') + '</ul>' : '') : '');
+    };
+    var ready = null;   /* the whole edition's index is loaded the first time it is needed */
+    input.addEventListener('input', function () { if (!ready && D.searchReady) ready = D.searchReady(); (ready || Promise.resolve()).then(function () { setTimeout(run, 30); }); });
+  }
+  function start() {
+    if (FA && file === 'tools.html') everywhere($('tlQ'), $('tlOut'), 'a.tcard');
+    if (!FA && file === 'practice.html') everywhere($('jq'), $('jobList'), 'a');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 400); }); else setTimeout(start, 400);
+
+  /* Offline copy: say so when a file could not be kept, in place of a silent gap. */
+  D.offlineMissing = function () {   /* the list the worker wrote when it made the offline copy; an empty list means the copy is whole */
+    if (!window.caches || !D.CFG) return Promise.resolve(null);
+    return caches.open((FA ? 'dwwf-v' : 'dww-v') + D.CFG.version).then(function (c) { return c.match('offline-missing.json'); }).then(function (r) { return r ? r.json() : null; }).catch(function () { return null; });
+  };
+  if (navigator.serviceWorker && navigator.serviceWorker.ready && location.protocol === 'https:') navigator.serviceWorker.ready.then(function () {
+    setTimeout(function () {
+      D.offlineMissing().then(function (m) {
+        if (!m || !m.length) return;
+        var told = D.store.get('offlineTold', '');
+        if (told === D.CFG.version) return;
+        D.store.set('offlineTold', D.CFG.version);
+        if (D.toast) D.toast('The offline copy is not complete: ' + m.length + (m.length === 1 ? ' file' : ' files') + ' could not be kept (' + m.slice(0, 2).join(', ') + (m.length > 2 ? ', and more' : '') + '). The pages still work online.');
+      });
+    }, 4000);
   });
 })();

@@ -143,7 +143,7 @@
         key('<line x1="0" y1="0" x2="22" y2="0" stroke="currentColor" stroke-width="2"/><line x1="7" y1="7" x2="15" y2="-7" stroke="currentColor" stroke-width="2"/>', 'Separated (two strokes: divorced)', 232),
         key('<rect x="0" y="-11" width="22" height="22" fill="#fff" stroke="currentColor" stroke-width="2"/><rect x="4" y="-7" width="14" height="14" fill="#fff" stroke="currentColor" stroke-width="2"/>', 'Double outline: the patient', 190),
         key('<polygon points="11,-11 22,0 11,11 0,0" fill="#fff" stroke="currentColor" stroke-width="2"/>', 'Sex not stated', 120), key('<text x="11" y="5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">24</text>', 'Number: age', 110));
-      o.push('<text x="' + (W - 14) + '" y="' + (H - 10) + '" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">No names. Drawn with Department Without Walls, a draft for review.</text>');
+      o.push('<text x="' + (W - 14) + '" y="' + (H - 10) + '" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">No names. Drawn with Department Without Walls.</text>');
       return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(summary().join(' ')) + '" style="min-width:' + Math.min(W, 620) + 'px;max-width:' + Math.round(W * 1.25) + 'px">' + o.join('') + '</svg>';
     }
     function line(path) {
@@ -255,7 +255,7 @@
       });
       var ly = rxY + s.R.length * 22 + 20;
       s.V.forEach(function (v, i) { o.push('<text x="' + left + '" y="' + (ly + i * 15) + '" font-size="11" fill="currentColor">' + (i + 1) + '. ' + esc(String(v.t).slice(0, 40)) + ' (age ' + esc(ageT(v.a)) + ')</text>'); });
-      o.push('<text x="' + left + '" y="' + (H - 10) + '" font-size="10" fill="currentColor" opacity=".8">Height shows severity. Hatched: mixed. Pale: hypomania. P: psychotic symptoms. H: admitted. No names or dates. Department Without Walls, a draft for review.</text>');
+      o.push('<text x="' + left + '" y="' + (H - 10) + '" font-size="10" fill="currentColor" opacity=".8">Height shows severity. Hatched: mixed. Pale: hypomania. P: psychotic symptoms. H: admitted. No names or dates. Department Without Walls.</text>');
       return '<svg viewBox="0 0 ' + Math.max(W, 620) + ' ' + H + '" role="img" aria-label="' + esc(summary().join(' ')) + '" style="min-width:' + Math.min(Math.max(W, 620), 680) + 'px">' + o.join('') + '</svg>';
     }
     function summary() {

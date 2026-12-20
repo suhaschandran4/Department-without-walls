@@ -1,7 +1,7 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.30',
+  version: '0.32',
   updated: '2026-12-20',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
@@ -9,7 +9,7 @@ window.DWW_CONFIG = {
      email: an address that the toolkit team reads.
      form:  the link to an online form, if you prefer one.
      Leave both empty and the report opens as text to copy or share. */
-  feedback: { email: '', form: '' },
+  feedback: { email: 'suhas.c@stjohns.in', form: '' },
 
   /* The monthly online clinic. Leave empty until IToP announces it.
      next: a date as YYYY-MM-DD. time: for example '7 pm to 8 pm'. link: the meeting link. contact: who to send a case to. */
@@ -21,9 +21,10 @@ window.DWW_CONFIG = {
             if the cards have not been reviewed by then. */
   withhold: false,
 
-  /* The line at the top of every page saying this is a draft for review.
-     Set to false only for a release that reviewers have checked. */
-  draft: true,
+  /* The line at the top of every page that called the toolkit a draft for review. Off since version 0.32, 20 December 2026, on the
+     author's decision, while review continues: each section's stamp still says whether a teacher has checked it.
+     true brings the line back. */
+  draft: false,
 
   /* Who drafted and who reviewed each part.
      Anything not listed shows the team as the drafter and "Awaiting faculty review".
@@ -37,7 +38,7 @@ window.DWW_CONFIG = {
      's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'Room and tool pages have a new look, the sample size calculator checks what you enter, and the front desk keeps to your topic.',
+  news: 'The six things residents need most now come first on the home page, and Report an error opens an email.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Planning office: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},

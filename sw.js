@@ -1,5 +1,5 @@
 /* Offline use: fresh from the network when online, from the saved copy when not. */
-var V = '0.30';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.32';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dww-v' + V;
 var PAGES = ['./', 'index.html', 'planner.html', 'thesis.html', 'academics.html', 'cases.html', 'postings.html', 'atlas.html', 'record.html', 'teachers.html', 'common.html', 'review.html', 'start.html', 'about.html', 'seen.html', 'practice.html', 'labs.html'];
 var CODE = ['sechash.js', 'forms.js', 'pdata.js', 'cards.js', 'mistakes.js', 'mutate.js', 'extras.js', 'pins.js', 'chart.js', 'draw.js', 'fulltext.js', 'library.js', 'more19.js', 'abscount.js', 'qr.js', 'exercises.js', 'ipsawards.js', 'health.js', 'review.js', 'reviewmap.js', 'styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'seen.js', 'practice.js', 'planner.js', 'catchup.js', 'thesis.js', 'thesis2.js', 'academics.js', 'cases.js', 'cases2.js', 'postings.js', 'atlas.js', 'record.js', 'labs.js', 'guides.js', 'passport.js'];
@@ -8,7 +8,7 @@ var OTHER = ['fonts/sourceserif600.woff2', 'fonts/sourceserif700.woff2', 'fonts/
 var FILES = PAGES.concat(CODE.map(function (f) { return f + '?v=' + V; }), OTHER);
 self.addEventListener('install', function (e) {
   /* 'reload' skips the browser's own short-term copy, so the saved set is all from this release */
-  e.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(new Request(f, { cache: 'reload' })).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { var miss = []; return Promise.all(FILES.map(function (f) { return c.add(new Request(f, { cache: 'reload' })).catch(function () { miss.push(f.split('?')[0]); }); })).then(function () { return c.put('offline-missing.json', new Response(JSON.stringify(miss), { headers: { 'Content-Type': 'application/json' } })); });   /* 0.31: what could not be kept is written down, so that the page can say so */ }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('dww-v') === 0 && k !== CACHE; })   /* only this edition's older copies: the Faculty Edition keeps its own under dwwf-v */.map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

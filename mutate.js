@@ -198,7 +198,7 @@
       if (!shown) h += '<button type="button" class="primary" data-mshow="1">Show the notes</button>';
       else if (held) h += HELD;
       else h += '<div class="grid2 mutnotes" style="align-items:start"><div><h4>What stays the same</h4>' + ul(x.same) + '<h4>What changes</h4>' + ul(x.diff) + '</div><div><h4>Ask or check</h4>' + ul(x.ask) + '<h4>Tell a senior</h4><p>' + esc(x.senior) + '</p></div></div>' +
-        '<p class="small muted" style="margin-bottom:0">Where your answer and these notes differ, take the difference to a teacher. The notes are a draft, and your unit\'s practice comes first.</p>';
+        '<p class="small muted" style="margin-bottom:0">Where your answer and these notes differ, take the difference to a teacher. The notes have not yet been checked by a teacher, and your unit\'s practice comes first.</p>';
       h += '</div>';
     }
     h += '<div class="row" style="margin-top:18px"><button type="button" data-mback="1">All cases</button></div></div>';

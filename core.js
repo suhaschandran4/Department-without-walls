@@ -411,6 +411,7 @@ window.DWW = (function () {
       if (m.id === 'protocol' || m.id === 'thesis') { m.ty = 'uni'; m.n = 'Whether your diploma needs a thesis or dissertation, and when, is set by your university or board. If it needs none, tick My course has no thesis in your details.'; return; }
       if (m.ty === 'rule') { m.ty = 'uni'; m.n = 'For MD, the rule is: ' + (m.n || 'set by the NMC.') + ' Your university or board sets the diploma\u2019s own requirements. Check them, then change this date or mark it as not applying, with your reason.'; }
     });
+    if (LEN === 24 && !p.drpSem && !p.drpStart) L = L.filter(function (m) { return m.a !== 'drp'; });   /* 0.31: a two-year course shows District Residency only when a semester or a date is set */
     if (p.noThesis) L = L.filter(function (m) { return m.a !== 'thesis'; });   /* the resident said the course has no thesis (0.28) */
     (p.custom || []).forEach(function (c) { var d = parseD(c.d); if (d && c.t) L.push({ id: 'c_' + c.id, t: c.t, d: d, ty: 'own', a: 'own' }); });
     L.sort(function (a, b) { return a.d - b.d; });

@@ -43,7 +43,8 @@
   }
   function syncDrp(p) {
     if (!p.rota) p.rota = [];
-    const w = D.drpWindow(p); const k = Math.max(1, Math.min(34, D.monthOf(p, w.start)));
+    if (D.courseMonths(p) === 24 && !p.drpSem && !p.drpStart) { p.rota = p.rota.filter((r) => r.k !== 'drp'); return; }   /* 0.31 */
+    const w = D.drpWindow(p); const k = Math.max(1, Math.min(D.courseMonths(p) - 2, D.monthOf(p, w.start)));
     let row = p.rota.find((r) => r.k === 'drp');
     if (!row) { row = { n: 'District Residency Programme', k: 'drp', s: k, d: 3 }; p.rota.push(row); }
     row.s = k; row.d = 3;
@@ -190,16 +191,38 @@
     $('dJoin').value = isExample ? '' : P.join; $('dExam').value = isExample ? '' : (P.exam || '');
     $('dDrpSem').value = P.drpSem || ''; $('dDrpStart').value = P.drpStart || '';
     $('dProto').value = isExample ? '' : (P.protocolDue || ''); $('dThesis').value = isExample ? '' : (P.thesisDue || '');
+    if (!isExample && P.examCustom === undefined) P.examCustom = !!P.exam && P.exam !== D.ym(D.addMonths(D.parseD(P.join), D.courseMonths(P) - 1));   /* a plan saved before 0.31: a month that differs from the usual one was set by hand */
+    drpOpts(); originNote();
   }
-  $('dCourse').addEventListener('change', () => { if ($('dCourse').value === 'dnb') $('dUniType').value = 'nbems'; else if ($('dUniType').value === 'nbems') $('dUniType').value = ''; uniNote(); });
+  const TOUCH = {};   /* 0.31: a date the resident typed is the resident's; only a date that was worked out here follows the course and the joining date */
+  function drpOpts() {   /* a two-year course has four semesters */
+    const two = D.courseMonths({ course: $('dCourse').value }) === 24, o5 = $('dDrpSem').querySelector('option[value="5"]');
+    if (o5) { o5.disabled = two; o5.hidden = two; }
+    if (two && $('dDrpSem').value === '5') $('dDrpSem').value = '';
+    const h = $('dExamHint'); if (h) h.textContent = 'Default: your ' + (two ? '24th' : '36th') + ' month';
+    const dh = $('dDrpHint'); if (dh) dh.textContent = two ? 'Leave it at Not assigned unless your NBEMS notice or your university says that District Residency applies to your two-year course' : '';
+  }
+  function originNote() {   /* where each date in the form comes from */
+    const el = $('dateOrigin'); if (!el) return;
+    const fd = (!isExample && P.fromDept) || {}, src = (k, id, was) => !$(id).value ? 'will be worked out when you save' : TOUCH[k] ? 'typed by you' : (fd[k] && was) ? 'from your department\'s link' : (!isExample && was) ? 'set by you' : 'worked out from your course and joining date';
+    el.textContent = 'Final exam month: ' + src('exam', 'dExam', P.examCustom) + '. Synopsis: ' + src('proto', 'dProto', P.protoCustom) + '. Thesis: ' + src('thesis', 'dThesis', P.thesisCustom) + '. A date that was worked out is a draft: confirm it with your department.';
+  }
+  $('dCourse').addEventListener('change', () => {
+    const c = $('dCourse').value; if (c === 'dnb' || c === 'dnb2') $('dUniType').value = 'nbems'; else if ($('dUniType').value === 'nbems') $('dUniType').value = '';
+    if (D.courseMonths({ course: c }) === 24 && !TOUCH.drp) { $('dDrpSem').value = ''; }
+    uniNote(); drpOpts();
+  });
   $('dUniType').addEventListener('change', uniNote);
-  $('dProto').addEventListener('input', () => { P.protoCustom = true; });
-  $('dThesis').addEventListener('input', () => { P.thesisCustom = true; });
+  $('dProto').addEventListener('input', () => { P.protoCustom = true; TOUCH.proto = true; originNote(); });
+  $('dThesis').addEventListener('input', () => { P.thesisCustom = true; TOUCH.thesis = true; originNote(); });
+  $('dExam').addEventListener('input', () => { TOUCH.exam = true; originNote(); });
+  ['dDrpSem', 'dDrpStart'].forEach((k) => $(k).addEventListener('change', () => { TOUCH.drp = true; }));
   $('resetDates').addEventListener('click', () => {
     const j = $('dJoin').value; if (!j) { $('formMsg').textContent = 'Enter your joining date first.'; return; }
-    const tmp = { join: j, exam: $('dExam').value || D.ym(D.addMonths(D.parseD(j), D.courseMonths({ course: $('dCourse').value }) - 1)), course: $('dCourse').value };
+    const tmp = { join: j, exam: D.ym(D.addMonths(D.parseD(j), D.courseMonths({ course: $('dCourse').value }) - 1)), course: $('dCourse').value };
     $('dExam').value = tmp.exam; $('dProto').value = protoDefault(j, tmp.course); $('dThesis').value = thesisDefault(tmp);
-    P.protoCustom = false; P.thesisCustom = false; $('formMsg').textContent = 'Defaults filled in. Save to keep them.';
+    P.protoCustom = false; P.thesisCustom = false; P.examCustom = false; TOUCH.exam = TOUCH.proto = TOUCH.thesis = false; TOUCH.reset = true; originNote();
+    $('formMsg').className = 'small muted'; $('formMsg').textContent = 'The usual dates for this course are filled in, the exam month too. They are a draft: save to keep them, and confirm them with your department.';
   });
   $('fDetails').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -207,28 +230,53 @@
     if (!join) { $('formMsg').textContent = 'Enter the date you joined. Everything is worked out from it.'; $('dJoin').focus(); return; }
     const base = isExample ? D.profileDefaults(D.parseD(join)) : P;
     const np = JSON.parse(JSON.stringify(base));
-    if (isExample) { np.done = {}; np.custom = []; np.protoCustom = !!$('dProto').value; np.thesisCustom = !!$('dThesis').value; }
-    else { np.protoCustom = !!P.protoCustom; np.thesisCustom = !!P.thesisCustom; }
+    /* 0.31: a date counts as the resident's own when it was typed now, or was theirs before; filling the usual dates makes none of them so */
+    const mineNow = (k, id, was) => !!$(id).value && (!!TOUCH[k] || (isExample ? !TOUCH.reset : (!!was && !TOUCH.reset)));
+    if (isExample) { np.done = {}; np.custom = []; }
+    np.protoCustom = mineNow('proto', 'dProto', P.protoCustom); np.thesisCustom = mineNow('thesis', 'dThesis', P.thesisCustom); np.examCustom = mineNow('exam', 'dExam', P.examCustom);
     np.name = $('dName').value.trim(); np.university = $('dUni').value.trim(); np.college = $('dCollege').value.trim();
     const wasCourse = D.courseOf(base), willCourse = D.courseOf({ course: $('dCourse').value });
-    np.join = join; np.exam = (wasCourse === willCourse || D.courseMonths(base) === D.courseMonths({ course: willCourse })) && $('dExam').value ? $('dExam').value : D.ym(D.addMonths(D.parseD(join), D.courseMonths({ course: willCourse }) - 1));
+    np.join = join; np.exam = np.examCustom ? $('dExam').value : D.ym(D.addMonths(D.parseD(join), D.courseMonths({ course: willCourse }) - 1));   /* a typed month is kept, whatever the course */
     np.course = $('dCourse').value; np.uniType = $('dUniType').value; np.internal = $('dInternal').value;
-    if (np.course !== wasCourse) { np.protoCustom = false; np.thesisCustom = false; }
     if ($('dNoThesis')) np.noThesis = $('dNoThesis').checked || undefined;
     if (D.courseMonths(np) !== D.courseMonths(base)) {   /* a course of another length: the usual posting order follows it, unless it was changed by hand (0.28) */
       const same = (A) => JSON.stringify((base.rota || []).map((r) => [r.n, r.k, +r.s, +r.d])) === JSON.stringify(A.map((r) => [r.n, r.k, r.s, r.d]));
       if (!base.rota || same(D.ROTA) || same(D.ROTA2)) np.rota = (D.courseMonths(np) === 24 ? D.ROTA2 : D.ROTA).map((r) => ({ n: r.n, k: r.k, s: r.s, d: r.d }));
-      if (D.courseMonths(np) === 24) { np.drpSem = ''; }
     }
     const n4 = ['dLn', 'dLm', 'dSn', 'dSm'].map((k) => Math.max(0, Math.round(+$(k).value || 0)));
     np.pat = (n4[0] && n4[1]) || (n4[2] && n4[3]) ? { ln: n4[0] && n4[1] ? n4[0] : 0, lm: n4[0] && n4[1] ? n4[1] : 0, sn: n4[2] && n4[3] ? n4[2] : 0, sm: n4[2] && n4[3] ? n4[3] : 0 } : null;
     np.drpSem = $('dDrpSem').value; np.drpStart = $('dDrpStart').value;
+    if (D.courseMonths(np) === 24 && np.drpSem === '5') np.drpSem = '';
     np.protocolDue = np.protoCustom && $('dProto').value ? $('dProto').value : protoDefault(join, np.course);
     np.thesisDue = np.thesisCustom && $('dThesis').value ? $('dThesis').value : thesisDefault(np);
+    /* 0.31: dates in an order that cannot be right are refused, with the reason beside the form; nothing is saved until they are put right */
+    const LEN = D.courseMonths(np), jd = D.parseD(np.join), ex = D.parseD(np.exam + '-01'), exEnd = ex ? D.addDays(D.addMonths(ex, 1), -1) : null, pd = D.parseD(np.protocolDue), td = D.parseD(np.thesisDue), bad = [];
+    if (!ex || !(ex > jd)) bad.push(['dExam', 'The final exam month' + (ex ? ' (' + D.fmtMY(ex) + ')' : '') + ' is not after the date you joined (' + D.fmt(jd) + ').']);
+    else if (ex > D.addMonths(jd, LEN + 24)) bad.push(['dExam', 'The final exam month (' + D.fmtMY(ex) + ') is more than two years after a ' + LEN + '-month course ends.']);
+    if (!np.noThesis) {
+      if (pd < jd) bad.push(['dProto', 'The synopsis deadline (' + D.fmt(pd) + ') is before the date you joined.']);
+      if (td < pd) bad.push(['dThesis', 'The thesis deadline (' + D.fmt(td) + ') is before the synopsis deadline (' + D.fmt(pd) + ').']);
+      else if (ex && ex > jd && td > exEnd) bad.push(['dThesis', 'The thesis deadline (' + D.fmt(td) + ') is after the final exam month (' + D.fmtMY(ex) + ').']);
+    }
+    if (np.drpStart) { const ds = D.parseD(np.drpStart); if (ds < jd || ds >= D.addMonths(jd, LEN)) bad.push(['dDrpStart', 'The District Residency start date (' + D.fmt(ds) + ') is outside your ' + LEN + ' months of training.']); }
+    document.querySelectorAll('#fDetails .ferr').forEach((e) => e.remove()); document.querySelectorAll('#fDetails [aria-invalid]').forEach((e) => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+    if (bad.length) {
+      $('formMsg').className = 'note warn'; $('formMsg').innerHTML = '<b>Not saved.</b> ' + bad.map((b) => D.esc(b[1])).join(' ') + ' Correct ' + (bad.length === 1 ? 'it' : 'them') + ', or press Reset dates to defaults.';
+      bad.forEach(([id, text]) => { const f = $(id); if (!f || $('err_' + id)) return; f.setAttribute('aria-invalid', 'true'); const e = document.createElement('span'); e.className = 'ferr badtext'; e.id = 'err_' + id; e.textContent = text; f.setAttribute('aria-describedby', e.id); f.parentNode.appendChild(e); });
+      const f = $(bad[0][0]); if (f && f.focus) f.focus(); return;
+    }
+    const kept = [], drafted = [], fd = Object.assign({}, (!isExample && P.fromDept) || {});
+    [['exam', np.examCustom, 'final exam ' + D.fmtMY(ex), false], ['proto', np.protoCustom, 'synopsis ' + D.fmt(pd), true], ['thesis', np.thesisCustom, 'thesis ' + D.fmt(td), true]].forEach(([k, mine, text, th]) => {
+      if (th && np.noThesis) return; if (TOUCH[k] || !mine) delete fd[k]; (mine ? kept : drafted).push(text);
+    });
+    np.fromDept = fd;
+    const early = ex < D.addMonths(jd, LEN - 7) ? ' Your exam month is ' + D.monthOf(np, ex) + ' months after joining, in a ' + LEN + '-month course: check it.' : '';
     delete np.example;
     syncDrp(np);
     P = np; isExample = false; save(); selK = null;
-    renderAll2(); $('formMsg').textContent = 'Saved. Your plan is updated.'; D.toast('Saved');
+    TOUCH.exam = TOUCH.proto = TOUCH.thesis = TOUCH.drp = TOUCH.reset = false;
+    renderAll2(); $('formMsg').className = 'small muted';
+    $('formMsg').textContent = 'Saved. ' + (kept.length ? 'Kept as you set ' + (kept.length === 1 ? 'it' : 'them') + ': ' + kept.join('; ') + '. ' : '') + (drafted.length ? 'Worked out from your course and joining date, as a draft to confirm with your department: ' + drafted.join('; ') + '.' : '') + early; D.toast('Saved');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -317,9 +365,10 @@
     const ev = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done').map((m) => ({ uid: m.id, date: m.d, title: m.t, desc: (m.n ? m.n + '\n' : '') + 'From My 36 Months, Department Without Walls', alarm: 7 }));
     if ($('incTopics').checked && DATA) {
       const seen = {};
-      DATA.seminars.forEach((s) => { const i = seen[s.m] = (seen[s.m] === undefined ? 0 : seen[s.m] + 1); ev.push({ uid: 'sem' + s.id, date: D.addDays(D.monthStart(P, s.m), i * 7), title: 'Seminar: ' + s.t, desc: 'Kit in Seminar in a Box' }); });
+      DATA.seminars.filter((s) => s.m <= D.courseMonths(P)).forEach((s) => { const i = seen[s.m] = (seen[s.m] === undefined ? 0 : seen[s.m] + 1); ev.push({ uid: 'sem' + s.id, date: D.addDays(D.monthStart(P, s.m), i * 7), title: 'Seminar: ' + s.t, desc: 'Kit in Seminar in a Box' }); });
     }
-    D.saveFile('My 36 Months.ics', D.ics(ev, 'My 36 Months'), 'text/calendar');
+    const nm = 'My ' + D.courseMonths(P) + ' Months'; D.saveFile(nm + '.ics', D.ics(ev, nm), 'text/calendar');   /* 0.31 */
+    if ($('incTopics').checked && DATA && D.courseMonths(P) === 24) D.toast('The 72 seminars of your 24 months are in the file. The other 24 kits are in the Library, without dates.');
   });
   $('bSnap').addEventListener('click', () => {
     const t = D.today(); const k = D.monthOf(P, t); const post = D.postingAt(P, Math.min(Math.max(k, 1), D.courseMonths(P)));

@@ -281,7 +281,7 @@
   ];
   function jobs() {
     const q = $('jq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = JOBS.filter((j) => q.every((w) => (j[0] + ' ' + j[2]).toLowerCase().indexOf(w) >= 0));
+    const hits = JOBS.filter((j) => q.every((w) => (D.searchAlts ? D.searchAlts(w) : [w]).some((t) => (j[0] + ' ' + j[2]).toLowerCase().indexOf(t) >= 0)));   /* 0.31: the same other words as the search at the top */
     $('jobList').innerHTML = hits.length ? hits.map((j) => '<li><a href="' + j[1] + '">' + esc(j[0]) + '</a></li>').join('') : '<li class="muted">Nothing here by that name. Try the magnifying glass at the top, which searches the whole toolkit.</li>';
   }
   $('jq').addEventListener('input', jobs);

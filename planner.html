@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.30">
+<link rel="stylesheet" href="styles.css?v=0.32">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -123,7 +123,7 @@
 <a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a><a href="#after">After residency</a>
 <a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a><a href="#awards">IPS awards</a></nav>
 
-<section id="plan" data-h="df4eb6b9f5">
+<section id="plan" data-h="f410a71cc0">
 <section style="margin-top:14px" aria-labelledby="hStatus">
 <h2 id="hStatus" class="sr" style="position:absolute;left:-9999px">Where you are</h2>
 <div class="status">
@@ -163,7 +163,7 @@
 <section class="band" id="details" style="padding-top:20px">
 <h2>Your details</h2>
 <p class="muted" style="max-width:66ch">Dates marked "university" vary. Ask your department office for the synopsis deadline, the thesis deadline and the exam month, and enter them here.</p>
-<p class="howrow noprint"><a class="howlink" href="howdates.mp4" data-film="dates"><span><b>Watch how to set your dates</b><small>19 seconds, silent, 0.6 MB, loaded only when you tap</small></span></a></p>
+<p class="howrow noprint"><a class="howlink" href="howdates.mp4" data-film="dates"><span><b>Watch how to set your dates</b><small>18 seconds, silent, 0.6 MB, loaded only when you tap</small></span></a></p>
 <form id="fDetails" class="panel" novalidate>
 <div class="fields">
 <div class="field"><label for="dName">Your name<span class="hint">Optional. Stays on this device.</span></label><input id="dName" autocomplete="name"></div>
@@ -172,8 +172,8 @@
 <div class="field"><label for="dCourse">Course</label><select id="dCourse"><option value="md">MD Psychiatry, three years (NMC)</option><option value="dnb">DNB Psychiatry, three years after MBBS (NBEMS)</option><option value="dnb2">DNB Psychiatry, two years after a diploma (NBEMS)</option><option value="dpm">DPM, two years (your university or board)</option></select></div>
 <div class="field"><label for="dUniType">Your examining body</label><select id="dUniType"><option value="">Not set</option><option value="state">State health university</option><option value="deemed">Deemed university</option><option value="ini">Institute of national importance</option><option value="nbems">NBEMS</option><option value="other">Other</option></select></div>
 <div class="field"><label for="dJoin">Date you joined<span class="hint">Required</span></label><input id="dJoin" type="date" required></div>
-<div class="field"><label for="dExam">Final exam month<span class="hint">Default: your 36th month</span></label><input id="dExam" type="month"></div>
-<div class="field"><label for="dDrpSem">District Residency semester</label><select id="dDrpSem"><option value="">Not assigned yet</option><option value="3">Semester 3 (months 13 to 18)</option><option value="4">Semester 4 (months 19 to 24)</option><option value="5">Semester 5 (months 25 to 30)</option></select></div>
+<div class="field"><label for="dExam">Final exam month<span class="hint" id="dExamHint">Default: your 36th month</span></label><input id="dExam" type="month"></div>
+<div class="field"><label for="dDrpSem">District Residency semester<span class="hint" id="dDrpHint"></span></label><select id="dDrpSem"><option value="">Not assigned yet</option><option value="3">Semester 3 (months 13 to 18)</option><option value="4">Semester 4 (months 19 to 24)</option><option value="5">Semester 5 (months 25 to 30)</option></select></div>
 <div class="field"><label for="dDrpStart">District Residency start date<span class="hint">If you know it</span></label><input id="dDrpStart" type="date"></div>
 <div class="field"><label for="dProto">Synopsis deadline<span class="hint">Default: end of month 6</span></label><input id="dProto" type="date"></div>
 <div class="field"><label for="dThesis">Thesis submission deadline<span class="hint">Default: six months before the exam for MD; 26 months from joining for a three-year DNB and 15 months for a two-year DNB (NBEMS, November 2023)</span></label><input id="dThesis" type="date"></div>
@@ -186,6 +186,7 @@
 </fieldset>
 <div class="note" id="uniNote" style="margin:4px 0 12px" hidden></div>
 <div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>Your course sets the plan.</b> Choose MD, DNB after MBBS, DNB after a diploma or DPM in your details. A two-year course gets a 24-month plan. DNB dates follow NBEMS: the protocol within 180 days and the thesis within 26 months of joining for three years, and 90 days and 15 months for two years after a diploma (notice of November 2023; NBEMS revised the protocol deadline in 2026, and the earlier date is kept so that nothing is missed). A DPM's thesis dates, if it has any, are set by its university or board. Read the current notice for your batch and change any date that differs. <b>A plan laid out over 24 months is in <a href="#two">A two-year course</a>.</b></p></div>
+<p class="small" id="dateOrigin" style="max-width:76ch"></p>
 <p class="small muted" id="formMsg" role="status"></p>
 <div class="row"><button class="primary" type="submit">Save my details</button><button type="button" id="resetDates">Reset dates to defaults</button></div>
 </form>
@@ -274,7 +275,7 @@
 </div>
 </section>
 
-<section id="nmc" hidden data-h="3a8e2a723a">
+<section id="nmc" hidden data-h="082ecaa9a6">
 <h2>What the NMC asks, and where this toolkit helps</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">The National Medical Commission's guideline for the MD in Psychiatry lists what a resident has to complete. Each item is set beside the tool that helps with it.</p>
 <div class="note warn" style="max-width:82ch"><p style="margin:0">Taken from the NMC "Guidelines for Competency Based Postgraduate Training Programme for M.D. in Psychiatry", dated 5 August 2022, as read on 13 December 2026. The Post-Graduate Medical Education Regulations 2023 came later, and your university has its own rules: where they differ, they decide. This toolkit is not an NMC document, and it does not replace the official logbook.</p></div>
@@ -285,7 +286,7 @@
 <tr><td data-l="Asked"><b>Psychological interventions.</b> At least 100 supervised hours.</td><td data-l="Helps"><a href="cases.html#therapy">Psychotherapy log</a>; <a href="labs.html#skills">Therapy micro-skills</a></td></tr>
 <tr><td data-l="Asked"><b>Postings over 36 months.</b> Ward and OPD 18 months; neurology 2; emergency or internal medicine 1; consultation-liaison 3; psychiatric hospital and forensic psychiatry 1; clinical psychology 1; addiction 3; child and adolescent 3; community 2; an elective 2. The guideline lets departments modify these.</td><td data-l="Helps"><a href="postings.html">Posting guides</a>; <a href="planner.html#gaps">My training map</a></td></tr>
 <tr><td data-l="Asked"><b>Assessment every quarter</b> in six areas: journal-based learning; patient-based and skill-based learning; self-directed learning and teaching; departmental activities; outreach and CMEs; professionalism and teamwork.</td><td data-l="Helps"><a href="record.html#summary">Quarterly summary</a>; <a href="seen.html#feedback">Feedback and meetings</a>; <a href="common.html#goal">A learning goal</a></td></tr>
-<tr><td data-l="Asked"><b>Before the examination:</b> one poster, one paper read at a state or national conference, and one research paper published, accepted or submitted. At least two CME programmes in three years.</td><td data-l="Helps"><a href="thesis.html#small">First poster, letter and case report</a>; <a href="academics.html#conf">Conferences</a>; <a href="thesis.html#journal">Journals and reviewers</a></td></tr>
+<tr><td data-l="Asked"><b>Before the examination:</b> the Post-Graduate Medical Education Regulations 2023 ask for at least one of three: a poster at a national, zonal or state conference of the specialty; a podium presentation at one; or a research paper published or accepted, as first author, in a journal of the specialty. A paper that is only submitted does not meet the third. The older MD curriculum lists one poster, one paper read and one research paper together, and asks for at least two CME programmes in three years: where your university still asks for these, it comes first. Checked on 20 December 2026 against a published report of the regulations, not against the Gazette text.</td><td data-l="Helps"><a href="thesis.html#small">First poster, letter and case report</a>; <a href="academics.html#conf">Conferences</a>; <a href="thesis.html#journal">Journals and reviewers</a></td></tr>
 <tr><td data-l="Asked"><b>Theory:</b> four papers of three hours. Paper I, basic sciences as related to psychiatry; Paper II, clinical psychiatry; Paper III, psychiatric theory and psychiatric specialties; Paper IV, neurology and general medicine as related to psychiatry. Some universities name their papers differently: check your ordinance.</td><td data-l="Helps"><a href="atlas.html#mock">Mock theory paper</a>; <a href="atlas.html#writing">Answer-writing practice</a>; <a href="academics.html#stats">The statistics in a paper</a></td></tr>
 <tr><td data-l="Asked"><b>Practical:</b> a long case in psychiatry, a neurology short case, a short case in psychiatry, and a viva.</td><td data-l="Helps"><a href="cases.html#timer">Long-case timer</a>; <a href="cases.html#play">Play the patient</a>; <a href="cases.html#viva">Viva practice</a>; <a href="cases.html#mock">Mock exam rubric</a></td></tr>
 </tbody></table>
@@ -362,23 +363,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.30"></script>
-<script src="core.js?v=0.30"></script>
-<script src="shell.js?v=0.30"></script>
-<script src="learn.js?v=0.30"></script>
-<script src="curriculum.js?v=0.30"></script>
-<script src="planner.js?v=0.30"></script>
-<script src="extras.js?v=0.30"></script>
-<script src="pdata.js?v=0.30"></script>
-<script src="forms.js?v=0.30"></script>
-<script src="more19.js?v=0.30"></script>
-<script src="ipsawards.js?v=0.30"></script>
-<script src="guides.js?v=0.30"></script>
-<script src="catchup.js?v=0.30"></script>
+<script src="config.js?v=0.32"></script>
+<script src="core.js?v=0.32"></script>
+<script src="shell.js?v=0.32"></script>
+<script src="learn.js?v=0.32"></script>
+<script src="curriculum.js?v=0.32"></script>
+<script src="planner.js?v=0.32"></script>
+<script src="extras.js?v=0.32"></script>
+<script src="pdata.js?v=0.32"></script>
+<script src="forms.js?v=0.32"></script>
+<script src="more19.js?v=0.32"></script>
+<script src="ipsawards.js?v=0.32"></script>
+<script src="guides.js?v=0.32"></script>
+<script src="catchup.js?v=0.32"></script>
 </body>
 </html>

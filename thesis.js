@@ -202,7 +202,9 @@
     if (!(nrRaw >= 0 && nrRaw < 100)) return { err: nrRaw >= 100 ? 'Expected non-response or loss must be less than 100%: at 100% nobody would take part.' : 'Expected non-response or loss must be a number from 0 up to, but not including, 100%.' };
     const nrf = (n) => { const nr = nrRaw / 100; return nr > 0 ? Math.ceil(n / (1 - nr)) : n; };
     if (t === 'prop') {
-      const Z = ZC[v.conf] || 1.96, p = num('p') / 100, d = num('d') / 100, N = num('N');
+      const Z = ZC[v.conf] || 1.96, p = num('p') / 100, d = num('d') / 100, Nraw = v.N === undefined || v.N === null ? '' : String(v.N).trim(), N = Nraw === '' ? 0 : Number(Nraw);
+      /* 0.31: the population is a count of people, or it is left blank */
+      if (Nraw !== '' && !(N >= 1 && Math.floor(N) === N)) return { err: 'Population size must be a whole number of people, 1 or more. Leave it blank if the population is large or its size is not known.' };
       if (!(p > 0 && p < 1 && d > 0)) return null;
       const n0 = Z * Z * p * (1 - p) / (d * d); const n1 = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0; const n = Math.ceil(n1), nf = nrf(n);
       const lim = Math.min(p, 1 - p) / 2, pc = (x) => +(x * 100).toFixed(1);
@@ -250,11 +252,11 @@
   function ssOut() {
     const r = ssCalc();
     if (r && (r.err || r.infeasible)) {   /* PG 0.30: nothing to copy or insert until the plan is possible */
-      T.ss.last = '';
+      T.ss.last = ''; ssStale();
       $('ssOut').innerHTML = r.err ? '<p class="note warn" style="margin:0"><b>Check the values.</b> ' + D.esc(r.err) + '</p>' : '<p class="note warn" style="margin:0 0 12px"><b>Not feasible as planned.</b> ' + D.esc(r.infeasible) + '</p><h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><p class="small muted">There is no protocol text to copy until the plan is feasible.</p>';
       return;
     }
-    T.ss.last = r ? r.text : '';
+    T.ss.last = r ? r.text : ''; ssStale();
     $('ssOut').innerHTML = r ? (r.warn ? '<p class="note warn" style="margin:0 0 12px"><b>Check the precision.</b> ' + D.esc(r.warn) + '</p>' : '') + '<div class="big">' + r.n + ' <small>' + D.esc(r.unit) + '</small></div>' + (r.approach && r.approach !== r.n ? '<p style="margin:4px 0 0"><b>Plan to approach ' + r.approach + (r.aunit || '') + '</b> to allow for ' + D.esc(String(T.ss.v.nr)) + '% non-response or loss.</p>' : '') + '<h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><h4 style="margin:12px 0 6px">For your protocol</h4><p>' + D.esc(r.text) + '</p><div class="row"><button type="button" class="primary" id="ssCopy">Copy protocol text</button><a class="btn" href="#protocol" id="ssIns">Insert into protocol</a></div>' : '<p class="verdict">Enter your study\'s values to see the result.</p><p class="muted">Take each expected value from a published study you can cite. The examples in the boxes are only examples.</p>';
     const c = $('ssCopy'); if (c) c.addEventListener('click', () => D.copy(r.text));
     const i = $('ssIns'); if (i) i.addEventListener('click', () => { insertSS(); });
@@ -286,6 +288,7 @@
     T.proto = T.proto || {};
     $('pSecs').innerHTML = SECS.map(([k, t, g]) => '<div class="sec"><h3><label for="ps_' + k + '" style="font:inherit;margin:0">' + D.esc(t) + '</label></h3><p class="g">' + D.esc(g) + '</p><textarea id="ps_' + k + '" data-k="' + k + '"' + (k === 'title' ? ' style="min-height:70px"' : '') + '></textarea><div class="wc" id="wc_' + k + '"></div></div>').join('');
     SECS.forEach(([k]) => { $('ps_' + k).value = T.proto[k] || ''; wc(k); });
+    ssStale();
     $('pSecs').addEventListener('input', (e) => {
       const ta = e.target.closest('[data-k]'); if (!ta) return; T.proto[ta.dataset.k] = ta.value; wc(ta.dataset.k);
       clearTimeout(saveTimer); saveTimer = setTimeout(save, 500);
@@ -304,9 +307,19 @@
   function total() { const n = SECS.reduce((a, [k]) => a + words(T.proto[k]), 0); $('pCount').textContent = n + ' words in all'; }
   function insertSS() {
     const r = ssCalc(); if (!r || r.err || r.infeasible || !r.text) { D.toast(r && (r.err || r.infeasible) ? 'The sample size is not usable yet: fix it first' : 'Work out the sample size first'); location.hash = '#sample-size'; return; }
-    const ta = $('ps_sampling'); ta.value = (ta.value ? ta.value.trim() + '\n\n' : '') + r.text; T.proto.sampling = ta.value; wc('sampling'); save(); setTimeout(() => D.grow(ta), 60);
+    const ta = $('ps_sampling'), was = T.ss.ins && ta.value.indexOf(T.ss.ins) >= 0;   /* 0.31: the paragraph added last time is replaced, not left beside the new one */
+    ta.value = was ? ta.value.replace(T.ss.ins, r.text) : (ta.value ? ta.value.trim() + '\n\n' : '') + r.text; T.ss.ins = r.text; T.proto.sampling = ta.value; wc('sampling'); save(); setTimeout(() => D.grow(ta), 60); ssStale();
     if (location.hash !== '#protocol') location.hash = '#protocol';
-    setTimeout(() => ta.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); D.toast('Added to Sampling and sample size');
+    setTimeout(() => ta.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); D.toast(was ? 'The earlier sample size paragraph was replaced' : 'Added to Sampling and sample size');
+  }
+  function ssStale() {   /* the protocol still holds a sample size paragraph that no longer matches the values in the calculator */
+    const ta = $('ps_sampling'); if (!ta || !T.ss) return;
+    let n = $('ssStale'); const r = ssCalc(), cur = r && !r.err && !r.infeasible ? r.text : '';
+    const stale = !!(T.ss.ins && ta.value.indexOf(T.ss.ins) >= 0 && cur !== T.ss.ins);
+    if (!stale) { if (n) n.remove(); return; }
+    if (!n) { n = document.createElement('p'); n.id = 'ssStale'; n.className = 'note warn'; n.setAttribute('role', 'status'); ta.parentNode.insertBefore(n, ta.nextSibling); }
+    n.innerHTML = '<b>The sample size paragraph here is out of date.</b> The values in the calculator have changed since it was added. ' + (cur ? '<button type="button" class="small" id="ssRepl">Replace it with the new paragraph</button>' : 'The calculator has no usable result at present: <a href="#sample-size">check its values</a>.');
+    const b = $('ssRepl'); if (b) b.addEventListener('click', insertSS);
   }
   function insertTimeline() {
     if (!P || !P.join) { D.toast('Set your dates in My 36 Months first'); return; }

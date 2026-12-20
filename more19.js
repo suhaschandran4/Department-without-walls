@@ -48,7 +48,7 @@
       var b = e.target.closest('[data-olp]'); if (!b) return; var i = +b.getAttribute('data-olp');
       if (wc($('olp' + i).value) < 8) { $('olm' + i).textContent = 'Write your own line first.'; return; }
       $('olm' + i).textContent = '';
-      $('olo' + i).innerHTML = '<div class="note" style="margin-top:10px"><p><b>One way, from an unreviewed draft.</b> ' + esc(PR[i][2]) + '</p><p class="small" style="margin-bottom:0">' + esc(PR[i][3]) + '</p></div>';
+      $('olo' + i).innerHTML = '<div class="note" style="margin-top:10px"><p><b>One way, not yet checked by a teacher.</b> ' + esc(PR[i][2]) + '</p><p class="small" style="margin-bottom:0">' + esc(PR[i][3]) + '</p></div>';
     });
   }
 
@@ -155,7 +155,7 @@
       if (P.course === 'dnb2') { b.push({ h: 2, t: 'Thesis dates (NBEMS notice of 2023: check the current notice)' }); b.push({ li: 'Protocol: ' + D.fmt(D.addDays(j, 90)) }); b.push({ li: 'Thesis: ' + D.fmt(addM(j, 15)) }); }
       b.push({ h: 2, t: 'My own dates' });
       if (P.items.length) P.items.forEach(function (it) { b.push({ li: (it.done ? '[done] ' : '') + it.t + (it.d ? ': ' + D.fmt(D.parseD(it.d)) : '') }); }); else b.push({ p: 'None entered.' });
-      b.push({ p: 'From Department Without Walls, a draft for review. The quarter-by-quarter suggestions are not from any regulation. Your board, your university and your department decide.' });
+      b.push({ p: 'From Department Without Walls. The quarter-by-quarter suggestions are not from any regulation. Your board, your university and your department decide.' });
       (D.saveFile0 || D.saveFile)('My 24 months.docx', (D.docx0 || D.docx)(b));
     });
     draw24();

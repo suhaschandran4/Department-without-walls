@@ -110,14 +110,14 @@
     if (b.id === 'chDiscGo') {
       if (document.getElementById('chDisc').value.trim().length < 15) { document.getElementById('chDiscMsg').textContent = 'Write your own list first. Two lines are enough.'; return; }
       document.getElementById('chDiscMsg').textContent = '';
-      document.getElementById('chDiscOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>An unreviewed draft.</b> Compare it with your list. If you found something that is not here, you may be right.</p></div><ol class="chdisc">' +
+      document.getElementById('chDiscOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>Not yet checked by a teacher.</b> Compare it with your list. If you found something that is not here, you may be right.</p></div><ol class="chdisc">' +
         cur.disc.map(function (d) { return '<li><b>' + esc(d[0]) + '</b><br><span>To settle it: ' + esc(d[1]) + '</span></li>'; }).join('') + '</ol>';
       return;
     }
     if (b.id === 'chSumGo') {
       if (document.getElementById('chSum').value.trim().split(/\s+/).filter(Boolean).length < 20) { document.getElementById('chSumMsg').textContent = 'Write your own paragraph first: at least twenty words.'; return; }
       document.getElementById('chSumMsg').textContent = '';
-      document.getElementById('chSumOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>An unreviewed draft, and one way to say it.</b> A good summary gives the time course, says what has changed in the understanding of the case, and separates what is known from what is not.</p></div>' +
+      document.getElementById('chSumOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>Not yet checked by a teacher, and one way to say it.</b> A good summary gives the time course, says what has changed in the understanding of the case, and separates what is known from what is not.</p></div>' +
         '<div class="panel"><p>' + esc(cur.synth) + '</p><h4>Not yet known</h4><ul>' + cur.unknown.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul><h4>What the next doctor needs from you</h4><ul>' + cur.next.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>' +
         '<p class="small muted">Now read your own paragraph again. Did it say what is not known? Did it repeat a label that the file itself contradicts?</p>';
       return;

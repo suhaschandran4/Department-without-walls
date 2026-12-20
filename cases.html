@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.30">
+<link rel="stylesheet" href="styles.css?v=0.32">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
 .caselist{position:sticky;top:80px}
@@ -210,18 +210,18 @@ ul.pl li:first-child{border-top:0}
 <div id="rcOut"></div>
 </section>
 
-<section id="change" hidden data-h="848afdf2c2">
+<section id="change" hidden data-h="f901dd187f">
 <h2 style="margin-top:14px">A case that changes</h2>
 <p class="muted" style="max-width:76ch">Four fictional cases, each with a set of single facts to change: the age, the duration, a substance, a medical clue, what a relative says. Each time, write what changes in your reasoning and what stays the same, then open the notes. It is practice in holding a diagnosis open.</p>
-<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These four cases and their notes are unreviewed drafts, written for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These four cases and their notes have not yet been checked by a teacher. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="mutOut"></div>
 <div data-stamp></div>
 </section>
 
-<section id="chart" hidden data-h="e6d2c121a7">
+<section id="chart" hidden data-h="577725f832">
 <h2 style="margin-top:14px">The fragmented chart</h2>
 <p class="muted" style="max-width:76ch">A real file is never one story. It is an outpatient note, an old discharge summary, a nursing chart, a relative on the telephone and a reply from another department, and they do not agree. Here are two such files. Sort where each statement came from, find what does not fit, and write the story in one paragraph. Then open the draft.</p>
-<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> Both records are invented. The draft synthesis is one reading, written for teachers to correct. Nothing you type here is kept.</p></div>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> Both records are invented. The draft synthesis is one reading, written for teachers to correct. Nothing you type here is kept.</p></div>
 <div data-held="rc.chart"><div id="chartBox"></div></div>
 <h3 style="margin-top:26px">Habits worth keeping</h3>
 <ul style="max-width:76ch"><li>Write who said it. "Husband reports no past illness" is a different sentence from "no past illness".</li><li>A dated record and the person who lives with the patient usually outweigh a general statement made at night.</li>
@@ -231,11 +231,11 @@ ul.pl li:first-child{border-top:0}
 <div data-stamp="rc.chart" data-what="The fragmented chart"></div>
 </section>
 
-<section id="genogram" hidden data-h="ffffb4623f">
+<section id="genogram" hidden data-h="9428de9b25">
 <h2 style="margin-top:14px">Genogram</h2>
 <p class="muted" style="max-width:76ch">Three generations on one page: who is in the family, who lives with the patient, who has been ill and who has died. Fill in the rows and the drawing builds itself. Use roles such as father or older sister. Never a name, and never initials.</p>
-<p class="howrow noprint"><a class="howlink" href="howgeno.mp4" data-film="genogram"><span><b>Watch how to draw a genogram</b><small>18 seconds, silent, 0.4 MB, loaded only when you tap</small></span></a></p>
-<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> The symbols follow common usage and no teacher has checked them yet. Your department may draw some of them differently: follow your department. The example is invented.</p></div>
+<p class="howrow noprint"><a class="howlink" href="howgeno.mp4" data-film="genogram"><span><b>Watch how to draw a genogram</b><small>18 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> The symbols follow common usage and no teacher has checked them yet. Your department may draw some of them differently: follow your department. The example is invented.</p></div>
 <div id="genoBox" class="noab"></div>
 <h3 style="margin-top:26px">Presenting a genogram</h3>
 <ul style="max-width:76ch"><li>Start with the patient, then the parents, then brothers and sisters in order of birth.</li><li>Say who lives in the home before you say who has been ill.</li>
@@ -246,10 +246,10 @@ ul.pl li:first-child{border-top:0}
 <div data-stamp="rc.genogram" data-what="Genogram"></div>
 </section>
 
-<section id="lifechart" hidden data-h="d72bb19e56">
+<section id="lifechart" hidden data-h="e2af3a052b">
 <h2 style="margin-top:14px">Life chart</h2>
 <p class="muted" style="max-width:76ch">The course of a mood disorder on one line: episodes above and below, how severe, how long, which treatment was running, and what happened in the patient's life. Time is entered as the patient's age, never as dates.</p>
-<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed draft, first in the review queue.</b> A teaching aid for presenting a case. It is not a clinical record and not a rating scale, and it is not the NIMH Life Chart Method. The example is invented.</p></div>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> A teaching aid for presenting a case. It is not a clinical record and not a rating scale, and it is not the NIMH Life Chart Method. The example is invented.</p></div>
 <div id="lifeBox" class="noab"></div>
 <h3 style="margin-top:26px">What a life chart is for</h3>
 <ul style="max-width:76ch"><li>It shows the pattern that a list of admissions hides: how often, how long, and how long between.</li>
@@ -317,10 +317,10 @@ ul.pl li:first-child{border-top:0}
 
 </section>
 
-<section id="play" hidden data-h="648081b774">
+<section id="play" hidden data-h="86dbab959e">
 <h2 style="margin-top:14px">Play the patient</h2>
 <p class="muted" style="max-width:76ch">Long-case practice needs a patient, and patients for practice are scarce. Here a batchmate plays one from a script. Three people: one takes the history, one plays the patient, one watches with a checklist. Then change places.</p>
-<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These five scripts are fictional and are unreviewed drafts, written for faculty review. A script teaches the interview. It does not replace seeing patients with a teacher, and it certifies nothing.</p></div>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These five scripts are fictional and have not yet been checked by a teacher. A script teaches the interview. It does not replace seeing patients with a teacher, and it certifies nothing.</p></div>
 <div id="playOut"></div>
 <div data-stamp></div>
 </section>
@@ -457,31 +457,31 @@ ul.pl li:first-child{border-top:0}
 <details class="errcard"><summary><b>Overconfidence</b>: Feeling surer than the evidence allows, so that a senior is not called or a plan is not checked.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): After a calm interview, a resident is sure that a young man is safe to go home, and does not speak to his family, who know of an attempt last month.</p><p style="margin:0"><b>The question that catches it:</b> What would I need to know to be wrong, and who would know it?</p></div></details>
 <p class="small muted">Source: Croskerry P. The importance of cognitive errors in diagnosis and strategies to minimize them. Acad Med. 2003;78(8):775-80. <a href="https://doi.org/10.1097/00001888-200308000-00003" target="_blank" rel="noopener">doi:10.1097/00001888-200308000-00003</a>. The examples and questions are this toolkit's own.</p>
 </section>
-<section id="onecase" hidden data-h="9b9bedbf40">
+<section id="onecase" hidden data-h="53047e0635">
 <h2 style="margin-top:14px">One case, three years</h2>
 <p class="muted" style="max-width:76ch">A fictional case in three parts, one for each year of training. The same young man is met three times: at the first assessment, a few weeks later when new information arrives, and a year on. Each part has the tasks for that year and what a good answer includes. Teachers have a page of their own for each year.</p>
-<div class="note" style="max-width:80ch"><p style="margin:0">Fictional, and an unreviewed draft. It teaches reasoning, not treatment protocols: follow your consultant and your unit's protocols with real patients.</p></div>
+<div class="note" style="max-width:80ch"><p style="margin:0">Fictional, and not yet checked by a teacher. It teaches reasoning, not treatment protocols: follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="ocBox"></div>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.30"></script>
-<script src="core.js?v=0.30"></script>
-<script src="shell.js?v=0.30"></script>
-<script src="library.js?v=0.30"></script>
-<script src="learn.js?v=0.30"></script>
-<script src="clinical.js?v=0.30"></script>
-<script src="cases.js?v=0.30"></script>
-<script src="cases2.js?v=0.30"></script>
-<script src="mutate.js?v=0.30"></script>
-<script src="extras.js?v=0.30"></script>
-<script src="chart.js?v=0.30"></script>
-<script src="draw.js?v=0.30"></script>
+<script src="config.js?v=0.32"></script>
+<script src="core.js?v=0.32"></script>
+<script src="shell.js?v=0.32"></script>
+<script src="library.js?v=0.32"></script>
+<script src="learn.js?v=0.32"></script>
+<script src="clinical.js?v=0.32"></script>
+<script src="cases.js?v=0.32"></script>
+<script src="cases2.js?v=0.32"></script>
+<script src="mutate.js?v=0.32"></script>
+<script src="extras.js?v=0.32"></script>
+<script src="chart.js?v=0.32"></script>
+<script src="draw.js?v=0.32"></script>
 </body>
 </html>
