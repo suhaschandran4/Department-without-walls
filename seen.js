@@ -53,7 +53,7 @@
     return C.ENC.filter((e) => { const hay = (e.t + ' ' + e.kits.map((k) => (sem(k) || {}).t).join(' ')).toLowerCase(); return tk.every((w) => starts(hay, w)); });
   }
   function renderPick() {
-    const q = $('sq').value.trim();
+    const q = $('deskQ').value.trim();
     let html = '';
     if (q) {
       const hits = matches(q);
@@ -73,11 +73,11 @@
     const due = dueIds();
     $('dueBox').innerHTML = due.length ? '<div class="due"><b>Back today' + (due.length > 1 ? ' (' + due.length + ')' : '') + '.</b> You saw these a while ago. Two minutes each: answer the questions before you look.<div class="chips" style="margin-top:8px">' + due.map((id) => { const e = encOf(id); return '<button type="button" data-test="' + esc(id) + '">' + esc(e.t) + '</button>'; }).join('') + '</div></div>' : '';
   }
-  $('sq').addEventListener('input', renderPick);
-  $('sq').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const b = $('pick').querySelector('[data-e]') || $('sqOwn'); if (b) b.click(); });
+  $('deskQ').addEventListener('input', renderPick);
+  $('deskQ').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const b = $('pick').querySelector('[data-e]') || $('sqOwn'); if (b) b.click(); });
   $('pickBox').addEventListener('click', (e) => {
     const b = e.target.closest('[data-e]'); if (b) { openLoop(encOf(b.dataset.e)); return; }
-    if (e.target.id === 'sqOwn') { const t = $('sq').value.trim(); if (!t) return; const id = ownId(t); OWN[id] = t.charAt(0).toUpperCase() + t.slice(1); openLoop(encOf(id)); }
+    if (e.target.id === 'sqOwn') { const t = $('deskQ').value.trim(); if (!t) return; const id = ownId(t); OWN[id] = t.charAt(0).toUpperCase() + t.slice(1); openLoop(encOf(id)); }
   });
   $('dueBox').addEventListener('click', (e) => { const b = e.target.closest('[data-test]'); if (b) openLoop(encOf(b.dataset.test), true); });
 
@@ -102,8 +102,14 @@
     const cs = e.cs ? X.cases.find((c) => c.id === e.cs) : null;
     const kits = e.kits.map(sem).filter(Boolean);
     const cards = e.viva.map((i) => C.VIVA[i]).filter(Boolean);
-    const kitV = []; kits.forEach((s) => s.v.forEach((q) => kitV.push(q)));
-    const asks = []; if (cs) cs.d.forEach((q) => asks.push(q)); kits.forEach((s) => s.q.forEach((q) => asks.push(q)));
+    /* PG 0.30: only kit questions that fit this topic, and none that repeats an answer card */
+    const KW = (C.KW || {})[e.id], fits = (s) => !KW || KW.some((k) => (' ' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ')).indexOf(' ' + k) >= 0);
+    const cw = (s) => String(s).toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3);
+    const same = (a, b) => { const A = cw(a), B = cw(b); if (!A.length || !B.length) return false; return A.filter((w) => B.indexOf(w) >= 0).length / Math.min(A.length, B.length) >= 0.6; };
+    const kitV = []; kits.forEach((s) => s.v.forEach((q) => { if (fits(q) && !cards.some((c) => same(c[1], q)) && kitV.indexOf(q) < 0) kitV.push(q); }));
+    const asks = []; if (cs) cs.d.forEach((q) => asks.push(q)); kits.forEach((s) => s.q.forEach((q) => { if (fits(q)) asks.push(q); }));
+    const kitsF = KW ? kits.map((s, i) => [Object.assign({}, s, { o: s.o.filter(fits), v: s.v.filter(fits), q: s.q.filter(fits) }), i]).sort((a, b) => (b[0].o.length + b[0].v.length + b[0].q.length) - (a[0].o.length + a[0].v.length + a[0].q.length) || a[1] - b[1]).map((x) => x[0]) : kits;
+    const objs = []; kitsF.forEach((s) => s.o.forEach((x) => { if (objs.indexOf(x) < 0) objs.push(x); }));
     const phs = e.ph.map((i) => [i, C.PH[i]]).filter((x) => x[1]);
     const rc = e.rc ? C.RC.find((r) => r.id === e.rc) : null;
     const n = cnt(e.id);
@@ -114,7 +120,7 @@
         '<p class="small" style="margin:6px 0 0"><b>Ask the patient:</b> ' + esc(p.ask[0]) + '</p><p class="small" style="margin:4px 0 0"><a href="cases.html#phenomenology:' + pi + '">Test yourself on this pair</a>' +
         (phs.length > 1 ? '. Also: ' + phs.slice(1).map((x) => '<a href="cases.html#phenomenology:' + x[0] + '">' + esc(x[1].a.toLowerCase() + ' or ' + x[1].b.toLowerCase()) + '</a>').join(', ') : '') + '</p>';
     } else if (cs) one = '<h4>1. What a good work-up has</h4><p style="margin:0">' + esc(cs.b) + '.</p><p class="small muted" style="margin:6px 0 0">The hard part: ' + esc(cs.f.charAt(0).toLowerCase() + cs.f.slice(1)) + '.</p>';
-    else if (kits.length) one = '<h4>1. Check that you can</h4><ul class="tell">' + kits[0].o.slice(0, 2).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    else if (KW ? objs.length : kits.length) one = '<h4>1. Check that you can</h4><ul class="tell">' + (KW ? objs : kits[0].o).slice(0, 2).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     else one = '<h4>1. Name it</h4><p style="margin:0">Say in one sentence what you saw and what you were unsure about. That sentence is your question for step 3.</p>';
     let two = '<h4>2. Answer aloud, then check</h4>';
     if (cards.length) two += cards.slice(0, 3).map((v) => '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>').join('') + (kitV.length ? '<p class="small muted" style="margin:8px 0 0">Then, from the kit: ' + esc(kitV[n % kitV.length]) + '</p>' : '');
@@ -123,7 +129,7 @@
     const ask = asks.length ? asks[n % asks.length] : '';
     const three = '<h4>3. Ask tomorrow</h4>' + (ask ? '<p style="margin:0 0 8px">' + esc(ask) + '</p><button type="button" class="small" id="lpAsk" data-q="' + esc(ask) + '">Add to my questions</button>' : '<p class="muted" style="margin:0 0 8px">What is the one thing you would ask your consultant about this patient?</p><a class="btn small" href="#debrief">Write it in the debrief</a>');
     const lv = D.learn.level(e.id);
-    const lo = { t: e.t, kits: kits, cards: cards, pairs: phs, clinical: true };
+    const lo = { t: e.t, kits: kitsF, cards: cards, pairs: phs, clinical: true, g: e.g };
     const body = lv === 's' ? D.learn.support(lo) : (lv === 'x' ? D.learn.challenge(lo) : one + two + three);
     const whyBox = whyNext ? D.learn.whyHTML({ t: e.t, kit: e.kits[0] || '', ph: e.ph.length ? e.ph[0] : '', rc: e.rc, src: 'seen' }) : ''; whyNext = false;
     const testBar = testMode ? '<div class="due" style="margin-top:0"><b>You logged this ' + (n ? 'on ' + esc(D.fmt(D.parseD(SEEN.filter((x) => x.e === e.id).slice(-1)[0].d))) : 'earlier') + '.</b> Answer the questions in step 2 aloud before you open them.<div class="row" style="margin-top:8px"><button type="button" class="primary small" id="lpKnew">I could answer them</button><button type="button" class="small" id="lpNot">Not yet</button></div></div>' : '';
@@ -133,7 +139,7 @@
     if (cs) more.push('<li><a href="academics.html#' + cs.id + '">Case conference guide: ' + esc(cs.t) + '</a><div class="small muted">Present this patient, without identifiers, at your next case conference.</div></li>');
     if (e.post && PN[e.post]) more.push('<li><a href="postings.html#' + e.post + '">Posting guide: ' + esc(PN[e.post]) + '</a></li>');
     more.push('<li><a href="cases.html#record">Write the case up in Case Studio</a></li>');
-    const exam = kits.slice(0, 2).map((s) => '<li>' + esc(s.e) + ' <a class="small" href="atlas.html#writing:' + encodeURIComponent(s.e) + '">Practise against the clock</a></li>').join('');
+    const exam = (KW ? kits.filter((s) => fits(s.e)) : kits).slice(0, 2).map((s) => '<li>' + esc(s.e) + ' <a class="small" href="atlas.html#writing:' + encodeURIComponent(s.e) + '">Practise against the clock</a></li>').join('');
     $('loop').innerHTML =
       '<div class="loophead"><div><div class="small muted">' + esc((C.GROUPS.find((g) => g[0] === e.g) || ['', 'Your own topic'])[1]) + '</div><h2>' + esc(e.t) + '</h2></div><button type="button" class="small" id="lpBack">Choose another topic</button></div>' +
       testBar + whyBox +
@@ -149,7 +155,7 @@
     if (location.hash && location.hash !== '#today') { try { history.replaceState(null, '', '#today'); } catch (er) { location.hash = '#today'; } const sh = $('today'); if (sh && sh.hidden) { ['today', 'debrief', 'log', 'restart', 'first'].forEach((n) => { $(n).hidden = n !== 'today'; }); document.querySelectorAll('#tabs a').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#today'))); } }
     if (!keep) window.scrollTo({ top: Math.max(0, $('loop').getBoundingClientRect().top + window.scrollY - 90), behavior: 'auto' });
   }
-  function closeLoop() { cur = null; $('loop').hidden = true; $('loop').innerHTML = ''; $('pickBox').hidden = false; $('dueBox').hidden = false; $('sq').value = ''; renderPick(); renderDue(); }
+  function closeLoop() { cur = null; $('loop').hidden = true; $('loop').innerHTML = ''; $('pickBox').hidden = false; $('dueBox').hidden = false; $('deskQ').value = ''; renderPick(); renderDue(); }
   function logSeen(e, set, role, when) {
     const d = when && /^\d{4}-\d\d-\d\d$/.test(when) && when <= iso0 ? when : iso0;
     if (SEEN.some((x) => x.e === e.id && x.d === d && x.set === set)) { D.toast('Already logged for that day'); return; }
@@ -435,7 +441,7 @@
   function route() {
     if ((location.hash || '').slice(1).split(':')[0] !== 'today') return;
     const a = D.hashArg(); if (!a) return;
-    if (a.slice(0, 2) === 't=') { const t = a.slice(2).trim(); if (cur) closeLoop(); $('sq').value = t; renderPick(); const hits = matches(t); if (hits.length === 1) openLoop(hits[0]); return; }
+    if (a.slice(0, 2) === 't=') { const t = a.slice(2).trim(); if (cur) closeLoop(); $('deskQ').value = t; renderPick(); const hits = matches(t); if (hits.length === 1) openLoop(hits[0]); return; }
     const parts = a.split(':'); const e = encOf(parts[0]); if (e) openLoop(e, parts[1] === 'test');
   }
   window.addEventListener('hashchange', route); route();

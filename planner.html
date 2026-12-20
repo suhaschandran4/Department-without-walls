@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -103,7 +103,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html" aria-current="page">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html" aria-current="page">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -228,7 +228,7 @@
 </section>
 </section>
 
-<section id="catchup" hidden data-h="cafdf1c929">
+<section id="catchup" hidden data-h="45610dd5e3">
 <h2 style="margin-top:14px">Plans for the weeks ahead</h2>
 <p class="muted" style="max-width:72ch">Choose the plan you need and answer a few questions. You get a week-by-week plan that puts the urgent things first, fits the hours you really have, and leaves out what can wait.</p>
 <div class="grid2" style="align-items:start">
@@ -295,7 +295,7 @@
 <div data-stamp="nmc" data-what="What the NMC asks"></div>
 </section>
 
-<section id="two" hidden data-h="59415e392b">
+<section id="two" hidden data-h="08784bda55">
 <h2>A two-year course</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">For residents on the two-year DNB that follows a diploma, on a DPM, or on another two-year course. The 36-month planner does not fit you. This lays out 24 months from your own joining date.</p>
 <p class="note" style="max-width:82ch">Your course now sets your plan. Choose DNB after a diploma or DPM in the details of <a href="#plan">My plan</a>, and the month count, the posting order and the dates follow a 24-month course. This tab keeps the quarter-by-quarter suggestions.</p>
@@ -320,7 +320,7 @@
 <div data-stamp="pl.two" data-what="A two-year course"></div>
 </section>
 
-<section id="apply" hidden data-h="40a07e831b">
+<section id="apply" hidden data-h="c1583fd329">
 <h2>Applications</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">A senior resident post, a fellowship, an award, a first job, a practice of your own. Nobody teaches how to apply, and most first applications fail on a missing letter. Five sheets to plan with.</p>
 <div class="grid2" style="align-items:start">
@@ -362,23 +362,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="curriculum.js?v=0.29"></script>
-<script src="planner.js?v=0.29"></script>
-<script src="extras.js?v=0.29"></script>
-<script src="pdata.js?v=0.29"></script>
-<script src="forms.js?v=0.29"></script>
-<script src="more19.js?v=0.29"></script>
-<script src="ipsawards.js?v=0.29"></script>
-<script src="guides.js?v=0.29"></script>
-<script src="catchup.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="curriculum.js?v=0.30"></script>
+<script src="planner.js?v=0.30"></script>
+<script src="extras.js?v=0.30"></script>
+<script src="pdata.js?v=0.30"></script>
+<script src="forms.js?v=0.30"></script>
+<script src="more19.js?v=0.30"></script>
+<script src="ipsawards.js?v=0.30"></script>
+<script src="guides.js?v=0.30"></script>
+<script src="catchup.js?v=0.30"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <style>
 details.lab{margin:0}
 .labs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
@@ -65,7 +65,7 @@ details.lab summary .lt{font-weight:700}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html" aria-current="page">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html" aria-current="page">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -80,7 +80,7 @@ details.lab summary .lt{font-weight:700}
 <a href="#judgment">Clinical judgement</a><a href="#contra">Contradictions</a><a href="#talk">Hard conversations</a><a href="#skills">Therapy micro-skills</a><a href="#ward">A ward morning</a><a href="#year">One patient, one year</a><a href="#rx">Prescribing reasoning</a><a href="#research">Research in miniature</a><a href="#claims">Check the claim</a><a href="#culture">Language and culture</a>
 <a href="#exam">Beyond the interview</a><a href="#sensitive">Sensitive interviewing</a><a href="#ethics">Ethics in ten situations</a></nav>
 
-<section id="judgment" data-h="ee51e07b7d">
+<section id="judgment" data-h="3ef39dda0f">
 <h2 style="margin-top:14px">Clinical judgement</h2>
 <p class="muted" style="max-width:76ch">Each case comes in parts. Write what you think before you open the next part: your hypotheses, what would change your mind, and what needs a senior. The cases include a diagnosis that should stay open, a medical cause behind a psychiatric label, two experienced consultants who disagree, and a textbook plan that cannot happen where you work.</p>
 <div class="labs" id="cjList"></div>
@@ -91,7 +91,7 @@ details.lab summary .lt{font-weight:700}
 
 </section>
 
-<section id="talk" hidden data-h="d0955a620c">
+<section id="talk" hidden data-h="97fa6f3d36">
 <h2 style="margin-top:14px">Hard conversations</h2>
 <p class="muted" style="max-width:76ch">Eight conversations residents find hard. Each shows a version that goes less well and one that helps, how each may feel to the patient or family, and a five-minute exercise for two or three people. Practise aloud: reading a good sentence is not the same as saying it.</p>
 <div class="labs" id="tkList"></div>
@@ -107,20 +107,20 @@ details.lab summary .lt{font-weight:700}
 <div class="labs" id="msList"></div>
 </section>
 
-<section id="ward" hidden data-h="784766e3c2">
+<section id="ward" hidden data-h="a1944880ac">
 <h2 style="margin-top:14px">A ward morning</h2>
 <p class="muted" style="max-width:76ch">Ten things land on you at nine o'clock. Decide what each one needs, then compare. In some situations the right answer is to ask for help, and that is part of the skill.</p>
 <div id="wdOut"></div>
 </section>
 
-<section id="year" hidden data-h="33ad2a2e11">
+<section id="year" hidden data-h="d1b0e69360">
 <h2 style="margin-top:14px">One patient, one year</h2>
 <p class="muted" style="max-width:76ch">Most case teaching stops after the first assessment. Here you follow one fictional patient through six visits over a year: side effects, family, a relapse, new information that changes the diagnosis, and the question of stopping treatment.</p>
 <div class="labs" id="yrList"></div>
 <h3 style="margin-top:26px" id="dayafter">The day after</h3><p class="muted" style="max-width:76ch">The patient has gone back to work. What does it cost them to stay there?</p><ul><li>How much effort does a working day take now, compared with before?</li><li>What has the person given up to keep working: sleep, family time, friends, rest?</li><li>Do colleagues or the employer know, and does the person want them to?</li><li>Is the work itself making things worse?</li><li>What would make the work manageable for the next year?</li><li>Is the person well outside work too, or only managing at work?</li></ul><p class="small muted">Going back to work is a milestone, not the end of recovery.</p>
 </section>
 
-<section id="rx" hidden data-h="b6f26c490f">
+<section id="rx" hidden data-h="7603b429bd">
 <h2 style="margin-top:14px">Prescribing reasoning</h2>
 <p class="muted" style="max-width:76ch">Exercises in how to think about medicines, not what to prescribe. None of them gives doses: check those in your textbook, your formulary and your unit protocol, and decide changes with your consultant.</p>
 <div class="labs" id="rxList"></div>
@@ -230,17 +230,17 @@ details.lab summary .lt{font-weight:700}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="library.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="labs.js?v=0.29"></script>
-<script src="extras.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="library.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="labs.js?v=0.30"></script>
+<script src="extras.js?v=0.30"></script>
 </body>
 </html>

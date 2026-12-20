@@ -197,39 +197,45 @@
   }
   function ssCalc() {
     const t = T.ss.type, v = T.ss.v, num = (k) => parseFloat(v[k]);
-    const nrf = (n) => { const nr = (num('nr') || 0) / 100; return nr > 0 && nr < 1 ? Math.ceil(n / (1 - nr)) : n; };
+    /* PG 0.30: an impossible loss is refused, not ignored */
+    const nrRaw = v.nr === undefined || v.nr === null || String(v.nr).trim() === '' ? 0 : parseFloat(v.nr);
+    if (!(nrRaw >= 0 && nrRaw < 100)) return { err: nrRaw >= 100 ? 'Expected non-response or loss must be less than 100%: at 100% nobody would take part.' : 'Expected non-response or loss must be a number from 0 up to, but not including, 100%.' };
+    const nrf = (n) => { const nr = nrRaw / 100; return nr > 0 ? Math.ceil(n / (1 - nr)) : n; };
     if (t === 'prop') {
       const Z = ZC[v.conf] || 1.96, p = num('p') / 100, d = num('d') / 100, N = num('N');
       if (!(p > 0 && p < 1 && d > 0)) return null;
       const n0 = Z * Z * p * (1 - p) / (d * d); const n1 = N > 0 ? n0 / (1 + (n0 - 1) / N) : n0; const n = Math.ceil(n1), nf = nrf(n);
       const lim = Math.min(p, 1 - p) / 2, pc = (x) => +(x * 100).toFixed(1);
       const warn = d > lim + 1e-9 ? 'For an expected ' + pc(p) + '%, a precision of ' + pc(d) + ' points means the result could fall anywhere from ' + pc(Math.max(0, p - d)) + '% to ' + pc(Math.min(1, p + d)) + '%, which says little. Use a precision of at most ' + pc(lim) + ' points, ' + (p <= 0.5 ? 'half the expected proportion' : 'half the gap between it and 100%') + ', and agree it with your guide.' : '';
-      return { n: nf, unit: 'participants', warn: warn, sum: 'n = Z² × p × (1 − p) / d²\n  = ' + Z + '² × ' + p + ' × ' + (1 - p).toFixed(2) + ' / ' + d + '²\n  = ' + n0.toFixed(2) + (N > 0 ? '\nFinite population correction: ' + n0.toFixed(2) + ' / (1 + (' + n0.toFixed(2) + ' − 1) / ' + N + ') = ' + n1.toFixed(2) : '') + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + n + ' / ' + (1 - v.nr / 100).toFixed(2) + ' = ' + nf : ''),
-        text: 'The sample size was calculated with the formula n = Z²p(1 − p)/d², using an expected proportion of ' + v.p + '% (cite the source study), an absolute precision of ' + v.d + '% and a confidence level of ' + v.conf + '% (Z = ' + Z + ')' + (N > 0 ? ', with a finite population correction for a population of ' + N : '') + '. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, the final sample size is ' + nf + '.' : '') };
+      if (N > 0 && nf > N) return { n: n, approach: nf, unit: 'participants with complete data', warn: warn, text: '',
+        infeasible: 'With ' + N + ' eligible people, you would need to approach ' + nf + ' to obtain ' + n + ' with complete data at ' + nrRaw + '% non-response. That is not possible, so the study is not feasible under these assumptions. Widen the precision, reach a larger population, or plan with your guide to include all ' + N + ' and report the precision you can achieve.',
+        sum: 'n = Z² × p × (1 − p) / d² = ' + n0.toFixed(2) + '\nFinite population correction: ' + n0.toFixed(2) + ' / (1 + (' + n0.toFixed(2) + ' − 1) / ' + N + ') = ' + n1.toFixed(2) + '\nRounded up: ' + n + ' with complete data\nWith ' + nrRaw + '% non-response: ' + n + ' / ' + (1 - nrRaw / 100).toFixed(2) + ' = ' + nf + ' to approach, more than the ' + N + ' who exist' };
+      return { n: n, approach: nf, unit: 'participants with complete data', warn: warn, sum: 'n = Z² × p × (1 − p) / d²\n  = ' + Z + '² × ' + p + ' × ' + (1 - p).toFixed(2) + ' / ' + d + '²\n  = ' + n0.toFixed(2) + (N > 0 ? '\nFinite population correction: ' + n0.toFixed(2) + ' / (1 + (' + n0.toFixed(2) + ' − 1) / ' + N + ') = ' + n1.toFixed(2) : '') + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + n + ' / ' + (1 - v.nr / 100).toFixed(2) + ' = ' + nf : ''),
+        text: 'The sample size was calculated with the formula n = Z²p(1 − p)/d², using an expected proportion of ' + v.p + '% (cite the source study), an absolute precision of ' + v.d + '% and a confidence level of ' + v.conf + '% (Z = ' + Z + ')' + (N > 0 ? ', with a finite population correction for a population of ' + N : '') + '. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, ' + nf + ' people will be approached to obtain ' + n + ' with complete data.' : '') };
     }
     if (t === 'mean') {
       const Z = ZC[v.conf] || 1.96, sd = num('sd'), d = num('d'); if (!(sd > 0 && d > 0)) return null;
       const n0 = Math.pow(Z * sd / d, 2), n = Math.ceil(n0), nf = nrf(n);
-      return { n: nf, unit: 'participants', sum: 'n = (Z × SD / d)²\n  = (' + Z + ' × ' + sd + ' / ' + d + ')²\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + nf : ''),
-        text: 'The sample size was calculated with the formula n = (Z × SD/d)², using an expected standard deviation of ' + sd + ' (cite the source study), a precision of ' + d + ' and a confidence level of ' + v.conf + '%. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, the final sample size is ' + nf + '.' : '') };
+      return { n: n, approach: nf, unit: 'participants with complete data', sum: 'n = (Z × SD / d)²\n  = (' + Z + ' × ' + sd + ' / ' + d + ')²\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% non-response: ' + nf : ''),
+        text: 'The sample size was calculated with the formula n = (Z × SD/d)², using an expected standard deviation of ' + sd + ' (cite the source study), a precision of ' + d + ' and a confidence level of ' + v.conf + '%. This gives ' + n + '.' + (nf !== n ? ' Allowing for ' + v.nr + '% non-response, ' + nf + ' people will be approached to obtain ' + n + ' with complete data.' : '') };
     }
     if (t === 'twoprop') {
       const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, p1 = num('p1') / 100, p2 = num('p2') / 100;
       if (!(p1 > 0 && p1 < 1 && p2 > 0 && p2 < 1 && p1 !== p2)) return null;
       const pb = (p1 + p2) / 2; const top = Za * Math.sqrt(2 * pb * (1 - pb)) + Zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)); const n0 = top * top / Math.pow(p1 - p2, 2); const n = Math.ceil(n0), nf = nrf(n);
-      return { n: nf, unit: 'per group', sum: 'n per group = [Zα√(2p̄q̄) + Zβ√(p1q1 + p2q2)]² / (p1 − p2)², without continuity correction\n  p̄ = ' + pb.toFixed(3) + ', Zα = ' + Za + ', Zβ = ' + Zb + '\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
+      return { n: n, approach: nf, aunit: ' in each group', unit: 'per group with complete data', sum: 'n per group = [Zα√(2p̄q̄) + Zβ√(p1q1 + p2q2)]² / (p1 − p2)², without continuity correction\n  p̄ = ' + pb.toFixed(3) + ', Zα = ' + Za + ', Zβ = ' + Zb + '\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
         text: 'To detect a difference between ' + v.p1 + '% and ' + v.p2 + '% (cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed in each group (formula without continuity correction).' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + ' per group, ' + nf * 2 + ' in all.' : ' The total is ' + n * 2 + '.') };
     }
     if (t === 'twomean') {
       const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, sd = num('sd'), df = num('diff'); if (!(sd > 0 && df > 0)) return null;
       const n0 = 2 * Math.pow(Za + Zb, 2) * sd * sd / (df * df), n = Math.ceil(n0), nf = nrf(n);
-      return { n: nf, unit: 'per group', sum: 'n per group = 2 × (Zα + Zβ)² × SD² / Δ²\n  = 2 × (' + Za + ' + ' + Zb + ')² × ' + sd + '² / ' + df + '²\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
+      return { n: n, approach: nf, aunit: ' in each group', unit: 'per group with complete data', sum: 'n per group = 2 × (Zα + Zβ)² × SD² / Δ²\n  = 2 × (' + Za + ' + ' + Zb + ')² × ' + sd + '² / ' + df + '²\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + ' per group' + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf + ' per group' : '') + '\nTotal: ' + nf * 2,
         text: 'To detect a difference of ' + df + ' in mean scores (SD ' + sd + ', cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed in each group.' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + ' per group.' : '') };
     }
     if (t === 'corr') {
-      const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, r = num('r'); if (!(r > 0 && r < 1)) return null;
-      const C = 0.5 * Math.log((1 + r) / (1 - r)); const n0 = Math.pow((Za + Zb) / C, 2) + 3, n = Math.ceil(n0), nf = nrf(n);
-      return { n: nf, unit: 'participants', sum: 'C = 0.5 × ln((1 + r) / (1 − r)) = ' + C.toFixed(4) + '\nn = ((Zα + Zβ) / C)² + 3\n  = ((' + Za + ' + ' + Zb + ') / ' + C.toFixed(4) + ')² + 3\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf : ''),
+      const Za = ZA[v.a] || 1.96, Zb = ZB[v.pw] || 0.842, r = num('r'); if (isNaN(r)) return null; if (!(r > -1 && r < 1) || r === 0) return { err: 'Enter an expected correlation between −1 and 1, other than 0. A negative r is fine: the sample size depends on its size, not its sign.' }; const ra = Math.abs(r);
+      const C = 0.5 * Math.log((1 + ra) / (1 - ra)); const n0 = Math.pow((Za + Zb) / C, 2) + 3, n = Math.ceil(n0), nf = nrf(n);
+      return { n: n, approach: nf, unit: 'participants with complete data', sum: (r < 0 ? 'The sign of r does not change the sample size, so |r| = ' + ra + ' is used.\n' : '') + 'C = 0.5 × ln((1 + |r|) / (1 − |r|)) = ' + C.toFixed(4) + '\nn = ((Zα + Zβ) / C)² + 3\n  = ((' + Za + ' + ' + Zb + ') / ' + C.toFixed(4) + ')² + 3\n  = ' + n0.toFixed(2) + '\nRounded up: ' + n + (nf !== n ? '\nWith ' + v.nr + '% loss: ' + nf : ''),
         text: 'To detect a correlation of r = ' + r + ' (cite the source study) with ' + v.pw + '% power at a two-sided significance level of ' + v.a + ', ' + n + ' participants are needed (Fisher z method).' + (nf !== n ? ' Allowing for ' + v.nr + '% loss, we will recruit ' + nf + '.' : '') };
     }
     if (t === 'diag') {
@@ -243,8 +249,13 @@
   }
   function ssOut() {
     const r = ssCalc();
+    if (r && (r.err || r.infeasible)) {   /* PG 0.30: nothing to copy or insert until the plan is possible */
+      T.ss.last = '';
+      $('ssOut').innerHTML = r.err ? '<p class="note warn" style="margin:0"><b>Check the values.</b> ' + D.esc(r.err) + '</p>' : '<p class="note warn" style="margin:0 0 12px"><b>Not feasible as planned.</b> ' + D.esc(r.infeasible) + '</p><h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><p class="small muted">There is no protocol text to copy until the plan is feasible.</p>';
+      return;
+    }
     T.ss.last = r ? r.text : '';
-    $('ssOut').innerHTML = r ? (r.warn ? '<p class="note warn" style="margin:0 0 12px"><b>Check the precision.</b> ' + D.esc(r.warn) + '</p>' : '') + '<div class="big">' + r.n + ' <small>' + D.esc(r.unit) + '</small></div><h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><h4 style="margin:12px 0 6px">For your protocol</h4><p>' + D.esc(r.text) + '</p><div class="row"><button type="button" class="primary" id="ssCopy">Copy protocol text</button><a class="btn" href="#protocol" id="ssIns">Insert into protocol</a></div>' : '<p class="verdict">Enter your study\'s values to see the result.</p><p class="muted">Take each expected value from a published study you can cite. The examples in the boxes are only examples.</p>';
+    $('ssOut').innerHTML = r ? (r.warn ? '<p class="note warn" style="margin:0 0 12px"><b>Check the precision.</b> ' + D.esc(r.warn) + '</p>' : '') + '<div class="big">' + r.n + ' <small>' + D.esc(r.unit) + '</small></div>' + (r.approach && r.approach !== r.n ? '<p style="margin:4px 0 0"><b>Plan to approach ' + r.approach + (r.aunit || '') + '</b> to allow for ' + D.esc(String(T.ss.v.nr)) + '% non-response or loss.</p>' : '') + '<h4 style="margin:12px 0 6px">The worked sum</h4><div class="sum">' + D.esc(r.sum) + '</div><h4 style="margin:12px 0 6px">For your protocol</h4><p>' + D.esc(r.text) + '</p><div class="row"><button type="button" class="primary" id="ssCopy">Copy protocol text</button><a class="btn" href="#protocol" id="ssIns">Insert into protocol</a></div>' : '<p class="verdict">Enter your study\'s values to see the result.</p><p class="muted">Take each expected value from a published study you can cite. The examples in the boxes are only examples.</p>';
     const c = $('ssCopy'); if (c) c.addEventListener('click', () => D.copy(r.text));
     const i = $('ssIns'); if (i) i.addEventListener('click', () => { insertSS(); });
   }
@@ -292,7 +303,7 @@
   function wc(k) { const n = words(T.proto[k]); $('wc_' + k).textContent = n ? n + ' words' : ''; total(); }
   function total() { const n = SECS.reduce((a, [k]) => a + words(T.proto[k]), 0); $('pCount').textContent = n + ' words in all'; }
   function insertSS() {
-    const r = ssCalc(); if (!r) { D.toast('Work out the sample size first'); location.hash = '#sample-size'; return; }
+    const r = ssCalc(); if (!r || r.err || r.infeasible || !r.text) { D.toast(r && (r.err || r.infeasible) ? 'The sample size is not usable yet: fix it first' : 'Work out the sample size first'); location.hash = '#sample-size'; return; }
     const ta = $('ps_sampling'); ta.value = (ta.value ? ta.value.trim() + '\n\n' : '') + r.text; T.proto.sampling = ta.value; wc('sampling'); save(); setTimeout(() => D.grow(ta), 60);
     if (location.hash !== '#protocol') location.hash = '#protocol';
     setTimeout(() => ta.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); D.toast('Added to Sampling and sample size');

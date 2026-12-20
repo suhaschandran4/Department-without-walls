@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <style>
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .joblist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
@@ -59,7 +59,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html" aria-current="page">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html" aria-current="page">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -86,7 +86,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 <div id="ntOut"></div>
 </section>
 
-<section id="compress" hidden data-h="50b5b82834">
+<section id="compress" hidden data-h="699d68d2ea">
 <h2 style="margin-top:14px">One case, four notes</h2>
 <p class="muted" style="max-width:76ch">Residents often write the whole history every time. The skill is choosing what this reader needs today. Write the same fictional patient four ways. There are no model answers: each note has questions to ask of your own.</p>
 <div class="casebox">
@@ -98,7 +98,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 <div class="note" style="margin-top:18px;max-width:80ch"><p style="margin:0"><b>Now put your four side by side.</b> Which facts are in all four? Which appear in only one? Which did you never use? Those choices are the skill. Show the four to a senior resident and ask what they would cut.</p></div>
 </section>
 
-<section id="words" hidden data-h="f5bb8f4ea3">
+<section id="words" hidden data-h="5355ef539b">
 <h2 style="margin-top:14px">Say what you saw</h2>
 <p class="muted" style="max-width:76ch">The IPS and IToP consensus asks for the mental state examination in three layers: the heading, the patient's words, and your interpretation. Many notes skip to the third. Sort these twelve lines about an invented patient.</p>
 <ol class="sortlist" id="swList"></ol>
@@ -115,7 +115,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 </div>
 </section>
 
-<section id="phrases" hidden data-h="90d5e49ae9">
+<section id="phrases" hidden data-h="f3b50d9129">
 <h2>Unit phrasebook</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">Many residents train in a state whose language they do not speak. This is a place for your unit to write the questions of the history and the mental state in the language your patients use. Seniors who speak it write the lines, a teacher checks them, and the batch shares one file.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0"><b>No machine translation.</b> Translate the meaning, not the words, and write it as your patients would say it. A line counts as usable only when a teacher who speaks the language has checked it. For questions about safety and for consent, use an interpreter or a colleague who speaks the language whenever you can, even when the line is checked.</p></div>
@@ -135,7 +135,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 <div data-stamp></div>
 </section>
 
-<section id="oneline" hidden data-h="1fc3a595d4">
+<section id="oneline" hidden data-h="6fc2f0db7f">
 <h2>The one-line summary</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">Before you telephone a senior, hand over at night or open a presentation, say the patient in one or two sentences: who, with what and for how long, what matters now, and what you are asking.</p>
 <div class="panel" id="olBox">
@@ -154,7 +154,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 <div data-stamp="pr.oneline" data-what="The one-line summary"></div>
 </section>
 
-<section id="scales" hidden data-h="aff881b23f">
+<section id="scales" hidden data-h="d0982270ee">
 <h2>Rating scales: a directory</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">Fifty scales that psychiatry residents meet in the clinic, the examination and the thesis: what each measures, who rates it, how long it is, and whether you may simply use it.</p>
 <div class="note warn" style="max-width:82ch"><p><b>Read this first.</b> This directory does not reproduce any scale. Get the scale, its manual and its scoring from the owner. For a thesis, use a version validated in the language you will use, and do not translate a scale yourself or with a machine.</p>
@@ -217,7 +217,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 </div>
 </section>
 
-<section id="timeline" hidden data-h="ce686fa9ca">
+<section id="timeline" hidden data-h="ab2914d128">
 <h2 style="margin-top:14px">Clinical timeline</h2>
 <p class="muted" style="max-width:76ch">A long history makes sense once it is laid out in order. Add what happened and how long before today. One timeline serves the formulation, the presentation and the discussion. Use it for a case you are presenting, with no names, dates or places.</p>
 <div class="grid2" style="align-items:start">
@@ -261,17 +261,17 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="practice.js?v=0.29"></script>
-<script src="extras.js?v=0.29"></script>
-<script src="more19.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="practice.js?v=0.30"></script>
+<script src="extras.js?v=0.30"></script>
+<script src="more19.js?v=0.30"></script>
 </body>
 </html>

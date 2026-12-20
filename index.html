@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -80,7 +80,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main>
@@ -136,7 +136,7 @@
 <a class="room r1" href="thesis.html">
 <svg class="ico" viewBox="0 0 72 56" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="6" width="62" height="12" rx="2"/><circle cx="16" cy="29" r="5"/><circle cx="36" cy="29" r="5"/><circle cx="56" cy="29" r="5"/><rect x="44" y="39" width="20" height="14" rx="1"/><path d="M48 44h12M48 48h9"/></svg>
 <span class="rn">Research room</span><span class="tool">Thesis Navigator</span>
-<span class="what">From choosing a design to an accepted thesis and a first-author paper, with the sums done and a troubleshooting guide.</span>
+<span class="what">From choosing a design to submitting your thesis and preparing a first-author paper, with the sums done and a troubleshooting guide.</span>
 <svg class="door" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="35" width="40" height="6" fill="var(--plan)"/><path d="M2 38V3" stroke="#fff" stroke-width="2"/><path d="M2 3a35 35 0 0 1 35 35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 </a>
 <div class="corridor" aria-hidden="true"><span class="you"><i></i>You are here</span><span class="lbl">Corridor</span></div>
@@ -190,7 +190,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India: MD, DNB and DPM</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.29, draft for review</div>
+<div>Revision</div><div>0.30, draft for review</div>
 </div>
 </div>
 </div>
@@ -203,7 +203,7 @@
 <div>
 <h2>Start with your joining date</h2>
 <p>Enter the day you joined, MD or DNB, and your exam month in My 36 Months. The toolkit works out every deadline from there: the year-one certificates, your district residency, the thesis stages, the conference work and the exam. Then it shows you this week's seminar topic and where your thesis should be.</p>
-<span id="qsMark" hidden></span><div id="qsBox"><form class="qs" id="qsForm" novalidate><div class="field"><label for="qsJoin">The day you joined your residency</label><input type="date" id="qsJoin"></div><div class="field" style="min-width:120px;flex:0 1 150px"><label for="qsCourse">Course</label><select id="qsCourse"><option value="md">MD</option><option value="dnb">DNB</option></select></div><button class="primary" type="submit">Build my 36 months</button></form>
+<span id="qsMark" hidden></span><div id="qsBox"><form class="qs" id="qsForm" novalidate><div class="field"><label for="qsJoin">The day you joined your residency</label><input type="date" id="qsJoin"></div><div class="field" style="min-width:120px;flex:0 1 150px"><label for="qsCourse">Course</label><select id="qsCourse"><option value="md">MD</option><option value="dnb">DNB after MBBS</option><option value="dnb2">DNB after a diploma</option><option value="dpm">DPM</option></select></div><button class="primary" type="submit">Build my plan</button></form>
 <p class="small muted" id="qsMsg" style="margin:0 0 10px">It takes ten seconds. You can change every date later.</p></div>
 <div class="row"><a class="btn" href="planner.html">See an example plan</a><a class="btn" href="academics.html">See this week's sessions</a></div>
 </div>
@@ -280,7 +280,7 @@
 <div>
 <h2>Ground rules</h2>
 <ul class="rules">
-<li><b>Your guide and your university come first.</b> This toolkit follows the NMC curriculum and PGMER-2023, but universities add their own rules. Where they differ, follow your university.</li>
+<li><b>The law and binding regulations come first.</b> Then your university and your guide. This toolkit follows the NMC curriculum and PGMER-2023, but it is not an NMC, NBEMS or university document: where it differs from them, follow them.</li>
 <li><b>It does not replace teachers.</b> It gives structure where teaching is thin, and it works best when a teacher chairs, checks and signs.</li>
 <li><b>No patient identifiers, anywhere.</b> Not in case records, not in AI prompts, not in shared files.</li>
 <li><b>It gives structure and questions, not notes.</b> There are no chapter summaries here, and very few answers: 62 cards carry key points, and everything else sends you to a textbook, a patient or a teacher. The reading and the thinking are still yours.</li>
@@ -289,7 +289,7 @@
 </div>
 <div>
 <h2>Your data</h2>
-<p>There is no login and no server. On your own phone or computer, what you type is saved in that browser only. Clearing your browser data erases it, so save a backup file every month. On a shared computer, say so when you are asked, and nothing is kept after you close the tab.</p>
+<p>There is no login, and nothing you type is sent to a server. On your own phone or computer, what you type is saved in that browser only. Clearing your browser data erases it, so save a backup file every month. On a shared computer, say so when you are asked, and nothing is kept after you close the tab.</p>
 <div class="row"><a class="btn" href="about.html#data">Back up or restore</a><a class="btn" href="about.html">About and sources</a></div>
 </div>
 </div>
@@ -297,16 +297,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="curriculum.js?v=0.29"></script>
-<script src="clinical.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="curriculum.js?v=0.30"></script>
+<script src="clinical.js?v=0.30"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -317,7 +317,7 @@
     const d = D.parseD(document.getElementById('qsJoin').value);
     if (!d || d > D.addDays(D.today(), 60) || d < D.addMonths(D.today(), -60)) { document.getElementById('qsMsg').textContent = 'Enter the date you joined.'; document.getElementById('qsJoin').focus(); return; }
     if (!D.store.set('profile', D.profileDefaults(d, document.getElementById('qsCourse').value))) { document.getElementById('qsMsg').textContent = 'This browser is not saving data. Open My 36 Months instead.'; return; }
-    setFirst(false); render(); arrange(); D.toast('Your 36 months are ready'); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setFirst(false); render(); arrange(); D.toast('Your ' + D.courseMonths(D.getProfile()) + ' months are ready'); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   /* a first visit shows three things; everything else is one tap away */
   const H = document.documentElement, qsBox = document.getElementById('qsBox'), dForm = document.getElementById('deskForm');

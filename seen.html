@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -27,7 +27,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html" aria-current="page">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -42,18 +42,18 @@
 <a href="#today">Seen today</a><a href="#debrief">Two-question debrief</a><a href="#log">What I have seen</a><a href="#feedback">Feedback and meetings</a><a href="#restart">A focused week</a><a href="#first">Before your first</a><a href="#unwritten">Things nobody tells you</a><a href="#rules">Leave and hours</a><a href="#hard">When the training is the hard part</a>
 </nav>
 
-<section id="today" data-h="590d20f983">
+<section id="today" data-h="7af7d1a407">
 <div id="dueBox"></div>
 <p class="due small" id="cbDueTip" hidden></p>
 <div id="pickBox">
-<div class="field" style="max-width:560px;margin:14px 0 4px"><label for="sq">What did you see today?<span class="hint">A diagnosis, a problem or a situation. No names or details.</span></label><input id="sq" type="search" autocomplete="off" placeholder="For example: catatonia, delirium, lithium"></div>
+<div class="field" style="max-width:560px;margin:14px 0 4px"><label for="deskQ">What did you see today?<span class="hint">A diagnosis, a problem or a situation. No names or details.</span></label><input id="deskQ" type="search" autocomplete="off" placeholder="For example: catatonia, delirium, lithium"></div>
 <div id="sqNone"></div>
 <div class="pick" id="pick"></div>
 </div>
 <div id="loop" hidden></div>
 </section>
 
-<section id="debrief" hidden data-h="fad88f3dab">
+<section id="debrief" hidden data-h="efdc0b0fef">
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="dbForm" novalidate>
 <h3>Two questions before you leave <span class="clock">about 2 min</span></h3>
@@ -85,7 +85,7 @@
 <p class="small muted">Learning from what happened later follows the idea of diagnostic calibration in AHRQ's Calibrate Dx.</p><p class="small muted">Sources: Agency for Healthcare Research and Quality. Calibrate Dx: a resource to improve diagnostic decisions. Rockville (MD): AHRQ; 2022. AHRQ Publication No. 22(23)-0047-2-EF. <a href="https://www.ahrq.gov/diagnostic-safety/tools/calibrate-dx.html" target="_blank" rel="noopener">www.ahrq.gov/diagnostic-safety/tools/calibrate-dx.html</a>.</p>
 </section>
 
-<section id="feedback" hidden data-h="cbfd89b02c">
+<section id="feedback" hidden data-h="28d5f9c54d">
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="fbForm" novalidate>
 <h3>Feedback I was given <span class="clock">about 2 min</span></h3>
@@ -118,7 +118,7 @@
 <p class="small muted" style="margin-top:12px;max-width:76ch">Private, and saved on this device only. This is your own record for learning. It is not an assessment, and no teacher sees it unless you show it.</p>
 </section>
 
-<section id="log" hidden data-h="88c93cee14">
+<section id="log" hidden data-h="ffe2078ba8">
 <div class="tiles" id="lgTiles" style="margin-top:14px"></div>
 <h2 style="margin-top:22px">What I have seen</h2>
 <p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
@@ -189,20 +189,20 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="library.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="curriculum.js?v=0.29"></script>
-<script src="clinical.js?v=0.29"></script>
-<script src="seen.js?v=0.29"></script>
-<script src="extras.js?v=0.29"></script>
-<script src="guides.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="library.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="curriculum.js?v=0.30"></script>
+<script src="clinical.js?v=0.30"></script>
+<script src="seen.js?v=0.30"></script>
+<script src="extras.js?v=0.30"></script>
+<script src="guides.js?v=0.30"></script>
 </body>
 </html>

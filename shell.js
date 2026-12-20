@@ -782,7 +782,8 @@
     var words = count(s.innerText), holders = [].slice.call(s.querySelectorAll('[data-form]'));
     holders.forEach(function (f) { words -= count(f.innerText); });
     var forms = holders.map(function (f) { return (window.DWWF_FORMS || {})[f.getAttribute('data-form')]; }).filter(Boolean);
-    var mins = Math.max(1, Math.round(Math.max(0, words) / 180)), t = 'About ' + mins + (mins === 1 ? ' minute' : ' minutes') + ' to read.';
+    var mins = Math.max(1, Math.round(Math.max(0, words) / 180)), tools = s.querySelector('textarea, select, input:not([type]), input[type=text], input[type=number], input[type=date], input[type=search]');
+    var t = 'About ' + mins + (mins === 1 ? ' minute' : ' minutes') + ' to read' + (tools ? ', not counting the time to use its tools.' : '.');   /* 0.30: reading time is not the time a tool takes */
     if (forms.length) {
       var kept = forms.filter(function (f) { return f.keep && f.keep !== 'none'; }).length, one = forms.length === 1;
       t += ' ' + forms.length + (one ? ' sheet' : ' sheets') + ' to fill. ' + (kept === forms.length ? 'What you type in ' + (one ? 'it' : 'them') + ' is kept on this device.' : (kept === 0 ? 'What you type is not kept: download or copy it.' : 'Some sheets are kept on this device and some are not: each one says.'));
@@ -2338,7 +2339,8 @@
       if (opt.about) cards.push('<div class="pcard"><h3>About these cards</h3>' + opt.about.map(function (p) { return '<p>' + esc(p).replace('{date}', esc(now)) + '</p>'; }).join('') + foot + '</div>');
       var old = $('pcards'); if (old) old.parentNode.removeChild(old);
       var box = document.createElement('div'); box.id = 'pcards'; box.innerHTML = cards.slice(0, 8).join(''); document.body.appendChild(box);
-      var bad = fitCards(box);
+      var cardFonts = (document.fonts && document.fonts.load) ? Promise.all(['400 10px Barlow', '700 10px Barlow', '700 14px "Barlow Condensed"'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();   /* 0.30 */
+      return cardFonts.then(function () { var bad = fitCards(box);
       return new Promise(function (res) {
         function qr() { try { var c = window.qrcode(0, 'M'); c.addData(opt.qr[0]); c.make(); $('pcQr').innerHTML = c.createSvgTag({ cellSize: 3, margin: 1, scalable: true }); } catch (e) {} res({ n: box.children.length, missing: miss, tight: bad }); }
         if (!opt.qr) res({ n: box.children.length, missing: miss, tight: bad });
@@ -2350,7 +2352,7 @@
         try { window.print(); } catch (e) {}
         setTimeout(function () { if (!(window.matchMedia && matchMedia('print').matches)) clean(); }, 1500);
         return r;
-      });
+      }); });
     });
   };
   var tpc = $('tpcBtn');
@@ -3549,5 +3551,56 @@
       var d = all[Math.floor(Math.random() * all.length)]; d.open = true;
       try { d.scrollIntoView({ block: 'center' }); } catch (x) {} var s = d.querySelector('summary'); if (s) s.focus();
     });
+  });
+})();
+
+/* ---- MORE30: PG 0.30 and Faculty 0.22 ---- */
+(function () {
+  var D = window.DWW; if (!D) return;
+  var FA = /faculty/i.test(((document.querySelector('.top .edition') || {}).textContent) || '');
+  /* a section opened from a link lands below the bar that stays at the top, with the Save this place row above it in full view */
+  (function () {
+    var t = document.querySelector('.top'); if (!t) return;
+    /* the room's own section links (All sections, the tabs) stay in full view above the section, or the Save this place row at least */
+    var pad = function () {
+      var h = t.offsetHeight, a = document.getElementById('allSec'); if (!a || !a.offsetHeight) a = document.getElementById('tabs');
+      if (!a || !a.offsetHeight) return h + 72;
+      var id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)).split(':')[0]; } catch (e) {} var sec = id && document.getElementById(id);
+      if (!(sec && sec.tagName === 'SECTION' && !sec.hidden)) sec = [].filter.call(document.querySelectorAll('main section[id]'), function (x) { return !x.hidden && (a.compareDocumentPosition(x) & 4); })[0];
+      if (sec) { var g = sec.getBoundingClientRect().top - a.getBoundingClientRect().top; if (g > 0 && g < innerHeight * 0.45) return h + g + 8; }
+      return h + 72;
+    };
+    var set = function () { if (t.offsetHeight) document.documentElement.style.scrollPaddingTop = pad() + 'px'; };
+    set(); document.addEventListener('DOMContentLoaded', set); addEventListener('resize', set); addEventListener('hashchange', function () { setTimeout(set, 80); });
+    addEventListener('load', function () {
+      var was = parseFloat(document.documentElement.style.scrollPaddingTop) || 0; set();
+      var now = parseFloat(document.documentElement.style.scrollPaddingTop) || 0, id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)).split(':')[0]; } catch (e) {} var el = id && document.getElementById(id);
+      if (el && now !== was && Math.abs(el.getBoundingClientRect().top - was) < 3) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }   /* the first jump used the old offset */
+    });
+  })();
+  /* PG: the Open Clinic says it is running only when a department has set a date */
+  if (!FA) later(function () { var st = document.getElementById('ocStatus'), c = (D.CFG || {}).clinic || {}; if (st && D.parseD && D.parseD(c.next)) { st.textContent = 'Running: the next date is below'; st.className = 'status'; } });
+  function later(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(f, 0); }); else setTimeout(f, 0); }
+  /* PG: a two-year course is called My 24 Months wherever the planner is named */
+  if (!FA) later(function () {
+    try {
+      var p = D.getProfile && D.getProfile(); if (!p || !p.join || !D.courseMonths || D.courseMonths(p) !== 24) return;
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) { if (n.nodeValue.indexOf('My 36 Months') >= 0 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) list.push(n); }
+      list.forEach(function (x) { x.nodeValue = x.nodeValue.split('My 36 Months').join('My 24 Months'); });
+      if (document.title.indexOf('My 36 Months') >= 0) document.title = document.title.split('My 36 Months').join('My 24 Months');
+    } catch (e) {}
+  });
+  /* Faculty Tools desk: the search box at the top fills the library's own search */
+  if (FA) later(function () {
+    var top = document.getElementById('tlTop'), go = document.getElementById('tlTopGo'); if (!top) return;
+    function fill(jump) {
+      var q = document.getElementById('tlQ'); if (!q) return;
+      q.value = top.value; q.dispatchEvent(new Event('input', { bubbles: true }));
+      if (jump) { var l = document.getElementById('toolsLib'); if (l) l.scrollIntoView({ block: 'start' }); }
+    }
+    top.addEventListener('input', function () { fill(false); });
+    top.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fill(true); } });
+    if (go) go.addEventListener('click', function () { fill(true); });
   });
 })();

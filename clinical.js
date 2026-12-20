@@ -62,7 +62,12 @@ window.DWW_CLIN = {
     ['Consultation-liaison', 'What are the features of the Confusion Assessment Method?', 'Acute onset with a fluctuating course, and inattention, together with either disorganised thinking or an altered level of consciousness.'],
     ['Community psychiatry', 'What are the main components of the District Mental Health Programme?', 'Early detection and treatment in the community, training of general health staff, public awareness, and monitoring through simple records. Later additions include school and college programmes, workplace stress management and suicide prevention.'],
     ['Community psychiatry', 'What is Tele MANAS?', 'The national tele-mental health programme, launched in October 2022. A free helpline on 14416, open at all hours, with state cells of trained counsellors and mental health specialists as the first tier, and specialists in District Mental Health Programme units and medical colleges as the second.'],
-    ['Child psychiatry', 'How do oppositional defiant disorder and conduct disorder differ?', 'Oppositional defiant disorder: angry or irritable mood with argumentative, defiant behaviour, mostly towards adults, without serious violation of others\' rights. Conduct disorder: repeated violation of others\' basic rights or major rules, such as aggression, destruction, deceit or theft.']
+    ['Child psychiatry', 'How do oppositional defiant disorder and conduct disorder differ?', 'Oppositional defiant disorder: angry or irritable mood with argumentative, defiant behaviour, mostly towards adults, without serious violation of others\' rights. Conduct disorder: repeated violation of others\' basic rights or major rules, such as aggression, destruction, deceit or theft.'],
+    ['Child psychiatry', 'How does school refusal differ from truancy?', 'In school refusal the child stays at home with the parents\' knowledge, is distressed at the thought of school, and often has headaches or stomach aches on school mornings that settle by midday or at weekends. It is commonly linked to separation anxiety, social anxiety, depression or bullying. In truancy the child hides the absence from the parents, is not anxious about school, and it often goes with conduct problems.'],
+    ['Child psychiatry', 'How do you assess a child who refuses to go to school?', 'Hear from the child, the parents and the school. Ask when it began, what happens on a school morning, and what the child fears: leaving a parent, other children, bullying, a teacher, or work that is too hard. Check mood, sleep and the physical complaints, look for a learning difficulty, and ask about stresses at home. Count how much school has been missed.'],
+    ['Child psychiatry', 'What are the principles of managing school refusal?', 'Plan an early return to school, in steps if needed, agreed with the child, the parents and the school. Treat the anxiety or depression behind it; cognitive behavioural therapy is the main psychological treatment. Help the parents keep a calm, consistent morning routine, and agree a safe person and place at school. The longer the absence, the harder the return.'],
+    ['Child psychiatry', 'How does anxiety show itself in a young child?', 'Often through the body and behaviour rather than words: stomach aches, headaches, clinging, crying or tantrums at separation, avoidance and poor sleep. Separation anxiety, specific phobias and selective mutism are commoner in younger children; social anxiety and panic become commoner in adolescence.'],
+    ['Psychopathology', 'How does prolonged grief disorder differ from ordinary grief?', 'Grief is expected after a death and usually eases with time. In prolonged grief disorder (ICD-11), a persistent longing for, or preoccupation with, the person who died, with intense emotional pain, lasts at least six months after the loss, clearly exceeds the norms of the person\'s culture and religion, and impairs functioning. DSM-5-TR asks for at least twelve months in adults.']
   ],
   RC: [
     { id: 'r1', t: 'The man who stopped speaking', bias: 'Premature closure',
@@ -213,6 +218,7 @@ window.DWW_CLIN = {
   /* answer cards (v) and look-alike pairs (p) that belong to a kit directly, by index */
   KIT: { s1: { v: [14, 15, 16] }, s2: { v: [9, 10, 11, 12], p: [8] }, s3: { v: [5, 6, 7, 8, 13], p: [9] }, s4: { v: [1], p: [1, 2] }, s5: { v: [0, 2, 3, 4], p: [4, 5, 6, 7, 3] }, s17: { v: [28, 29, 30] }, s36: { v: [45] }, s71: { v: [44, 46] }, s72: { v: [43] }, s73: { v: [31] }, s75: { v: [32] }, s59: { v: [53] }, s62: { v: [51] }, s66: { v: [52, 54] }, s67: { v: [59, 60] } },
   GROUPS: [['psy', 'Psychosis'], ['mood', 'Mood and suicide'], ['anx', 'Anxiety, stress, body and personality'], ['sub', 'Substance use'], ['org', 'Liaison, old age and neurology'], ['cap', 'Children and adolescents'], ['law', 'Emergency, law and services']],
+  KW: {childanx: ['anx', 'school', 'refus', 'separat', 'mutis', 'phobi', 'worr', 'fear'], enuresis: ['enur', 'encop', 'wet', 'soil', 'toilet', 'elimin', 'bladder', 'alarm'], tics: ['tic', 'toure'], gender: ['gender'], dhat: ['dhat', 'sexual', 'erect', 'ejacul', 'semen', 'koro', 'cultur', 'explanat'], nonadh: ['adher', 'stop', 'refus', 'insight', 'medicin', 'injectab', 'depot'], pain: ['pain', 'opioi', 'alexit', 'gate', 'bodily', 'somat'], grief: ['grief', 'bereav', 'mourn', 'adjust', 'loss'], gad: ['anx', 'panic', 'phobi', 'social', 'worr', 'fear', 'expos', 'desens', 'agora']},   /* PG 0.30: words that a kit question must hold to be shown for this topic */
   ENC: [
     /* id, title, group, kits, case guide, posting, viva cards (index), phenomenology pairs (index), reasoning case */
     ['fep', 'First-episode psychosis', 'psy', ['s9', 's10', 's11'], 'c1', 'gen', [0, 3, 48, 15], [1, 4, 5], ''],
@@ -231,11 +237,11 @@ window.DWW_CLIN = {
     ['perinatal', 'A postpartum or perinatal disorder', 'mood', ['s48'], 'c7', 'cl', [24, 25], [], ''],
     ['ect', 'A patient receiving ECT', 'mood', ['s18'], '', 'gen', [25, 26, 27], [], ''],
     ['lithium', 'Lithium: starting, monitoring or toxicity', 'mood', ['s15'], '', 'gen', [18, 19, 24], [], ''],
-    ['grief', 'Grief or an adjustment disorder', 'mood', ['s90', 's22'], 'c30', 'gen', [50], [], ''],
+    ['grief', 'Grief or an adjustment disorder', 'mood', ['s90', 's22'], 'c30', 'gen', [66], [], ''],
 
     ['ocd', 'Obsessive-compulsive disorder', 'anx', ['s21'], 'c8', 'gen', [47], [0, 3, 10], ''],
     ['panic', 'Panic disorder', 'anx', ['s19'], 'c9', 'gen', [], [], ''],
-    ['gad', 'Generalised anxiety, social anxiety or a phobia', 'anx', ['s19', 's20'], '', 'gen', [51], [], ''],
+    ['gad', 'Generalised anxiety, social anxiety or a phobia', 'anx', ['s19', 's20'], '', 'gen', [], [], ''],
     ['ptsd', 'PTSD or an acute stress reaction', 'anx', ['s22'], '', 'gen', [], [], ''],
     ['dissoc', 'A dissociative or functional neurological disorder', 'anx', ['s23'], 'c10', 'gen', [], [9], ''],
     ['possess', 'A possession or trance state', 'anx', ['s23', 's78'], 'c11', 'gen', [], [], ''],
@@ -269,7 +275,8 @@ window.DWW_CLIN = {
     ['sld', 'Specific learning disorder', 'cap', ['s41'], '', 'cap', [], [], ''],
     ['conduct', 'Conduct or oppositional problems', 'cap', ['s42'], '', 'cap', [61], [], ''],
     ['tics', 'Tics or Tourette syndrome', 'cap', ['s43'], '', 'cap', [], [10], ''],
-    ['childanx', 'Childhood anxiety, school refusal or enuresis', 'cap', ['s43', 's37'], '', 'cap', [35], [], ''],
+    ['childanx', 'Childhood anxiety or school refusal', 'cap', ['s43', 's37'], '', 'cap', [62, 63, 64, 65], [], ''],
+    ['enuresis', 'Enuresis or encopresis', 'cap', ['s43'], '', 'cap', [35], [], ''],
     ['adoldep', 'Adolescent depression or self-harm', 'cap', ['s44'], 'c21', 'cap', [55], [], ''],
     ['abuse', 'A concern about abuse or neglect', 'cap', ['s83'], '', 'cap', [], [], ''],
 

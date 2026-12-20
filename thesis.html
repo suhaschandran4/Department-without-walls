@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -67,7 +67,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html" aria-current="page">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html" aria-current="page">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -134,7 +134,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <div id="dOut"></div>
 </section>
 
-<section id="sample-size" hidden data-h="4ed5272cb9">
+<section id="sample-size" hidden data-h="1d25db920b">
 <h3>Sample size</h3>
 <p class="muted" style="max-width:70ch">Choose your design, enter assumptions from published studies, and copy the worked sum into your protocol. Show it to a statistician before you freeze it.</p>
 <div class="calc">
@@ -251,7 +251,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </div>
 </section>
 
-<section id="small" hidden data-h="d83bd9c8c6">
+<section id="small" hidden data-h="891a540cb1">
 <h2 style="margin-top:14px">First poster, first letter, first case report</h2>
 <p class="muted" style="max-width:76ch">Small pieces teach the habits of publishing before the thesis does: one message, the journal's rules, consent, an agreed author list. Each form below is a place to draft. Nothing is sent anywhere.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">Ask your guide before you start, and agree the authors at the beginning. For a case report, get the patient's written consent for publication before you write, and remove everything that could identify them. Never type a patient's name, number or address into these forms.</p></div>
@@ -284,7 +284,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </form>
 </section>
 </section>
-<section id="journal" hidden data-h="7ee13238b7">
+<section id="journal" hidden data-h="bfadcf5a7c">
 <h2 style="margin-top:14px">Journals and reviewers</h2>
 <p class="muted" style="max-width:76ch">Two things nobody teaches: how to choose where to send a paper, and how to answer the reviewers when it comes back.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0"><b>Journals that take a fee and publish anything.</b> They often write to you first, promise acceptance in days, and name indexes they are not in. Check the index's own website, ask your guide, and use the checklist at Think. Check. Submit. The ICMJE Recommendations set out what authorship and disclosure require. Reporting guidelines for each study design are collected by the EQUATOR Network.</p></div>
@@ -296,7 +296,7 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 <div data-stamp="thesis.journal" data-what="Journals and reviewers"></div>
 </section>
 
-<section id="viva" hidden data-h="87566bcae9">
+<section id="viva" hidden data-h="43ab0e4cf7">
 <h2>Thesis viva</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">Examiners ask about the thesis in the viva, and often begin there. Thirty questions they commonly ask, five at a time, against a two-minute clock.</p>
 <div class="panel" id="tvBox"><div class="row"><button type="button" class="primary" id="tvGo">Draw five questions</button><span class="small muted">Answer aloud. Nothing is recorded or kept.</span></div><div id="tvOut" aria-live="polite" style="margin-top:12px"></div></div>
@@ -331,19 +331,19 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="thesis.js?v=0.29"></script>
-<script src="thesis2.js?v=0.29"></script>
-<script src="pdata.js?v=0.29"></script>
-<script src="forms.js?v=0.29"></script>
-<script src="more19.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="thesis.js?v=0.30"></script>
+<script src="thesis2.js?v=0.30"></script>
+<script src="pdata.js?v=0.30"></script>
+<script src="forms.js?v=0.30"></script>
+<script src="more19.js?v=0.30"></script>
 </body>
 </html>

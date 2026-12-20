@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.30">
 <style>
 .modes{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
@@ -80,7 +80,7 @@
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls <span class="edition">PG Edition</span></a>
-<nav class="nav" aria-label="Tools"><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html" aria-current="page">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html" aria-current="page">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -122,7 +122,7 @@
 </div>
 </section>
 
-<section id="formats" hidden data-h="663b6892bb">
+<section id="formats" hidden data-h="8674194cc5">
 <h2 style="margin-top:12px">Running a session, with or without a teacher</h2>
 <p class="muted" style="max-width:70ch">Every session has four roles. Rotate them so that everyone presents, chairs, keeps time and writes the notes. A teacher who chairs adds the most, but a prepared group of residents can run every format here.</p>
 <div class="grid4" style="margin:14px 0 22px">
@@ -151,7 +151,7 @@
 </div>
 </section>
 
-<section id="prepare" hidden data-h="3d8f0b46e3">
+<section id="prepare" hidden data-h="67906bb449">
 <h2 style="margin-top:12px">Prepare a presentation</h2>
 <p class="muted" style="max-width:74ch">A seminar, journal club, case conference or grand rounds coming up? Enter the date. You get a plan worked back from it, the steps in your calendar and in My 36 Months, and the logbook entry for afterwards.</p>
 <div class="grid2" style="align-items:start">
@@ -203,14 +203,15 @@
 <p class="small muted" style="margin:8px 0 0">Use the latest editions. Follow two journals: the Indian Journal of Psychiatry and the Indian Journal of Psychological Medicine. Every kit names its own reading.</p></div>
 </section>
 
-<section id="teach" hidden data-h="e8bbcd7c40">
+<section id="teach" hidden data-h="a0816349b7">
 <h2 style="margin-top:12px">Teaching as a resident</h2>
 <p class="muted" style="max-width:76ch">Residents teach every day: interns, MBBS and nursing students, and each other. Teaching is a skill that can be learned, and it makes you a better psychiatrist. Built from Dr Suhas Chandran's talk Teaching postgraduates how to teach.</p>
 <div id="teachOut"></div>
 </section>
 
-<section id="circles" hidden data-h="a17f95e3ea">
+<section id="circles" hidden data-h="862957dcad">
 <h2 style="margin-top:12px">Batch Circles</h2>
+<p style="margin:4px 0 0"><span class="status">A format you start yourselves: no circle runs through this toolkit</span></p>
 <p class="lead" style="font-size:17px">Eight to ten residents of the same year, from at least three colleges, meeting online for an hour a week. The circle follows this calendar, so every member covers the same syllabus in the same order, wherever they train.</p>
 <div class="grid2" style="margin-top:18px">
 <div class="panel kit">
@@ -251,7 +252,7 @@
 </div>
 </section>
 
-<section id="stats" hidden data-h="f61dd4152e">
+<section id="stats" hidden data-h="ef983541dc">
 <h2>The statistics in a paper</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">For journal club you do not redo the analysis. You find a few numbers in the paper and say what each one means. This page shows where they are, what the words mean and what to say.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">An unreviewed draft. Ask your guide or a statistician about anything that does not match what you were taught.</p></div>
@@ -280,7 +281,7 @@
 <div data-stamp="lab.jcstats" data-what="The statistics in a paper"></div>
 </section>
 
-<section id="conf" hidden data-h="9499e03451">
+<section id="conf" hidden data-h="b4bd412f6a">
 <h2>Conferences</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:72ch">A conference teaches something only if you decide beforehand what you want from it, and check afterwards what you were told.</p>
 <div class="grid2" style="align-items:start">
@@ -309,8 +310,9 @@
 <div data-stamp="ac.conf" data-what="Conferences"></div>
 </section>
 
-<section id="openclinic" hidden data-h="85affaeebf">
+<section id="openclinic" hidden data-h="dd58a62d6c">
 <h2 style="margin-top:12px">Open Clinic</h2>
+<p style="margin:4px 0 0"><span class="status prop" id="ocStatus">Proposed: not running</span></p>
 <p class="lead" style="font-size:17px">One hour a month on video, for the questions your own department could not settle. Residents present, three teachers think aloud, and everyone else listens. It follows the hub-and-spoke pattern that NIMHANS uses for tele-mentoring.</p>
 <div class="note" id="ocNext" style="max-width:80ch;margin:12px 0 4px"></div>
 <div class="grid2" style="margin-top:18px;align-items:start">
@@ -367,23 +369,23 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.30, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="library.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="curriculum.js?v=0.29"></script>
-<script src="clinical.js?v=0.29"></script>
-<script src="academics.js?v=0.29"></script>
-<script src="guides.js?v=0.29"></script>
-<script src="pdata.js?v=0.29"></script>
-<script src="forms.js?v=0.29"></script>
-<script src="extras.js?v=0.29"></script>
-<script src="abscount.js?v=0.29"></script>
+<script src="config.js?v=0.30"></script>
+<script src="core.js?v=0.30"></script>
+<script src="shell.js?v=0.30"></script>
+<script src="library.js?v=0.30"></script>
+<script src="learn.js?v=0.30"></script>
+<script src="curriculum.js?v=0.30"></script>
+<script src="clinical.js?v=0.30"></script>
+<script src="academics.js?v=0.30"></script>
+<script src="guides.js?v=0.30"></script>
+<script src="pdata.js?v=0.30"></script>
+<script src="forms.js?v=0.30"></script>
+<script src="extras.js?v=0.30"></script>
+<script src="abscount.js?v=0.30"></script>
 </body>
 </html>

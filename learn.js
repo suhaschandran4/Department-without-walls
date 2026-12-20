@@ -88,11 +88,11 @@
   L.support = function (o) {
     var h = '', k = o.kits[0];
     if (o.pairs.length) { var p = o.pairs[0][1]; h += '<h4>1. Start with the words</h4><p style="margin:0 0 6px"><b>' + esc(p.a) + '.</b> ' + esc(p.da) + '</p><p style="margin:0"><b>' + esc(p.b) + '.</b> ' + esc(p.db) + '</p>'; }
-    else if (k) h += '<h4>1. What you need to be able to do</h4><ul class="tell">' + k.o.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="small muted" style="margin:6px 0 0">Take the first one only, today.</p>';
+    else if (k && k.o.length) h += '<h4>1. What you need to be able to do</h4><ul class="tell">' + k.o.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="small muted" style="margin:6px 0 0">Take the first one only, today.</p>';
     else h += '<h4>1. Name it</h4><p style="margin:0">Write the one word or phrase you did not understand. Look up that, and only that, first.</p>';
     h += '<h4>2. One question at a time</h4>';
     if (o.cards.length) h += '<p class="small muted" style="margin:0 0 8px">Open one. Read the key points aloud. Close it and say them again. Then the next.</p>' + o.cards.slice(0, 3).map(function (v) { return '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>'; }).join('');
-    else if (k) h += '<p style="margin:0">' + esc(k.v[0]) + '</p><p class="small muted" style="margin:6px 0 0">Find the answer in the reading below before you try the others.</p>';
+    else if (k && k.v.length) h += '<p style="margin:0">' + esc(k.v[0]) + '</p><p class="small muted" style="margin:6px 0 0">Find the answer in the reading below before you try the others.</p>';
     else h += '<p class="muted" style="margin:0">No question is matched to this topic yet.</p>';
     h += '<h4>3. Read this first, and stop there</h4>';
     if (k) h += '<p style="margin:0">' + esc(String(k.r).split(';')[0].trim()) + '. <a href="academics.html#' + k.id + '">Open the kit</a></p>';
@@ -101,11 +101,20 @@
       '<p class="small" style="margin:10px 0 0">Still not clear? <a href="seen.html#restart">Plan a focused week</a>.</p>';
     return h;
   };
+  /* changes of one fact that fit the kind of topic (PG 0.30) */
+  var CHANGE = {
+    def: ['It began yesterday, not months ago.', 'The patient is much older, or much younger.', 'There is a new neurological sign.', 'There is heavy substance use.', 'The patient is pregnant.'],
+    cap: ['The child is five, not fifteen, or the other way round.', 'There is bullying at school.', 'A parent is unwell, away or not coping.', 'There is a learning difficulty that nobody has tested for.', 'The family cannot come back for some weeks.'],
+    org: ['It came on over two days, not two months.', 'The patient takes eight medicines.', 'There has been a fall or a head injury.', 'The patient lives alone.', 'Hearing or eyesight is poor.'],
+    sub: ['The patient is pregnant.', 'There is liver disease.', 'The patient injects.', 'The patient is 16.', 'There is no stable home.'],
+    law: ['The patient is a minor.', 'There is no nominated representative.', 'The police are waiting outside.', 'There is a medical emergency as well.', 'The family disagrees with the team.']
+  };
+  function changeList(g) { return '<ul class="tell">' + (CHANGE[g] || CHANGE.def).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   L.challenge = function (o) {
     var h = '', k = o.kits[0], qs = [];
     o.kits.forEach(function (x) { x.q.forEach(function (q) { if (qs.length < 3) qs.push(q); }); });
     h += '<h4>1. Take a side</h4>' + (qs.length ? '<ol class="tell">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '<p style="margin:0">State the commonest view on this topic, and the strongest objection to it.</p>') + '<p class="small muted" style="margin:6px 0 0">Pick one. Argue it for two minutes, then argue the opposite as well as you can.</p>';
-    if (o.clinical !== false) h += '<h4>2. Change one fact</h4><ul class="tell"><li>It began yesterday, not months ago.</li><li>The patient is much older, or much younger.</li><li>There is a new neurological sign.</li><li>There is heavy substance use.</li><li>The patient is pregnant.</li></ul><p class="small muted" style="margin:6px 0 0">For each: what would you now ask, test and fear? Take your answers to a teacher or the Open Clinic. There is no key.</p>';
+    if (o.clinical !== false) h += '<h4>2. Change one fact</h4>' + changeList(o.g) + '<p class="small muted" style="margin:6px 0 0">For each: what would you now ask, test and fear? Take your answers to a teacher or the Open Clinic. There is no key.</p>';
     else h += '<h4>2. Make it clinical</h4><p style="margin:0">Name one decision about a patient this week that this knowledge should change. If you cannot, ask a teacher why it is in the syllabus.</p>';
     h += '<h4>3. Say it three ways</h4><ul class="tell"><li>In one sentence, for your consultant.</li><li>In three sentences, for a family, with no technical words.</li>' + (o.clinical !== false ? '<li>As a formulation, without using a diagnostic label.</li>' : '<li>As a diagram, drawn from memory.</li>') + '</ul>';
     h += '<h4>4. Go to the evidence</h4><p style="margin:0">Find one paper from the last two years that would change ' + (k ? 'this kit' : 'what the textbook says') + ', and write a one-page <a href="academics.html#formats">evidence brief</a>.</p>';
