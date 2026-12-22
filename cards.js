@@ -5,7 +5,7 @@
   var D = window.DWW; if (!D || !document.getElementById('cdRev')) return;
   var $ = function (id) { return document.getElementById(id); }, esc = D.esc;
   var KEY = 'cards', GAP = [1, 3, 7, 14, 30];
-  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
   var C = D.store.get(KEY, null) || [], editing = null, shown = false;
   var today = function () { return D.iso(D.today()); };
   function save() { D.store.set(KEY, C); }

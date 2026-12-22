@@ -5,7 +5,7 @@
 (function () {
   var D = window.DWW, L = D && D.learn; if (!D || !L || !L.WHY || !document.getElementById('msAdd')) return;
   var KEY = 'whyLog', DAYS = 30, esc = D.esc;
-  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
   var SRC = { viva: 'Viva practice', seen: 'Seen today', card: 'A question card' };
   var NAME = {}; L.WHY.forEach(function (w) { NAME[w[0]] = w[1]; });
   var $ = function (id) { return document.getElementById(id); };

@@ -12,12 +12,15 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.32">
+<link rel="stylesheet" href="styles.css?v=0.33">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
 .qa h3{font-size:19px;margin-top:18px}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -50,10 +53,25 @@
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.32.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.33.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, and Dr Priya Sridharan, Professor, both of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.32</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.33</summary><div><ul>
+<li>From two more outside reviews of the live site. Each fault below was first reproduced on version 0.32, then fixed.</li>
+<li>Hospital and ID numbers: a box that holds what looks like one now keeps nothing of it on the device, however slowly it is typed, and says why. What you wrote before it stays kept. No Word file, copy or print is made from the page until the number is taken out. MRN and CR number are caught as well. If work saved by an earlier version holds one, a backup names it and asks before it makes the file.</li>
+<li>A shared device: once you say the device is shared, every tab that is open stops keeping work, and a new tab does not start keeping it again.</li>
+<li>Restore: a restore that cannot finish stops, says so, and leaves everything as it was before.</li>
+<li>Offline: a file that was not kept is no longer answered with the home page. The page names the part that did not load and switches off the buttons that would do nothing.</li>
+<li>Search: help comes first for more of the words people type when someone is not safe or is being bullied, harassed or ragged, or when nobody is answering. The support pages leave no trace in Continue, in recent pages or in the dates of what you read.</li>
+<li>My 36 Months: dates that are each possible but make a plan that cannot happen are refused or named: a District Residency that ends after the course, data collection that ends before ethics approval, a topic dated after its protocol. A two-year calendar file says My 24 Months inside as well as outside, and a course without a thesis no longer hangs its revision on a thesis date.</li>
+<li>Case Studio: the aetiology grid and the two-minute version reach the Word file whichever other parts are empty.</li>
+<li>Practice questions (therapy micro-skills, reading claims): the choices come in a new order each time, and the right answer is no longer the longest one.</li>
+<li>Home page on a phone: the six first tasks are in view without scrolling, and personal support comes first.</li>
+<li>Reviewer's route: comments made in two tabs are both kept; a file holds only the room you were asked for unless you add the others; you see everything that will leave your device before it does.</li>
+<li>Content: the nominated representative of a minor now says that the Mental Health Review Board may order otherwise (section 15); the call card says to call now if it is urgent; an impossible age in the data exercise is queried, not guessed.</li>
+<li>New, and not yet checked by a teacher: The missing sentence, a twelve-minute exercise with four role sheets to print (Practice toolkit, One case, four notes); and nine seminars carry a ten-minute insert that draws on a seminar which a course of 24 months does not reach. The syllabus map does not count an insert as the later seminar.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.32</summary><div><ul>
 <li>Home page: the six things residents need most come first, above the film and the tour: help on duty, calling a senior, writing a clinical note, five minutes of practice, a deadline, personal support. The longer list of needs is further down the page, as before.</li>
 <li>Report an error opens an email to the author in your own mail app, with the page and the part already filled in, and copies the report as well. Nothing is sent until you send it.</li>
 <li>The line at the top of every page that called the toolkit a draft for review has been taken off, and footers, printed sheets and saved files no longer carry those words. Review is not finished: every section still says whether a teacher has checked it, none is shown as reviewed until a reviewer is recorded for it, and the foot of every page says that the toolkit is for learning and planning, not for decisions about a patient.</li>
@@ -435,7 +453,7 @@
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.32. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.33. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -610,15 +628,15 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.32"></script>
-<script src="core.js?v=0.32"></script>
-<script src="shell.js?v=0.32"></script>
-<script src="learn.js?v=0.32"></script>
+<script src="config.js?v=0.33"></script>
+<script src="core.js?v=0.33"></script>
+<script src="shell.js?v=0.33"></script>
+<script src="learn.js?v=0.33"></script>
 <script>
 {
   const D = window.DWW;
@@ -640,8 +658,8 @@
     D.toast('Changed'); setTimeout(() => location.reload(), 700);
   });
   const name = () => 'Department Without Walls backup ' + D.iso(D.today()) + '.json';
-  document.getElementById('bSave').addEventListener('click', () => { D.saveFile(name(), D.backupText(), 'application/json'); D.markBackup(); });
-  document.getElementById('bCopy').addEventListener('click', () => { D.copy(D.backupText()); D.markBackup(); });
+  document.getElementById('bSave').addEventListener('click', () => D.backupAsk(() => { D.saveFile(name(), D.backupText(), 'application/json'); D.markBackup(); }));
+  document.getElementById('bCopy').addEventListener('click', () => D.backupAsk(() => { D.copy(D.backupText()); D.markBackup(); }));
   document.getElementById('fRestore').addEventListener('change', async (e) => {
     try { const t = await D.readFile(e.target); e.target.value = ''; D.restoreAsk(t); }
     catch (err) { D.modal('Could not restore', '<p>That file is not a backup from this toolkit.</p>'); }

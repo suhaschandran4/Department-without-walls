@@ -124,13 +124,20 @@
   }
   function lvlRow(id) { return '<div class="lvlrow noprint"><span class="small" style="font-weight:600">Too hard, or too easy?</span>' + D.learn.levelBar(id) + '</div><div class="lvlbox" data-lvlbox="' + id + '">' + lvlBody(id) + '</div>'; }
   function sylRow(id) { const cur = D.syl.get(id); return '<div class="sylrow noprint"><span class="small" style="font-weight:600">Where are you with this topic?</span><div class="chips" role="group" aria-label="Your progress on this topic">' + [['', 'Not yet'], ['read', 'Read'], ['disc', 'Discussed'], ['rev', 'Revised']].map(([v, l]) => '<button type="button" data-sylset="' + v + '" data-id="' + id + '" aria-pressed="' + (cur === v) + '">' + l + '</button>').join('') + '</div><a class="small" href="record.html#syllabus">Syllabus map</a></div>'; }
+  /* 0.33: nine seminars carry a ten-minute insert that draws on a seminar which a course of 24 months does not reach. Held back while unreviewed content is withheld. */
+  function insertOf(id) { const I = (X.inserts || {})[id]; if (!I || (D.CFG && D.CFG.withhold)) return null; const z = X.seminars.find((s) => s.id === I[0]); return z ? { z: z, todo: I[1], listen: I[2] } : null; }
+  function insertHTML(id) {
+    const I = insertOf(id); if (!I) return '';
+    return '<h4>A ten-minute insert</h4><div class="insert33"><p class="small muted">Draws on a later seminar, <button type="button" class="link" data-open="' + I.z.id + '">' + D.esc(I.z.t) + '</button>, which a course of 24 months does not reach. Give it eight to ten minutes of the recap.</p><p>' + D.esc(I.todo) + '</p><p><b>Listen for:</b> ' + D.esc(I.listen) + '</p><p class="small muted">' + D.esc(X.insertNote) + '</p></div>';
+  }
+  function insertText(id) { const I = insertOf(id); return I ? ['', 'A ten-minute insert (draws on the later seminar: ' + I.z.t + ')', I.todo, 'Listen for: ' + I.listen, X.insertNote] : []; }
   function kitHTML(id) {
     const f = find(id); if (!f || !f.x) return '';
     const x = f.x;
     if (f.kind === 'seminar') {
       return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Seminar, month ' + x.m + '</div><h2>' + D.esc(x.t) + '</h2><div class="meta"><span class="badge rule">' + D.esc(X.papers[x.p]) + '</span>' + (x.nmc || []).map((n) => '<span class="badge sug">NMC topic ' + n + ': ' + D.esc(X.syllabus[n - 1]) + '</span>').join('') + '</div>' +
         '<h4>By the end, residents can</h4>' + list(x.o) + '<h4>Read</h4><p>' + D.esc(x.r) + '</p><p class="small muted">' + D.esc(X.abbr) + '</p>' + planTable('seminar') +
-        '<h4>Discussion questions</h4>' + list(x.q, true) + '<h4>Viva round</h4>' + list(x.v, true) + '<h4>Practice question</h4><p>' + D.esc(x.e) + '</p><p class="small muted">Written in university style for practice. It is not taken from a past paper.</p>' + actions(id, true) + '</div>';
+        '<h4>Discussion questions</h4>' + list(x.q, true) + insertHTML(id) + '<h4>Viva round</h4>' + list(x.v, true) + '<h4>Practice question</h4><p>' + D.esc(x.e) + '</p><p class="small muted">Written in university style for practice. It is not taken from a past paper.</p>' + actions(id, true) + '</div>';
     }
     if (f.kind === 'journal') {
       return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Journal club, month ' + x.m + '</div><h2 style="font-size:24px">' + D.esc(x.t) + '</h2><div class="meta"><span class="badge rule">' + D.esc(x.f) + '</span></div><p>' + D.esc(x.n) + '</p>' + planTable('journal') +
@@ -159,7 +166,7 @@
   function kitText(id) {
     const f = find(id); if (!f || !f.x) return ''; const x = f.x; const L = [];
     const plan = (k) => ['', 'Session plan', ...FMT[k][1].map(([a, b]) => a + ': ' + b)];
-    if (f.kind === 'seminar') L.push('Seminar, month ' + x.m + ': ' + x.t, X.papers[x.p], '', 'Objectives', ...x.o.map((o) => '- ' + o), '', 'Read: ' + x.r, ...plan('seminar'), '', 'Discussion questions', ...x.q.map((q, i) => (i + 1) + '. ' + q), '', 'Viva round', ...x.v.map((q, i) => (i + 1) + '. ' + q), '', 'Practice question: ' + x.e);
+    if (f.kind === 'seminar') L.push('Seminar, month ' + x.m + ': ' + x.t, X.papers[x.p], '', 'Objectives', ...x.o.map((o) => '- ' + o), '', 'Read: ' + x.r, ...plan('seminar'), '', 'Discussion questions', ...x.q.map((q, i) => (i + 1) + '. ' + q), ...insertText(id), '', 'Viva round', ...x.v.map((q, i) => (i + 1) + '. ' + q), '', 'Practice question: ' + x.e);
     else if (f.kind === 'journal') L.push('Journal club, month ' + x.m, x.t, 'Focus: ' + x.f, x.n, ...plan('journal'), '', 'Appraisal checklist', ...APPRAISE.map((q, i) => (i + 1) + '. ' + q), '', 'Questions', ...x.q.map((q, i) => (i + 1) + '. ' + q));
     else if (f.kind === 'case') L.push('Case conference: ' + x.t, 'Bring: a de-identified case record with MSE, diagnostic summary, formulation and plan. Also: ' + x.b + '.', ...plan('case'), '', 'Discuss', ...x.d.map((q, i) => (i + 1) + '. ' + q), '', 'Formulation challenge: ' + x.f, 'Exam angle: ' + x.x);
     else if (f.kind === 'skills') L.push('Skills hour, month ' + x.m + ': ' + x.t, x.w, '', 'What you will do', ...x.d.map((q, i) => (i + 1) + '. ' + q), x.r ? 'Read: ' + x.r : '', ...plan('skills'));

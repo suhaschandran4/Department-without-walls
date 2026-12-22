@@ -4,7 +4,7 @@
 (function () {
   var D = window.DWW; if (!D) return;
   var esc = D.esc, $ = function (id) { return document.getElementById(id); };
-  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
   function send(text) {
     if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
     D.copy(text); D.toast('Copied. Paste it into your group.');

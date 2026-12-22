@@ -4,7 +4,7 @@
 (function () {
   var D = window.DWW; if (!D || !document.getElementById('pinAdd')) return;
   var esc = D.esc, $ = function (id) { return document.getElementById(id); };
-  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
   var P = D.store.get('pins', null) || [];
   function drawPins() {
     var f = $('pinF').value, L = P.filter(function (x) { return f === 'All' || x.k === f; });

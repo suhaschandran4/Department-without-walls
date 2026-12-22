@@ -4,7 +4,7 @@
 (function () {
   var D = window.DWW; if (!D) return;
   var esc = D.esc, $ = function (id) { return document.getElementById(id); };
-  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
   var wc = function (t) { return (String(t).trim().match(/\S+/g) || []).length; };
 
   /* ====================== the one-line summary ====================== */
@@ -232,3 +232,74 @@
     drawS();
   }
 })();
+
+/* ---- MORE33 begin: added in PG 0.33 and Faculty 0.25. Four teaching exercises from the outside reviews of 21 December 2026:
+   the missing sentence (role sheets to print), a bad performance that passes a checklist, a replay without the supervisor's voice,
+   and the last teaching slot. All fictional. Nothing chosen or typed in them is kept, and none of them marks anybody. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return D.esc ? D.esc(s) : String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* print one piece of the page by itself: it is copied into a holder that is the only thing a print shows */
+  D.printSheet = function (html) {
+    if (D.idStop && D.idStop('printed')) return;
+    var h = $('printHost'); if (!h) { h = document.createElement('div'); h.id = 'printHost'; document.body.appendChild(h); }
+    h.innerHTML = html; document.documentElement.classList.add('printhost');
+    var done = function () { document.documentElement.classList.remove('printhost'); h.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    if (D.inClaude) { done(); if (D.printPage) D.printPage(); return; }
+    try { window.print(); } catch (e) { done(); }
+  };
+
+  /* ================= 1. The missing sentence: four role sheets ================= */
+  var LINES = function (n) { var s = ''; for (var i = 0; i < n; i++) s += '<div class="rs-line"></div>'; return s; };
+  var SHEETS = [
+    ['Resident', 'Give the next person one useful sentence',
+      '<p>This is a fictional exercise. Use this page alone. Your colleague will be out of earshot and will receive only one sentence. Speak and write in the language that works best for the group.</p>' +
+      '<h3>What you know</h3><p>Asha, a 20-year-old apprentice, has missed two follow-up visits. The register says: did not attend twice. A colleague will arrange the next contact. Your task today is to find out what Asha would like them to do.</p>' +
+      '<p>The training clinic offers a morning or a late appointment. It can reach a person by a word at the desk, a call or a short message, each only with permission. Your colleague can ask for clarification. You cannot promise a particular appointment.</p>' +
+      '<h3>Your three minutes</h3><p>Speak with Asha for up to two minutes. Take up to one minute to write a single sentence on a separate slip. Use no name. Hand only the slip to the colleague. Listen to what they plan to do without explaining what you meant.</p>' +
+      '<p>After Asha has heard the plan, invite one change. Ask her permission before you share the revised line. It is fine to keep the first wording if it worked.</p>' +
+      '<h3>My first sentence, if I want to rehearse it here</h3>' + LINES(3) + '<h3>What I would now say differently</h3>' + LINES(3)],
+    ['The person', 'Asha: a private role sheet',
+      '<p>Keep this page to yourself. Play the part in your own words. You never have to act an illness or tell anything from your own life. You may stop, or change roles, at any time.</p>' +
+      '<h3>Your opening line</h3><p>"I do want to come back. The last two times just did not work."</p>' +
+      '<h3>What matters to you</h3><p>Your workshop has moved you to a morning shift. You want to keep the apprenticeship and to attend the clinic. You can get here after 4 pm on Tuesdays. If that cannot be arranged, you want someone to talk through the options with you before anything is booked.</p>' +
+      '<p>The number on file is a phone your family shares. You do not want the clinic to call or message it. You are at the desk today, and you want to talk about a late appointment before you leave. You do not want your employer contacted or told why you attend.</p>' +
+      '<p>Offer these details naturally as the resident asks about the plan. If they have not asked, say "One thing about contacting me" before the conversation ends. This is not a memory trap.</p>' +
+      '<h3>When you hear the colleague\'s plan</h3><p>Think of tomorrow. What would the colleague actually do? Could you come back? Is anything about the way they would reach you uncomfortable? You decide whether your private reasons need to travel with the request.</p>' +
+      '<p>You may confirm the sentence, change it, or ask the resident to take something out. If it helps, begin with "I would like you to keep" or "Please change the part about".</p>' +
+      '<h3>One thing I want the colleague to understand</h3>' + LINES(3) + '<p>"That works for me" is a good outcome too.</p>'],
+    ['Receiving colleague', 'Read only the slip you are given',
+      '<p>Stay out of earshot during the first conversation. Your job is to arrange a next contact in a fictional clinic. Act only in words: contact nobody and book nothing.</p>' +
+      '<h3>What the clinic can do</h3><p>Offer a morning or a late appointment, speak at the desk, or reach someone by telephone or a short message, each only with permission. A time that is asked for may not be free. You may stop and ask a question before you act.</p>' +
+      '<p>When the first slip arrives, read it silently. Then say exactly what you would do next: who you would speak to, by what means, and what you still need to confirm. Do not ask the resident to explain the case before your first answer.</p>' +
+      '<h3>My first action</h3>' + LINES(3) + '<h3>What I assumed, or still need to check</h3>' + LINES(3) +
+      '<h3>After the person has reviewed the plan</h3><p>Wait for a second slip, or for word that the first one stands. Say what you will do now. If a detail changed your action, name it. If the first sentence already worked, say which words made that possible.</p>' +
+      '<h3>My action after the review</h3>' + LINES(3) + '<p>A question you could not settle is a useful finding. You do not need to finish the booking to have done this well.</p>'],
+    ['Facilitator', 'Twelve minutes, then a different case next week',
+      '<p>Print on one side. Give each person only their own page, with two blank slips and a pen. The colleague waits outside for the first conversation. Choose a language everyone shares. Agree that anyone may pause or decline. No clinical decision is being made.</p>' +
+      '<table><thead><tr><th>Minutes</th><th>What you say</th></tr></thead><tbody>' +
+      '<tr><td>0 to 3</td><td>"Asha and the resident have two minutes together. Then the resident sends one line to our colleague."</td></tr>' +
+      '<tr><td>3 to 5</td><td>Bring the colleague back. "From this line alone, what will you do next? What is still unclear?" Ask the resident to listen without correcting.</td></tr>' +
+      '<tr><td>5 to 8</td><td>"Asha, does that work for you? You can change one sentence, or keep it." Let the resident agree the wording with her before it is sent.</td></tr>' +
+      '<tr><td>8 to 10</td><td>"What will happen now? What changed your mind?" If a second reader is free, give them only the revised slip.</td></tr>' +
+      '<tr><td>10 to 12</td><td>"Which detail changed the action? Which personal detail could we have left out?" Agree one question to try next week. Destroy the slips.</td></tr></tbody></table>' +
+      '<h3>What to listen for</h3><p>A way of making contact that the person agreed to, a time that can work, nothing disclosed without need, and a clear next question if the time is not free. One line that would work, to be read out only afterwards: "Discuss Tuesday after 4 pm with her at the desk today, agree alternatives if needed, and do not call or message."</p>' +
+      '<h3>Seven days later: change what the person wants</h3><p>Keep the same opening line and the two missed visits. Tell the role player, in private, that mornings now work, that the desk is too public, and that she wants a call to her own number at an agreed time. These replace the old instructions, and she offers them openly. Does the resident ask again, or copy last week\'s answer?</p>' +
+      '<h3>If the group wants to count</h3><p>Count, without names, the attempts in which the action matched what the person wanted, before and after her change. Count requests for clarification separately. A reader who does better the second time may only have heard the discussion.</p>']
+  ];
+  function sheet(i) {
+    var s = SHEETS[i];
+    return '<article class="rolesheet"><p class="rs-top">The missing sentence. Department Without Walls: a psychiatry teaching exercise. Sheet ' + (i + 1) + ' of 4: ' + esc(s[0]) + '</p><h2>' + esc(s[1]) + '</h2>' + s[2] +
+      '<p class="rs-foot">Fictional. No real cases, no recording, no mark. Give the slips to the facilitator to destroy after the discussion. Not yet checked by a teacher.</p></article>';
+  }
+  D.missingSheets = function (which) { return (which === 'all' ? [0, 1, 2, 3] : [+which]).map(sheet).join(''); };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-msprint]'); if (!b) return;
+    D.printSheet(D.missingSheets(b.getAttribute('data-msprint')));
+  });
+})();
+/* ---- MORE33 end ---- */

@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.32">
+<link rel="stylesheet" href="styles.css?v=0.33">
 <style>
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .joblist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
@@ -46,6 +46,9 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 @media(max-width:520px){ol.tline li{grid-template-columns:minmax(0,1fr) auto}ol.tline time{grid-column:1/-1}}
 @media print{ol.tline li::before{border-color:#fff}}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -86,7 +89,7 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 <div id="ntOut"></div>
 </section>
 
-<section id="compress" hidden data-h="699d68d2ea">
+<section id="compress" hidden data-h="4aeb801367">
 <h2 style="margin-top:14px">One case, four notes</h2>
 <p class="muted" style="max-width:76ch">Residents often write the whole history every time. The skill is choosing what this reader needs today. Write the same fictional patient four ways. There are no model answers: each note has questions to ask of your own.</p>
 <div class="casebox">
@@ -96,6 +99,14 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 </div>
 <div class="tasks" id="cmTasks"></div>
 <div class="note" style="margin-top:18px;max-width:80ch"><p style="margin:0"><b>Now put your four side by side.</b> Which facts are in all four? Which appear in only one? Which did you never use? Those choices are the skill. Show the four to a senior resident and ask what they would cut.</p></div>
+<!-- x33:missingsentence --><h3 style="margin-top:26px" id="missingsentence">The missing sentence</h3>
+<p class="muted" style="max-width:76ch">A twelve-minute exercise for three of you and a facilitator, who can be a teacher or a senior resident. One of you hears why a person has missed two appointments and sends a colleague one sentence. The colleague says what they would do. The person then changes one sentence, and the colleague decides again. You learn what your sentence made someone do.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<p style="max-width:76ch"><b>What counts as better.</b> The next action respects what the person asked for: how to be contacted, when, and what stays private. A longer sentence earns nothing. Asking for clarification can be the best answer.</p>
+<div class="row noprint"><button type="button" class="primary" data-msprint="all">Print the four role sheets</button><button type="button" data-msprint="0">The resident's sheet only</button></div>
+<p class="small muted" style="max-width:76ch">No real cases, no recording and no mark. Nobody plays themselves, and anyone may stop or change roles. The slips are destroyed after the discussion.</p>
+<!-- /x33:missingsentence -->
+
 </section>
 
 <section id="words" hidden data-h="5355ef539b">
@@ -177,11 +188,12 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 <div data-stamp="scales" data-what="Rating scales: a directory"></div>
 </section>
 
-<section id="calls" hidden data-h="8fd49d8997">
+<section id="calls" hidden data-h="b1dd78d971">
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="panel" id="callForm" novalidate>
 <h3 style="margin-top:0">Before you call a senior</h3>
-<p class="small muted" style="margin-top:0">Six lines, then the call. A consultant woken at night needs to know in the first sentence what you want.</p>
+<p class="note" style="margin-top:0"><b>If it is urgent, call now.</b> If you cannot reach the first person, use your unit's next contact or its emergency route. The six lines below can wait.</p>
+<p class="small muted" style="margin-top:0">For a call you have a minute to prepare, and for rehearsal: six lines, then the call. A consultant woken at night needs to know in the first sentence what you want.</p>
 <div class="field"><label for="cWho">Who you are, and where<span class="hint">For example: the first-year resident on call, in casualty</span></label><input id="cWho" autocomplete="off"></div>
 <div class="field"><label for="c1">1. Why am I calling?</label><input id="c1" autocomplete="off"></div>
 <div class="field"><label for="c2">2. What has changed?</label><input id="c2" autocomplete="off"></div>
@@ -261,17 +273,17 @@ ol.tline .tk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.32"></script>
-<script src="core.js?v=0.32"></script>
-<script src="shell.js?v=0.32"></script>
-<script src="learn.js?v=0.32"></script>
-<script src="practice.js?v=0.32"></script>
-<script src="extras.js?v=0.32"></script>
-<script src="more19.js?v=0.32"></script>
+<script src="config.js?v=0.33"></script>
+<script src="core.js?v=0.33"></script>
+<script src="shell.js?v=0.33"></script>
+<script src="learn.js?v=0.33"></script>
+<script src="practice.js?v=0.33"></script>
+<script src="extras.js?v=0.33"></script>
+<script src="more19.js?v=0.33"></script>
 </body>
 </html>

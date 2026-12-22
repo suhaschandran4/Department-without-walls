@@ -231,55 +231,57 @@
   ];
 
   /* ====================== therapy micro-skills ====================== */
+  /* 0.33: the options of each exercise are shown in a new order on every visit (and keep it while the page is open), so that position tells nothing */
+  const ORD33 = {}, ord33 = (c) => ORD33[c.id] || (ORD33[c.id] = D.mix(c.opts.map((o, i) => i)));
   const MS = [
     { id: 'ms1', t: 'Using silence', what: 'A pause after something important gives the patient room to go on. Most beginners fill it too soon.',
       snip: 'After a long breath, she says: since my father died... I don\'t know.',
-      opts: ['Don\'t worry, time heals everything.', 'Stay quiet for a few seconds, keep your attention on her, and wait.', 'How did he die?'], best: 1,
+      opts: ['Say gently: it takes time, and I promise that it does get easier.', 'Stay quiet for a few seconds, keep your attention on her, and wait.', 'Ask softly: how did he die, and were you with him when it happened?'], best: 1,
       why: ['Reassurance closes the subject before she has opened it.', 'Silence with attention says: go on, I can hear this. If the pause grows uncomfortable for her, a gentle take your time helps.', 'A question about facts moves away from her feeling to the event.'],
       drill: 'In your next three interviews, count silently to five after an emotional statement before you speak.' },
     { id: 'ms2', t: 'Reflecting a feeling', what: 'Naming what the patient seems to feel, tentatively, shows that you heard and lets them correct you.',
       snip: 'My son never calls. I gave him everything.',
-      opts: ['Children are busy these days.', 'You sound hurt, and maybe a little angry, that he does not call after all you gave him.', 'Have you tried calling him?'], best: 1,
+      opts: ['Children his age are so busy these days. I am sure he still thinks of you often.', 'You sound hurt, and maybe a little angry, that he does not call after all you gave him.', 'Have you tried calling him yourself, and telling him just how much his calls mean to you?'], best: 1,
       why: ['Explaining it away defends the son and misses her.', 'A tentative reflection of the feeling lets her feel heard, and she can correct you if you are wrong.', 'Problem-solving this early can feel like being told she has done it wrong.'],
       drill: 'With a colleague: they say one sentence about their week, and you reflect the feeling in under ten words.' },
     { id: 'ms3', t: 'Clarifying before interpreting', what: 'Gather a specific example before offering any explanation of a pattern.',
       snip: 'Whenever my mother-in-law visits, I get these headaches.',
-      opts: ['Your headaches are a way of expressing anger you cannot show her.', 'Tell me about the last time she visited. What happened, and when did the headache start?', 'Take this tablet for the headaches.'], best: 1,
+      opts: ['Your headaches may be a way of expressing the anger that you cannot show her directly.', 'Tell me about the last time she visited. What happened, and when did the headache start?', 'Let us treat the headaches first. Take this tablet on the days when she is due to visit.'], best: 1,
       why: ['An interpretation this early may even be right, but she has no reason yet to accept it, and it can sound like an accusation.', 'A specific recent example gives you what you need before any formulation.', 'Treating the symptom may be needed, but it closes the door on the pattern she has noticed.'],
       drill: 'For one week, ask for a specific recent example before you offer any explanation to a patient.' },
     { id: 'ms4', t: 'Setting goals together', what: 'Goals that patients choose, in their own words, are the ones they work towards.',
       snip: 'I just want to be normal again.',
-      opts: ['We will reduce your anxiety score by half in eight weeks.', 'If things were a bit better in a month, what would you be doing that you are not doing now?', 'Normal is different for everyone.'], best: 1,
+      opts: ['Let us set a clear target: your anxiety score down by half within the next eight weeks.', 'If things were a bit better in a month, what would you be doing that you are not doing now?', 'Normal is different for everyone, so it may help not to compare yourself with other people.'], best: 1,
       why: ['A goal set for her, in your language, is rarely hers.', 'Asking for a concrete change she could see turns normal into something you can both work towards and notice.', 'True, but it leaves her with nothing to aim at.'],
       drill: 'Turn three vague goals (feel better, be confident, be normal) into things a patient could be seen doing.' },
     { id: 'ms5', t: 'Catching an automatic thought', what: 'Between an event and a feeling there is usually a thought. Finding it is the starting point of cognitive work.',
       snip: 'My boss did not reply to my message. I felt terrible all evening.',
-      opts: ["Don't take it personally.", 'When he did not reply, what went through your mind?', 'Why do you care what he thinks?'], best: 1,
+      opts: ['Try not to take it personally. He was probably busy.', 'When he did not reply, what went through your mind?', 'Why does it matter so much to you what he thinks?'], best: 1,
       why: ['Advice skips the thought that produced the feeling.', 'This finds the thought, for example he thinks I am useless, that links the event to the feeling.', 'This sounds dismissive and invites defensiveness.'],
       drill: 'Write down one event from your own week, the feeling, and the thought in between.' },
     { id: 'ms6', t: 'When the patient says it will not work', what: 'Doubt about change is normal. Arguing for change invites the patient to argue against it.',
       snip: "I have tried everything. Talking won't help.",
-      opts: ['It will help if you give it a chance.', 'It sounds like you are tired of trying things that did not work. What made you come today anyway?', 'Then maybe therapy is not for you.'], best: 1,
+      opts: ['It will help if you give it a fair chance. Most people who keep coming do find that it works.', 'It sounds like you are tired of trying things that did not work. What made you come today anyway?', 'If you feel that talking cannot help, then perhaps this kind of therapy is not right for you.'], best: 1,
       why: ['Arguing for change invites him to defend not changing.', 'Acknowledging the doubt and asking what brought him anyway draws out his own reasons for change, a central move in motivational interviewing.', 'This gives up on him at the first sign of doubt.'],
       drill: 'In one consultation this week, ask a patient what makes change important to them, and only listen.' },
     { id: 'ms7', t: 'Noticing a rupture', what: 'Strains in the therapeutic relationship are common. Noticed and repaired, they often strengthen it.',
       snip: 'In the fourth session she arrives late, answers briefly, and says: whatever you think is best, doctor.',
-      opts: ['Carry on with the planned exercise.', 'I notice today feels a bit more distant. I wonder if something about our last session did not sit right with you?', 'You seem resistant today.'], best: 1,
+      opts: ['Carry on with the exercise you had planned for today, so that the time is well used and the session is not lost to this.', 'I notice today feels a bit more distant. I wonder if something about our last session did not sit right with you?', 'You seem resistant today. It would help our work if you could tell me what you are holding back from me.'], best: 1,
       why: ['Carrying on ignores the signal, and the alliance weakens further.', 'Naming the change gently and owning your part invites repair.', 'Calling her resistant puts the whole problem in her.'],
       drill: 'Bring one session that felt strained to supervision, and ask what you might have missed.' },
     { id: 'ms8', t: 'Keeping boundaries', what: 'Clear boundaries keep therapy safe for the patient and for you.',
       snip: 'At the end of a session he offers you an expensive gift and asks for your personal phone number, in case he needs you.',
-      opts: ['Accept both. Refusing would hurt him.', 'Thank you, that is kind. I cannot accept a gift like this, and I do not give my personal number. Here is how to reach the clinic, and what to do in an emergency.', 'That is inappropriate.'], best: 1,
+      opts: ['Accept the gift with thanks and give him the number: refusing would hurt him badly, and he may truly need to reach you quickly if there is a crisis.', 'Thank you, that is kind. I cannot accept a gift like this, and I do not give out my own number. Here is how to reach the clinic in an emergency.', 'Tell him plainly that gifts and personal numbers are not appropriate, and that he should not raise either of them with you again.'], best: 1,
       why: ['Accepting blurs the professional relationship that makes therapy safe.', 'Thank him, decline clearly and warmly, and give him a real way to get help. Discuss it in supervision.', 'True, but said like this it shames him.'],
       drill: 'Write your own one-sentence answers to a gift, a request for your number, and a request to meet outside the clinic.' },
     { id: 'ms9', t: 'Bringing a good question to supervision', what: 'Supervision is most useful when you bring a specific moment, what you did and what you felt.',
       snip: 'You are preparing for supervision after a difficult session.',
-      opts: ['The session went okay. Any general tips?', 'At about twenty minutes she went silent after I asked about her father, and I changed the subject. Here are my notes of that exchange. What else could I have done?', 'Skip supervision this week, since nothing major happened.'], best: 1,
+      opts: ['The session went reasonably well on the whole, I think. Could you give me some general tips on working with patients who say very little?', 'At about twenty minutes she went silent after I asked about her father, and I changed the subject. Here are my notes of that exchange. What else could I have done?', 'Nothing important happened this week, so I would like to skip supervision and use the hour to catch up on my case notes and discharge summaries.'], best: 1,
       why: ['A general question gets a general answer.', 'A specific moment, with what you did and felt, gives your supervisor something to work with.', 'Weeks when nothing seems to happen are often the ones worth bringing.'],
       drill: 'Before your next supervision, write down one moment, what you did and what you felt.' },
     { id: 'ms10', t: 'Knowing when it is beyond you', what: 'Matching the help to the problem is part of good care, and so is not leaving the patient abruptly.',
       snip: 'In the sixth session of supportive therapy for low mood, she tells you that she was sexually abused as a child, and that she has been cutting herself again.',
-      opts: ['Carry on as before, since she trusts you.', 'Thank you for telling me. I want to make sure you get the right help with this. I would like to talk with my supervisor and plan the next steps with you. Then check her safety today.', 'Refer her elsewhere at the end of the session without explaining why.'], best: 1,
+      opts: ['Carry on with supportive therapy exactly as before, since she trusts you and has chosen to tell you, and any change now, such as involving someone else, might feel to her like a punishment.', 'Thank you for telling me. I want to make sure you get the right help with this. I would like to talk with my supervisor and plan the next steps with you. Then check her safety today.', 'Tell her at the end of the session that you are referring her to another therapist from next week, without going into the reasons, so as not to upset her.'], best: 1,
       why: ['Her trust matters, and so does matching the help to what she now needs.', 'Acknowledge it, check her safety today, and take it to supervision. The plan may involve a more experienced therapist, with continuity she can rely on.', 'Ending abruptly can feel like rejection straight after a disclosure.'],
       drill: 'With your supervisor, list the situations in which you would ask for help before the next session.' }
   ];
@@ -349,7 +351,7 @@
     const s = S[c.id] || {}, pick = s.pick, picked = pick !== undefined;
     return sum(c.id, c.t, picked ? '<span class="badge ok">Done</span>' : '') +
       '<p style="margin-top:0">' + esc(c.what) + '</p><div class="casebox"><p>' + esc(c.snip) + '</p></div>' +
-      '<p style="margin:0"><b>What would you say or do?</b></p><ul class="opts">' + c.opts.map((o, i) => '<li' + (picked && i === c.best ? ' class="best"' : '') + '><label><input type="radio" name="ms_' + c.id + '" value="' + i + '" data-pick="' + c.id + '"' + (pick === i ? ' checked' : '') + '><span>' + esc(o) +
+      '<p style="margin:0"><b>What would you say or do?</b> <span class="small muted">Say your own line aloud first, then choose. The choices come in a new order each time.</span></p><ul class="opts">' + ord33(c).map((i) => [c.opts[i], i]).map(([o, i]) => '<li' + (picked && i === c.best ? ' class="best"' : '') + '><label><input type="radio" name="ms_' + c.id + '" value="' + i + '" data-pick="' + c.id + '"' + (pick === i ? ' checked' : '') + '><span>' + esc(o) +
         (picked ? '<span class="why">' + (i === c.best ? '<b>Most helpful. </b>' : '') + esc(c.why[i]) + '</span>' : '') + '</span></label></li>').join('') + '</ul>' +
       (picked ? DRAFT : '') + '<h4 style="margin:12px 0 4px">Practise it</h4><p style="margin:0">' + esc(c.drill) + '</p>' +
       D.stamp('lab.' + c.id, 'Skills Lab: ' + c.t) + '</div></details>';
@@ -415,7 +417,7 @@
     'Which variable could confound that relation? How would you deal with it?',
     'Suppose you find r = -0.27 with p = 0.04. Is that clinically important? What would you write?',
     'Make Table 1, describing the sample, and write three sentences of discussion, including one limitation of a cross-sectional design.'];
-  const KEY = ['P007: age 230, probably 23. Check the source record.', 'P012: PHQ-9 of 31, but the maximum possible score is 27.', 'Rows 18 and 19 share the id P018.', 'P023: PHQ-9 is blank.', 'P041: sleep hours of 999, a missing-value code that must not enter the analysis as a number.', 'Sex is coded F and M, but also female (P005), Female (P033) and M followed by a space (P050).', 'P029: illness duration of 2.5, where whole months are expected. Probably years entered in the wrong unit.', 'P044: zero hours of sleep with a PHQ-9 of 3. Implausible; check the source.', 'P056: 25 years of education at the age of 19. Implausible.'];
+  const KEY = ['P007: an age of 230 cannot be right. Do not guess what it should have been: raise a query, check the source record, write down any change and who made it, and decide beforehand what happens to the row if the record cannot be found.', 'P012: PHQ-9 of 31, but the maximum possible score is 27.', 'Rows 18 and 19 share the id P018.', 'P023: PHQ-9 is blank.', 'P041: sleep hours of 999, a missing-value code that must not enter the analysis as a number.', 'Sex is coded F and M, but also female (P005), Female (P033) and M followed by a space (P050).', 'P029: illness duration of 2.5, where whole months are expected. Probably years entered in the wrong unit.', 'P044: zero hours of sleep with a PHQ-9 of 3. Implausible; check the source.', 'P056: 25 years of education at the age of 19. Implausible.'];
   const KEY2 = ['Task 5: check the distributions. If sleep or PHQ-9 is clearly skewed, a rank correlation (Spearman) is safer than Pearson.', 'Task 6: antidepressant use can affect both sleep and mood, and so can illness duration. Report the relation within each group, or adjust for them in a regression.', 'Task 7: r = -0.27 means sleep accounts for about 7% of the variation in PHQ-9 scores. That is statistically significant here but small; say so, and give the confidence interval.', 'Task 8: a cross-sectional study cannot show which came first, poor sleep or depressive symptoms.', 'A model dictionary: id (text, unique); age_years (whole number, 18 to 90); sex (F or M); education_years (whole number, 0 to 20); sleep_hours (number, hours a night, plausible 2 to 14); phq9 (whole number, 0 to 27); on_antidepressant (yes or no); illness_months (whole number, months).'];
   function research() {
     const out = $('rsOut'); if (!out) return;

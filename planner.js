@@ -205,7 +205,8 @@
   function originNote() {   /* where each date in the form comes from */
     const el = $('dateOrigin'); if (!el) return;
     const fd = (!isExample && P.fromDept) || {}, src = (k, id, was) => !$(id).value ? 'will be worked out when you save' : TOUCH[k] ? 'typed by you' : (fd[k] && was) ? 'from your department\'s link' : (!isExample && was) ? 'set by you' : 'worked out from your course and joining date';
-    el.textContent = 'Final exam month: ' + src('exam', 'dExam', P.examCustom) + '. Synopsis: ' + src('proto', 'dProto', P.protoCustom) + '. Thesis: ' + src('thesis', 'dThesis', P.thesisCustom) + '. A date that was worked out is a draft: confirm it with your department.';
+    const noTh = !!($('dNoThesis') && $('dNoThesis').checked);   /* 0.33: no word about dates that are not in use */
+    el.textContent = 'Final exam month: ' + src('exam', 'dExam', P.examCustom) + (noTh ? '' : '. Synopsis: ' + src('proto', 'dProto', P.protoCustom) + '. Thesis: ' + src('thesis', 'dThesis', P.thesisCustom)) + '. A date that was worked out is a draft: confirm it with your department.';
   }
   $('dCourse').addEventListener('change', () => {
     const c = $('dCourse').value; if (c === 'dnb' || c === 'dnb2') $('dUniType').value = 'nbems'; else if ($('dUniType').value === 'nbems') $('dUniType').value = '';
@@ -258,7 +259,13 @@
       if (td < pd) bad.push(['dThesis', 'The thesis deadline (' + D.fmt(td) + ') is before the synopsis deadline (' + D.fmt(pd) + ').']);
       else if (ex && ex > jd && td > exEnd) bad.push(['dThesis', 'The thesis deadline (' + D.fmt(td) + ') is after the final exam month (' + D.fmtMY(ex) + ').']);
     }
-    if (np.drpStart) { const ds = D.parseD(np.drpStart); if (ds < jd || ds >= D.addMonths(jd, LEN)) bad.push(['dDrpStart', 'The District Residency start date (' + D.fmt(ds) + ') is outside your ' + LEN + ' months of training.']); }
+    if (np.drpStart) {
+      const ds = D.parseD(np.drpStart), de = D.addDays(D.addMonths(ds, 3), -1), lastDay = D.addDays(D.addMonths(jd, LEN), -1);
+      if (ds < jd || ds >= D.addMonths(jd, LEN)) bad.push(['dDrpStart', 'The District Residency start date (' + D.fmt(ds) + ') is outside your ' + LEN + ' months of training.']);
+      else if (de > lastDay) bad.push(['dDrpStart', 'This posting would end on ' + D.fmt(de) + ', after your course ends on ' + D.fmt(lastDay) + '. Check the dates with your department.']);   /* 0.33 */
+      else if (np.drpSem) { const s0 = D.addMonths(jd, (+np.drpSem - 1) * 6), s1 = D.addDays(D.addMonths(s0, 6), -1); if (ds < s0 || ds > s1) bad.push(['dDrpStart', 'The District Residency start date (' + D.fmt(ds) + ') is not in semester ' + np.drpSem + ', which runs from ' + D.fmt(s0) + ' to ' + D.fmt(s1) + '. Change the semester or the date.']); }
+    }
+    if (!np.noThesis && pd > D.addDays(D.addMonths(jd, LEN), -1)) bad.push(['dProto', 'The synopsis deadline (' + D.fmt(pd) + ') is after your course ends (' + D.fmt(D.addDays(D.addMonths(jd, LEN), -1)) + ').']);
     document.querySelectorAll('#fDetails .ferr').forEach((e) => e.remove()); document.querySelectorAll('#fDetails [aria-invalid]').forEach((e) => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
     if (bad.length) {
       $('formMsg').className = 'note warn'; $('formMsg').innerHTML = '<b>Not saved.</b> ' + bad.map((b) => D.esc(b[1])).join(' ') + ' Correct ' + (bad.length === 1 ? 'it' : 'them') + ', or press Reset dates to defaults.';
@@ -362,7 +369,7 @@
   /* ---------- exports ---------- */
   $('bIcs').addEventListener('click', () => {
     const t = D.today();
-    const ev = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done').map((m) => ({ uid: m.id, date: m.d, title: m.t, desc: (m.n ? m.n + '\n' : '') + 'From My 36 Months, Department Without Walls', alarm: 7 }));
+    const ev = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done').map((m) => ({ uid: m.id, date: m.d, title: m.t, desc: (m.n ? m.n + '\n' : '') + 'From My ' + D.courseMonths(P) + ' Months, Department Without Walls', alarm: 7 }));
     if ($('incTopics').checked && DATA) {
       const seen = {};
       DATA.seminars.filter((s) => s.m <= D.courseMonths(P)).forEach((s) => { const i = seen[s.m] = (seen[s.m] === undefined ? 0 : seen[s.m] + 1); ev.push({ uid: 'sem' + s.id, date: D.addDays(D.monthStart(P, s.m), i * 7), title: 'Seminar: ' + s.t, desc: 'Kit in Seminar in a Box' }); });

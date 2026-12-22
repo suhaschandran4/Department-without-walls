@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.32">
+<link rel="stylesheet" href="styles.css?v=0.33">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -67,6 +67,9 @@
 .book .u{font-size:13.5px;font-weight:600;margin-top:8px;color:var(--plan2)}
 @media(max-width:760px){.r1,.r2,.r3{padding:16px 18px 20px}.plan{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-left:26px}.plan::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;border-left:2px dotted #ffffff59}.corridor{display:none}.room{min-height:0;margin:8px 4px}.door{display:none}.you{display:none}.sheet{grid-template-columns:minmax(0,1fr)}.mine{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -92,12 +95,12 @@
 <div class="now" id="now">
 <h2 id="nowH">What do you need right now?</h2>
 <ul class="nowlist" aria-labelledby="nowH">
+<li class="sup"><a href="seen.html#hard"><b>I need personal support</b><span>When the training is the hard part: first steps, and who can help.</span></a></li>
 <li><a href="practice.html"><b>I need help on duty</b><span>The duty room: notes, handovers, calls and letters, as blank templates.</span></a></li>
 <li><a href="practice.html#calls"><b>I need to call my senior</b><span>What to have ready before you call, and how to say it.</span></a></li>
 <li><a href="practice.html#notes"><b>I need to write a clinical note</b><span>What the reader of the note needs, and a template to start from.</span></a></li>
 <li><a href="seen.html"><b>I have five minutes to practise</b><span>One topic from today becomes questions to answer aloud.</span></a></li>
 <li><a href="planner.html"><b>I need to check a deadline</b><span>Synopsis, thesis and examination dates for your course, to confirm with your department.</span></a></li>
-<li><a href="seen.html#hard"><b>I need personal support</b><span>When the training is the hard part: first steps, and who can help.</span></a></li>
 </ul>
 <p class="nowmore"><a href="#needs" id="nowMore">More needs, each with a first step</a></p>
 </div>
@@ -202,7 +205,7 @@
 <div>Drawn for</div><div>Psychiatry residents in India: MD, DNB and DPM</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.32</div>
+<div>Revision</div><div>0.33</div>
 </div>
 </div>
 </div>
@@ -309,16 +312,16 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.32"></script>
-<script src="core.js?v=0.32"></script>
-<script src="shell.js?v=0.32"></script>
-<script src="learn.js?v=0.32"></script>
-<script src="curriculum.js?v=0.32"></script>
-<script src="clinical.js?v=0.32"></script>
+<script src="config.js?v=0.33"></script>
+<script src="core.js?v=0.33"></script>
+<script src="shell.js?v=0.33"></script>
+<script src="learn.js?v=0.33"></script>
+<script src="curriculum.js?v=0.33"></script>
+<script src="clinical.js?v=0.33"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;

@@ -157,6 +157,12 @@
     if (st.some(Boolean)) return ['part', kits];
     return ['none', kits];
   }
+  /* 0.33: a kit that a ten-minute insert draws on says so, and says that the insert does not complete it */
+  function insNote(id) {
+    if (D.CFG && D.CFG.withhold) return '';
+    const hosts = Object.keys(X.inserts || {}).filter((h) => X.inserts[h][0] === id).map((h) => X.seminars.find((z) => z.id === h)).filter(Boolean);
+    return hosts.length ? '<p class="small muted ykins">A ten-minute insert in ' + hosts.map((h) => '<a href="academics.html#' + h.id + '">' + D.esc(h.t) + '</a>').join(' and ') + ' draws on this kit. It does not complete it.</p>' : '';
+  }
   function yRender() {
     const syl = D.syl.all(); const tot = X.seminars.length, cov = X.seminars.filter((s) => syl[s.id]).length, rev = X.seminars.filter((s) => (syl[s.id] || {}).st === 'rev').length;
     const states = X.syllabus.map((_, i) => topicState(i + 1, syl));
@@ -171,7 +177,7 @@
     $('yDue').innerHTML = due.length ? '<h3 style="margin-top:0">Due to revisit</h3><p class="small muted" style="margin-top:0">Answer the kit\'s questions again from memory, then mark it revised. Each kit comes back after two weeks, six weeks and four months.</p><ul class="ticks">' + due.slice(0, 8).map((id) => { const s = X.seminars.find((z) => z.id === id); return s ? '<li><span style="flex:1"><a href="academics.html#' + id + '">' + D.esc(s.t) + '</a></span><button type="button" class="small" data-rev="' + id + '">Revised it</button></li>' : ''; }).join('') + '</ul>' : '<h3 style="margin-top:0">Due to revisit</h3><p class="muted">Nothing is due. Mark kits as read in Seminar in a Box and they come back here for revision.</p>';
     if (selT) {
       const [, kits] = states[selT - 1];
-      $('yTopic').innerHTML = '<h3 style="margin-top:0">' + selT + '. ' + D.esc(X.syllabus[selT - 1]) + '</h3>' + (kits.length ? kits.map((s) => '<div class="yk"><a href="academics.html#' + s.id + '">' + D.esc(s.t) + '</a><div class="chips" role="group" aria-label="Status of ' + D.esc(s.t) + '">' + [['', 'Not yet'], ['read', 'Read'], ['disc', 'Discussed'], ['rev', 'Revised']].map(([v, l]) => '<button type="button" data-kid="' + s.id + '" data-st="' + v + '" aria-pressed="' + (((syl[s.id] || {}).st || '') === v) + '">' + l + '</button>').join('') + '</div></div>').join('') : '<p class="muted">No seminar kit is tagged to this topic.</p>');
+      $('yTopic').innerHTML = '<h3 style="margin-top:0">' + selT + '. ' + D.esc(X.syllabus[selT - 1]) + '</h3>' + (kits.length ? kits.map((s) => '<div class="yk"><a href="academics.html#' + s.id + '">' + D.esc(s.t) + '</a><div class="chips" role="group" aria-label="Status of ' + D.esc(s.t) + '">' + [['', 'Not yet'], ['read', 'Read'], ['disc', 'Discussed'], ['rev', 'Revised']].map(([v, l]) => '<button type="button" data-kid="' + s.id + '" data-st="' + v + '" aria-pressed="' + (((syl[s.id] || {}).st || '') === v) + '">' + l + '</button>').join('') + '</div></div>' + insNote(s.id)).join('') : '<p class="muted">No seminar kit is tagged to this topic.</p>');
     } else $('yTopic').innerHTML = '<h3 style="margin-top:0">Pick a topic</h3><p class="muted">Tap a number to see its kits and set where you are with each.</p>';
   }
   $('yGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; selT = +b.dataset.t; yRender(); $('yTopic').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });

@@ -98,15 +98,17 @@
     const b = [{ h: 1, t: c.label || 'Case record' }];
     SECS.forEach(([k, t]) => { if ((c.sec || {})[k]) { b.push({ h: 2, t: t }); b.push({ p: c.sec[k] }); } });
     const f = c.f || {};
-    if (f.intro || f.dd || f.mgmt || f.prog) {
+    /* 0.33: every part of the formulation that has been filled in goes into the file, whichever parts were left empty */
+    const p = f.p || {}; const rows = [];
+    PROWS.forEach((r, i) => { const cells = PCOLS.map((col, j) => p['p_' + i + '_' + j] ? col.toLowerCase() + ': ' + p['p_' + i + '_' + j] : '').filter(Boolean); if (cells.length) rows.push(r + ': ' + cells.join('; ')); });
+    if (f.intro || f.dd || f.mgmt || f.prog || rows.length || f.two) {
       b.push({ h: 2, t: 'Diagnostic formulation' });
       if (f.intro) b.push({ h: 3, t: 'Introduction' }, { p: f.intro });
       if (f.dd) b.push({ h: 3, t: 'Differential diagnoses' }, { p: f.dd });
-      const p = f.p || {}; const rows = [];
-      PROWS.forEach((r, i) => { const cells = PCOLS.map((col, j) => p['p_' + i + '_' + j] ? col.toLowerCase() + ': ' + p['p_' + i + '_' + j] : '').filter(Boolean); if (cells.length) rows.push(r + ': ' + cells.join('; ')); });
       if (rows.length) { b.push({ h: 3, t: 'Aetiology' }); rows.forEach((r) => b.push({ li: r })); }
       if (f.mgmt) b.push({ h: 3, t: 'Management plan' }, { p: f.mgmt });
       if (f.prog) b.push({ h: 3, t: 'Prognosis' }, { p: f.prog });
+      if (f.two) b.push({ h: 3, t: 'The two-minute version' }, { p: f.two });
     }
     return b;
   }
