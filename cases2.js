@@ -48,8 +48,9 @@
   function phRender() {
     $('phList').innerHTML = PH.map((p, i) => '<button type="button" data-ph="' + i + '" aria-pressed="' + (i === phI) + '">' + D.esc(p.a) + ' or ' + D.esc(p.b.toLowerCase()) + '</button>').join('');
     const p = PH[phI];
-    $('phOut').innerHTML = '<div class="grid2"><div class="panel phA"><h3 style="margin-top:0">' + D.esc(p.a) + '</h3><p style="margin:0">' + D.esc(p.da) + '</p></div><div class="panel phB"><h3 style="margin-top:0">' + D.esc(p.b) + '</h3><p style="margin:0">' + D.esc(p.db) + '</p></div></div>' +
+    $('phOut').innerHTML = (D.rvLine ? D.rvLine('ph', 'These pairs are a draft. The definitions follow standard texts; the test items are fictional.') : '') + '<div class="grid2"><div class="panel phA"><h3 style="margin-top:0">' + D.esc(p.a) + '</h3><p style="margin:0">' + D.esc(p.da) + '</p></div><div class="panel phB"><h3 style="margin-top:0">' + D.esc(p.b) + '</h3><p style="margin:0">' + D.esc(p.db) + '</p></div></div>' +
       '<div class="grid2" style="margin-top:14px"><div class="panel"><h3 style="margin-top:0">How to tell them apart</h3><ul>' + p.tell.map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul></div><div class="panel"><h3 style="margin-top:0">At the bedside</h3><ul>' + p.ask.map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul></div></div>' +
+      (p.lim ? '<div class="panel limits" style="margin-top:14px"><h3 style="margin-top:0">Where this distinction stops working</h3><ul>' + p.lim.map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul><p class="small muted" style="margin-bottom:0">Source: ' + D.esc(p.limsrc) + '. Read in abstract only.</p></div>' : '') +
       '<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Which is it?</h3><div id="phTest"></div></div>' + D.stamp('ph', 'Phenomenology: ' + p.a + ' or ' + p.b.toLowerCase());
     phQ = 0; phItem();
   }

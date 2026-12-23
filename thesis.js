@@ -377,10 +377,27 @@
     if (!r.target && T.feas && +T.feas.n) r.target = +T.feas.n;
     $('rTarget').value = r.target || ''; $('rStart').value = r.start || ''; $('rEnd').value = r.end || ''; $('rDate').value = D.iso(D.today());
     [['rTarget', 'target'], ['rStart', 'start'], ['rEnd', 'end']].forEach(([id, k]) => $(id).addEventListener('input', () => { r[k] = $(id).value; save(); recOut(); }));
+    if (!$('rMsg')) { const m = document.createElement('p'); m.id = 'rMsg'; m.className = 'small'; m.setAttribute('role', 'status'); m.setAttribute('aria-live', 'polite'); m.style.margin = '8px 0 0'; ($('rAdd').closest('.row') || $('rAdd')).insertAdjacentElement('afterend', m); }
+    /* 0.34: what is logged is what has happened. A decimal, a week that has not ended, or a date before the start is refused aloud;
+       a week that is already in the log asks whether the total is being corrected or more people are being added. One step can be undone. */
+    let rPrev = null;
+    const rSay = (t, undo) => { $('rMsg').innerHTML = D.esc(t) + (undo ? ' <button type="button" class="small" id="rUndo">Undo</button>' : ''); };
+    $('rMsg').addEventListener('click', (e) => { if (e.target.id !== 'rUndo' || rPrev === null) return; r.log = JSON.parse(rPrev); rPrev = null; save(); recOut(); rSay('Undone. The log is as it was.'); });
     $('rAdd').addEventListener('click', () => {
-      const d = $('rDate').value, n = parseInt($('rN').value, 10);
-      if (!d || !(n >= 0)) { D.toast('Add a date and a number'); return; }
-      r.log = r.log || []; r.log.push({ d: d, n: n }); r.log.sort((a, b) => (a.d < b.d ? -1 : 1)); $('rN').value = ''; save(); recOut(); D.toast('Added');
+      const d = $('rDate').value, raw = $('rN').value.trim(), n = Number(raw);
+      if (!d || raw === '') { rSay('Add the date the week ended and the number recruited in that week.'); return; }
+      if (!Number.isInteger(n) || n < 0) { rSay('The number recruited is a whole number, zero or more. "' + raw + '" was not added.'); return; }
+      if (d > D.iso(D.today())) { rSay('That week has not ended. Only people already recruited are counted, so nothing was added. To see what a future pace would do, change the planned end date and read the pace you would need.'); return; }
+      if (r.start && d < r.start) { rSay('That date is before recruitment started (' + D.fmt(D.parseD(r.start)) + '), so nothing was added. If the start date is wrong, correct it first.'); return; }
+      r.log = r.log || []; const old = r.log.find((x) => x.d === d), wk = D.fmt(D.parseD(d));
+      const put = (v, say) => { rPrev = JSON.stringify(r.log); if (old) old.n = v; else r.log.push({ d: d, n: v }); r.log.sort((a, b) => (a.d < b.d ? -1 : 1)); $('rN').value = ''; save(); recOut(); rSay(say, true); D.toast('Log changed'); };
+      if (old && +old.n === n) { rSay('The week ending ' + wk + ' is already in the log with ' + n + '. Nothing was added.'); return; }
+      if (old) {
+        D.modal('This week is already in the log', '<p>The week ending <b>' + D.esc(wk) + '</b> has <b>' + (+old.n || 0) + '</b> recruited. You entered <b>' + n + '</b>.</p><p class="small muted">Choose what you mean. The total and the forecast change only after you choose.</p>',
+          [{ label: 'Cancel' }, { label: 'Add ' + n + ' more (makes ' + ((+old.n || 0) + n) + ')', fn: () => put((+old.n || 0) + n, 'Added ' + n + ' to the week ending ' + wk + ': it now has ' + ((+old.n || 0) + n) + '.') }, { label: 'Correct the week to ' + n, primary: true, fn: () => put(n, 'The week ending ' + wk + ' now has ' + n + '.') }]);
+        return;
+      }
+      put(n, 'Added ' + n + ' for the week ending ' + wk + '.');
     });
     $('rLog').addEventListener('click', (e) => { const b = e.target.closest('[data-rdel]'); if (!b) return; r.log.splice(+b.dataset.rdel, 1); save(); recOut(); });
     const ro = new ResizeObserver(() => drawRec()); ro.observe($('rFig'));
@@ -388,35 +405,47 @@
   }
   function recStats() {
     const r = T.rec; const target = +r.target, s = D.parseD(r.start), e = D.parseD(r.end);
-    const log = (r.log || []).slice().sort((a, b) => (a.d < b.d ? -1 : 1));
+    const today = D.today(), iso = D.iso(today);
+    /* 0.34: an entry saved by an earlier version that could not have happened (a week still to come, a date before the start, a part of a person)
+       stays in the log, marked, and is left out of the count until it is corrected or removed */
+    const why = (x) => (!Number.isInteger(+x.n) || +x.n < 0) ? 'not a whole number' : (x.d > iso ? 'a week that has not ended' : (r.start && x.d < r.start ? 'before the start date' : ''));
+    const log = (r.log || []).slice().sort((a, b) => (a.d < b.d ? -1 : 1)).filter((x) => !why(x));
+    const doubt = (r.log || []).filter((x) => why(x)).length;
     let cum = 0; const pts = log.map((x) => { cum += +x.n || 0; return { d: D.parseD(x.d), c: cum }; });
     if (!(target > 0) || !s) return null;
+    if (e && e < s) return { bad: true, target, s, e, pts, cum, doubt, why };
     const last = pts.length ? pts[pts.length - 1].d : s;
     const weeks = Math.max(1, D.days(s, last) / 7);
     let rate = cum / weeks;
     const recent = pts.filter((p) => D.days(p.d, last) < 28);
-    if (recent.length >= 2) { const before = pts.filter((p) => D.days(p.d, last) >= 28); const base = before.length ? before[before.length - 1].c : 0; rate = (cum - base) / 4; }
+    let basis = 'all the weeks since the start';
+    if (recent.length >= 2) { const before = pts.filter((p) => D.days(p.d, last) >= 28); const base = before.length ? before[before.length - 1].c : 0; rate = (cum - base) / 4; basis = 'the last four weeks'; }
     const left = Math.max(0, target - cum);
     const finish = rate > 0 ? D.addDays(last, Math.ceil(left / rate * 7)) : null;
-    const wLeft = e ? Math.max(0.1, D.days(D.today() > last ? D.today() : last, e) / 7) : null;
-    const need = e && left > 0 ? left / wLeft : 0;
-    return { target, s, e, pts, cum, rate, finish, need, left, last };
+    const past = !!(e && e < today && left > 0);   // the planned end has gone by with people still to recruit: no weekly target is worked out for a date in the past
+    const wLeft = e && !past ? Math.max(0.1, D.days(today > last ? today : last, e) / 7) : null;
+    const need = e && left > 0 && !past ? left / wLeft : 0;
+    return { target, s, e, pts, cum, rate, finish, need, left, last, past, basis, doubt, why, n: pts.length };
   }
   function recOut() {
     const r = T.rec; const st = recStats();
-    $('rLog').innerHTML = (r.log || []).length ? '<table><thead><tr><th>Week ending</th><th class="num">Recruited</th><th></th></tr></thead><tbody>' + r.log.map((x, i) => '<tr><td>' + D.esc(D.fmt(D.parseD(x.d))) + '</td><td class="num">' + (+x.n || 0) + '</td><td><button type="button" class="small" data-rdel="' + i + '">Remove</button></td></tr>').join('') + '</tbody></table>' : '<p class="muted">No entries yet.</p>';
+    const whyX = st && st.why ? st.why : () => '';
+    $('rLog').innerHTML = (r.log || []).length ? '<table><thead><tr><th>Week ending</th><th class="num">Recruited</th><th></th></tr></thead><tbody>' + r.log.map((x, i) => '<tr><td>' + D.esc(D.fmt(D.parseD(x.d))) + (whyX(x) ? ' <span class="badge warn">Not counted: ' + D.esc(whyX(x)) + '</span>' : '') + '</td><td class="num">' + D.esc(String(x.n)) + '</td><td><button type="button" class="small" data-rdel="' + i + '">Remove</button></td></tr>').join('') + '</tbody></table>' : '<p class="muted">No entries yet.</p>';
     if (!st) { $('rOut').innerHTML = '<p class="verdict">Set the target and the start date.</p>'; drawRec(); return; }
+    if (st.bad) { $('rOut').innerHTML = '<p class="verdict r">Check the dates</p><p style="margin:0">The planned end (' + D.esc(D.fmt(st.e)) + ') is before the start (' + D.esc(D.fmt(st.s)) + '), so no pace and no finish date are worked out. Correct one of the two dates.</p>'; drawRec(); return; }
     let v, msg;
     if (st.left === 0) { v = ['g', 'Target reached']; msg = 'You have recruited everyone you need. Move on to analysis.'; }
     else if (!st.finish) { v = ['a', 'No recruits logged yet']; msg = 'Log your first week to see a projection.'; }
+    else if (st.past) { v = ['r', 'Past the planned end']; msg = 'The planned end, ' + D.fmt(st.e) + ', has passed with ' + st.left + ' still to recruit. At ' + st.rate.toFixed(1) + ' a week you would finish on ' + D.fmt(st.finish) + '. No weekly target is given for a date that has gone by: agree a new end date with your guide and enter it here. The date your committee approved stays as it is in your protocol.'; }
     else if (st.e && st.finish > st.e) { v = ['r', 'Behind plan']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + Math.round(D.days(st.e, st.finish) / 7) + ' weeks after your planned end. To finish by ' + D.fmt(st.e) + ' you need ' + st.need.toFixed(1) + ' a week.'; }
     else { v = ['g', 'On track']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + (st.e ? ', ' + Math.round(D.days(st.finish, st.e) / 7) + ' weeks before your planned end.' : '.'); }
-    $('rOut').innerHTML = '<div class="big">' + st.cum + ' <small>of ' + st.target + ' recruited</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>';
+    $('rOut').innerHTML = '<div class="big">' + st.cum + ' <small>of ' + st.target + ' recruited</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>' +
+      '<p class="small muted" style="margin:8px 0 0">Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '. The pace is taken from ' + st.basis + '. A week with no entry is read as not recorded, not as nobody recruited: enter 0 for a week in which you recruited no one.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
     drawRec();
   }
   function drawRec() {
     const s = $('rSvg'); const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
-    const st = recStats(); if (!st) { s.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">Set a target and start date to draw the chart</text>'; return; }
+    const st = recStats(); if (!st || st.bad) { s.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">' + (st ? 'Correct the dates to draw the chart' : 'Set a target and start date to draw the chart') + '</text>'; return; }
     const m = { l: 44, r: 18, t: 18, b: 34 };
     const x0 = st.s.getTime(); let x1 = Math.max((st.e || st.last).getTime(), st.last.getTime(), D.today().getTime());
     if (st.finish && st.finish.getTime() > x1) x1 = Math.min(st.finish.getTime(), x0 + (x1 - x0) * 2.2);
@@ -450,7 +479,10 @@
     paired: ['Are the groups the same people measured again, or matched?', [['ind', 'No, different people'], ['pair', 'Yes, paired or repeated']]],
     rel: ['What are the two measures?', [['nn', 'Both numbers, roughly normal'], ['ss', 'Skewed numbers or ordinal scores'], ['cc', 'Both categories'], ['bc', 'One yes or no, one number']]],
     pred: ['What is the outcome?', [['cont', 'A number'], ['bin', 'Yes or no'], ['count', 'A count, such as number of admissions'], ['time', 'Time until an event']]],
-    agr: ['What is being rated?', [['cat2', 'Categories, two raters'], ['catm', 'Categories, three or more raters'], ['cont', 'A number or score']]]
+    agr: ['What is being rated?', [['cat2', 'Categories, two raters'], ['catm', 'Categories, three or more raters'], ['cont', 'A number or score']]],
+    /* 0.34: reliability is three different questions, and a screening study either tests a cut-off that was fixed beforehand or looks for one */
+    rely: ['Which kind of reliability?', [['ic', 'Do the items of one scale hang together? (internal consistency)'], ['tr', 'Does the score stay the same when nothing has changed? (test-retest)'], ['ir', 'Do two raters give the same rating? (inter-rater)']]],
+    acc: ['Is the cut-off fixed before you collect data?', [['fixed', 'Yes: a published or prespecified cut-off'], ['explore', 'No: I am looking for the best cut-off'], ['binary', 'The test only reads positive or negative']]]
   };
   const TR = {
     'compare-normal-two-ind': ['Independent samples t-test (Welch\'s version if the variances differ)', 'Mean (SD) for each group, the mean difference with its 95% CI, p value and Cohen\'s d.', 'Each group roughly normal: histogram or Q-Q plot.'],
@@ -477,8 +509,12 @@
     'agree-cat2': ['Cohen\'s kappa (weighted kappa for ordered categories)', 'Kappa with 95% CI and the observed agreement.', 'Kappa falls when one category is very common; report raw agreement too.'],
     'agree-catm': ['Fleiss\' kappa', 'Kappa with 95% CI.', 'The same subjects rated by every rater.'],
     'agree-cont': ['Intraclass correlation coefficient, with a Bland-Altman plot', 'ICC with 95% CI, stating the model (for example two-way, absolute agreement).', 'Choose the ICC model before you look at the data.'],
-    'accuracy': ['Sensitivity, specificity and predictive values, with a ROC curve', 'Each with 95% CI, likelihood ratios, the area under the ROC curve, and the cut-off chosen with Youden\'s index.', 'A sound reference standard applied to everyone. Report with STARD.'],
-    'alpha': ['Cronbach\'s alpha (or McDonald\'s omega), with item-total correlations', 'Alpha with 95% CI; factor analysis if you are testing the scale\'s structure.', 'Alpha assumes the items measure one thing.'],
+    'accuracy-fixed': ['Sensitivity, specificity and predictive values at the cut-off you named beforehand', 'Each with 95% CI, with likelihood ratios and the 2 by 2 table. The area under the ROC curve can be added.', 'Write the cut-off and where it comes from in the protocol. A sound reference standard applied to everyone, read without knowing the screening result. Report with STARD.'],
+    'accuracy-explore': ['A ROC curve, with sensitivity and specificity at each candidate cut-off', 'The area under the curve with 95% CI, the cut-off you chose and how you chose it (Youden\'s index is one way; a minimum sensitivity is another when a missed case costs more than a false alarm). Say plainly that the cut-off was chosen from these data.', 'A cut-off chosen in the same sample that tests it looks better than it is. Decide what each kind of error would cost before you choose, call the result exploratory, and plan how it will be checked in a new sample. Report with STARD.'],
+    'accuracy-binary': ['Sensitivity, specificity, predictive values and likelihood ratios from the 2 by 2 table', 'Each with 95% CI. There is no ROC curve for a test with one fixed reading.', 'A sound reference standard applied to everyone. Predictive values depend on how common the condition is where you tested. Report with STARD.'],
+    'alpha-ic': ['Cronbach\'s alpha (or McDonald\'s omega), with item-total correlations', 'Alpha with 95% CI; factor analysis if you are testing the scale\'s structure.', 'Alpha assumes the items measure one thing. It says nothing about stability over time or agreement between raters.'],
+    'alpha-tr': ['Intraclass correlation coefficient for a score; kappa for categories', 'The coefficient with 95% CI, the ICC model, and the interval between the two administrations.', 'Choose an interval short enough that the condition has not changed and long enough that answers are not remembered. Say how you checked that nothing changed.'],
+    'alpha-ir': ['Cohen\'s kappa for categories (weighted if ordered); intraclass correlation coefficient for a score', 'The coefficient with 95% CI and the raw agreement; for an ICC, the model.', 'Raters rate the same people independently, without seeing each other\'s ratings. Say how the raters were trained.'],
     'describe': ['Descriptive statistics', 'Mean (SD) for normal numbers, median (IQR) for skewed ones, n (%) for categories, and proportions with 95% CI.', 'Look at the distribution before choosing mean or median.']
   };
   let tState = { goal: null };
@@ -488,16 +524,20 @@
     if (s.goal === 'relate') ask.push('rel');
     if (s.goal === 'predict') ask.push('pred');
     if (s.goal === 'agree') ask.push('agr');
+    if (s.goal === 'alpha') ask.push('rely');
+    if (s.goal === 'accuracy') ask.push('acc');
     $('tQs').innerHTML = ask.map((k) => '<div><div style="font-weight:700;margin-bottom:6px">' + D.esc(TQ[k][0]) + '</div><div class="choice" data-q="' + k + '">' + TQ[k][1].map(([v, l]) => '<button type="button" class="small" data-v="' + v + '" aria-pressed="' + (s[k] === v) + '">' + D.esc(l) + '</button>').join('') + '</div></div>').join('');
     let key = null;
     if (s.goal === 'compare') { if (s.outcome === 'time') key = 'compare-time'; else if (s.outcome && s.groups && s.paired) key = 'compare-' + s.outcome + '-' + s.groups + '-' + s.paired; }
     else if (s.goal === 'relate' && s.rel) key = 'relate-' + s.rel;
     else if (s.goal === 'predict' && s.pred) key = 'predict-' + s.pred;
     else if (s.goal === 'agree' && s.agr) key = 'agree-' + s.agr;
-    else if (['accuracy', 'alpha', 'describe'].indexOf(s.goal) >= 0) key = s.goal;
+    else if (s.goal === 'alpha' && s.rely) key = 'alpha-' + s.rely;
+    else if (s.goal === 'accuracy' && s.acc) key = 'accuracy-' + s.acc;
+    else if (s.goal === 'describe') key = s.goal;
     if (key) {
       const r = TR[key];
-      $('tOut').innerHTML = r ? '<p class="small muted" style="margin:0">Suggested test</p><h3 style="margin:4px 0 10px">' + D.esc(r[0]) + '</h3><p><b>Report:</b> ' + D.esc(r[1]) + '</p><p><b>Check first:</b> ' + D.esc(r[2]) + '</p><button type="button" class="small" id="tReset">Reset</button>' : '<p class="verdict">Answer the questions to see a suggestion.</p>';
+      $('tOut').innerHTML = r ? '<p class="small muted" style="margin:0">Suggested test</p><h3 style="margin:4px 0 10px">' + D.esc(r[0]) + '</h3><p><b>Report:</b> ' + D.esc(r[1]) + '</p><p><b>Check first:</b> ' + D.esc(r[2]) + '</p><p class="small muted">A starting point to take to your guide or a statistician, not a ruling.</p><button type="button" class="small" id="tReset">Reset</button>' : '<p class="verdict">Answer the questions to see a suggestion.</p>';
     } else $('tOut').innerHTML = '<p class="verdict">Answer the questions to see a suggestion.</p><p class="muted">Most theses use two or three of these. Write the test against each objective in your protocol.</p>';
     const b = $('tReset'); if (b) b.addEventListener('click', () => { tState = { goal: null }; tRender(); });
   }

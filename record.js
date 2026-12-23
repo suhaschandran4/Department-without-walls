@@ -46,6 +46,10 @@
     const wr = get('writing', []).filter((w) => inP(w.d));
     const rc = get('reasoning', {}); const rcIn = Object.keys(rc).filter((k) => inP(rc[k]));
     const seenIn = get('seen', []).filter((x) => inP(x.d)); const seenT = Array.from(new Set(seenIn.map((x) => x.t)));
+    /* 0.34: where a topic was met decides what it is counted as. A case conference or teaching session is teaching, in every summary and file. */
+    const TEACH34 = 'Case conference or teaching', topicsOf = (a) => Array.from(new Set(a.map((x) => x.t)));
+    const seenTeach = seenIn.filter((x) => x.set === TEACH34), seenClin = seenIn.filter((x) => x.set && x.set !== TEACH34), seenUnk = seenIn.filter((x) => !x.set);
+    const seenSets = Array.from(new Set(seenClin.map((x) => x.set))).map((s) => s === 'OPD' ? 'OPD' : s.charAt(0).toLowerCase() + s.slice(1)), seenSup = seenClin.filter((x) => x.role === 'Assessed under supervision').length;
     const priv = !!($('sPriv') && $('sPriv').checked);   // private reflection is left out unless the resident chooses
     const dbIn = get('debrief', []).filter((x) => x.q && inP(x.d)); const dbAns = dbIn.filter((x) => x.st === 'done').length;
     const fbIn = get('feedback', []).filter((x) => inP(x.d)); const fbDone = fbIn.filter((x) => x.st === 'done').length;
@@ -80,11 +84,13 @@
       pdone.length ? 'Postings completed: ' + pdone.map((k) => PN[k] || k).join(', ') : '',
       mocks.length ? pl(mocks.length, 'mock exam') + ', latest score ' + mocks[mocks.length - 1].pct + '%' : '',
       rcIn.length ? pl(rcIn.length, 'reasoning case') + ' worked through' : '',
-      seenIn.length ? pl(seenIn.length, 'clinical learning entry', 'clinical learning entries') + ' from ward, OPD and on-call work, on ' + pl(seenT.length, 'topic') + ': ' + seenT.slice(0, 12).join('; ') + (seenT.length > 12 ? ' and ' + (seenT.length - 12) + ' more' : '') : ''
+      seenClin.length ? pl(seenClin.length, 'clinical learning entry', 'clinical learning entries') + ' from clinical work (' + seenSets.join(', ') + '), on ' + pl(topicsOf(seenClin).length, 'topic') + ': ' + topicsOf(seenClin).slice(0, 12).join('; ') + (topicsOf(seenClin).length > 12 ? ' and ' + (topicsOf(seenClin).length - 12) + ' more' : '') + (seenSup ? '. In ' + seenSup + ' of these I assessed the patient under supervision' : '') : '',
+      seenUnk.length ? pl(seenUnk.length, 'learning entry', 'learning entries') + ' with no setting recorded, counted neither as clinical work nor as teaching' : ''
     ]]);
     // 3
     const teach = by(/^Teaching/);
     S.push(['Self-directed learning and teaching', [
+      seenTeach.length ? pl(seenTeach.length, 'topic entry', 'topic entries') + ' from case conferences or teaching sessions (not counted as clinical work), on ' + pl(topicsOf(seenTeach).length, 'topic') + ': ' + topicsOf(seenTeach).slice(0, 12).join('; ') : '',
       sylIn.length ? pl(sylIn.length, 'syllabus kit') + ' read, discussed or revised' : '',
       wr.length ? pl(wr.length, 'timed answer') + ' written and self-marked' : '',
       Object.keys(get('vivaSR', {})).length ? Object.keys(get('vivaSR', {})).length + ' viva cards in spaced practice' : '',

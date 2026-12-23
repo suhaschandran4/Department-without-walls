@@ -182,7 +182,7 @@
       ['Clinical Global Impression (CGI)', 'Mania and psychosis', 'Overall severity, and overall improvement', 'Clinician', 'Two single ratings in common use', 'chk', 'Quick, and only as good as the rater\'s experience.'],
       ['Yale-Brown Obsessive Compulsive Scale (Y-BOCS)', 'Obsessive-compulsive disorder', 'Severity of obsessions and compulsions', 'Clinician', '10 severity items, with a symptom checklist', 'chk', 'A children\'s version exists.'],
       ['AUDIT', 'Alcohol and other substances', 'Hazardous and harmful drinking', 'Self-report or interview', '10 items', 'chk', 'Developed by the World Health Organization.'],
-      ['CIWA-Ar', 'Alcohol and other substances', 'Severity of alcohol withdrawal', 'Clinician', '10 items', 'chk', 'It guides monitoring. It does not replace your unit\'s protocol or a senior\'s review.'],
+      ['CIWA-Ar', 'Alcohol and other substances', 'Severity of alcohol withdrawal', 'Clinician', '10 items', 'chk', 'It guides monitoring in a person who can answer its questions. It is not for a person with delirium. It does not replace your unit\'s protocol or a senior\'s review.'],
       ['Clinical Opiate Withdrawal Scale (COWS)', 'Alcohol and other substances', 'Severity of opioid withdrawal', 'Clinician', '11 items', 'chk', ''],
       ['ASSIST', 'Alcohol and other substances', 'Screening for involvement with alcohol, tobacco and other substances', 'Interview', '8 questions', 'chk', 'Developed by the World Health Organization.'],
       ['Fagerstrom Test for Nicotine Dependence', 'Alcohol and other substances', 'Nicotine dependence in smokers', 'Self-report', '6 items', 'chk', ''],

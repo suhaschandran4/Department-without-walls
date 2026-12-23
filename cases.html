@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.33">
+<link rel="stylesheet" href="styles.css?v=0.34">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
 .caselist{position:sticky;top:80px}
@@ -118,7 +118,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 </section>
 
-<section id="formulation" hidden data-h="b55276ddb7">
+<section id="formulation" hidden data-h="5216adc883">
 <h2 style="margin-top:14px">Diagnostic formulation</h2>
 <p class="muted" style="max-width:72ch">The diagnostic summary restates the facts. The formulation is your assessment of them: precise, brief and in technical terms. This structure follows Kuruvilla and Kuruvilla (Indian J Psychiatry 2010;52:78-82): an introduction of two or three lines, differential diagnoses with reasons, aetiology, management and prognosis.</p>
 <div class="note" style="max-width:80ch;margin:10px 0 14px"><p style="margin:0"><b>The IPS and IToP consensus (2025) in brief.</b> A formulation is not a summary. Put in the relevant phenomenology from the complaints to the MSE, a biopsychosocial explanation of how the illness developed, significant physical findings, psychometry if done, and a full provisional and differential diagnosis with any medical illness. Leave out the narrative, details that do not bear on the diagnosis, negative history and repetition. Aim for 10 to 20 sentences in precise, technical language. <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/01/Consensus-on-Psychiatry-History-and-Diagnostic-Formulation-endorsed-by-IPS-IToP.pdf" target="_blank" rel="noopener">Read the consensus</a>.</p></div>
@@ -136,9 +136,29 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <textarea id="f_two" data-f="two" aria-label="The two-minute version of your formulation" style="margin-top:10px;min-height:140px"></textarea>
 </div>
 <div class="note uncert" style="max-width:80ch;margin-top:16px"><p style="margin:0 0 4px"><b>Before you finish: three questions</b></p><ul><li>What remains unexplained?</li><li>What is the strongest argument against my formulation?</li><li>What would make me reconsider the diagnosis?</li></ul><p class="small muted" style="margin:4px 0 0">Optional. Answer them on paper or aloud with your senior; a formulation that names its doubts is stronger, not weaker.</p></div>
+<!-- x34:sameday -->
+<h3 style="margin-top:26px" id="sameday">The same case on a different day <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">The mind that examines is itself an instrument, and an instrument drifts. One short fictional case, five different days. Nothing is kept and nothing is scored, and you need not tell anyone what you notice about yourself.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. The idea of calibrating one's own instrument is from chapter 25, "Becoming a psychiatrist" by Dr C. Shamasundar (pages 90 to 95), in Perspectives in Psychiatry Training (2019). Dr Shamasundar did not write this exercise.</p>
+<div class="rx">
+<p style="max-width:76ch">A 34-year-old school teacher has had three weeks of poor sleep and irritability at work. She says, <span class="said" style="display:inline">"Everyone is against me there."</span> She answers briefly and looks at the clock twice.</p>
+<p>For each day below, say in one line what you would be inclined to write about that sentence, and what you would ask next.</p>
+<ol class="steps">
+<li>She is your first patient of the morning.</li>
+<li>She is your forty-eighth patient today.</li>
+<li>She reminds you of someone you find difficult.</li>
+<li>Your consultant has already said, in passing, "sounds like a personality problem".</li>
+<li>Last month she complained about one of your colleagues.</li>
+</ol>
+<details class="rxd"><summary>What to look at afterwards</summary>
+<p style="max-width:76ch">Which of your five lines changed although nothing she said had changed? What moved them: tiredness, liking, authority or loyalty? Which one question would you want to have asked on all five days? The information was the same each time. The instrument was not.</p>
+</details>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#sameresident">The other chair: the same resident, assessed on five different days</a></p>
+</div>
+<!-- /x34:sameday -->
 </section>
 
-<section id="present" hidden data-h="d8d04db282">
+<section id="present" hidden data-h="f315b32cd9">
 <h2 style="margin-top:14px">Presenting a case</h2>
 <p class="muted" style="max-width:76ch">Taking a good history and presenting it well are different skills. Choose the format for the purpose, then practise cutting the same case to sixty seconds, five minutes and twenty.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Purpose</th><th>Time</th><th>What to stress</th><th>Shape</th></tr></thead><tbody>
@@ -204,13 +224,61 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <div class="note uncert" style="max-width:80ch;margin-top:16px"><p style="margin:0 0 4px"><b>Before you finish: three questions</b></p><ul><li>What remains unexplained?</li><li>What is the strongest argument against my formulation?</li><li>What would make me reconsider the diagnosis?</li></ul><p class="small muted" style="margin:4px 0 0">Optional. Answer them on paper or aloud with your senior; a formulation that names its doubts is stronger, not weaker.</p></div>
 <p class="small muted" style="margin-top:14px">These are learning formats. Real patient records and tasks stay in your hospital's own systems.</p>
+<!-- x34:abc -->
+<h3 style="margin-top:26px" id="abc">The ABC check <span class="clock">30 seconds</span></h3>
+<p class="muted" style="max-width:76ch">Three questions before you present or close a case. Answer each in a sentence, aloud.</p>
+<div class="scroll"><table class="stack"><tbody>
+<tr><th scope="row">A. Acknowledging the person</th><td data-l="A. Acknowledging the person">What is causing this person the greatest distress?</td></tr>
+<tr><th scope="row">B. Building upon the basics</th><td data-l="A. Acknowledging the person">Which medical, psychological or social consideration might I have overlooked?</td></tr>
+<tr><th scope="row">C. Communication with compassion</th><td data-l="A. Acknowledging the person">How would I explain my understanding to this person?</td></tr>
+</tbody></table></div>
+<p class="small muted" style="max-width:76ch">The three headings are from chapter 2, "ABC of psychiatry" by Dr Kishor M (pages 5 to 7), in Perspectives in Psychiatry Training (2019). The three questions were written for this toolkit. Not yet checked by a teacher.</p>
+<!-- /x34:abc -->
 </section>
 
-<section id="reasoning" hidden data-h="e0e85648b8">
+<section id="reasoning" hidden data-h="e8a986d84a">
 <h2 style="margin-top:14px">Reasoning cases</h2>
 <p class="muted" style="max-width:76ch">Cases that unfold in stages, as they do at work. At each stage you choose what to do, then see why each choice helps or harms. They train judgement under uncertainty, and each one is built around a common thinking error.</p>
 <div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These three are fictional draft cases for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="rcOut"></div>
+<!-- x34:ending -->
+<h3 style="margin-top:26px" id="ending">Before you knew the ending <span class="clock">8 min, and 3 min a week later</span></h3>
+<p class="muted" style="max-width:76ch">Would you praise the same note if the next interview seemed to prove it right? Decide what the note can say before you know how the story ends. Alone, with a colleague, or with a teacher who does the same exercise from the other chair.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p><div class="rx">
+<p class="who">Adult psychiatry OPD: an excerpt from an interview</p>
+<p class="said">"At work, they know what I'm thinking the minute I walk in."</p>
+<p>The resident moves to another topic without asking what this means. In the mental state examination the resident writes: <i>Thought broadcasting present.</i> Nothing else is known about this experience.</p>
+<ol class="steps">
+<li><b>How well does this exchange support the written conclusion?</b> Sufficient evidence, insufficient evidence, or contradicted.</li>
+<li><b>Say one line you could defend at this moment.</b></li>
+<li><b>What would you ask next,</b> in the language of the interview?</li>
+<li><b>What feedback would you give the writer,</b> in one sentence?</li>
+</ol>
+<p><b>Pause here.</b> Keep your first answers. Open one ending, answer, and only then open the other.</p>
+<details class="rxd"><summary>Follow-up A: the next interview</summary>
+<p class="said">"Even when they're in another room and I say nothing, they receive my exact thoughts. I mean it literally. I don't know how it happens."</p>
+<p>What does this add today? Say one precise sentence. Then look back at the first note. Would you change your feedback to its writer? Give a reason.</p>
+</details>
+<details class="rxd"><summary>Follow-up B: the next interview</summary>
+<p class="said">"I mean my face gives me away. They see me blush and guess I'm worried. They don't know the actual words I'm thinking."</p>
+<p>What does this add today? Say one precise sentence. Then look back at the first note. Would you change your feedback to its writer? Give a reason.</p>
+</details>
+<details class="rxd"><summary>After both endings</summary>
+<p style="max-width:76ch">Which words in the first interview support your feedback, and which arrived later? If you became more generous after A, or more critical after B, what changed in your view of the first interview?</p>
+<p style="max-width:76ch"><b>One way to see it.</b> The first note was too certain in both versions. A supports exploring whether the person means that others have direct access to their thoughts. B describes other people reading visible signs. Neither excerpt establishes a diagnosis. A line you could have defended at the time: "Says colleagues know what they are thinking. What 'know' means is not yet clarified." A question that asks for the experience without supplying an answer: "Tell me about the last time that happened. How did you understand what was going on?"</p>
+</details><details class="rxd"><summary>Seven days later: a fresh task <span class="clock">3 min</span></summary>
+<p style="max-width:76ch"><b>The last minute of the OPD visit.</b> Give the colleague who takes over a one-line handover for each exchange. Imagine the colleague has heard nothing else. Work without looking back.</p>
+<p class="who">Exchange 1</p>
+<p style="max-width:76ch">The doctor says, "Please come back to this clinic in two weeks, on Monday morning. Is that clear?" The person nods and says, "Yes, doctor." The visit ends.</p>
+<p class="who">Exchange 2</p>
+<p style="max-width:76ch">After the same explanation, the person says, "I come back here on the Monday two weeks from now, in the morning. I'm on shift that day. I don't know if I can get leave."</p>
+<p style="max-width:76ch">What would you ask next in each visit? If you are the one receiving the handover, say what you believe is settled and what is still open for each person, and compare that with what the speaker meant.</p>
+<details><summary>What to listen for</summary><p style="max-width:76ch">In exchange 1 the person acknowledged the plan. Whether they understood it, and whether they can do it, are both open: ask them to say it back. In exchange 2 they restated when and where accurately, yet leave is uncertain: explore the obstacle. The strength of what you say should change when the evidence changes.</p></details>
+</details>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#ending">The other chair: the same exchange for the teacher who gives the feedback</a></p>
+</div>
+<p class="small muted" style="max-width:76ch">Reading behind the design. The definition of thought broadcast varies between texts and between psychiatrists: Pawar AV, Spence SA. Defining thought broadcast: semi-structured literature review. Br J Psychiatry. 2003;183:287-291. doi:10.1192/bjp.183.4.287. Clinicians judged identical care more harshly when told the patient had died than when told the patient recovered, in two of three cases: Banham-Hall E, Stevens S. Hindsight bias critically impacts on clinicians' assessment of care quality in retrospective case note review. Clin Med (Lond). 2019;19(1):16-21. doi:10.7861/clinmedicine.19-1-16. The case, the prompts and the timing are new, and have not been validated for assessment.</p>
+<!-- /x34:ending -->
 </section>
 
 <section id="change" hidden data-h="f901dd187f">
@@ -221,7 +289,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp></div>
 </section>
 
-<section id="chart" hidden data-h="577725f832">
+<section id="chart" hidden data-h="d8c9aac2ac">
 <h2 style="margin-top:14px">The fragmented chart</h2>
 <p class="muted" style="max-width:76ch">A real file is never one story. It is an outpatient note, an old discharge summary, a nursing chart, a relative on the telephone and a reply from another department, and they do not agree. Here are two such files. Sort where each statement came from, find what does not fit, and write the story in one paragraph. Then open the draft.</p>
 <div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> Both records are invented. The draft synthesis is one reading, written for teachers to correct. Nothing you type here is kept.</p></div>
@@ -231,6 +299,30 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>When two accounts differ, record both. Decide only what you have to decide today.</li><li>When the story changes, say so in your note, and say why. Do not leave two diagnoses standing side by side.</li>
 <li>End with what is not known, and who is finding out.</li></ul>
 <p class="small muted">The same skill, written as one line for a telephone call: <a href="practice.html#oneline">The one-line summary</a>. For teachers, in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#observe">observation forms</a>.</p>
+<!-- x34:origin -->
+<h3 style="margin-top:26px" id="origin">Where did this conclusion come from? <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">A phrase written once can be copied until it reads as a fact. Four entries from a fictional record. Read them in order, then answer the questions before you open the reading.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<div class="rx">
+<div class="scroll"><table class="stack"><thead><tr><th>When and where</th><th>What was written</th></tr></thead><tbody>
+<tr><td data-l="When and where">March, emergency, night</td><td data-l="What was written">Brought by his brother. Says he is not ill and wants to go home. <i>Poor insight.</i></td></tr>
+<tr><td data-l="When and where">Two weeks later, OPD</td><td data-l="What was written">Taking tablets irregularly. <i>Poor insight.</i></td></tr>
+<tr><td data-l="When and where">Three months later, OPD</td><td data-l="What was written">Attends alone. Asks whether the tablets can be reduced because he feels slowed at work. <i>Poor insight, as before.</i></td></tr>
+<tr><td data-l="When and where">Today, your note</td><td data-l="What was written">The template has carried forward: <i>Insight: poor.</i></td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li>Who first made the observation, and in what setting?</li>
+<li>What did the person say or do that supported it?</li>
+<li>Was it examined again, or copied?</li>
+<li>Which entry fits the phrase least well?</li>
+<li>What would you need to ask today before you write it again?</li>
+</ol>
+<details class="rxd"><summary>One reading</summary>
+<p style="max-width:76ch">The phrase was written once, on a night when he had been brought against his wishes, and has been copied since. The third entry records a man who comes by himself, takes the medicine and describes a side effect: that is evidence about his understanding which the phrase hides. Nothing in the four entries says what he believes about being ill. That is still to be asked. "Poor insight" is a conclusion. The record needs the words he used, and the date someone asked.</p>
+</details>
+<p style="max-width:76ch"><b>Try the same five questions</b> on other phrases that travel through notes: treatment resistant, poor adherence, unreliable historian, difficult family.</p>
+</div>
+<!-- /x34:origin -->
 <div data-stamp="rc.chart" data-what="The fragmented chart"></div>
 </section>
 
@@ -263,7 +355,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="rc.lifechart" data-what="Life chart"></div>
 </section>
 
-<section id="phenomenology" hidden data-h="d35b8431e1">
+<section id="phenomenology" hidden data-h="f2fceb7027">
 <h2 style="margin-top:14px">Phenomenology lab</h2>
 <p class="muted" style="max-width:76ch">Twelve pairs of symptoms that are often confused. Read the difference, learn the question that separates them, then test yourself on what patients say. Definitions follow Fish's Clinical Psychopathology and Sims' Symptoms in the Mind; check the detail there.</p>
 <div class="chips" id="phList" role="group" aria-label="Pairs" style="margin:12px 0 16px"></div>
@@ -289,7 +381,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </section>
 
-<section id="viva" hidden data-h="8e5906f243">
+<section id="viva" hidden data-h="c13dc36627">
 <h2 style="margin-top:14px">Viva practice</h2>
 <div class="grid2" style="align-items:start">
 <div>
@@ -328,7 +420,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp></div>
 </section>
 
-<section id="mock" hidden data-h="8bc05a90d3">
+<section id="mock" hidden data-h="bbeab72ed9">
 <h2 style="margin-top:14px">Mock exam rubric</h2>
 <p class="muted" style="max-width:72ch">For Mock Exam Days, department mocks or a friend with a stopwatch. Score each area from 1 to 5. The bands are for feedback only; they are not university pass marks.</p>
 <div class="grid2" style="align-items:start">
@@ -361,6 +453,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p style="margin-bottom:0">The same teachers propose assessment spread across the three years instead of one examination at the end, and practicals redesigned as OSCEs. These are proposals, not current rules.</p>
 <p class="small muted" style="margin:8px 0 0">Serrao S, Keerthana LT, Vibha KV, Chandran S, Kishor M. Summative assessments in psychiatry postgraduation in India: a teacher's perspective. Indian J Psychol Med. 2024;46(5):485-8.</p>
 </div>
+<!-- x34:interpreter -->
+<h3 style="margin-top:26px" id="interpreter">What did the interpreter leave out? <span class="clock">4 min</span></h3>
+<p class="muted" style="max-width:76ch">For a mock long case in any programme, or alone with a hand over the second account. The candidate hears only the first line. The second is read after the candidate's first question.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 22, "DNB training and DNB examinations" by Dr Priya Sreedaran (pages 80 to 83), in Perspectives in Psychiatry Training (2019). Dr Sreedaran did not write this fictional drill, and it makes no claim about the present NBEMS examination format.</p><div class="rx">
+<p class="who">First interpretation</p>
+<p class="said">"She says she hears someone calling."</p>
+<p><b>Candidate.</b> Ask for clarification. What can you safely describe at this stage? What would you avoid labelling?</p>
+<details class="rxd"><summary>The fuller account, in a simulated interpretation</summary>
+<p class="said">"When I'm just falling asleep, I sometimes think I hear my mother call my childhood name. I wake up and I'm not sure I heard anything."</p>
+<p><b>Candidate.</b> Revise your descriptive sentence. Ask the person one further question through the interpreter. Which medical, sleep or sensory history might change the next step?</p>
+</details>
+<p style="max-width:76ch"><b>Afterwards.</b> Which words about timing, uncertainty and meaning survived the first interpretation? More than one question is defensible. Before you use a version in a local language, have a bilingual colleague check it.</p>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/teaching.html#interpreter">The other chair: what the examiner watches for</a></p>
+</div>
+<!-- /x34:interpreter -->
 </section>
 
 <section id="therapy" hidden data-h="48489092c3">
@@ -418,7 +525,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </div>
 </section>
-<section id="rsheet" hidden data-h="4996faa736">
+<section id="rsheet" hidden data-h="dc42650912">
 <h2 style="margin-top:14px">Reasoning sheet</h2>
 <p class="muted" style="max-width:76ch">One page of questions to ask of any case before you settle on a diagnosis: what fits, what does not, what else it could be, what must not be missed, and what would change your mind. Use it on a real case with your senior, or on any case in this studio. Below it are eleven ways reasoning goes wrong, each with the question that catches it.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">No name, initials, hospital number or date of birth. Nothing here is kept. It is a teaching tool, not part of the patient's record; follow your consultant and your unit's protocols with real patients.</p></div>
@@ -469,22 +576,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.33"></script>
-<script src="core.js?v=0.33"></script>
-<script src="shell.js?v=0.33"></script>
-<script src="library.js?v=0.33"></script>
-<script src="learn.js?v=0.33"></script>
-<script src="clinical.js?v=0.33"></script>
-<script src="cases.js?v=0.33"></script>
-<script src="cases2.js?v=0.33"></script>
-<script src="mutate.js?v=0.33"></script>
-<script src="extras.js?v=0.33"></script>
-<script src="chart.js?v=0.33"></script>
-<script src="draw.js?v=0.33"></script>
+<script src="config.js?v=0.34"></script>
+<script src="core.js?v=0.34"></script>
+<script src="shell.js?v=0.34"></script>
+<script src="library.js?v=0.34"></script>
+<script src="learn.js?v=0.34"></script>
+<script src="clinical.js?v=0.34"></script>
+<script src="cases.js?v=0.34"></script>
+<script src="cases2.js?v=0.34"></script>
+<script src="mutate.js?v=0.34"></script>
+<script src="extras.js?v=0.34"></script>
+<script src="chart.js?v=0.34"></script>
+<script src="draw.js?v=0.34"></script>
 </body>
 </html>

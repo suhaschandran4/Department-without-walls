@@ -398,3 +398,13 @@
   if (isExample) { P.rota = P.rota || D.ROTA.map((r) => Object.assign({}, r)); }
   renderAll2();
 }
+/* ---- PLAN34 begin: 0.34. The line under Next deadlines is made from the facts register in config.js, the same record that each date's own line reads,
+   so the page cannot say "checked" in one place and "not yet checked" in another. ---- */
+(function () {
+  var D = window.DWW, el = document.getElementById('plChecked'); if (!D || !el) return;
+  var F = (D.CFG && D.CFG.facts || []).filter(function (f) { return /My 36 Months/.test(f.where || ''); }); if (!F.length) return;
+  var done = F.filter(function (f) { return f.d; }), last = done.map(function (f) { return f.d; }).sort().pop(), left = F.length - done.length;
+  el.innerHTML = 'Each date says who sets it and when the toolkit last checked it. Of the ' + F.length + ' sets of rules behind this page, ' + done.length + (done.length === 1 ? ' has' : ' have') + ' been checked against a source' + (last ? ' (the latest on ' + D.esc(D.fmt(D.parseD(last))) + ')' : '') +
+    (left ? ' and ' + left + (left === 1 ? ' has' : ' have') + ' not yet: those dates say so' : '') + '. <a href="about.html#facts">What was checked, and how</a>. Watch your university\'s notices too.';
+})();
+/* ---- PLAN34 end ---- */

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.33">
+<link rel="stylesheet" href="styles.css?v=0.34">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -126,7 +126,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a><a href="#after">After residency</a>
 <a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a><a href="#awards">IPS awards</a></nav>
 
-<section id="plan" data-h="3005058a16">
+<section id="plan" data-h="f739979445">
 <section style="margin-top:14px" aria-labelledby="hStatus">
 <h2 id="hStatus" class="sr" style="position:absolute;left:-9999px">Where you are</h2>
 <div class="status">
@@ -145,7 +145,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h3>Next deadlines</h3>
 <ul class="dates" id="nextList"></ul>
 <p class="small muted" style="margin:10px 0 0">Badges: <span class="badge rule">Rule</span> national regulation, <span class="badge uni">Your university</span> set by your university, <span class="badge con">IPS-IToP</span> a consensus of the Indian Psychiatric Society and IToP, <span class="badge sug">Suggested</span> a pace we recommend.</p>
-<p class="small muted" style="margin:6px 0 0">Rules checked against the NMC MD Psychiatry guidelines and PGMER-2023 on 3 December 2026. Watch your university's notices too.</p>
+<p class="small muted" id="plChecked" style="margin:6px 0 0">Each date says who sets it, and whether the toolkit has checked it against its source. Watch your university's notices too.</p>
 </section>
 </div>
 
@@ -324,7 +324,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="pl.two" data-what="A two-year course"></div>
 </section>
 
-<section id="apply" hidden data-h="c1583fd329">
+<section id="apply" hidden data-h="74a20a65b6">
 <h2>Applications</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">A senior resident post, a fellowship, an award, a first job, a practice of your own. Nobody teaches how to apply, and most first applications fail on a missing letter. Five sheets to plan with.</p>
 <div class="grid2" style="align-items:start">
@@ -366,23 +366,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.33"></script>
-<script src="core.js?v=0.33"></script>
-<script src="shell.js?v=0.33"></script>
-<script src="learn.js?v=0.33"></script>
-<script src="curriculum.js?v=0.33"></script>
-<script src="planner.js?v=0.33"></script>
-<script src="extras.js?v=0.33"></script>
-<script src="pdata.js?v=0.33"></script>
-<script src="forms.js?v=0.33"></script>
-<script src="more19.js?v=0.33"></script>
-<script src="ipsawards.js?v=0.33"></script>
-<script src="guides.js?v=0.33"></script>
-<script src="catchup.js?v=0.33"></script>
+<script src="config.js?v=0.34"></script>
+<script src="core.js?v=0.34"></script>
+<script src="shell.js?v=0.34"></script>
+<script src="learn.js?v=0.34"></script>
+<script src="curriculum.js?v=0.34"></script>
+<script src="planner.js?v=0.34"></script>
+<script src="extras.js?v=0.34"></script>
+<script src="pdata.js?v=0.34"></script>
+<script src="forms.js?v=0.34"></script>
+<script src="more19.js?v=0.34"></script>
+<script src="ipsawards.js?v=0.34"></script>
+<script src="guides.js?v=0.34"></script>
+<script src="catchup.js?v=0.34"></script>
 </body>
 </html>

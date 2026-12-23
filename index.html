@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.33">
+<link rel="stylesheet" href="styles.css?v=0.34">
 <style>
 .hero{background-color:var(--plan);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .hero h2.planh{color:#fff;margin:0 0 14px}
@@ -102,7 +102,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li><a href="seen.html"><b>I have five minutes to practise</b><span>One topic from today becomes questions to answer aloud.</span></a></li>
 <li><a href="planner.html"><b>I need to check a deadline</b><span>Synopsis, thesis and examination dates for your course, to confirm with your department.</span></a></li>
 </ul>
-<p class="nowmore"><a href="#needs" id="nowMore">More needs, each with a first step</a></p>
+<p class="nowmore"><a href="#needs" id="nowMore">More needs, each with a first step</a> <span aria-hidden="true">·</span> <button type="button" class="link" data-finder="sit" style="color:inherit">Find a tool by situation or time of day</button></p>
 </div>
 <p class="filmrow onhero"><a class="film" href="film.mp4" data-film><img src="film.jpg" alt="" width="45" height="80" decoding="async"><span><b>Watch the 45-second film</b><small>Silent. 0.7 MB, loaded only when you tap.</small></span></a></p>
 
@@ -121,7 +121,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <datalist id="deskList"></datalist>
 <button class="primary" type="submit">Open the loop</button>
 </form>
-<p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. Or do the <a href="seen.html#debrief">two-question debrief</a>, or plan <a href="seen.html#restart">a focused week</a>.</p>
+<p class="desknote">Five minutes. One topic from today's work becomes questions to answer aloud, a line for your logbook and a reminder before you forget it. Enter the topic, never the patient. After a clinic, <a href="seen.html#afterclinic">20 seconds on what you will ask next time</a>. Or do the <a href="seen.html#debrief">two-question debrief</a>, or plan <a href="seen.html#restart">a focused week</a>.</p>
 
 <p class="resume" id="resume" hidden></p>
 <p class="resume"><a href="record.html#pins">Pin a point, or set this week's goals</a></p>
@@ -205,7 +205,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div>Drawn for</div><div>Psychiatry residents in India: MD, DNB and DPM</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.33</div>
+<div>Revision</div><div>0.34</div>
 </div>
 </div>
 </div>
@@ -312,16 +312,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.33"></script>
-<script src="core.js?v=0.33"></script>
-<script src="shell.js?v=0.33"></script>
-<script src="learn.js?v=0.33"></script>
-<script src="curriculum.js?v=0.33"></script>
-<script src="clinical.js?v=0.33"></script>
+<script src="config.js?v=0.34"></script>
+<script src="core.js?v=0.34"></script>
+<script src="shell.js?v=0.34"></script>
+<script src="learn.js?v=0.34"></script>
+<script src="curriculum.js?v=0.34"></script>
+<script src="clinical.js?v=0.34"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -372,6 +372,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
     ['stats', 'I am lost in statistics', 'Start from your own question and your own data, not from the textbook chapter.', [['thesis.html#tests', 'Which test?'], ['thesis.html#sample-size', 'Sample size'], ['labs.html#research', 'Research in miniature']]],
     ['talk', 'I have a hard conversation ahead', 'Read how it can go, then say your first two sentences aloud.', [['labs.html#talk', 'Hard conversations'], ['labs.html#culture', 'Language and culture'], ['practice.html#calls', 'Before you call a senior']]],
     ['same', 'I keep making the same mistake', 'Find out why it goes wrong. The next step depends on the reason.', [['atlas.html#mistakes', 'Mistake notebook'], ['atlas.html#cards', 'My question cards'], ['common.html#goal', 'A learning goal with a teacher']]],
+    ['opd', 'I have finished my OPD', 'Keep one thing from today before it is gone: the question you will ask differently next time.', [['seen.html#afterclinic', 'After the clinic: 20 seconds to 3 minutes'], ['seen.html#debrief', 'Two questions, two minutes'], ['seen.html#firstbatch', 'The first batch: a fictional visit']]],
     ['over', 'I have a heavy week', 'See only what cannot wait this week. The rest will keep.', [['seen.html#restart', 'A focused week'], ['seen.html#debrief', 'Two questions, two minutes']], HELP]
   ];
   /* One place to start, by the time the resident has. A need with no entry here is not a matter of minutes, so no time is asked. */

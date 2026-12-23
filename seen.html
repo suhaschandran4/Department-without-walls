@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.33">
+<link rel="stylesheet" href="styles.css?v=0.34">
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
 (function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
 addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
@@ -56,7 +56,73 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="loop" hidden></div>
 </section>
 
-<section id="debrief" hidden data-h="efdc0b0fef">
+<section id="debrief" hidden data-h="379904e2f6">
+<!-- x34:afterclinic -->
+<div class="ad" id="afterclinic">
+<h3 style="margin-top:14px">After the clinic: what will I do next time? <span class="clock">20 seconds to 3 minutes</span></h3>
+<p class="muted" style="max-width:76ch">Choose one moment from today. An ordinary follow-up visit is enough. Think it through, say it to a colleague in private, or use a fictional example. No writing is needed, and nothing here is a score.</p>
+<div class="note warn adfirst"><b>First, finish the clinical work.</b> If care, safety, a result, a report or a handover is unresolved, stop here. Use the clinical team and your hospital's own system now, and come back to the learning when it is safe.</div>
+<div id="adFollow" aria-live="polite"></div>
+<div class="field" style="max-width:420px;margin-top:12px"><label for="adSet">Where were you today?</label><select id="adSet"><option value="opd">OPD</option></select></div>
+<p class="adq" id="adQ"><b>The question for an OPD.</b> Which part of a routine consultation deserves more attention next time?</p>
+<details class="rxd" name="adt" open><summary>20 seconds</summary>
+<p style="max-width:76ch">Say only the question you will try next time. Stop there. Leave out every patient detail. If the topic is personal or distressing, you can pass, or look for support in private.</p>
+<p class="sayline">"The next time I hear ______, I will ask ______."</p>
+</details>
+<details class="rxd" name="adt"><summary>90 seconds</summary>
+<ol class="steps">
+<li><b>What changed my understanding?</b> Recall one question, observation or correction without looking at your notes. If nothing surprised you, name something you did well and would do again.</li>
+<li><b>Where might that lesson fail?</b> Name one different explanation or situation. If you cannot tell yet, carry the question to supervision, and keep an unverified conclusion open.</li>
+<li><b>What could a colleague see or hear me do?</b> Finish the sentence aloud: "The next time I hear ______, I will ask ______." Try the actual words, in the language you would use.</li>
+</ol>
+<p class="small fict">A fictional example, after a follow-up interview: "I asked about symptom relief but missed what the person wanted to get back to. At the next review I will ask: what is one thing you can do again, or still cannot do, that matters to you?"</p>
+</details>
+<details class="rxd" name="adt"><summary>3 minutes, with a teacher</summary>
+<p style="max-width:76ch">Ask your consultant or a senior resident for three minutes, in private, once care and handover are done. They ask and you answer: what you noticed today that you might have missed a month ago; when the same finding might mean something different; and then you say your next question aloud, hear one adjustment, and try it a second time. You choose what to share, and you can pass.</p>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/teaching.html#afterclinic">The other chair: what the teacher is asked to do in these three minutes</a></p>
+</details>
+<details class="rxd" name="adt"><summary>10 minutes, as a department</summary>
+<ul>
+<li>One clinical observation nobody expected.</li>
+<li>One routine consultation that taught something.</li>
+<li>One disagreement, or one thing nobody was sure of.</li>
+<li>One way of saying something that worked.</li>
+<li>One topic to check against a source, and who will check it.</li>
+<li>One teaching opportunity to arrange at the next clinic.</li>
+</ul>
+<p style="max-width:76ch">The teacher ends with something they learnt or reconsidered today. No patient details, no going round the room, and nobody is marked on taking part.</p>
+</details>
+<div id="adCarry"></div>
+<details class="rxd"><summary>No moment comes to mind? Four fictional visits to practise on</summary>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p style="max-width:76ch">Read the first line. Decide what you would ask before you open the example. The example is one possible opening, not the answer. Practise it in the language of the interview.</p>
+<div class="exch"><p class="who">General adult psychiatry</p><p class="said">"I sleep much better, but I still cannot go to work."</p><details><summary>One possible opening</summary><p>One symptom has improved. The person's account leaves work, daily functioning and the reasons for the gap open.</p><p class="ask">"What happens on a morning when you plan to go back?"</p></details></div>
+<div class="exch"><p class="who">Child and adolescent psychiatry</p><p class="said">"The teacher says things are better."</p><details><summary>One possible opening</summary><p>Find out what changed at school. Make room for the young person's own account, in a way of communicating and a setting that suit them.</p><p class="ask">"What is easier at school now? What still takes a lot of effort?"</p></details></div>
+<div class="exch"><p class="who">Medication review</p><p class="said">"I stopped taking it when I went back to my village."</p><details><summary>One possible opening</summary><p>Do not assume refusal, poor insight or a problem of supply. Ask for the sequence of events and what mattered to the person before you draw a conclusion.</p><p class="ask">"Could you take me through what happened when you went back?"</p></details></div>
+<div class="exch"><p class="who">Community and district posting</p><p class="said">"Yes, I will come for the follow-up."</p><details><summary>One possible opening</summary><p>An intention and an arrangement that can work are different things. Let the person name any practical difficulty.</p><p class="ask">"What would the journey here involve for you?"</p></details></div>
+</details>
+<details class="rxd"><summary>A week later: a different problem, the same principle</summary>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p style="max-width:76ch">A caregiver reports that an adult has taken up all the household tasks again. The person says: "It takes everything I have, and I am exhausted afterwards."</p>
+<p style="max-width:76ch">Which part of last week's lesson still applies? What would you ask about now?</p>
+<details><summary>What to listen for</summary><p style="max-width:76ch">Three different things: that a task was completed, the effort it took, and what the person values. A report that someone "is doing everything again" answers only the first.</p></details>
+</details>
+<details class="rxd" id="leftover"><summary>A question was left over. What kind of question is it?</summary>
+<p style="max-width:76ch">Naming the kind tells you where to take it. Carry the general question, never the patient.</p>
+<ul class="kinds">
+<li><b>It affects someone's care now.</b> That is not a learning question. Take it to the clinical team now. <a href="practice.html#calls">Before you call a senior</a></li>
+<li><b>A fact I can look up.</b> Open the topic in <a href="seen.html#today">Seen today</a>, or use Search.</li>
+<li><b>A paper may answer it, and I would have to judge the paper.</b> <a href="academics.html">Journal club kits</a></li>
+<li><b>It is about values or ethics.</b> <a href="labs.html#ethics">Ethics in ten situations</a></li>
+<li><b>Our own service could find out.</b> That is an audit. <a href="common.html#audit">First audit</a></li>
+<li><b>Nobody seems to know.</b> It may be a research question. <a href="thesis.html">Thesis Navigator</a></li>
+<li><b>The evidence is uncertain.</b> Keep it open. Write it in the two questions below, and it will stay on your list until you close it.</li>
+</ul>
+<p class="small muted" style="max-width:76ch">The step from a clinical question to a research question follows chapter 8, "Doing research and publishing in post-graduation" by Dr Suhas Chandran (pages 27 to 32), in Perspectives in Psychiatry Training (2019). The fictional visits on this page were written for this toolkit, not taken from the book.</p>
+</details>
+<p class="small muted" style="max-width:76ch">A pilot, proposed in December 2026 and not yet tried in a department. One Indian study of outpatient teaching found that residents who presented with a structured model raised their uncertainties and chose topics for self-study more often than with the usual presentation: Kapoor A, Kapoor A, Kalraiya A, Longia S. Use of SNAPPS model for pediatric outpatient education. Indian Pediatr. 2017;54(4):288-290. doi:10.1007/s13312-017-1090-6. That study did not test this debrief.</p>
+</div>
+<!-- /x34:afterclinic -->
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="dbForm" novalidate>
 <h3>Two questions before you leave <span class="clock">about 2 min</span></h3>
@@ -86,9 +152,47 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:76ch">For a patient whose story is still unfolding. Write three lines now and choose a date; on that day this page asks what actually happened, which of your assumptions held, and what you would now do differently. Over a year it shows how your judgement is calibrating.</p>
 <div id="cbBox"></div>
 <p class="small muted">Learning from what happened later follows the idea of diagnostic calibration in AHRQ's Calibrate Dx.</p><p class="small muted">Sources: Agency for Healthcare Research and Quality. Calibrate Dx: a resource to improve diagnostic decisions. Rockville (MD): AHRQ; 2022. AHRQ Publication No. 22(23)-0047-2-EF. <a href="https://www.ahrq.gov/diagnostic-safety/tools/calibrate-dx.html" target="_blank" rel="noopener">www.ahrq.gov/diagnostic-safety/tools/calibrate-dx.html</a>.</p>
+<!-- x34:firstbatch -->
+<h3 style="margin-top:26px" id="firstbatch">The first batch <span class="clock">90 seconds</span></h3>
+<p class="muted" style="max-width:76ch">A fictional follow-up visit. You have time for one question before you present. Each question uncovers something different, and there is no score.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 14, "The things that only patients can teach you" by Dr Nilesh Shah (pages 50 to 52), in Perspectives in Psychiatry Training (2019). Dr Shah did not write this fictional dialogue.</p>
+<div class="rx">
+<p class="said">"I sleep now, doctor. My sister has taken over the first batch."</p>
+<p>Her sister smiles. "At last she can rest."</p>
+<p>You have been asked for a one-line update. Your draft reads: <i>Sleep improved. Family supportive.</i> Which question would you ask first?</p>
+<details class="rxd" name="fb"><summary>A. "How do you feel when you wake up?"</summary>
+<p class="said">"At five I feel heavy. By seven I am all right. I don't know whether it's the tablets or just me."</p>
+<p>You have a time of day and her experience of it. The cause is still open: a time sequence alone cannot establish an effect of the medicine.</p>
+<p><b>Before you ask again.</b> What is she missing between five and seven? You may be ready to explain the heaviness before you know why those two hours matter.</p>
+<p class="ask">One possible next question: "What would you want to do at five if you could?"</p>
+</details>
+<details class="rxd" name="fb"><summary>B. "What was the first batch?"</summary>
+<p class="said">"The first idlis at our stall. I used to open it. People asked for me by name. My sister thought I needed the rest."</p>
+<p>You have found a role, a routine and a possible loss. You still do not know whether she wants to return, whether waking is difficult, or how the decision was made.</p>
+<p><b>Before you ask again.</b> Does the meaning of work tell you what she wants now? An attractive story about independence can be as premature as assuming that the arrangement helps.</p>
+<p class="ask">One possible next question: "Which part of the old routine, if any, would you want back?"</p>
+</details>
+<details class="rxd" name="fb"><summary>C. "How did you decide who would take over?"</summary>
+<p class="said">"My sister took over for a week and then it just carried on. I was grateful. I didn't know how to bring it up again."</p>
+<p>You have found gratitude and hesitation in the same answer. You have yet to learn what the first batch is, or what has made the conversation difficult.</p>
+<p><b>Before you ask again.</b> Can help be welcome and still need to be renegotiated? There is too little here to infer coercion. Do not choose between the two people's accounts.</p>
+<p class="ask">One possible next question: "What would you like to be different, and how would you like us to talk about it?"</p>
+</details>
+<details class="rxd"><summary>After the rest of the conversation: which part of the note changes?</summary>
+<p class="said">"I'm glad she helped. But the first batch of idlis paid for my bus pass. Now I ask her for the fare. I want to open the stall twice a week. At five I feel too heavy to get up."</p>
+<p>Say your revised one-line presentation aloud before you read on. Keep one fact from the first version. Remove one inference. Include one outcome that the person values.</p>
+<details><summary>A possible revision</summary>
+<p class="ask">"She reports better sleep and early-morning heaviness of uncertain cause. She wants to resume opening the stall twice weekly to earn her own fare."</p>
+<p><b>What changed?</b> "Family supportive" compressed two experiences into one judgement. A welcome act of care also changed her income. Both belonged in the conversation.</p>
+</details>
+</details>
+<p style="max-width:76ch"><b>Use this tomorrow.</b> Which improvement did I infer? What did the person want to be able to do? Ask one question that could change the summary. This is a teaching example, not a complete clinical record.</p>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/teaching.html#filter">The other chair: the same minute as the supervisor who asked for the update</a></p>
+</div>
+<!-- /x34:firstbatch -->
 </section>
 
-<section id="feedback" hidden data-h="28d5f9c54d">
+<section id="feedback" hidden data-h="c01389df88">
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="fbForm" novalidate>
 <h3>Feedback I was given <span class="clock">about 2 min</span></h3>
@@ -119,9 +223,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="fbDone"></div>
 <div class="row noprint" style="margin-top:14px"><button type="button" id="fbWord">Download my feedback record</button></div>
 <p class="small muted" style="margin-top:12px;max-width:76ch">Private, and saved on this device only. This is your own record for learning. It is not an assessment, and no teacher sees it unless you show it.</p>
+<!-- x34:changedplan -->
+<h3 style="margin-top:26px" id="changedplan">The consultant changed my plan <span class="clock">2 min</span></h3>
+<p class="muted" style="max-width:76ch">You presented a plan and it was changed. The reason is often left unsaid. Five lines turn that moment into something you can use. Say them, or write them in the feedback box above. No patient details, and do not compare consultants by name.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Ask yourself</th><th>A fictional example</th></tr></thead><tbody>
+<tr><td data-l="Ask yourself">What was my reasoning?</td><td data-l="A fictional example">I concentrated on the symptoms that had not gone.</td></tr>
+<tr><td data-l="Ask yourself">What changed?</td><td data-l="A fictional example">The consultant put understanding the difficulty at work first.</td></tr>
+<tr><td data-l="Ask yourself">What had I overlooked?</td><td data-l="A fictional example">The person's main concern was going back to work.</td></tr>
+<tr><td data-l="Ask yourself">A general principle, or particular to this person?</td><td data-l="A fictional example">It depended on this person's goals and circumstances.</td></tr>
+<tr><td data-l="Ask yourself">What will I check next time?</td><td data-l="A fictional example">The outcome that matters most to the person.</td></tr>
+</tbody></table></div>
+<p class="small" style="max-width:76ch">If you cannot answer the third line, that is your question for the consultant: "I would like to understand what I missed when the plan changed." <a href="common.html#super">Good supervision</a> has more ways to ask.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<!-- /x34:changedplan -->
 </section>
 
-<section id="log" hidden data-h="ffe2078ba8">
+<section id="log" hidden data-h="379be65425">
 <div class="tiles" id="lgTiles" style="margin-top:14px"></div>
 <h2 style="margin-top:22px">What I have seen</h2>
 <p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
@@ -168,10 +285,41 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="rules" data-what="Leave and hours"></div>
 </section>
 
-<section id="unwritten" hidden data-h="d0c3b0ebd7">
+<section id="unwritten" hidden data-h="b995b868c5">
 <h2 style="margin-top:14px">Things nobody tells you</h2>
 <p class="muted" style="max-width:74ch">The parts of residency that are learned by watching, if you are lucky: how to ask, how to disagree, what to do after a mistake. Each one has words to try and a next step.</p>
 <div id="unwOut"></div>
+<!-- x34:familymsg -->
+<h3 style="margin-top:26px" id="familymsg">The family group message <span class="clock">90 seconds</span></h3>
+<p class="muted" style="max-width:76ch">Being the only doctor in the family is an ordinary pressure of residency. Rehearse one reply aloud. Nothing is typed and nothing is kept.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 13, "The importance of one's family" by Dr S.M. Manohari (pages 48 to 49), in Perspectives in Psychiatry Training (2019). Dr Manohari did not write this fictional exchange.</p>
+<div class="rx">
+<p class="who">A message after a night shift</p>
+<p class="said">"You are the only doctor in our family. Please just tell us whether to change Appa's tablets. His appointment is on Friday."</p>
+<p>Say a reply in one breath. Include warmth, a limit on the part you can play, and one practical offer. Open the second message only after you have spoken.</p>
+<details class="rxd"><summary>The second message</summary>
+<p class="said">"Are you saying you are too busy for your own father?"</p>
+<p>Try again. Keep the limit. Change the opening so that your family can hear the care in it.</p>
+<details><summary>A possible reply</summary><p class="ask">"I'm worried about him too. I can help put the questions together and join the call with his treating doctor. I can't decide a medication change over our family chat."</p></details>
+</details>
+<p class="small" style="max-width:76ch">If a family need means time away from duty, see <a href="seen.html#rules">Leave and hours</a>.</p>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/mentoring.html#dutyswap">The other chair: a trainee asks a teacher to exchange a duty for a family reason</a></p>
+</div>
+<!-- /x34:familymsg -->
+<!-- x34:switchchairs -->
+<h3 style="margin-top:26px" id="switchchairs">Switch chairs at handover <span class="clock">2 min</span></h3>
+<p class="muted" style="max-width:76ch">For a junior and a senior resident, after a handover or a call that felt awkward. Safety concerns come first and are not part of this.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div class="rx">
+<p style="max-width:76ch">The junior says: <span class="said" style="display:inline">"I went quiet because I wasn't sure what to ask."</span> The senior says: <span class="said" style="display:inline">"I rushed in because I thought you were stuck."</span></p>
+<p style="max-width:76ch">Each of you finishes the other's sentence. Then agree a signal for three things: wait, I would like help, and please take over.</p>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#switchchairs">The other chair: the senior resident's and the teacher's side</a></p>
+</div>
+<h3 style="margin-top:26px" id="psychiatry">Ten weeks of PSYCHIATRY</h3>
+<p class="muted" style="max-width:76ch">One letter a week, done inside ordinary work. Optional, private and unmarked. Draw a letter, or go in order.</p>
+<div class="scroll"><table class="stack psy"><thead><tr><th>Week</th><th>Attribute</th><th>This week, once</th></tr></thead><tbody><tr><td data-l="Week"><b>P</b></td><td data-l="Attribute">Patience</td><td data-l="This week, once">Notice when you interrupt a patient.</td></tr><tr><td data-l="Week"><b>S</b></td><td data-l="Attribute">Silence</td><td data-l="This week, once">Allow a pause where it fits the interview, and notice what follows.</td></tr><tr><td data-l="Week"><b>Y</b></td><td data-l="Attribute">Yearning to learn</td><td data-l="This week, once">Settle one clinical question you could not answer.</td></tr><tr><td data-l="Week"><b>C</b></td><td data-l="Attribute">Commitment and care</td><td data-l="This week, once">Find out what happened to a referral you made.</td></tr><tr><td data-l="Week"><b>H</b></td><td data-l="Attribute">Humane</td><td data-l="This week, once">Name one unnecessary indignity in routine care.</td></tr><tr><td data-l="Week"><b>I</b></td><td data-l="Attribute">Interest in the subject</td><td data-l="This week, once">Read about a topic outside the subspecialty you prefer.</td></tr><tr><td data-l="Week"><b>A</b></td><td data-l="Attribute">Awareness</td><td data-l="This week, once">Check one thing you assume about the law or about a medicine.</td></tr><tr><td data-l="Week"><b>T</b></td><td data-l="Attribute">Time</td><td data-l="This week, once">Protect one personal commitment that matters.</td></tr><tr><td data-l="Week"><b>R</b></td><td data-l="Attribute">Risks</td><td data-l="This week, once">Rehearse a situation in which you would need a senior.</td></tr><tr><td data-l="Week"><b>Y</b></td><td data-l="Attribute">Yielding to empathy</td><td data-l="This week, once">Think through one encounter from the patient's side.</td></tr></tbody></table></div>
+<p class="small muted" style="max-width:76ch">The ten attributes and the mnemonic are Dr Ajay Thomas Kurien's, from chapter 26, "Perspective of a resident" by Dr Deepali Bansal and Dr Ajay Thomas Kurien (pages 96 to 100), in Perspectives in Psychiatry Training (2019). The weekly tasks, and the two fictional sentences in Switch chairs, were written for this toolkit: Dr Bansal and Dr Kurien did not write them. Not yet checked by a teacher.</p>
+<!-- /x34:switchchairs -->
 </section>
 
 <section id="hard" hidden data-h="4ab84ee5fd">
@@ -192,20 +340,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.33"></script>
-<script src="core.js?v=0.33"></script>
-<script src="shell.js?v=0.33"></script>
-<script src="library.js?v=0.33"></script>
-<script src="learn.js?v=0.33"></script>
-<script src="curriculum.js?v=0.33"></script>
-<script src="clinical.js?v=0.33"></script>
-<script src="seen.js?v=0.33"></script>
-<script src="extras.js?v=0.33"></script>
-<script src="guides.js?v=0.33"></script>
+<script src="config.js?v=0.34"></script>
+<script src="core.js?v=0.34"></script>
+<script src="shell.js?v=0.34"></script>
+<script src="library.js?v=0.34"></script>
+<script src="learn.js?v=0.34"></script>
+<script src="curriculum.js?v=0.34"></script>
+<script src="clinical.js?v=0.34"></script>
+<script src="seen.js?v=0.34"></script>
+<script src="extras.js?v=0.34"></script>
+<script src="guides.js?v=0.34"></script>
+<script src="debrief.js?v=0.34"></script>
 </body>
 </html>

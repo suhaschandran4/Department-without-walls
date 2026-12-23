@@ -49,8 +49,14 @@
   /* ====================== choosing a topic ====================== */
   const chip = (e) => '<button type="button" data-e="' + esc(e.id) + '">' + esc(e.t) + (cnt(e.id) ? '<span class="ct">' + cnt(e.id) + '</span>' : '') + '</button>';
   function matches(q) {
-    const tk = q.toLowerCase().split(/\s+/).filter(Boolean).map(stem);
-    return C.ENC.filter((e) => { const hay = (e.t + ' ' + e.kits.map((k) => (sem(k) || {}).t).join(' ')).toLowerCase(); return tk.every((w) => starts(hay, w)); });
+    /* 0.34: an abbreviation first, then a topic whose own name has the words, then one found through its other words or its kits */
+    const raw = q.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean), tk = raw.map(stem);
+    const byId = (id) => C.ENC.find((e) => e.id === id), out = [];
+    const add = (e) => { if (e && out.indexOf(e) < 0) out.push(e); };
+    if (raw.length === 1) ((C.ABBR || {})[raw[0]] || []).forEach((id) => add(byId(id)));
+    C.ENC.forEach((e) => { if (tk.every((w) => starts(e.t.toLowerCase(), w))) add(e); });
+    C.ENC.forEach((e) => { const hay = (e.t + ' ' + ((C.SYN || {})[e.id] || []).join(' ') + ' ' + e.kits.map((k) => (sem(k) || {}).t).join(' ')).toLowerCase(); if (tk.every((w) => starts(hay, w))) add(e); });
+    return out;
   }
   function renderPick() {
     const q = $('deskQ').value.trim();
@@ -58,7 +64,8 @@
     if (q) {
       const hits = matches(q);
       html = hits.length ? '<div><h3>Matches</h3><div class="chips">' + hits.map(chip).join('') + '</div></div>' : '';
-      $('sqNone').innerHTML = hits.length ? '' : '<div class="note" style="max-width:560px;margin:8px 0"><p style="margin:0 0 8px">There is no ready loop for "' + esc(q) + '". You can still log it, and the toolkit will find the closest kits.</p><button type="button" class="primary small" id="sqOwn">Open a loop for this topic</button></div>';
+      $('sqNone').innerHTML = hits.length ? '' : '<div class="note" style="max-width:560px;margin:8px 0"><p style="margin:0 0 8px">There is no ready loop for "' + esc(q) + '". You can still log it, and the toolkit will find the closest kits.</p><button type="button" class="primary small" id="sqOwn">Open a loop for this topic</button><p class="small" id="sqRest" style="margin:8px 0 0"></p></div>';
+      if (!hits.length && D.searchReady) { const asked = q; D.searchReady().then(() => { const el = $('sqRest'); if (!el || $('deskQ').value.trim() !== asked) return; let r = D.runSearch(asked); if (!r.length && D.runSearchNear) r = D.runSearchNear(asked); r = r.filter((x) => x[1].indexOf('seen.html#today') !== 0).slice(0, 4); if (r.length) el.innerHTML = 'Elsewhere in the toolkit: ' + r.map((x) => '<a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a>').join(' · '); }); }
     } else {
       $('sqNone').innerHTML = '';
       const mine = C.ENC.filter((e) => nowPost.indexOf(e.post) >= 0);
@@ -125,12 +132,15 @@
     let two = '<h4>2. Answer aloud, then check</h4>';
     if (cards.length) two += cards.slice(0, 3).map((v) => '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>').join('') + (kitV.length ? '<p class="small muted" style="margin:8px 0 0">Then, from the kit: ' + esc(kitV[n % kitV.length]) + '</p>' : '');
     else if (kitV.length) two += '<ol class="tell">' + kitV.slice(0, 3).map((q) => '<li>' + esc(q) + '</li>').join('') + '</ol><p class="small muted" style="margin:6px 0 0">There are no answer cards for this topic yet. Check yourself against the reading.</p>';
-    else two += '<p class="muted" style="margin:0">No questions are matched to this topic yet. Write your own in step 3.</p>';
+    else two += '<p class="muted" style="margin:0">There are no questions for this topic yet, so this step is a reading task: open the kit under "Read next", read its outcomes, and write the one question you would want answered in step 3.</p>';
     const ask = asks.length ? asks[n % asks.length] : '';
-    const three = '<h4>3. Ask tomorrow</h4>' + (ask ? '<p style="margin:0 0 8px">' + esc(ask) + '</p><button type="button" class="small" id="lpAsk" data-q="' + esc(ask) + '">Add to my questions</button>' : '<p class="muted" style="margin:0 0 8px">What is the one thing you would ask your consultant about this patient?</p><a class="btn small" href="#debrief">Write it in the debrief</a>');
+    const nowT = (C.NOW || {})[e.id];
+    const nowBox = nowT ? '<div class="note warn nowfirst" role="note"><p style="margin:0"><b>If this is happening now, act today.</b> ' + esc(nowT) + ' What follows on this page is for learning afterwards.</p></div>' : '';
+    const three = '<h4>' + (nowT ? '3. To discuss once the person is safe' : '3. Ask tomorrow') + '</h4>' + (ask ? '<p style="margin:0 0 8px">' + esc(ask) + '</p><button type="button" class="small" id="lpAsk" data-q="' + esc(ask) + '">Add to my questions</button>' : '<p class="muted" style="margin:0 0 8px">What is the one thing you would ask your consultant about this patient?</p><a class="btn small" href="#debrief">Write it in the debrief</a>');
     const lv = D.learn.level(e.id);
     const lo = { t: e.t, kits: kitsF, cards: cards, pairs: phs, clinical: true, g: e.g };
-    const body = lv === 's' ? D.learn.support(lo) : (lv === 'x' ? D.learn.challenge(lo) : one + two + three);
+    const rvTop = D.rvLine ? D.rvLine('enc', 'The questions and key points on this page are a draft. Check anything you will act on with your consultant.') : '';
+    const body = nowBox + rvTop + (lv === 's' ? D.learn.support(lo) : (lv === 'x' ? D.learn.challenge(lo) : one + two + three));
     const whyBox = whyNext ? D.learn.whyHTML({ t: e.t, kit: e.kits[0] || '', ph: e.ph.length ? e.ph[0] : '', rc: e.rc, src: 'seen' }) : ''; whyNext = false;
     const testBar = testMode ? '<div class="due" style="margin-top:0"><b>You logged this ' + (n ? 'on ' + esc(D.fmt(D.parseD(SEEN.filter((x) => x.e === e.id).slice(-1)[0].d))) : 'earlier') + '.</b> Answer the questions in step 2 aloud before you open them.<div class="row" style="margin-top:8px"><button type="button" class="primary small" id="lpKnew">I could answer them</button><button type="button" class="small" id="lpNot">Not yet</button></div></div>' : '';
     const kitList = kits.map((s) => '<li><a href="academics.html#' + s.id + '">' + esc(s.t) + '</a> ' + (syl[s.id] ? '<span class="badge ok">' + D.syl.LABEL[syl[s.id].st] + '</span>' : '<button type="button" class="link" data-read="' + s.id + '">Mark as read</button>') + '<div class="small muted">Read: ' + esc(s.r) + '</div></li>').join('');
@@ -145,7 +155,7 @@
       testBar + whyBox +
       '<div class="grid2" style="align-items:start;margin-top:12px"><div class="stack">' +
       '<div class="five"><h3>Now <span class="clock">' + (lv === 'x' ? 'about 10 min' : 'about 5 min') + '</span></h3><div class="lvlrow noprint"><span class="small muted">How hard should this be?</span>' + D.learn.levelBar(e.id) + '</div>' + body +
-      '<div class="row" style="margin-top:18px;align-items:flex-end;border-top:1px dashed var(--line);padding-top:14px"><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpSet">Where did you see it?</label><select id="lpSet">' + SETS.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpRole">What did you do?</label><select id="lpRole"><option value="">Not stated</option>' + ROLES.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><div class="field" style="margin:0;min-width:150px;flex:1"><label for="lpDate">When?</label><input id="lpDate" type="date" value="' + iso0 + '" max="' + iso0 + '"></div><button type="button" class="primary" id="lpLog">Log it</button></div>' +
+      '<div class="row" style="margin-top:18px;align-items:flex-end;border-top:1px dashed var(--line);padding-top:14px"><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpSet">Where did you see it?</label><select id="lpSet"><option value="">Choose</option>' + SETS.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><div class="field" style="margin:0;min-width:170px;flex:1"><label for="lpRole">What did you do?</label><select id="lpRole"><option value="">Not stated</option>' + ROLES.map((s) => '<option>' + esc(s) + '</option>').join('') + '</select></div><div class="field" style="margin:0;min-width:150px;flex:1"><label for="lpDate">When?</label><input id="lpDate" type="date" value="' + iso0 + '" max="' + iso0 + '"></div><button type="button" class="primary" id="lpLog">Log it</button></div><p id="lpMsg" class="small" role="status" aria-live="polite" style="margin:6px 0 0"></p>' +
       '<div id="lpState">' + stateHTML(e) + '</div><p class="small muted" style="margin:10px 0 0">The topic only. No names, numbers or details that could identify a patient.</p></div>' +
       '</div><div class="stack">' +
       '<div class="panel"><h3 style="margin-top:0">When you have twenty minutes <span class="clock">about 20 min</span></h3>' + (kitList ? '<ul>' + kitList + '</ul>' : '<p class="muted">No kit matches this topic closely. <button type="button" class="link" id="lpSearch">Search the toolkit</button></p>') + '<h4 style="margin:14px 0 4px">Take it further</h4><ul>' + more.join('') + '</ul></div>' +
@@ -157,12 +167,17 @@
   }
   function closeLoop() { cur = null; $('loop').hidden = true; $('loop').innerHTML = ''; $('pickBox').hidden = false; $('dueBox').hidden = false; $('deskQ').value = ''; renderPick(); renderDue(); }
   function logSeen(e, set, role, when) {
-    const d = when && /^\d{4}-\d\d-\d\d$/.test(when) && when <= iso0 ? when : iso0;
+    /* 0.34: nothing is put right in silence. A date still to come, or no setting, stops the entry and says why; the date typed stays in its box. */
+    const say = (m, id) => { const p = $('lpMsg'); if (p) p.textContent = m; ['lpDate', 'lpSet'].forEach((k) => { const el = $(k); if (el) { if (k === id) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); } }); if (m) D.toast(m); };
+    if (when && /^\d{4}-\d\d-\d\d$/.test(when) && when > iso0) { say('That date has not come yet, so nothing was logged. Log what you have already seen: choose today or an earlier day.', 'lpDate'); return false; }
+    if (!set) { say('Choose where you saw it. A case conference or teaching session is kept apart from clinical work.', 'lpSet'); return false; }
+    say('', '');
+    const d = when && /^\d{4}-\d\d-\d\d$/.test(when) ? when : iso0;
     if (SEEN.some((x) => x.e === e.id && x.d === d && x.set === set)) { D.toast('Already logged for that day'); return; }
     const x = { id: 'n' + Date.now().toString(36), e: e.id, t: e.t, d: d, set: set }; if (role) x.role = role; if (d !== iso0) x.ad = iso0;   // ad: the day it was typed in, kept when that is later than the day it happened
     SEEN.push(x);
     if (!SR[e.id] || SR[e.id].r >= GAP.length) SR[e.id] = { r: 0, n: D.iso(D.addDays(t0, GAP[0])) };
-    save(); D.toast('Logged. It comes back in three days.');
+    save(); D.toast(D.device() === 'own' ? 'Logged. It comes back in three days.' : 'Logged for now. This device is not set to keep your work, so it goes when you close the tab.');
   }
   function review(e, knew) {
     const o = SR[e.id] || { r: 0 };
@@ -182,17 +197,23 @@
     if (t.id === 'lpKnew') { review(cur, true); return; }
     if (t.id === 'lpNot') { review(cur, false); return; }
     if (t.id === 'lpSearch') { D.openSearch(); return; }
-    if (t.id === 'lpAsk') { DB.push({ id: 'q' + Date.now().toString(36), d: iso0, q: t.dataset.q, act: '', st: 'open', ask: true, from: cur.t }); D.store.set('debrief', DB); t.disabled = true; t.textContent = 'Added to my questions'; D.toast('Added. Find it under the debrief.'); return; }
+    if (t.id === 'lpAsk') { DB.push({ id: 'q' + Date.now().toString(36), d: iso0, q: t.dataset.q, act: '', st: 'open', ask: true, from: cur.t, fromId: cur.id }); D.store.set('debrief', DB); t.disabled = true; t.textContent = 'Added to my questions'; D.toast('Added. Find it under the debrief.'); return; }
     const lb = t.closest('[data-lvl]'); if (lb) { D.learn.setLevel(lb.dataset.id, lb.dataset.lvl); const y = window.scrollY; openLoop(cur, testMode, true); window.scrollTo(0, y); return; }
     const r = t.closest('[data-read]'); if (r) { D.syl.set(r.dataset.read, 'read'); const b = document.createElement('span'); b.className = 'badge ok'; b.textContent = 'Read'; r.replaceWith(b); D.toast('Marked as read on your syllabus map'); }
   });
 
   /* ====================== the two-question debrief ====================== */
+  const STOP34 = ['what', 'when', 'where', 'which', 'with', 'from', 'that', 'this', 'does', 'have', 'should', 'would', 'could', 'tell', 'apart', 'distinguish', 'differ', 'between', 'after', 'before', 'about', 'patient', 'person', 'child', 'adult', 'woman', 'what\'s', 'they', 'them', 'their', 'there', 'were', 'been', 'into', 'your', 'mine', 'much', 'many', 'most', 'some', 'than', 'then', 'will', 'want', 'need', 'make', 'give', 'take', 'know', 'mean', 'means'];
   function qItem(x) {
-    const kits = kitMatch(x.q, 3);
-    const tk = words(x.q).map(stem);
-    const encs = C.ENC.filter((e) => tk.some((w) => w.length > 3 && starts(e.t.toLowerCase(), w))).slice(0, 2);
+    const tk = words(x.q).map(stem).filter((w) => w.length > 3 && STOP34.indexOf(w) < 0);
+    const hayOf = (e) => (e.t + ' ' + ((C.SYN || {})[e.id] || []).join(' ')).toLowerCase();
+    const encs = [];
+    const origin = x.fromId ? C.ENC.find((e) => e.id === x.fromId) : (x.from ? C.ENC.find((e) => e.t === x.from) : null);
+    if (origin) encs.push(origin);
+    tk.forEach((w) => { if (encs.length >= 3) return; const hit = C.ENC.find((e) => encs.indexOf(e) < 0 && starts(hayOf(e), w)); if (hit && !encs.some((e) => starts(hayOf(e), w))) encs.push(hit); });
+    const kits = kitMatch(x.q, 3).filter((s) => !origin || origin.kits.indexOf(s.id) < 0).slice(0, origin ? 2 : 3);
     const look = encs.map((e) => '<a href="#today:' + e.id + '">' + esc(e.t) + ' loop</a>').concat(kits.map((s) => '<a href="academics.html#' + s.id + '">' + esc(s.t) + '</a>'));
+    if (x.st !== 'done' && look.length) { look.splice(3); look.push('<button type="button" class="link" data-dbsearch="1">These are the closest matches. Search for something else</button>'); }
     if (x.st === 'done') return '<li class="done"><div class="qd">' + esc(D.fmt(D.parseD(x.d))) + (x.from ? ' · from ' + esc(x.from) : '') + '</div><div class="qq">' + esc(x.q) + '</div>' + (x.ans ? '<div class="qans">' + esc(x.ans) + '</div>' : '') + '<div class="row"><button type="button" class="small" data-reopen="' + x.id + '">Reopen</button><button type="button" class="small" data-qdel="' + x.id + '">Remove</button></div></li>';
     return '<li><div class="qd">' + esc(D.fmt(D.parseD(x.d))) + (x.from ? ' · from ' + esc(x.from) : '') + (x.ask ? ' · <span class="badge uni">To ask</span>' : '') + '</div><div class="qq">' + esc(x.q) + '</div>' +
       (look.length ? '<p class="small" style="margin:0 0 8px"><b>Where to look:</b> ' + look.slice(0, 4).join(' · ') + '</p>' : '<p class="small muted" style="margin:0 0 8px">No kit matches closely. Take this one to your consultant or a Batch Circle.</p>') +
@@ -211,11 +232,12 @@
     const q = $('dbQ').value.trim(), a = $('dbA').value.trim();
     if (!q && !a) { $('dbMsg').textContent = 'Write at least one of the two.'; $('dbQ').focus(); return; }
     DB.push({ id: 'q' + Date.now().toString(36), d: iso0, q: q, act: a, st: 'open' });
-    D.store.set('debrief', DB); $('dbQ').value = ''; $('dbA').value = ''; $('dbMsg').textContent = 'Saved.' + (q ? ' Your question is on the list below, with places to look.' : '') + (a ? ' Tomorrow this page will ask how it went.' : '');
+    D.store.set('debrief', DB); $('dbQ').value = ''; $('dbA').value = ''; $('dbMsg').textContent = 'Saved.' + (q ? ' Your question is on the list below, with places to look.' : '') + (a ? (D.device() === 'own' ? ' Tomorrow this page will ask how it went.' : ' This device is not set to keep your work, so this will be gone when you close the tab: say it to a colleague or write it on paper if you want to come back to it.') : '');
     dbRender(); D.toast('Saved');
   });
   $('debrief').addEventListener('click', (e) => {
     const t = e.target, find = (id) => DB.find((x) => x.id === id);
+    if (t.closest('[data-dbsearch]')) { D.openSearch(); return; }
     const act = t.closest('[data-act]'); if (act) { const x = find(act.dataset.act); if (x) { x.actDone = act.dataset.v === '1'; D.store.set('debrief', DB); dbRender(); D.toast(x.actDone ? 'Good' : 'Noted. Try again tomorrow.'); } return; }
     const an = t.closest('[data-ans]'); if (an) { const box = document.querySelector('[data-ansbox="' + an.dataset.ans + '"]'); box.innerHTML = '<div class="field" style="margin:10px 0 8px"><label for="ansT">The answer, in a line or two<span class="hint">In your own words. Add where you found it.</span></label><textarea id="ansT" style="min-height:70px"></textarea></div><button type="button" class="small primary" data-anssave="' + an.dataset.ans + '">Save and close the question</button>'; $('ansT').focus(); return; }
     const sv = t.closest('[data-anssave]'); if (sv) { const x = find(sv.dataset.anssave); if (x) { x.ans = $('ansT').value.trim(); x.st = 'done'; x.ad = iso0; D.store.set('debrief', DB); dbRender(); D.toast('Closed. It is in your questions and answers file.'); } return; }
@@ -259,7 +281,7 @@
     if (!SEEN.length && /^lg(Word|Csv|Copy)$/.test(t.id)) { D.toast('Nothing logged yet'); return; }
     if (t.id === 'lgCopy') D.copy(lgText());
     if (t.id === 'lgCsv') D.saveFile('Clinical learning log.csv', D.toCSV([['date', 'entered on', 'setting', 'what I did', 'topic', 'group']].concat(SEEN.map((x) => { const en = encOf(x.e); return [x.d, x.ad || x.d, x.set, x.role || '', x.t, en && !en.own ? (C.GROUPS.find((g) => g[0] === en.g) || ['', ''])[1] : 'Own topic']; }))), 'text/csv');
-    if (t.id === 'lgWord') { const rows = lgRows(); D.saveFile('Clinical learning log.docx', D.docx([{ h: 1, t: 'Clinical learning log' }, { p: (P && P.name ? P.name + '. ' : '') + 'Topics met in clinical work and followed up with the Department Without Walls toolkit. Self-reported. Saved on ' + D.fmt(t0) + '.' }, { h: 2, t: 'By topic' }].concat(rows.map((r) => ({ li: r.e.t + ': ' + (r.n === 1 ? 'once' : r.n + ' times') + ', last on ' + D.fmt(D.parseD(r.last)) + ' (' + r.sets.join(', ') + (r.roles.length ? '; ' + r.roles.join(', ') : '') + (r.lateN ? '; ' + r.lateN + ' entered later' : '') + ')' })), [{ h: 2, t: 'By date' }], SEEN.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => ({ li: D.fmt(D.parseD(x.d)) + ' | ' + x.set + ' | ' + x.t })))), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); }
+    if (t.id === 'lgWord') { const rows = lgRows(); D.saveFile('Clinical learning log.docx', D.docx([{ h: 1, t: 'Clinical learning log' }, { p: (P && P.name ? P.name + '. ' : '') + 'Topics met in clinical work or in teaching, the setting beside each, and followed up with the Department Without Walls toolkit. Self-reported. Saved on ' + D.fmt(t0) + '.' }, { h: 2, t: 'By topic' }].concat(rows.map((r) => ({ li: r.e.t + ': ' + (r.n === 1 ? 'once' : r.n + ' times') + ', last on ' + D.fmt(D.parseD(r.last)) + ' (' + r.sets.join(', ') + (r.roles.length ? '; ' + r.roles.join(', ') : '') + (r.lateN ? '; ' + r.lateN + ' entered later' : '') + ')' })), [{ h: 2, t: 'By date' }], SEEN.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => ({ li: D.fmt(D.parseD(x.d)) + ' | ' + x.set + ' | ' + x.t })))), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); }
   });
 
   /* ====================== start again ====================== */

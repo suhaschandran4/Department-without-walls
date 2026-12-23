@@ -1,8 +1,8 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.33',
-  updated: '2026-12-22',
+  version: '0.34',
+  updated: '2026-12-23',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* Where error reports and suggestions go.
@@ -38,7 +38,7 @@ window.DWW_CONFIG = {
      's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'A box that holds a hospital or ID number now keeps nothing of it, and the duty room has a new twelve-minute exercise: The missing sentence.',
+  news: 'After a clinic: 20 seconds on what you will ask next time. Sixteen faults found by a new review are fixed, and Search knows ward abbreviations.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Planning office: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},
@@ -48,15 +48,16 @@ window.DWW_CONFIG = {
     {"t": "Two-year courses: the DNB that follows a diploma, and the DPM", "where": "My 36 Months: the note for two-year courses, and A two-year course", "src": "NBEMS and NMC notices", "d": "2026-12-18", "how": "The planner now lays out 24 months for the DNB after a diploma and the DPM. Their thesis dates come from published reports of the NBEMS notice of November 2023, found by web search, not from the notice itself. The posting order and the quarter-by-quarter suggestions are the toolkit's own and come from no regulation."},
     {"t": "The e-log book: updated every week by the resident and authenticated every month by the guide", "where": "My 36 Months: What the NMC asks, and the first-week date in the plan", "src": "NMC Post-Graduate Medical Education Regulations 2023", "d": "2026-12-13", "how": "Checked against the text of the regulation as quoted in a published commentary, not against the Gazette."},
     {"t": "Whether a rating scale may be used without permission", "where": "Duty room: Rating scales", "src": "The owners' own pages", "d": "2026-12-13", "how": "Read for the PHQ-9, GAD-7, MoCA, PANSS and MMSE only. Scales sold by test publishers are marked as licensed from general knowledge. Every other entry says \"Check the owner's terms\"."},
-    {"t": "The duty to report a sexual offence against a person under 18", "where": "Skills Lab: Sensitive interviewing, and Ethics in ten situations", "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21", "d": "2026-12-13", "how": "Checked against published legal commentary, not against the text of the Act."},
+    {"t": "The duty to report a sexual offence against a person under 18", "where": "Skills Lab: Sensitive interviewing, and Ethics in ten situations", "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21", "d": "2026-12-23", "how": "Sections 19(1) and 21 were read on 23 December 2026 in a scanned copy of the Act on India Code. The scan is partly garbled, so the exact wording is still to be checked against the Gazette. Before that, the text here had been checked against published legal commentary only."},
     {"t": "Confidentiality, admission without consent and restraint under the Mental Healthcare Act, 2017", "where": "Skills Lab: Sensitive interviewing, and Ethics in ten situations", "src": "Mental Healthcare Act 2017", "d": "2026-12-18", "how": "Read against the text of the Act (a copy published by the NHSRC) for sections 4, 5, 14(4), 15(1), 22(1), 89(1)(a), 94(4), 95, 97, 99 and 115. One citation is left for a reviewer: the Case Studio cites sections 86 and 89 together for a supported admission."},
     {"t": "Tele MANAS on 14416, and 112 for emergencies", "where": "Front desk; the reasons for a missed question", "src": "Tele MANAS, Ministry of Health and Family Welfare", "d": "", "how": ""},
     {"t": "The District Residency Programme: its length and timing", "where": "My 36 Months; Posting guides", "src": "PGMER-2023", "d": "", "how": ""},
     {"t": "Dates for the thesis protocol, thesis submission and eligibility for the examination", "where": "My 36 Months", "src": "PGMER-2023 and your university", "d": "", "how": ""},
     {"t": "Durations in ICD-11 and DSM-5 quoted in the draft cases", "where": "Case Studio: A case that changes", "src": "ICD-11 clinical descriptions; DSM-5-TR", "d": "", "how": ""},
     {"t": "Provisions of the Mental Healthcare Act 2017 used in the paperwork tools", "where": "Duty room: Paperwork", "src": "Mental Healthcare Act 2017 and its rules", "d": "2026-12-18", "how": "Read against the text of the Act (a copy published by the NHSRC) for sections 4, 5, 14(4), 15(1), 22(1), 89(1)(a), 94(4), 95, 97, 99 and 115. One citation is left for a reviewer: the Case Studio cites sections 86 and 89 together for a supported admission."},
-    {"t": "DNB protocol and thesis dates, for the three-year course and the two-year course after a diploma", "where": "My 36 Months: the plan, for DNB courses", "src": "NBEMS notices of November 2023, and of 2026", "d": "2026-12-18", "how": "Read in published reports of the notices found by web search, not in the notices themselves. The protocol date kept is the earlier one, from 2023, so that nothing is missed."},
-    {"t": "The activities in Activities and exposure", "where": "My record: Activities", "src": "Chauhan VS and colleagues, Industrial Psychiatry Journal, 2022", "d": "2026-12-18", "how": "Read in full from PubMed Central on that day. 44 of the activities the paper calls vital, reworded and grouped by its sections."}
+    {"t": "DNB protocol and thesis dates, for the three-year course and the two-year course after a diploma", "where": "My 36 Months: the plan, for DNB courses", "src": "NBEMS notices of November 2023, and of 2026", "d": "2026-12-23", "how": "Read in published reports of the notices found by web search, not in the notices themselves. The protocol date kept is the earlier one, from 2023, so that nothing is missed. On 23 December 2026 the NBEMS notice board listed a notice dated 2 July 2026 on timelines for thesis submission, thesis acceptance, eligibility and the maximum duration of the course; the notice itself could not be opened from here and has not been read."},
+    {"t": "The activities in Activities and exposure", "where": "My record: Activities", "src": "Chauhan VS and colleagues, Industrial Psychiatry Journal, 2022", "d": "2026-12-18", "how": "Read in full from PubMed Central on that day. 44 of the activities the paper calls vital, reworded and grouped by its sections."},
+    {"t": "The CIWA-Ar scale, and why it is not used for a person with delirium", "where": "Seen today: alcohol withdrawal; the answer cards; Duty room: Rating scales", "src": "American Society of Addiction Medicine. Clinical practice guideline on alcohol withdrawal management. 2020", "d": "2026-12-23", "how": "Recommendations II.12 and VI.9 were read on the guideline's own pages."}
   ],
   credits: {
     teach: { a: "Dr Suhas Chandran, from his talk Teaching postgraduates how to teach, with the toolkit team" }

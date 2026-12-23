@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.33">
+<link rel="stylesheet" href="styles.css?v=0.34">
 <style>
 .pghead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
 .day1{border-left:4px solid var(--gold);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
@@ -38,7 +38,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <nav class="nav" aria-label="Tools"><a href="seen.html">Seen today</a><a href="planner.html">My 36 Months</a><a href="thesis.html">Thesis</a><a href="academics.html">Seminars</a><a href="cases.html">Cases</a><a href="practice.html">Practice</a><a href="labs.html">Skills</a><a href="postings.html" aria-current="page">Postings</a><a href="atlas.html">Atlas</a><a href="record.html">My record</a><a href="common.html">Common room</a><a href="about.html">About</a></nav>
 </div></header>
 
-<main class="wrap" data-h="e07a8f2e50">
+<main class="wrap" data-h="8cabc45cf2">
 <div class="pagehead">
 <div class="doorplate"><i></i>Wards</div>
 <h1>Posting guides</h1>
@@ -48,20 +48,45 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="chips" id="pgChips" role="group" aria-label="Postings" style="margin-top:14px"></div>
 <div class="day1"><b>On day one, ask your consultant three things.</b><ol><li>What should I be able to do by the end of this posting?</li><li>Which cases must I see, and who will watch me see one?</li><li>Who signs my logbook, and when?</li></ol></div>
 <div id="pgOut"></div>
+<!-- x34:endposting -->
+<div id="endposting" class="endpost">
+<h2 style="margin-top:34px">At the end of a posting</h2>
+<p class="muted" style="max-width:76ch">Clinical work is handed over with care. What you learnt, and what you still need, usually is not: it is lost each time you change units. Two tools, both yours to keep or share.</p>
+<h3 style="margin-top:18px" id="handoverconv">The end-of-posting conversation, and an educational handover</h3>
+<p style="max-width:76ch">Think through the eight questions, alone or with your supervisor. Then fill the five lines of the handover. You decide whether the next supervisor sees it.</p>
+<ol class="steps eight">
+<li>What can I now do that I could not do at the beginning?</li>
+<li>What have I learnt to recognise earlier?</li>
+<li>Which earlier understanding have I revised?</li>
+<li>What can I explain more clearly to a patient or a family?</li>
+<li>Which skill have I watched but never performed?</li>
+<li>What is still difficult, even after practice?</li>
+<li>What did this posting not give me the chance to do?</li>
+<li>What should my next supervisor know about what I need to learn?</li>
+</ol>
+<div id="epBox"></div>
+<p class="small muted" style="max-width:76ch">No patient details, no private reflection or personal distress, and no judgement of character, yours or anyone else's. A handover describes learning, not ability: a skill not yet seen may never have been offered. Proposed in an outside review of this toolkit in December 2026.</p>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/supervision.html#endposting">The other chair: the six questions the supervisor answers</a></p>
+<h3 style="margin-top:26px" id="notreceived">The supervision I did not receive</h3>
+<p style="max-width:76ch">If something was missing, asking for it is reasonable, and easier with the words ready. Tick what you had and what you did not. The request is written for you to change and send yourself.</p>
+<div id="nrBox"></div>
+</div>
+<!-- /x34:endposting -->
 <p class="small muted" style="margin-top:18px">The lists follow the NMC MD Psychiatry curriculum and the IPS Task Force guidelines (2013), and are suggestions for learning. Your unit decides what you do with patients. A guide here does not replace a posting.</p>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.33"></script>
-<script src="core.js?v=0.33"></script>
-<script src="shell.js?v=0.33"></script>
-<script src="learn.js?v=0.33"></script>
-<script src="curriculum.js?v=0.33"></script>
-<script src="postings.js?v=0.33"></script>
+<script src="config.js?v=0.34"></script>
+<script src="core.js?v=0.34"></script>
+<script src="shell.js?v=0.34"></script>
+<script src="learn.js?v=0.34"></script>
+<script src="curriculum.js?v=0.34"></script>
+<script src="postings.js?v=0.34"></script>
+<script src="debrief.js?v=0.34"></script>
 </body>
 </html>
