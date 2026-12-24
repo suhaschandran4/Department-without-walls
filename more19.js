@@ -98,7 +98,21 @@
     var P = D.store.get('plan24', null) || { course: 'dnb2', join: '', items: [] };
     P.items = P.items || [];
     var save = function () { D.store.set('plan24', P); };
+    /* 0.35: one course profile. Until this tab is changed by hand it takes the course, the joining date and whether there is a thesis from My plan,
+       and it says so; changed by hand, it says where it differs and offers My plan's details back */
+    var MAIN = D.getProfile ? D.getProfile() : null, mainTwo = MAIN && !MAIN.example && (MAIN.course === 'dnb2' || MAIN.course === 'dpm') && MAIN.join ? MAIN : null;
+    var mainThesis = function () { return mainTwo.course === 'dnb2' ? true : !mainTwo.noThesis; };
+    var fromMain = function () { P.course = mainTwo.course; P.join = mainTwo.join; P.thesis = mainThesis(); P.mine = false; };
+    if (mainTwo && !P.mine) fromMain();
+    if (P.thesis === undefined) P.thesis = P.course === 'dnb2';
     var addM = function (d, k) { var x = new Date(d.getFullYear(), d.getMonth() + k, 1), last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; };
+    var focusOf = function (q) {   /* 0.35: a course without a thesis is not told to finish one */
+      var th = !!P.thesis;
+      if (q === 0) return 'Settle in: the call rules, safety, your logbook and the wards.' + (th ? ' Agree the thesis topic and write the protocol.' : '');
+      if (q === 2) return 'The postings your course lays down outside the main ward.' + (th ? ' Thesis: data collection is under way.' : '');
+      if (q === 4) return 'Close the gaps on that list.' + (th ? ' Thesis: finish collecting, analyse and write.' : ' Ask to present a long case and to be observed doing it.');
+      return FOCUS[q];
+    };
     var FOCUS = ['Settle in: the call rules, safety, your logbook and the wards. If your course has a thesis, agree the topic and write the protocol.',
       'Core clinical work: assessments, case records and presentations. Ask to be observed once with a patient.',
       'The postings your course lays down outside the main ward. If you have a thesis, data collection is under way.',
@@ -110,6 +124,13 @@
     var COURSE = { dnb2: 'DNB after a diploma', dpm: 'DPM', other: 'Another two-year course' };
     var draw24 = function () {
       $('p24Course').value = P.course; $('p24Join').value = P.join || '';
+      if ($('p24Thesis')) { $('p24Thesis').checked = !!P.thesis; $('p24Thesis').disabled = P.course === 'dnb2'; }
+      if ($('p24Src')) {
+        var nm = mainTwo ? COURSE[mainTwo.course] + ', joined ' + D.fmt(D.parseD(mainTwo.join)) + (mainThesis() ? '' : ', no thesis') : '';
+        var same = mainTwo && P.course === mainTwo.course && P.join === mainTwo.join && !!P.thesis === mainThesis();
+        $('p24Src').innerHTML = !mainTwo ? (MAIN && !MAIN.example && MAIN.join ? 'My plan is set for a three-year course, so this tab stands on its own.' : 'Nothing is set in My plan yet, so this tab stands on its own.')
+          : (same ? 'Taken from <a href="#plan">My plan</a>: ' + esc(nm) + '. Change it there and this tab follows.' : 'This tab differs from <a href="#plan">My plan</a> (' + esc(nm) + '). It is kept apart, as a place to try another course or date. <button type="button" class="small" id="p24Sync">Use My plan\'s details</button>');
+      }
       var j = P.join ? D.parseD(P.join) : null, out = $('p24Out');
       if (!j) { out.innerHTML = '<p class="muted">Enter the date you joined to see the two years laid out.</p>'; $('p24List').innerHTML = ''; return; }
       var t = D.today(), k = (t.getFullYear() - j.getFullYear()) * 12 + (t.getMonth() - j.getMonth()) + (t.getDate() >= j.getDate() ? 1 : 0);
@@ -118,11 +139,11 @@
       for (var q = 0; q < 8; q++) {
         var a = addM(j, q * 3), b = addM(j, q * 3 + 3); b = D.addDays ? D.addDays(b, -1) : b;
         var on = k >= q * 3 + 1 && k <= q * 3 + 3;
-        h += '<li' + (on ? ' class="on"' : '') + '><b>Months ' + (q * 3 + 1) + ' to ' + (q * 3 + 3) + '</b> <span class="small muted">' + esc(D.fmt(a)) + ' to ' + esc(D.fmt(b)) + (on ? ' (now)' : '') + '</span><br>' + esc(FOCUS[q]) + '</li>';
+        h += '<li' + (on ? ' class="on"' : '') + '><b>Months ' + (q * 3 + 1) + ' to ' + (q * 3 + 3) + '</b> <span class="small muted">' + esc(D.fmt(a)) + ' to ' + esc(D.fmt(b)) + (on ? ' (now)' : '') + '</span><br>' + esc(focusOf(q)) + '</li>';
       }
       h += '</ol>';
       var fixed = [['Half-way review', addM(j, 12), 'Ask for it. Nobody may offer.'], ['Two years complete', addM(j, 24), '']];
-      if (P.course === 'dnb2') fixed.unshift(['Thesis protocol due', D.addDays(j, 90), 'From the NBEMS notice of 2023: within 90 days of joining. Check the current notice.'], ['Thesis due', addM(j, 15), 'From the NBEMS notice of 2023: within 15 months of joining. Check the current notice.']);
+      if (P.course === 'dnb2') fixed.unshift(['Thesis protocol: early planning date', D.addDays(j, 90), 'From the NBEMS notice of 2023: within 90 days of joining. NBEMS revised its provisions in 2026. Confirm for your batch.'], ['Thesis: early planning date', addM(j, 15), 'From the NBEMS notice of 2023: within 15 months of joining. Confirm for your batch.']);
       fixed.sort(function (x, y) { return x[1] - y[1]; });
       h += '<h4>Dates worked out from your joining date</h4><table class="stack"><thead><tr><th>What</th><th>Date</th><th>Note</th></tr></thead><tbody>' + fixed.map(function (f) { return '<tr><td data-l="What">' + esc(f[0]) + '</td><td data-l="Date">' + esc(D.fmt(f[1])) + '</td><td data-l="Note">' + esc(f[2]) + '</td></tr>'; }).join('') + '</tbody></table>';
       if (P.course !== 'dnb2') h += '<p class="small muted">No thesis or examination dates are filled in for this course, because this toolkit has not checked them. Add the dates your university or board gives you below.</p>';
@@ -132,8 +153,10 @@
         return '<li><label class="chk" style="padding:0"><input type="checkbox" data-p24done="' + esc(it.id) + '"' + (it.done ? ' checked' : '') + '><span' + (it.done ? ' style="text-decoration:line-through"' : '') + '>' + esc(it.t) + (it.d ? ' <span class="small muted">' + esc(D.fmt(D.parseD(it.d))) + '</span>' : '') + '</span></label><button type="button" class="small" data-p24del="' + esc(it.id) + '" aria-label="Remove ' + esc(it.t) + '">Remove</button></li>';
       }).join('') + '</ul>' : '<p class="muted">No dates of your own yet.</p>';
     };
-    $('p24Course').addEventListener('change', function (e) { P.course = e.target.value; save(); draw24(); });
-    $('p24Join').addEventListener('change', function (e) { P.join = e.target.value; save(); draw24(); });
+    $('p24Course').addEventListener('change', function (e) { P.course = e.target.value; P.mine = true; if (P.course === 'dnb2') P.thesis = true; save(); draw24(); });
+    $('p24Join').addEventListener('change', function (e) { P.join = e.target.value; P.mine = true; save(); draw24(); });
+    if ($('p24Thesis')) $('p24Thesis').addEventListener('change', function (e) { P.thesis = e.target.checked; P.mine = true; save(); draw24(); });
+    if ($('p24Src')) $('p24Src').addEventListener('click', function (e) { if (e.target.id !== 'p24Sync' || !mainTwo) return; fromMain(); save(); draw24(); $('p24Course').focus(); });
     $('p24Add').addEventListener('submit', function (e) {
       e.preventDefault(); var t = $('p24T').value.trim(), d = $('p24D').value, m = $('p24Msg');
       if (!t) { m.textContent = 'Write what the date is for.'; return; }

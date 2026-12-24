@@ -36,7 +36,9 @@
   function thesisDefault(p) { return D.iso(D.thesisFor(D.parseD(p.join), D.courseOf(p), D.examDate(p))); }
   function uniNote() {
     const c = $('dCourse').value, u = $('dUniType').value; let t = '';
-    if (c === 'dnb') t = '<b>DNB.</b> The plan uses NBEMS timelines for the thesis: the protocol within 180 days of joining and the thesis within 26 months (NBEMS notice, November 2023). NBEMS revised its thesis provisions in 2026, with a later protocol date reported for the 2025 admission session onwards and new outer limits in a notice of 2 July 2026. The plan keeps the earlier dates so that nothing is missed. The other required dates come from NMC rules for MD and are marked for you to check. Read the current NBEMS notices for your batch and change any date here.';
+    if (c === 'dnb' || c === 'dnb2') t = '<b>DNB.</b> The plan starts from the NBEMS timelines of November 2023: the protocol within ' + (c === 'dnb2' ? '90 days' : '180 days') + ' of joining and the thesis within ' + (c === 'dnb2' ? '15' : '26') + ' months. NBEMS revised its thesis provisions in 2026, and the dates that bind you depend on your admission session. This toolkit has not read the current notices. So these are early planning dates: when one passes it is marked "Confirm for your batch", never overdue. Confirm them with your institution or NBEMS and enter them above. The other required dates come from NMC rules for MD and are marked for you to check.';
+    /* 0.35: the hint under the synopsis date says where that course's default comes from */
+    const ph = $('dProtoHint'); if (ph) ph.textContent = c === 'dnb' ? 'Planning date: 180 days from joining (NBEMS, 2023). Confirm for your batch' : (c === 'dnb2' ? 'Planning date: 90 days from joining (NBEMS, 2023). Confirm for your batch' : (c === 'dpm' ? 'Set by your university or board. Until you enter it: end of month 6' : 'Default: end of month 6'));
     else if (u === 'deemed' || u === 'ini') t = '<b>Your institution sets its own pattern and dates.</b> Enter your exam month, your synopsis and thesis deadlines, your internal examinations and your theory paper above. The planner, the mock papers and the answer clock then follow them, not the defaults.';
     else if (u === 'state') t = 'State universities differ in synopsis dates and paper patterns. Ask your department office, and enter them above.';
     $('uniNote').hidden = !t; $('uniNote').innerHTML = t;
@@ -103,7 +105,7 @@
     [36, 'Year 3, consolidation: revision by paper, mock exams, and your psychotherapy formulations ready for the examiners.']
   ];
   const FOCUS2 = [   /* a two-year course (0.28) */
-    [6, 'Year 1, foundations: psychopathology, history taking and the mental status examination; if your course has a thesis, agree the topic at once (a two-year DNB\'s protocol is due within 90 days); start a supervised psychotherapy case.'],
+    [6, 'Year 1, foundations: psychopathology, history taking and the mental status examination; if your course has a thesis, agree the topic at once (a DNB protocol has an early NBEMS date: confirm it for your batch); start a supervised psychotherapy case.'],
     [12, 'Year 1, building: the certificates your course asks for, case presentations in the IPS and IToP formats, and data collection if you have a thesis.'],
     [18, 'Year 2, consolidation: the thesis written and submitted if your course has one (15 months for a two-year DNB), specialty postings, and supervised therapy cases with written formulations.'],
     [24, 'Year 2, the examination: revision by paper, mock exams, and your psychotherapy formulations ready for the examiners.']
@@ -137,7 +139,7 @@
   function item(m) {
     const t = D.today(); const st = D.msStatus(m, P, t);
     if (st === 'na') return '<li class="na"><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div><div class="s"><span class="badge sug">Does not apply to me</span>' + (D.naLine ? D.naLine(P.na && P.na[m.id], m) : '') + '</div></div><button type="button" class="link small" data-na="' + D.esc(m.id) + '">It does apply</button></li>';
-    const stb = st === 'late' ? '<span class="badge bad">Date passed</span>' : (st === 'soon' ? '<span class="badge warn">Soon</span>' : '');
+    const stb = st === 'late' ? '<span class="badge bad">Date passed</span>' : (st === 'confirm' ? '<span class="badge warn">Confirm for your batch</span>' : (st === 'soon' ? '<span class="badge warn">Soon</span>' : ''));
     return '<li class="' + st + '"><time>' + D.esc(D.fmt(m.d)) + '</time><div><div class="t">' + D.esc(m.t) + '</div><div class="s">' + (BADGE[m.ty] || '') + stb +
       (m.n ? D.esc(m.n) + ' ' : '') + (D.regLine ? D.regLine(m, P) : '') + '<a href="' + D.esc(D.gcal(m.t, m.d, m.n || '')) + '" target="_blank" rel="noopener">Google Calendar</a></div></div>' +
       '<label class="check" style="padding:2px 0"><input type="checkbox" data-done="' + D.esc(m.id) + '"' + (st === 'done' ? ' checked' : '') + ' aria-label="Done: ' + D.esc(m.t) + '"><span class="small">Done</span></label>' + (st === 'done' ? '' : '<button type="button" class="link small" data-na="' + D.esc(m.id) + '" title="For a requirement your university or course does not have">Does not apply</button>') + '</li>';
@@ -388,6 +390,7 @@
     const lines = ['Residency snapshot, ' + D.fmt(t), (P.name ? P.name + (P.university ? ', ' + P.university : '') : (P.university || '')),
       (k >= 1 && k <= D.courseMonths(P) ? 'Month ' + k + ' of ' + D.courseMonths(P) : '') + (post ? '. Posting: ' + post.n : ''), '',
       'Dates passed: ' + (late.length ? '' : 'none')].concat(late.map((m) => '- ' + m.t + ' (due ' + D.fmt(m.d) + ')'))
+      .concat(ms.filter((m) => D.msStatus(m, P, t) === 'confirm').map((m) => '- To confirm for my batch: ' + m.t + ' (planning date ' + D.fmt(m.d) + ')'))
       .concat(['', 'Next:']).concat(next.map((m) => '- ' + D.fmt(m.d) + ': ' + m.t))
       .concat(['', 'Thesis: ' + thesis, 'Psychotherapy: ' + hrs.toFixed(1) + ' supervised hours' + (D.courseOf(P) === 'md' ? ' of the 100 the NMC asks for' : ' (the NMC asks MD residents for 100)'), 'Deadlines done: ' + done + ' of ' + ms.length].concat(D.naSummary ? D.naSummary(P) : []).concat(['', 'Self-reported, from my own toolkit; not verified.']));
     D.copy(lines.filter((l, i) => l !== '' || i > 2).join('\n'));

@@ -102,7 +102,15 @@
       '<div class="firsts">' + HARD.map(([t, pts, src]) => det(t, ul(pts) + (src ? '<p class="small muted" style="margin:6px 0 0">' + esc(src) + '</p>' : ''))).join('') + '</div>' +
       '<p class="small muted" style="margin-top:14px">This page asks you to type nothing and keeps no record. Laws and rules change, and your college may have its own procedures: check the current version before you rely on a date or a step. Built from Dr Suhas Chandran\'s talk Training in psychiatry: a felt need from a student perspective, and the chapter on burnout by Dr Sandip Deshpande in Perspectives in Psychiatry Training.</p>' +
       D.stamp('hard', 'When the training is the hard part');
+    hardOpen();
   }
+  /* 0.35: an address such as #hard:humiliation opens that heading, so that a search can lead to one line of the page and not to its top */
+  function hardOpen() {
+    const box = $('hardOut'), want = /^#hard:/.test(location.hash) && D.hashArg ? D.hashArg().toLowerCase() : ''; if (!box || !want) return;
+    const d = Array.from(box.querySelectorAll('details')).find((x) => x.querySelector('summary').textContent.toLowerCase().indexOf(want) >= 0); if (!d) return;
+    d.open = true; setTimeout(() => { d.scrollIntoView({ block: 'start' }); try { d.querySelector('summary').focus({ preventScroll: true }); } catch (e) {} }, 120);
+  }
+  window.addEventListener('hashchange', hardOpen);
 
   /* ====================== things nobody tells you ====================== */
   const UNW = [

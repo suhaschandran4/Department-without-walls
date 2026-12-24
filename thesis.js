@@ -126,7 +126,7 @@
     const f = T.feas = T.feas || { agree: 70, follow: 0, finer: {}, flags: {} };
     const pw = plannerWeeks();
     if (!f.win && pw) f.win = pw;
-    $('fWinHint').textContent = pw ? 'My 36 Months gives you ' + pw + ' weeks' : 'Set your dates in My 36 Months to fill this in';
+    $('fWinHint').textContent = pw ? 'Recruitment and the last follow-up. My 36 Months gives you ' + pw + ' weeks' : 'Recruitment and the last follow-up. Set your dates in My 36 Months to fill this in';
     [['fN', 'n'], ['fPer', 'per'], ['fElig', 'elig'], ['fAgree', 'agree'], ['fKeep', 'keep'], ['fFollow', 'follow'], ['fWin', 'win']].forEach(([id, k]) => {
       const el = $(id); el.value = f[k] === undefined ? '' : f[k];
       el.addEventListener('input', () => { f[k] = el.value; save(); feasOut(); });
@@ -142,21 +142,60 @@
     feasOut();
   }
   function feasOut() {
-    const f = T.feas; const n = +f.n, per = +f.per, ag = (+f.agree || 0) / 100, fol = +f.follow || 0, win = +f.win;
-    const el = Math.min(100, +f.elig || 100) / 100, kp = Math.min(100, +f.keep || 100) / 100;   // blank means everyone: say so in the result
+    /* 0.35: a blank is not known, zero is zero, and a figure outside its range is refused beside its own field.
+       A verdict is given only when every figure it rests on was typed in; with nobody giving usable data there is no forecast at all.
+       The weeks available are for the whole of data collection, so recruitment and the last follow-up are shown apart. */
+    const f = T.feas;
+    const num = (v) => { const t = String(v === undefined || v === null ? '' : v).trim(); return t === '' ? null : Number(t); };
+    const RULE = [
+      ['fN', 'n', 1, 100000, 'The sample size is a whole number, 1 or more.', true],
+      ['fPer', 'per', 0, 100000, 'Patients screened in a week is 0 or more.', false],
+      ['fElig', 'elig', 0, 100, 'A percentage is between 0 and 100.', false],
+      ['fAgree', 'agree', 0, 100, 'A percentage is between 0 and 100.', false],
+      ['fKeep', 'keep', 0, 100, 'A percentage is between 0 and 100.', false],
+      ['fFollow', 'follow', 0, 520, 'Follow-up is 0 weeks or more.', false],
+      ['fWin', 'win', 1, 520, 'The weeks you have are 1 or more.', false]
+    ];
+    const F = {}, bad = [];
+    RULE.forEach(([id, k, lo, hi, say, whole]) => {
+      const v = num(f[k]); F[k] = v;
+      const wrong = v !== null && (!isFinite(v) || v < lo || v > hi || (whole && !Number.isInteger(v)));
+      const el = $(id); let m = $(id + 'Err');
+      if (!m) { m = document.createElement('p'); m.id = id + 'Err'; m.className = 'small'; m.setAttribute('role', 'status'); m.style.cssText = 'margin:4px 0 0;color:var(--bad,#a3271f);font-weight:600'; el.insertAdjacentElement('afterend', m); }
+      m.textContent = wrong ? say + ' "' + String(f[k]).trim() + '" is not used.' : ''; m.hidden = !wrong;
+      if (wrong) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id + 'Err'); bad.push(el.labels && el.labels[0] ? el.labels[0].firstChild.textContent.trim() : k); }
+      else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    });
     let h = '';
-    if (n > 0 && per > 0 && ag > 0 && win > 0) {
-      const rate = per * el * ag * kp, wRec = Math.ceil(n / rate), total = wRec + fol, share = total / win, slow = Math.ceil(n / (rate / 2)) + fol;
-      const v = share <= 0.7 ? ['g', 'Comfortable'] : (share <= 1 ? ['a', 'Tight: little room for delays'] : ['r', 'Not feasible as planned']);
-      h += '<div class="big">' + total + ' <small>weeks needed</small></div><div class="small muted">of ' + win + ' weeks available (' + Math.round(share * 100) + '%)</div>' +
-        '<div class="meter ' + (v[0] === 'g' ? '' : 'coral') + '" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(share * 100)) + '%"></i></div>' +
-        '<p class="verdict ' + v[0] + '">' + v[1] + '</p>' +
-        '<p>Each week: ' + per + ' screened, about ' + (per * el).toFixed(1) + ' eligible, ' + (per * el * ag).toFixed(1) + ' agree, and ' + rate.toFixed(1) + ' give usable data. ' + n + ' participants take about ' + wRec + ' weeks' + (fol ? ', plus ' + fol + ' weeks of follow-up for the last one' : '') + '.</p>' +
-        '<p class="small">If recruitment runs at half that pace, as it often does at the start, it takes about ' + slow + ' weeks' + (slow > win ? ', which is more than you have' : '') + '.' + (!f.elig || !f.keep ? ' You have left ' + (!f.elig && !f.keep ? 'eligibility and usable data' : (!f.elig ? 'eligibility' : 'usable data')) + ' blank, so everyone is counted. Put in an honest figure.' : '') + '</p>' +
-        '<p class="small muted">A forecast of time, from your own estimates. It is not a sample size, and it does not include ethics approval, holidays or analysis.</p>' +
-        (v[0] !== 'g' ? '<p><b>Options:</b> widen the inclusion criteria, add an OPD day or a second site, shorten follow-up, or revisit the sample size with your guide.</p>' : '');
+    const need = [['n', 'the sample size'], ['per', 'the patients you can screen in a week'], ['agree', 'the share who agree'], ['win', 'the weeks you have']].filter(([k]) => F[k] === null).map((x) => x[1]);
+    if (bad.length) {
+      h += '<p class="verdict r">Check the ' + (bad.length === 1 ? 'figure' : 'figures') + ' marked</p><p>No forecast is worked out while a figure is outside its range: ' + D.esc(bad.join('; ')) + '. Correct it and the forecast appears.</p>';
+    } else if (!need.length) {
+      const n = F.n, per = F.per, win = F.win, fol = F.follow || 0;
+      const el = F.elig === null ? 1 : F.elig / 100, ag = F.agree / 100, kp = F.keep === null ? 1 : F.keep / 100;
+      const blank = [F.elig === null ? 'eligibility' : '', F.keep === null ? 'usable data' : ''].filter(Boolean);
+      const rate = per * el * ag * kp;
+      const each = 'Each week: ' + per + ' screened, about ' + (per * el).toFixed(1) + ' eligible, ' + (per * el * ag).toFixed(1) + ' agree, and ' + rate.toFixed(1) + ' give usable data.';
+      if (!(rate > 0)) {
+        const zero = [per === 0 ? 'nobody screened' : '', F.elig === 0 ? 'nobody eligible' : '', F.agree === 0 ? 'nobody agreeing' : '', F.keep === 0 ? 'nobody giving usable data' : ''].filter(Boolean);
+        h += '<p class="verdict r">No forecast</p><p>With ' + D.esc(zero.join(' and ')) + ', no one gives usable data in a week, so no number of weeks completes the study. ' + each + '</p>' +
+          '<p class="small">If the zero is a guess, find out the real figure first: count last month\'s clinic, or ask a resident who has finished a similar study. If it is real, the design has to change, and that is a decision for you and your guide.</p>';
+      } else {
+        const wRec = Math.ceil(n / rate - 1e-9), total = wRec + fol, share = total / win, slow = Math.ceil(n / (rate / 2) - 1e-9) + fol, lastIn = win - fol;
+        const v = blank.length ? ['', 'No verdict yet: ' + blank.join(' and ') + (blank.length === 1 ? ' is' : ' are') + ' blank'] : (share <= 0.7 ? ['g', 'Comfortable'] : (share <= 1 ? ['a', 'Tight: little room for delays'] : ['r', 'Not feasible as planned']));
+        h += '<div class="big">' + total + ' <small>weeks needed</small></div><div class="small muted">of ' + win + ' weeks for data collection (' + Math.round(share * 100) + '%)</div>' +
+          '<div class="meter ' + (v[0] === 'g' ? '' : 'coral') + '" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(share * 100)) + '%"></i></div>' +
+          '<p class="verdict ' + v[0] + '">' + D.esc(v[1]) + '</p>' +
+          (blank.length ? '<p>This is what it would take if ' + (blank.length === 2 ? 'everyone screened were eligible and everyone who agreed gave usable data' : (F.elig === null ? 'everyone screened were eligible' : 'everyone who agreed gave usable data')) + '. That is rarely so. Put in your own figure and a verdict is given.</p>' : '') +
+          '<p>' + each + ' Recruiting ' + n + ' takes about ' + wRec + ' weeks.' + (fol ? ' The last person\'s follow-up ends in week ' + total + '.' : '') + '</p>' +
+          '<p id="feasWin">' + (fol ? (lastIn >= 1 ? 'For the last follow-up to fit in ' + win + ' weeks, the last person has to be recruited by week ' + lastIn + '.' : 'Follow-up alone (' + fol + ' weeks) is as long as the time you have, so no one can be recruited and followed up within it.') + ' ' : '') +
+          (share <= 1 ? 'Recruitment fits' + (fol ? ', and follow-up ends ' + (win - total) + ' weeks before the end of data collection' : ' with ' + (win - total) + ' weeks to spare') + '.' : 'As planned it runs ' + (total - win) + ' weeks past the time you have.') + ' Agree the date the data are locked with your guide.</p>' +
+          '<p class="small">If recruitment runs at half that pace, as it often does at the start, it takes about ' + slow + ' weeks' + (slow > win ? ', which is more than you have' : '') + '.</p>' +
+          '<p class="small muted">A forecast of time, from your own estimates. It is not a sample size, and it does not include ethics approval, holidays or analysis.</p>' +
+          (v[0] === 'a' || v[0] === 'r' ? '<p><b>Options to discuss with your guide:</b> widen the inclusion criteria, add an OPD day or a second site, shorten follow-up, or revisit the sample size. A change to an approved protocol needs your guide and, where it applies, the ethics committee.</p>' : '');
+      }
     } else {
-      h += '<p class="verdict">Fill in the numbers to see if it fits.</p><p class="muted">You need the sample size, the patients you can screen in a week, the share who agree and the weeks you have.</p>';
+      h += '<p class="verdict">Fill in the numbers to see if it fits.</p><p class="muted">Still needed: ' + D.esc(need.join(', ')) + '.</p>';
     }
     const fin = f.finer || {}; const no = FINER.filter(([k]) => fin[k] === 'x'), unsure = FINER.filter(([k]) => fin[k] === 'u');
     if (no.length || unsure.length) h += '<p><b>FINER:</b> ' + (no.length ? no.length + ' no' : '') + (no.length && unsure.length ? ', ' : '') + (unsure.length ? unsure.length + ' not sure' : '') + '. Settle these with your guide before you write the protocol.</p>';
@@ -397,6 +436,17 @@
           [{ label: 'Cancel' }, { label: 'Add ' + n + ' more (makes ' + ((+old.n || 0) + n) + ')', fn: () => put((+old.n || 0) + n, 'Added ' + n + ' to the week ending ' + wk + ': it now has ' + ((+old.n || 0) + n) + '.') }, { label: 'Correct the week to ' + n, primary: true, fn: () => put(n, 'The week ending ' + wk + ' now has ' + n + '.') }]);
         return;
       }
+      /* 0.35: a week here is the seven days up to the date entered. A week that shares days with one already logged would count the same days twice,
+         so nothing is added until the resident says which is meant: more people in that week, or the week's date and number corrected */
+      const near = r.log.find((x) => x.d !== d && Math.abs(D.days(D.parseD(x.d), D.parseD(d))) < 7);
+      if (near) {
+        const nwk = D.fmt(D.parseD(near.d)), was = +near.n || 0;
+        const fix = (fn, say) => { rPrev = JSON.stringify(r.log); fn(); r.log.sort((a, b) => (a.d < b.d ? -1 : 1)); $('rN').value = ''; save(); recOut(); rSay(say, true); D.toast('Log changed'); };
+        D.modal('This week overlaps one already in the log', '<p>A week here is the seven days up to the date you enter. The week ending <b>' + D.esc(wk) + '</b> shares days with the week ending <b>' + D.esc(nwk) + '</b>, which has <b>' + was + '</b> recruited. You entered <b>' + n + '</b>.</p><p class="small muted">Choose what you mean. The total and the pace change only after you choose. Two weeks that overlap are not kept side by side, because the pace would count the same days twice.</p>',
+          [{ label: 'Cancel' }, { label: 'Add ' + n + ' more to the week ending ' + nwk + ' (makes ' + (was + n) + ')', fn: () => fix(() => { near.n = was + n; }, 'Added ' + n + ' to the week ending ' + nwk + ': it now has ' + (was + n) + '.') },
+           { label: 'Move that week to ' + wk + ', with ' + n, primary: true, fn: () => fix(() => { near.d = d; near.n = n; }, 'The week ending ' + nwk + ' is now the week ending ' + wk + ', with ' + n + '.') }]);
+        return;
+      }
       put(n, 'Added ' + n + ' for the week ending ' + wk + '.');
     });
     $('rLog').addEventListener('click', (e) => { const b = e.target.closest('[data-rdel]'); if (!b) return; r.log.splice(+b.dataset.rdel, 1); save(); recOut(); });
@@ -416,16 +466,16 @@
     if (e && e < s) return { bad: true, target, s, e, pts, cum, doubt, why };
     const last = pts.length ? pts[pts.length - 1].d : s;
     const weeks = Math.max(1, D.days(s, last) / 7);
-    let rate = cum / weeks;
+    let rate = cum / weeks, counted = cum, over = weeks;   // 0.35: the pace is shown with what it was worked out from
     const recent = pts.filter((p) => D.days(p.d, last) < 28);
     let basis = 'all the weeks since the start';
-    if (recent.length >= 2) { const before = pts.filter((p) => D.days(p.d, last) >= 28); const base = before.length ? before[before.length - 1].c : 0; rate = (cum - base) / 4; basis = 'the last four weeks'; }
+    if (recent.length >= 2) { const before = pts.filter((p) => D.days(p.d, last) >= 28); const base = before.length ? before[before.length - 1].c : 0; rate = (cum - base) / 4; basis = 'the last four weeks'; counted = cum - base; over = 4; }
     const left = Math.max(0, target - cum);
     const finish = rate > 0 ? D.addDays(last, Math.ceil(left / rate * 7)) : null;
     const past = !!(e && e < today && left > 0);   // the planned end has gone by with people still to recruit: no weekly target is worked out for a date in the past
     const wLeft = e && !past ? Math.max(0.1, D.days(today > last ? today : last, e) / 7) : null;
     const need = e && left > 0 && !past ? left / wLeft : 0;
-    return { target, s, e, pts, cum, rate, finish, need, left, last, past, basis, doubt, why, n: pts.length };
+    return { target, s, e, pts, cum, rate, finish, need, left, last, past, basis, doubt, why, n: pts.length, counted, over, miss: Math.max(0, Math.floor(D.days(s, today) / 7) - pts.length) };
   }
   function recOut() {
     const r = T.rec; const st = recStats();
@@ -440,7 +490,7 @@
     else if (st.e && st.finish > st.e) { v = ['r', 'Behind plan']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + Math.round(D.days(st.e, st.finish) / 7) + ' weeks after your planned end. To finish by ' + D.fmt(st.e) + ' you need ' + st.need.toFixed(1) + ' a week.'; }
     else { v = ['g', 'On track']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + (st.e ? ', ' + Math.round(D.days(st.finish, st.e) / 7) + ' weeks before your planned end.' : '.'); }
     $('rOut').innerHTML = '<div class="big">' + st.cum + ' <small>of ' + st.target + ' recruited</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>' +
-      '<p class="small muted" style="margin:8px 0 0">Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '. The pace is taken from ' + st.basis + '. A week with no entry is read as not recorded, not as nobody recruited: enter 0 for a week in which you recruited no one.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
+      '<p class="small muted" style="margin:8px 0 0">Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '. The pace is ' + st.counted + ' recruited over ' + (Math.round(st.over * 10) / 10) + (st.over === 1 ? ' week' : ' weeks') + ' (' + st.basis + ').' + (st.miss ? ' ' + st.miss + (st.miss === 1 ? ' week since the start has' : ' weeks since the start have') + ' no entry.' : '') + ' A week with no entry is read as not recorded, not as nobody recruited: enter 0 for a week in which you recruited no one.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
     drawRec();
   }
   function drawRec() {

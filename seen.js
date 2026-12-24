@@ -98,9 +98,11 @@
     const mine = SEEN.filter((x) => x.e === e.id), sr = SR[e.id];
     if (!mine.length) return '<p class="small muted" style="margin:10px 0 0">Logging takes one tap. It adds a line to your record and sets the first reminder for three days from now.</p>';
     const last = mine[mine.length - 1];
-    const next = sr && sr.r < GAP.length ? 'It comes back on ' + D.fmt(D.parseD(sr.n)) + '.' : 'You have revisited it four times, so it will not come back unless you log it again.';
+    const own = !(D.device && D.device() !== 'own');   /* 0.35: one sentence about keeping, the same wherever work is saved */
+    const next = sr && sr.r < GAP.length ? (own ? 'It comes back on ' + D.fmt(D.parseD(sr.n)) + '.' : 'Available in this tab only, because this device is not keeping work. Suggested review on ' + D.fmt(D.parseD(sr.n)) + '.')
+      : (own ? 'You have revisited it four times, so it will not come back unless you log it again.' : 'Available in this tab only, because this device is not keeping work.');
     return '<p class="small" style="margin:10px 0 6px"><b>Logged ' + (mine.length === 1 ? 'once' : mine.length + ' times') + '</b>, last on ' + esc(D.fmt(D.parseD(last.d))) + '. ' + next + '</p>' +
-      '<div class="logline" id="lpLine">' + esc(logLine(e, last.set, D.parseD(last.d), last)) + '</div><div class="row" style="margin-top:8px"><button type="button" class="small" id="lpCopy">Copy a draft for my logbook</button><a class="btn small" href="#log">See my log</a></div><p class="small muted" style="margin:8px 0 0">A draft. Change it to say what you read and whom you discussed it with. Your guide signs your logbook, not this toolkit.</p>';
+      '<div class="logline" id="lpLine">' + esc(logLine(e, last.set, D.parseD(last.d), last)) + '</div><div class="row" style="margin-top:8px"><button type="button" class="small" id="lpCopy">Copy a draft for my logbook</button><a class="btn small" href="#log">See my log</a>' + (sr && sr.r < GAP.length ? '<button type="button" class="small" id="lpIcs" data-d="' + esc(sr.n) + '">A plain reminder for my calendar</button>' : '') + '</div><p class="small muted" style="margin:8px 0 0">' + (sr && sr.r < GAP.length ? 'The calendar reminder says only "Review time" and the date: no topic, no patient and no name. ' : '') + 'A draft. Change it to say what you read and whom you discussed it with. Your guide signs your logbook, not this toolkit.</p>';
   }
   function openLoop(e, test, keep) {
     if (!e) return;
@@ -194,6 +196,7 @@
     if (t.id === 'lpBack') { closeLoop(); window.scrollTo({ top: 0 }); return; }
     if (t.id === 'lpLog') { logSeen(cur, $('lpSet').value, $('lpRole').value, $('lpDate').value); $('lpState').innerHTML = stateHTML(cur); return; }
     if (t.id === 'lpCopy') { D.copy($('lpLine').textContent); return; }
+    if (t.id === 'lpIcs') { const dd = D.parseD(t.dataset.d); D.saveFile('Review reminder.ics', D.ics([{ uid: 'review' + t.dataset.d, date: dd, title: 'Review time' }], 'Review'), 'text/calendar'); return; }
     if (t.id === 'lpKnew') { review(cur, true); return; }
     if (t.id === 'lpNot') { review(cur, false); return; }
     if (t.id === 'lpSearch') { D.openSearch(); return; }
@@ -443,7 +446,7 @@
     const th = D.store.get('thesis', null);
     if (th && th.stage !== undefined && !th.example) { let s = D.THESIS_STAGES[th.stage]; if (th.rec && +th.rec.target) s += ', ' + (th.rec.log || []).reduce((a, x) => a + (+x.n || 0), 0) + ' of ' + th.rec.target + ' recruited'; L.push('', 'Thesis stage: ' + s); }
     if (real) {
-      const ms = D.milestones(P).filter((m) => D.msStatus(m, P, t0) !== 'done'), late = ms.filter((m) => m.d < t0 && !m.opt);
+      const ms = D.milestones(P).filter((m) => D.msStatus(m, P, t0) !== 'done'), late = ms.filter((m) => m.d < t0 && !m.opt && !m.cf);
       const hard = late.filter((m) => m.ty === 'rule' || m.ty === 'uni' || m.ty === 'con'), next = ms.filter((m) => m.d >= t0).slice(0, 3);
       if (hard.length && !(late.length >= 4 && !Object.keys(P.done || {}).length)) { L.push('', 'Required dates that have passed:'); hard.slice(0, 5).forEach((m) => L.push('- ' + m.t + ' (' + D.fmt(m.d) + ')')); }
       if (next.length) { L.push('', 'Coming up:'); next.forEach((m) => L.push('- ' + D.fmt(m.d) + ': ' + m.t)); }

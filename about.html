@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.34">
+<link rel="stylesheet" href="styles.css?v=0.35">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,30 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.34.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.35.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, and Dr Priya Sridharan, Professor, both of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.34</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.35</summary><div><ul>
+<li>From an outside audit of the live site on 23 December 2026, with twenty-one findings. Each fault below was first reproduced on version 0.34, then fixed, and its test is kept.</li>
+<li>Alcohol withdrawal: the seminar no longer asks "Why is thiamine given before glucose?". The question is now what must not wait in hypoglycaemia and why thiamine matters, with an answer card. The objective keeps clinical assessment apart from the CIWA-Ar, which measures how severe withdrawal is and does not make the diagnosis.</li>
+<li>Practice toolkit, notes: the transfer summary, the discharge summary and the emergency note no longer take it that the family is told. Each asks who may be told, on whose agreement, and who must not be contacted, and carries the same safeguard as the family meeting note. The address now names the template on the screen, so a reload or a copied link opens the same one.</li>
+<li>After a serious event: a death from any cause has its own paragraph. A patient-safety review and a formal inquiry are told apart, and support does not depend on what either finds.</li>
+<li>Search: "my patient died", "I was threatened" and "got scolded" now lead with the pages written for those moments; for criticism there are three doors: feedback, humiliation or bullying, and help outside your department. About sixty everyday phrases ("missed academics", "copy forward", "I want to quit") go to the page written for them. FND, DT, TD, NMS and other ward abbreviations are spelt out above the results, and one with two meanings (PD, BPD) asks which you mean.</li>
+<li>Seminar library: it reads the same glossary as Search. DT finds alcohol withdrawal and no longer finds words with "dt" inside them.</li>
+<li>Thesis, feasibility: a blank is no longer read as 100%, and 0% usable data gives "No forecast" in place of "Comfortable". A figure outside its range is refused beside its box. Recruitment and the last follow-up are shown as two parts of the weeks you have.</li>
+<li>Thesis, recruitment: a week that shares days with a week already in the log is not added in silence. The page asks whether to add to that week or move it.</li>
+<li>My 36 Months, DNB: a date worked out from the NBEMS timelines of 2023 is an early planning date. When it passes it is marked "Confirm for your batch", not "Date passed", on the plan, in the copied summary and on the home page, because NBEMS revised its provisions in 2026 and this toolkit has not read the notice. The hint under the synopsis date names the rule it uses.</li>
+<li>My 24 Months, the two-year tab: it takes the course, joining date and thesis from My plan, says so, and does not tell a course without a thesis to finish one.</li>
+<li>Seminar calendar, two-year courses: the note now counts all 39 sessions that the three-year order places after month 24 (24 seminars, 9 journal clubs, 6 skills hours), and a list lets you record what happens to each: brought forward in place of another, integrated, arranged elsewhere, deferred, or excluded with a reason. The library shows the decision beside the session. The order remains your department's to decide.</li>
+<li>Finder: after you choose a situation or a time, the keyboard stays on the button you pressed. When nothing fits the time you chose, the line says so and lists the shortest first.</li>
+<li>After the clinic: for a thesis meeting the carried line is a decision, what is still uncertain and the next check; each setting names its own next occasion. On a device that is not keeping work, the case log says "Available in this tab only" with a suggested date, and offers a plain calendar reminder that names no topic.</li>
+<li>Long sections: the list at the top of a section has a switch, "One part at a time", which opens the chosen part alone with a way back. Print still gives the whole section.</li>
+<li>Offline copy: About this toolkit now shows pages and tools apart from fonts and pictures, names what was not kept, and can try those files again.</li>
+<li>Backup: the check for hospital numbers no longer mistakes the toolkit's own note of which sections you have read for a number. About one reader in a few would have been asked to take out a number that was not there.</li>
+<li>New, and not yet checked by a teacher. Three Chairs (Skills Lab, Clinical judgement): six fictional cases for two or three people with one phone, a ward team with printed cards, or one person alone; each chair holds something the others have not heard. The patient who comes back after you leave (Case Studio, Presenting a case): a three-card handover drill. The guide has cancelled (Thesis, Troubleshooting): what is safe to do in the minutes you have, what is your guide's to decide, and what must not change without approval. The question I was afraid to ask (Seen today, Things nobody tells you): ten hidden gaps, each with a check, an example and a plan; nothing is recorded. A night on duty (Skills Lab, A ward morning): six calls and a handover, with no score and no doses.</li>
+<li>Three Chairs and the handover drill come from an outside reviewer's prototypes. With "withhold" switched on by a department, none of these new exercises is shown.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.34</summary><div><ul>
 <li>From a further outside review of the live site, with sixteen findings and a test for each. Each fault below was first reproduced on version 0.33, then fixed, and its test is kept.</li>
 <li>Thesis, recruitment tracker: a week that is already in the log is not counted twice. The page asks whether the new number corrects the week or adds to it. A date after today, a date before the study began, a number that is not a whole number and an end date before the start are refused or named. An entry that could not have happened is left out of the forecast, which now lists what it assumed. The last entry can be undone.</li>
 <li>Thesis, Which test?: reliability asks which kind you mean (internal consistency, the same test twice, or two raters), and the accuracy of a screening test asks whether the cut-off was fixed beforehand or is being explored. The answer is a starting point to take to your guide or a statistician.</li>
@@ -466,7 +486,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.34. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.35. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -641,15 +661,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.34"></script>
-<script src="core.js?v=0.34"></script>
-<script src="shell.js?v=0.34"></script>
-<script src="learn.js?v=0.34"></script>
+<script src="config.js?v=0.35"></script>
+<script src="core.js?v=0.35"></script>
+<script src="shell.js?v=0.35"></script>
+<script src="learn.js?v=0.35"></script>
 <script>
 {
   const D = window.DWW;

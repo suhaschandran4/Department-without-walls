@@ -565,6 +565,12 @@ window.DWW = (function () {
       if (m.id === 'protocol' && m.n) m.n = m.n.replace('180 days from joining, from the NBEMS notice of November 2023', '90 days from joining, from the NBEMS notice of November 2023 for the two-year course after a diploma');
       if (m.id === 'thesis' && m.n) m.n = m.n.replace('Within 26 months of joining for three-year courses', 'Within 15 months of joining for the two-year course after a diploma');
     });
+    if (isNB(p)) L.forEach(function (m) {   /* 0.35: the dates worked out for a DNB course are early planning dates. NBEMS revised its thesis provisions in 2026 and the notice has not been read here,
+         so a worked-out date that has passed is marked for the resident to confirm (cf), never as overdue; the same words appear in the plan, the calendar, the copied summary and the printout */
+      var two = courseOf(p) === 'dnb2';
+      if (m.id === 'protocol' && !p.protoCustom) { m.cf = 1; m.n = 'An early planning date: ' + (two ? '90 days from joining, from the NBEMS notice of November 2023 for the two-year course after a diploma' : '180 days from joining, from the NBEMS notice of November 2023') + '. NBEMS revised its thesis provisions in 2026, and the date that binds you depends on your admission session. This toolkit has not read the current notice, so when this date passes it is marked "Confirm for your batch", not overdue. Ask your institution or NBEMS, then enter the date in your details.'; }
+      if (m.id === 'thesis' && !p.thesisCustom) { m.cf = 1; m.n = 'An early planning date: when it passes it is marked "Confirm for your batch", not overdue. ' + (m.n || ''); }
+    });
     if (isNB(p) && p.protoCustom) L.forEach(function (m) {   /* 0.33: a date the resident or the department entered is not described as one counted from the joining date */
       if (m.id === 'protocol' && m.n) m.n = m.n.replace(/^This date is (\d+ days from joining, from the NBEMS notice of November 2023[^.]*)\./, 'This is the date entered in your details, not one worked out here. For comparison: $1.');
     });
@@ -583,7 +589,7 @@ window.DWW = (function () {
     if (p.na && p.na[m.id]) return 'na';
     if (p.done && p.done[m.id]) return 'done';
     var dd = days(t, m.d);
-    if (dd < 0) return 'late';
+    if (dd < 0) return m.cf ? 'confirm' : 'late';   /* 0.35: a date this toolkit cannot vouch for is never called overdue */
     if (dd <= 30) return 'soon';
     return 'later';
   }

@@ -107,10 +107,59 @@
     $('prevM').disabled = k <= 1; $('nextM').disabled = k >= LENB();
     $('strip').innerHTML = Array.from({ length: LENB() }, (_, i) => i + 1).map((m) => '<button type="button" data-m="' + m + '" class="' + (m === now ? 'now ' : '') + (drp.indexOf(m) >= 0 ? 'drp' : '') + '" aria-pressed="' + (m === k) + '" aria-label="Month ' + m + (m === now ? ', this month' : '') + '">' + m + '</button>').join('');
     let note = '';
-    if (mode === 'batch') note = P ? 'Months follow your joining date in My ' + LENB() + ' Months.' + (LENB() === 24 ? ' Your course has 24 months, so the calendar stops there. The order was written for a three-year course: the 24 kits of months 25 to 32 (' + X.seminars.filter((x) => x.m > 24).slice(0, 3).map((x) => D.esc(x.t)).join('; ') + ', and others) have no date here and are in the <a href="#library">Library</a>. Ask your teachers which of them to bring forward.' : '') : 'Showing an example resident in month ' + now + '. <a href="planner.html#details">Set your joining date</a> to follow your own months.';
+    if (mode === 'batch') note = P ? 'Months follow your joining date in My ' + LENB() + ' Months.' + (LENB() === 24 ? ' Your course has 24 months, so the calendar stops there. The order was written for a three-year course: ' + twoLate().length + ' sessions fall after month 24 (' + X.seminars.filter((x) => x.m > 24).length + ' seminars, ' + X.journals.filter((x) => x.m > 24).length + ' journal clubs and ' + X.skills.filter((x) => x.m > 24).length + ' skills hours) and have no date here. They are all in the <a href="#library">Library</a>, and the list below this note records what happens to each.' : '') : 'Showing an example resident in month ' + now + '. <a href="planner.html#details">Set your joining date</a> to follow your own months.';
     else note = 'The department cycle runs all 36 months in order from the start date and then repeats, so residents of every year share one programme.';
     $('modeNote').innerHTML = note;
+    twoDraw();
   }
+  /* ---------- 0.35: a two-year course, and the sessions the three-year order places after month 24 ----------
+     The order of seminars is each department's to decide. What this adds is a list, so that no session is left without a decision and no hour is added without
+     being named: every session dated after month 24 is shown by type, and the resident or the department records what happens to it. Kept on this device only. */
+  const TWO_D = [['', 'Not decided yet'], ['swap', 'Full session, brought forward in place of another'], ['fold', 'Integrated into a session we already hold'], ['else', 'Arranged elsewhere (a posting, a workshop, self-study)'], ['later', 'Deferred: read after the course'], ['out', 'Excluded here, with a reason']];
+  const twoOf = (k) => (TWO_D.find((d) => d[0] === k) || TWO_D[0])[1];
+  const twoEarly = (t) => /abuse|neglect|safeguard|catatoni|ethic|capacity|consent|mental healthcare act|emergenc/i.test(t);
+  const twoLate = () => [].concat(
+    X.seminars.filter((x) => x.m > 24).map((x) => ({ id: x.id, k: 'Seminar', t: x.t, m: x.m })),
+    X.journals.filter((x) => x.m > 24).map((x) => ({ id: x.id, k: 'Journal club', t: x.t, m: x.m })),
+    X.skills.filter((x) => x.m > 24).map((x) => ({ id: x.id, k: 'Skills hour', t: x.t, m: x.m })));
+  const twoCourse = () => !!(prof && D.courseMonths && D.courseMonths(prof) === 24);
+  let TWO = D.store.get('two35', {}) || {};
+  function twoText() {
+    const L = twoLate(), by = {}; L.forEach((x) => { (by[x.k] = by[x.k] || []).push(x); });
+    return ['Sessions placed after month 24 in the three-year order: what happens to each in our two-year course', ''].concat(Object.keys(by).map((k) => k + '\n' + by[k].map((x) => '- ' + x.t + ' (month ' + x.m + '): ' + twoOf((TWO[x.id] || [])[0]) + ((TWO[x.id] || [])[1] ? '. ' + TWO[x.id][1] : '')).join('\n'))).join('\n\n');
+  }
+  function twoDraw() {
+    let box = $('two35');
+    if (!twoCourse() || mode !== 'batch') { if (box) box.hidden = true; return; }
+    if (!box) { box = document.createElement('details'); box.id = 'two35'; box.className = 'two35 panel'; box.style.margin = '14px 0'; $('modeNote').insertAdjacentElement('afterend', box); }
+    box.hidden = false;
+    const L = twoLate(), done = L.filter((x) => (TWO[x.id] || [])[0]).length, types = ['Seminar', 'Journal club', 'Skills hour'], was = box.open;
+    box.innerHTML = '<summary><b>After month 24: ' + L.length + ' sessions need a decision</b> <span class="small muted" id="twoCount">' + done + ' of ' + L.length + ' decided</span></summary>' +
+      '<p class="small" style="margin:10px 0">The order here was written for a three-year course. In it, ' + types.map((k) => L.filter((x) => x.k === k).length + ' ' + k.toLowerCase() + (L.filter((x) => x.k === k).length === 1 ? '' : 's')).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' fall after month 24, so your calendar gives them no date. The 30 case conferences carry no month and are not counted. This is a list for planning; it does not say that any of these is compulsory, and your department decides the order. Bringing a session forward takes the place of another, so the hours stay the same: name the one it replaces.</p>' +
+      '<p class="small muted" style="margin:0 0 10px">Marked "consider early": subjects a resident may meet on the ward before month 24, such as safeguarding, catatonia, consent and ethics. The mark is a suggestion and is not yet checked by a teacher.</p>' +
+      types.map((k) => { const R = L.filter((x) => x.k === k); if (!R.length) return ''; return '<h4 style="margin:12px 0 6px">' + k + (R.length === 1 ? '' : 's') + ' (' + R.length + ')</h4><div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>What happens to it</th><th>In place of, into, where, or why</th></tr></thead><tbody>' +
+        R.map((x) => { const v = TWO[x.id] || ['', '']; return '<tr><td data-l="Session"><a href="#' + x.id + '">' + D.esc(x.t) + '</a> <span class="small muted">month ' + x.m + '</span>' + (twoEarly(x.t) ? ' <span class="early35">consider early</span>' : '') + '</td><td data-l="What happens to it"><select data-two="' + x.id + '" aria-label="What happens to ' + D.esc(x.t) + '">' + TWO_D.map((d) => '<option value="' + d[0] + '"' + (d[0] === v[0] ? ' selected' : '') + '>' + d[1] + '</option>').join('') + '</select></td><td data-l="In place of, into, where, or why"><input type="text" maxlength="120" data-twon="' + x.id + '" value="' + D.esc(v[1] || '') + '" aria-label="Note for ' + D.esc(x.t) + '"></td></tr>'; }).join('') + '</tbody></table></div>'; }).join('') +
+      '<div class="row noprint" style="margin-top:12px"><button type="button" class="small" id="twoCopy">Copy the list</button><button type="button" class="small" id="twoWord">Download Word</button></div>' +
+      '<p class="small muted" id="twoSay" role="status" style="margin:8px 0 0">' + (D.device && D.device() !== 'own' ? 'This device is not keeping work, so the list will be gone when this tab closes. Copy it before you leave.' : 'Kept on this device only. Take the list to your PG coordinator; nothing is sent.') + '</p>';
+    box.open = was;
+  }
+  document.addEventListener('change', (e) => {
+    const s = e.target; if (!s || !s.dataset || !(s.dataset.two || s.dataset.twon)) return;
+    const id = s.dataset.two || s.dataset.twon, v = TWO[id] || ['', ''];
+    if (s.dataset.two) v[0] = s.value; else { if (D.idStop && D.idStop('kept')) { s.value = v[1] || ''; return; } v[1] = s.value.trim(); }
+    TWO[id] = v; D.store.set('two35', TWO);
+    const L = twoLate(); if ($('twoCount')) $('twoCount').textContent = L.filter((x) => (TWO[x.id] || [])[0]).length + ' of ' + L.length + ' decided';
+    if (v[0] === 'out' && !v[1] && $('twoSay')) $('twoSay').textContent = 'Excluded: write the reason beside it, so that the next batch can see why.';
+    if (v[0] === 'swap' && !v[1] && $('twoSay')) $('twoSay').textContent = 'Brought forward: name the session it takes the place of, so that no hour is added without being seen.';
+    renderLib();
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.id === 'twoCopy') D.copy(twoText());
+    if (e.target.id === 'twoWord') { const L = twoLate(), b = [{ h: 1, t: 'A two-year course: sessions placed after month 24' }, { p: 'What happens to each session that the three-year order places after month 24. A planning list made by the resident or the department; it is not a regulation.' }];
+      ['Seminar', 'Journal club', 'Skills hour'].forEach((k) => { const R = L.filter((x) => x.k === k); if (!R.length) return; b.push({ h: 2, t: k + 's' }); R.forEach((x) => b.push({ li: x.t + ' (month ' + x.m + '): ' + twoOf((TWO[x.id] || [])[0]) + ((TWO[x.id] || [])[1] ? '. ' + TWO[x.id][1] : '') })); });
+      D.saveFile('Two year course sessions.docx', D.docx(b)); }
+  });
+
 
   /* ---------- kits ---------- */
   function planTable(key) { const f = FMT[key]; return '<h4>Session plan, 60 minutes</h4><table><tbody>' + f[1].map(([a, b]) => '<tr><td class="num" style="width:7.5em">' + D.esc(a) + '</td><td>' + D.esc(b) + '</td></tr>').join('') + '</tbody></table>'; }
@@ -224,18 +273,30 @@
   /* ---------- library ---------- */
   function libItems() {
     const q = $('q').value.trim().toLowerCase();
+    /* 0.35: an abbreviation is matched as a whole word or by the term it stands for, never as letters inside another word ("dt" inside "width");
+       a session whose title has the term comes first; in a two-year course a session after month 24 says so, with its decision if one is recorded */
+    const G = D.GLOSS || {}, words = q.split(/\s+/).filter(Boolean);
+    const terms = words.map((w) => G[w] ? { ab: new RegExp('(^|[^a-z0-9])' + w.replace(/[^a-z0-9]/g, '') + '([^a-z0-9]|$)'), alts: [].concat.apply([], G[w].map((g) => g[1])) } : { alts: [w] });
+    const hit = (hay) => terms.every((t) => (t.ab && t.ab.test(hay)) || t.alts.some((a) => hay.indexOf(a) >= 0));
+    const two = twoCourse(), mlab = (x) => two && x.m > 24 ? 'after month 24' + ((TWO[x.id] || [])[0] ? ': ' + twoOf(TWO[x.id][0]).toLowerCase() : ': not decided yet') : 'month ' + x.m;
     const all = [].concat(
-      X.seminars.map((x) => ({ id: x.id, k: 's', p: x.p, t: x.t, sub: 'Seminar, month ' + x.m + ', Paper ' + x.p, hay: [x.t, x.r, x.e].concat(x.o, x.q, x.v).join(' ') })),
-      X.journals.map((x) => ({ id: x.id, k: 'j', t: x.t, sub: 'Journal club, month ' + x.m, hay: [x.t, x.f, x.n].concat(x.q).join(' ') })),
+      X.seminars.map((x) => ({ id: x.id, k: 's', p: x.p, t: x.t, sub: 'Seminar, ' + mlab(x) + ', Paper ' + x.p, hay: [x.t, x.r, x.e].concat(x.o, x.q, x.v).join(' ') })),
+      X.journals.map((x) => ({ id: x.id, k: 'j', t: x.t, sub: 'Journal club, ' + mlab(x), hay: [x.t, x.f, x.n].concat(x.q).join(' ') })),
       X.cases.map((x) => ({ id: x.id, k: 'c', t: x.t, sub: 'Case conference', hay: [x.t, x.b, x.f, x.x].concat(x.d).join(' ') })),
-      X.skills.map((x) => ({ id: x.id, k: 'k', t: x.t, sub: 'Skills hour, month ' + x.m, hay: [x.t, x.w, x.r].concat(x.d).join(' ') })));
-    return all.filter((it) => {
+      X.skills.map((x) => ({ id: x.id, k: 'k', t: x.t, sub: 'Skills hour, ' + mlab(x), hay: [x.t, x.w, x.r].concat(x.d).join(' ') })));
+    const out = all.filter((it) => {
       if (libF !== 'all') { if (['s', 'j', 'c', 'k'].indexOf(libF) >= 0) { if (it.k !== libF) return false; } else if (it.p !== libF) return false; }
-      return !q || it.hay.toLowerCase().indexOf(q) >= 0;
+      if (!q) return true;
+      const hay = it.hay.toLowerCase(); return (!terms.some((t) => t.ab) && hay.indexOf(q) >= 0) || hit(hay);
     });
+    if (q) { const inT = (it) => hit(it.t.toLowerCase()) ? 0 : 1; out.forEach((it, i) => { it.o = i; }); out.sort((a, b) => inT(a) - inT(b) || a.o - b.o); }
+    return out;
   }
   function renderLib() {
     const items = libItems();
+    { let g = $('libGloss'); const line = D.glossLine ? D.glossLine($('q').value, 'small') : '';   /* 0.35: the abbreviation is spelt out under the box */
+      if (!g) { g = document.createElement('p'); g.id = 'libGloss'; g.className = 'small'; g.setAttribute('aria-live', 'polite'); $('libF').insertAdjacentElement('beforebegin', g); }
+      g.innerHTML = line; g.hidden = !line; }
     $('libList').innerHTML = '<p class="small muted">' + items.length + ' session' + (items.length === 1 ? '' : 's') + '</p><ul>' + items.map((it) => '<li><button type="button" class="link" data-lib="' + it.id + '"' + (libSel === it.id ? ' aria-current="true" style="color:var(--accent)"' : '') + '>' + D.esc(it.t) + '</button><div class="small muted">' + D.esc(it.sub) + '</div></li>').join('') + '</ul>';
     if (!libSel) $('kitLib').innerHTML = '<div class="panel"><p class="muted" style="margin:0">Choose a session to see its kit.</p></div>';
   }

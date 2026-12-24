@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.34">
+<link rel="stylesheet" href="styles.css?v=0.35">
 <style>
 .split{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start}
 .caselist{position:sticky;top:80px}
@@ -158,7 +158,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <!-- /x34:sameday -->
 </section>
 
-<section id="present" hidden data-h="f315b32cd9">
+<section id="present" hidden data-h="cdb7779860">
 <h2 style="margin-top:14px">Presenting a case</h2>
 <p class="muted" style="max-width:76ch">Taking a good history and presenting it well are different skills. Choose the format for the purpose, then practise cutting the same case to sixty seconds, five minutes and twenty.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Purpose</th><th>Time</th><th>What to stress</th><th>Shape</th></tr></thead><tbody>
@@ -234,6 +234,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </tbody></table></div>
 <p class="small muted" style="max-width:76ch">The three headings are from chapter 2, "ABC of psychiatry" by Dr Kishor M (pages 5 to 7), in Perspectives in Psychiatry Training (2019). The three questions were written for this toolkit. Not yet checked by a teacher.</p>
 <!-- /x34:abc -->
+<!-- x34:comesback -->
+<h3 style="margin-top:26px" id="comesback">The patient who comes back after you leave <span class="clock">3 min</span></h3>
+<p class="muted" style="max-width:76ch">A handover is tested by the next person, on a day that goes differently. One of you writes two sentences. The other has only those sentences and a changed Monday. Then you compare. With a batchmate, or alone.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div id="hdBox"></div>
+<p class="small muted" style="max-width:76ch">A teaching exercise about one fictional clinic. Enter nothing about a real patient. A real handover uses your unit's own process and record.</p>
+<!-- /x34:comesback -->
 </section>
 
 <section id="reasoning" hidden data-h="e8a986d84a">
@@ -381,7 +388,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </section>
 
-<section id="viva" hidden data-h="c13dc36627">
+<section id="viva" hidden data-h="01e0ef0cbb">
 <h2 style="margin-top:14px">Viva practice</h2>
 <div class="grid2" style="align-items:start">
 <div>
@@ -525,7 +532,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </div>
 </section>
-<section id="rsheet" hidden data-h="dc42650912">
+<section id="rsheet" hidden data-h="3712bb4b6e">
 <h2 style="margin-top:14px">Reasoning sheet</h2>
 <p class="muted" style="max-width:76ch">One page of questions to ask of any case before you settle on a diagnosis: what fits, what does not, what else it could be, what must not be missed, and what would change your mind. Use it on a real case with your senior, or on any case in this studio. Below it are eleven ways reasoning goes wrong, each with the question that catches it.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">No name, initials, hospital number or date of birth. Nothing here is kept. It is a teaching tool, not part of the patient's record; follow your consultant and your unit's protocols with real patients.</p></div>
@@ -576,22 +583,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.34"></script>
-<script src="core.js?v=0.34"></script>
-<script src="shell.js?v=0.34"></script>
-<script src="library.js?v=0.34"></script>
-<script src="learn.js?v=0.34"></script>
-<script src="clinical.js?v=0.34"></script>
-<script src="cases.js?v=0.34"></script>
-<script src="cases2.js?v=0.34"></script>
-<script src="mutate.js?v=0.34"></script>
-<script src="extras.js?v=0.34"></script>
-<script src="chart.js?v=0.34"></script>
-<script src="draw.js?v=0.34"></script>
+<script src="config.js?v=0.35"></script>
+<script src="core.js?v=0.35"></script>
+<script src="shell.js?v=0.35"></script>
+<script src="library.js?v=0.35"></script>
+<script src="learn.js?v=0.35"></script>
+<script src="clinical.js?v=0.35"></script>
+<script src="cases.js?v=0.35"></script>
+<script src="cases2.js?v=0.35"></script>
+<script src="mutate.js?v=0.35"></script>
+<script src="extras.js?v=0.35"></script>
+<script src="chart.js?v=0.35"></script>
+<script src="draw.js?v=0.35"></script>
+<script src="sims35.js?v=0.35"></script>
 </body>
 </html>

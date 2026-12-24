@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.34">
+<link rel="stylesheet" href="styles.css?v=0.35">
 <style>
 .status{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-end;margin:4px 0 16px}
 .status .k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:clamp(46px,7vw,70px);line-height:.9}
@@ -126,7 +126,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <a href="#plan">My plan</a><a href="#catchup">Plans for the weeks ahead</a><a href="#gaps">My training map</a><a href="#after">After residency</a>
 <a href="#nmc">What the NMC asks</a><a href="#two">A two-year course</a><a href="#apply">Applications</a><a href="#awards">IPS awards</a></nav>
 
-<section id="plan" data-h="f739979445">
+<section id="plan" data-h="04b728b402">
 <section style="margin-top:14px" aria-labelledby="hStatus">
 <h2 id="hStatus" class="sr" style="position:absolute;left:-9999px">Where you are</h2>
 <div class="status">
@@ -178,7 +178,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="field"><label for="dExam">Final exam month<span class="hint" id="dExamHint">Default: your 36th month</span></label><input id="dExam" type="month"></div>
 <div class="field"><label for="dDrpSem">District Residency semester<span class="hint" id="dDrpHint"></span></label><select id="dDrpSem"><option value="">Not assigned yet</option><option value="3">Semester 3 (months 13 to 18)</option><option value="4">Semester 4 (months 19 to 24)</option><option value="5">Semester 5 (months 25 to 30)</option></select></div>
 <div class="field"><label for="dDrpStart">District Residency start date<span class="hint">If you know it</span></label><input id="dDrpStart" type="date"></div>
-<div class="field"><label for="dProto">Synopsis deadline<span class="hint">Default: end of month 6</span></label><input id="dProto" type="date"></div>
+<div class="field"><label for="dProto">Synopsis deadline<span class="hint" id="dProtoHint">Default: end of month 6</span></label><input id="dProto" type="date"></div>
 <div class="field"><label for="dThesis">Thesis submission deadline<span class="hint">Default: six months before the exam for MD; 26 months from joining for a three-year DNB and 15 months for a two-year DNB (NBEMS, November 2023)</span></label><input id="dThesis" type="date"></div>
 <div class="field" style="grid-column:1/-1;min-width:0"><label class="check" for="dNoThesis"><input type="checkbox" id="dNoThesis"> <span>My course has no thesis or dissertation</span></label><p class="small muted" style="margin:2px 0 0">Thesis dates are then left out of your plan. Tick it only if your university or board has said so.</p></div>
 <div class="field"><label for="dInternal">Internal examinations</label><select id="dInternal"><option value="">None, or I will add the dates myself</option><option value="6">Every six months</option><option value="12">Once a year</option></select></div>
@@ -188,7 +188,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="patrow"><label for="dSn">Short questions</label><input id="dSn" type="number" min="0" max="30" inputmode="numeric" aria-label="Number of short questions"><span>of</span><input id="dSm" type="number" min="0" max="100" inputmode="numeric" aria-label="Marks for each short question"><span>marks each</span></div>
 </fieldset>
 <div class="note" id="uniNote" style="margin:4px 0 12px" hidden></div>
-<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>Your course sets the plan.</b> Choose MD, DNB after MBBS, DNB after a diploma or DPM in your details. A two-year course gets a 24-month plan. DNB dates follow NBEMS: the protocol within 180 days and the thesis within 26 months of joining for three years, and 90 days and 15 months for two years after a diploma (notice of November 2023; NBEMS revised the protocol deadline in 2026, and the earlier date is kept so that nothing is missed). A DPM's thesis dates, if it has any, are set by its university or board. Read the current notice for your batch and change any date that differs. <b>A plan laid out over 24 months is in <a href="#two">A two-year course</a>.</b></p></div>
+<div class="note" id="twoYear" style="margin:4px 0 12px"><p style="margin:0"><b>Your course sets the plan.</b> Choose MD, DNB after MBBS, DNB after a diploma or DPM in your details. A two-year course gets a 24-month plan. DNB dates follow NBEMS: the protocol within 180 days and the thesis within 26 months of joining for three years, and 90 days and 15 months for two years after a diploma (notice of November 2023). NBEMS revised its thesis provisions in 2026 and this toolkit has not read the current notices, so these are early planning dates: when one passes it is marked "Confirm for your batch", never overdue. A DPM's thesis dates, if it has any, are set by its university or board. Read the current notice for your batch and change any date that differs. <b>A plan laid out over 24 months is in <a href="#two">A two-year course</a>.</b></p></div>
 <p class="small" id="dateOrigin" style="max-width:76ch"></p>
 <p class="small muted" id="formMsg" role="status"></p>
 <div class="row"><button class="primary" type="submit">Save my details</button><button type="button" id="resetDates">Reset dates to defaults</button></div>
@@ -299,7 +299,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="nmc" data-what="What the NMC asks"></div>
 </section>
 
-<section id="two" hidden data-h="08784bda55">
+<section id="two" hidden data-h="11f4f1d7b5">
 <h2>A two-year course</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">For residents on the two-year DNB that follows a diploma, on a DPM, or on another two-year course. The 36-month planner does not fit you. This lays out 24 months from your own joining date.</p>
 <p class="note" style="max-width:82ch">Your course now sets your plan. Choose DNB after a diploma or DPM in the details of <a href="#plan">My plan</a>, and the month count, the posting order and the dates follow a 24-month course. This tab keeps the quarter-by-quarter suggestions.</p>
@@ -308,7 +308,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="fields">
 <div class="field"><label for="p24Course">My course</label><select id="p24Course"><option value="dnb2">DNB after a diploma (two years)</option><option value="dpm">DPM (two years)</option><option value="other">Another two-year course</option></select></div>
 <div class="field"><label for="p24Join">Date I joined</label><input id="p24Join" type="date"></div>
+<div class="field" style="grid-column:1/-1;min-width:0"><label class="check" for="p24Thesis"><input type="checkbox" id="p24Thesis"> <span>My course has a thesis or dissertation</span></label></div>
 </div>
+<p class="small" id="p24Src" role="status" style="margin:6px 0 0"></p>
 <div id="p24Out" aria-live="polite" style="margin-top:10px"></div>
 <h4>My own dates</h4>
 <form id="p24Add" class="fields" autocomplete="off">
@@ -324,7 +326,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="pl.two" data-what="A two-year course"></div>
 </section>
 
-<section id="apply" hidden data-h="74a20a65b6">
+<section id="apply" hidden data-h="94c08fdfb8">
 <h2>Applications</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">A senior resident post, a fellowship, an award, a first job, a practice of your own. Nobody teaches how to apply, and most first applications fail on a missing letter. Five sheets to plan with.</p>
 <div class="grid2" style="align-items:start">
@@ -366,23 +368,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.34. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.34"></script>
-<script src="core.js?v=0.34"></script>
-<script src="shell.js?v=0.34"></script>
-<script src="learn.js?v=0.34"></script>
-<script src="curriculum.js?v=0.34"></script>
-<script src="planner.js?v=0.34"></script>
-<script src="extras.js?v=0.34"></script>
-<script src="pdata.js?v=0.34"></script>
-<script src="forms.js?v=0.34"></script>
-<script src="more19.js?v=0.34"></script>
-<script src="ipsawards.js?v=0.34"></script>
-<script src="guides.js?v=0.34"></script>
-<script src="catchup.js?v=0.34"></script>
+<script src="config.js?v=0.35"></script>
+<script src="core.js?v=0.35"></script>
+<script src="shell.js?v=0.35"></script>
+<script src="learn.js?v=0.35"></script>
+<script src="curriculum.js?v=0.35"></script>
+<script src="planner.js?v=0.35"></script>
+<script src="extras.js?v=0.35"></script>
+<script src="pdata.js?v=0.35"></script>
+<script src="forms.js?v=0.35"></script>
+<script src="more19.js?v=0.35"></script>
+<script src="ipsawards.js?v=0.35"></script>
+<script src="guides.js?v=0.35"></script>
+<script src="catchup.js?v=0.35"></script>
 </body>
 </html>
