@@ -83,7 +83,7 @@
       aims: ['Know what the common tests measure, and their limits', 'Refer with a clear question', 'Learn the basics of behaviour therapy and CBT', 'Read a psychological report critically'],
       see: ['An intelligence assessment', 'A learning disability assessment', 'A personality assessment', 'A neuropsychological assessment', 'Exposure and response prevention', 'A CBT session', 'Relaxation training', 'A family or couple session', 'A therapy group'],
       doo: ['A referral with a specific question', 'A simple rating scale given and scored yourself', 'A full assessment observed from start to finish', 'Co-therapy for one case under supervision', 'A therapy case presented with its formulation'],
-      make: 'One supervised therapy case written up with its formulation. It counts towards your six to ten.',
+      make: 'One supervised therapy case written up with its formulation. The IPS and IToP consensus on psychotherapy training (2025) asks for six to ten such cases during training. That is a consensus, not a regulation: ask what your own programme expects.',
       traps: ['"Please do psychometry" as a referral', 'Treating scores as diagnoses', 'Testing an acutely ill patient'],
       re: /psycholog|psychometr|intelligence|learning theor|psychotherap|behaviour therap|cognitive behav/i, links: [['cases.html#therapy', 'Psychotherapy log and case formulations']] },
     { k: 'elect', n: 'Elective', sub: 'Your choice',
@@ -97,7 +97,7 @@
       'Follow the same ten patients at every visit for six months, and write what changed each time. Follow-up teaches course and outcome, which a single work-up cannot.',
       'Ask for one full work-up a week that a consultant hears from start to finish, even when the ward round is brief.',
       'Use the month in a psychiatric hospital for supported admissions, long-stay patients and ECT, if your own unit has none.',
-      'Bring one case a month, without identifiers, to the Open Clinic or your Batch Circle.']],
+      'Bring one case a month, without identifiers, to your Batch Circle or to a batchmate. The Open Clinic is proposed and is not running yet.']],
     emer: ['If psychiatry is rarely called to casualty', [
       'Ask the casualty medical officer to call you for every overdose, alcohol withdrawal, acute confusion and agitated patient in your duty hours, even when no formal referral is planned.',
       'Spend a week of evenings in medicine casualty. Delirium and withdrawal are seen there first.',
@@ -116,7 +116,7 @@
       'Take up two patients for motivational interviewing under supervision, and log them in your psychotherapy file.',
       'Look at the online courses in addiction run by the NIMHANS Digital Academy.']],
     cl: ['If there is no organised liaison service', [
-      'Keep your own referral register: who asked, what they asked, what you found and what you advised. Fifty entries make a posting.',
+      'Use the referral record your hospital already keeps, and go over a few referrals with a supervisor each week: who asked, what they asked, what you found and what you advised.', 'If you keep a list of your own to learn from, keep it without names or hospital numbers. Ask your programme how many referrals it expects: this guide sets no number.',
       'Join the medicine ICU round once a week for delirium, and one other unit (oncology, nephrology or obstetrics) for a month.',
       'Go back to each referred patient at least once. The second visit is where liaison is learnt.',
       'Present one referral at a joint meeting with the department that sent it.']],
@@ -142,7 +142,7 @@
     drp: ['If the district hospital has no psychiatrist', [
       'Find out before you go who will supervise you. Ask your college to name a teacher you can call each week.',
       'Work with the District Mental Health Programme team and the physician, and keep a daily log of what you saw and did.',
-      'Bring the hard cases, without identifiers, to your weekly call or the Open Clinic.',
+      'Bring the hard cases, without identifiers, to your weekly call. The Open Clinic is proposed and is not running yet.',
       'Use the resource-limited rounds format in Seminar in a Box for your own case discussions.']],
     foren: ['If you see little forensic work', [
       'Ask for two weeks at the nearest state psychiatric hospital, where court-ordered admissions and certificates are routine.',
@@ -169,10 +169,16 @@
   if (P && P.join) { const k0 = Math.min(Math.max(D.monthOf(P, D.today()), 1), D.courseMonths(P)); const post0 = D.postingAt(P, k0); if (post0) span = { s: D.monthStart(P, +post0.s), e: D.monthEnd(P, +post0.s + +post0.d - 1) }; }
   /* How far a resident has got with each "Do" item. An old tick, made before the ladder, reads as performed under supervision. */
   const LV = ['Not yet', 'Observed', 'Can explain it', 'Practised in simulation', 'Performed under supervision', 'Assessed by a supervisor'];
+  /* 0.37: paperwork has steps of its own. Asking for a certificate is not practising a skill, and a logbook kept daily is not "assessed by a supervisor".
+     A mark made on such an item with the skills ladder is shown as needing review until the resident says where the paperwork stands. */
+  const PAPER = { drp: { 1: 'log', 4: 'doc' } };
+  const PLV = { doc: ['Not yet', 'Asked for', 'Received', 'Received and checked'], log: ['Not started', 'Started', 'Up to date'] };
+  const paperOf = (k, f, i) => (f === 'doo' && PAPER[k] && PAPER[k][i]) || '';
+  const ppOf = (st, i) => (((st || {}).pp || {})[i] || {});
   const naOf = (st, f) => ((st || {}).na || {})[f] || {};
   const lvOf = (st, i) => { const l = ((st || {}).lv || {})[i]; return l ? +l : (((st || {}).doo || {})[i] ? 4 : 0); };
   const isDone = (st, f, i) => !naOf(st, f)[i] && (f === 'doo' ? lvOf(st, i) >= 4 : !!((st || {}).see || {})[i]);
-  const count = (g, st, f) => g[f].filter((_, i) => isDone(st, f, i)).length;
+  const count = (g, st, f) => g[f].filter((_, i) => paperOf(g.k, f, i) ? (!naOf(st, f)[i] && +(ppOf(st, i).v || 0) >= 2) : isDone(st, f, i)).length;
   const avail = (g, st, f) => g[f].filter((_, i) => !naOf(st, f)[i]).length;   // what the posting can offer here
   /* a nudge at the middle and at the end of the posting you are in */
   function midHTML(g, st) {
@@ -203,13 +209,20 @@
   function tickList(g, f, title) {
     const list = g[f]; if (!list.length) return '';
     const st = ST[g.k] || {}, na = naOf(st, f), n = count(g, st, f), m = avail(g, st, f), nNa = list.length - m;
-    const way = f === 'doo' ? list.filter((_, i) => !na[i] && lvOf(st, i) > 0 && lvOf(st, i) < 4).length : 0;
+    const way = f === 'doo' ? list.filter((_, i) => !na[i] && (paperOf(g.k, f, i) ? +(ppOf(st, i).v || 0) === 1 : (lvOf(st, i) > 0 && lvOf(st, i) < 4))).length : 0;
     const naBtn = (i) => '<button type="button" class="link small nab" data-na="' + f + ':' + i + '">Not available here</button>';
     return '<div class="panel"><h3 style="margin-top:0">' + title + ' <small class="muted" style="font-weight:500;font-size:.7em">' + n + ' of ' + m + (way ? ', ' + way + ' on the way' : '') + '</small></h3>' +
       (f === 'doo' ? '<p class="small muted" style="margin:0 0 4px">Say how far you have got with each. Watching, explaining and doing are different steps. Only a supervisor who has watched you can say you are competent.</p>' : '') +
       '<ul class="ticks">' + list.map((x, i) => {
         if (na[i]) return '<li class="na"><div class="lad"><span>' + D.esc(x) + '</span><div class="row"><span class="badge">Not available here</span><button type="button" class="link small" data-na="' + f + ':' + i + '">It is available</button></div></div></li>';
         if (f === 'see') return '<li class="' + (isDone(st, f, i) ? 'done' : '') + '"><input type="checkbox" id="pg_' + f + i + '" data-f="' + f + '" data-i="' + i + '"' + (isDone(st, f, i) ? ' checked' : '') + '><div class="lad"><label for="pg_' + f + i + '" style="font-weight:400;margin:0"><span>' + D.esc(x) + '</span></label>' + (isDone(st, f, i) ? '' : '<div class="row">' + naBtn(i) + '</div>') + '</div></li>';
+        const pk = paperOf(g.k, f, i);
+        if (pk) {
+          const pv = +(ppOf(st, i).v || 0), old = lvOf(st, i), L2 = PLV[pk], when = ppOf(st, i).d;
+          return '<li class="' + (pv >= 2 ? 'done' : '') + '"><div class="lad"><label for="pg_pp' + i + '" style="font-weight:400;margin:0"><span>' + D.esc(x) + '</span></label><div class="row"><select id="pg_pp' + i + '" data-pp="' + i + '">' + L2.map((l, v) => '<option value="' + v + '"' + (v === pv ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' + (pv && when ? '<span class="small muted">marked ' + D.esc(D.fmt(D.parseD(when))) + '</span>' : '') + (pv ? '' : naBtn(i)) + '</div>' +
+            (!pv && old ? '<p class="small needs37"><b>Needs review.</b> This was marked "' + LV[old] + '" before paperwork had steps of its own. Choose where the paperwork stands now.</p>' : '') +
+            '<p class="small muted paper37">Paperwork: these steps are about the document, not about a skill.</p></div></li>';
+        }
         const lv = lvOf(st, i);
         return '<li class="' + (lv >= 4 ? 'done' : '') + '"><div class="lad"><label for="pg_lv' + i + '" style="font-weight:400;margin:0"><span>' + D.esc(x) + '</span></label><div class="row"><select id="pg_lv' + i + '" data-lv="' + i + '">' + LV.map((l, v) => '<option value="' + v + '"' + (v === lv ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' + (lv ? '' : naBtn(i)) + '</div></div></li>';
       }).join('') + '</ul>' +
@@ -228,7 +241,7 @@
       '<div class="panel"><h3 style="margin-top:0">By the end, you can</h3><ul>' + g.aims.map((a) => '<li>' + D.esc(a) + '</li>').join('') + '</ul></div>' +
       tickList(g, 'see', 'See') + '</div><div class="stack">' + tickList(g, 'doo', 'Do, under supervision') +
       '<div class="panel"><h3 style="margin-top:0">Finish with</h3><p>' + D.esc(g.make) + '</p><h4 style="margin:12px 0 4px">Common mistakes</h4><ul>' + g.traps.map((a) => '<li>' + D.esc(a) + '</li>').join('') + '</ul></div>' +
-      (ALT[g.k] ? '<div class="panel planb"><h3 style="margin-top:0">' + D.esc(ALT[g.k][0]) + '</h3><ul>' + ALT[g.k][1].map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul><p class="small" style="margin-bottom:0"><a href="academics.html#openclinic">Bring a case to the Open Clinic</a> · <a href="planner.html#gaps">My training map</a> · <a href="seen.html">Seen today</a></p></div>' : '') +
+      (ALT[g.k] ? '<div class="panel planb"><h3 style="margin-top:0">' + D.esc(ALT[g.k][0]) + '</h3><ul>' + ALT[g.k][1].map((x) => '<li>' + D.esc(x) + '</li>').join('') + '</ul><p class="small" style="margin-bottom:0">The <a href="academics.html#openclinic">Open Clinic</a> is proposed and is not running yet. Until it is: <a href="cases.html#reasoning">work a reasoning case alone</a> · <a href="academics.html#circles">or with batchmates, in a circle you start yourselves</a> · <a href="planner.html#gaps">My training map</a> · <a href="seen.html">Seen today</a></p></div>' : '') +
       ((kits.length || g.links.length) ? '<div class="panel"><h3 style="margin-top:0">In this toolkit</h3><ul>' + g.links.map(([h, t]) => '<li><a href="' + h + '"' + (/^https:/.test(h) ? ' target="_blank" rel="noopener"' : '') + '>' + D.esc(t) + '</a></li>').join('') +
         kits.map((s) => '<li><a href="academics.html#' + s.id + '">' + D.esc(s.t) + '</a>' + (syl[s.id] ? ' <span class="badge ok">' + D.syl.LABEL[syl[s.id].st] + '</span>' : '') + '</li>').join('') + '</ul></div>' : '') +
       '</div></div>' + D.stamp('post.' + g.k, 'Posting guide: ' + g.n);
@@ -236,6 +249,11 @@
   $('pgChips').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; location.hash = '#' + b.dataset.k; });
   window.addEventListener('hashchange', render);
   $('pgOut').addEventListener('change', (e) => {
+    const pp = e.target.closest('select[data-pp]');
+    if (pp) { const k3 = curKey(), i3 = pp.dataset.pp, v3 = +pp.value; ST[k3] = ST[k3] || {}; ST[k3].pp = ST[k3].pp || {};
+      if (v3) ST[k3].pp[i3] = { v: v3, d: D.iso(D.today()) }; else delete ST[k3].pp[i3];
+      if (ST[k3].lv) delete ST[k3].lv[i3]; if (ST[k3].doo) delete ST[k3].doo[i3];   // an old mark from the skills ladder goes once the paperwork step is chosen
+      D.store.set('postings', ST); const y3 = window.scrollY; render(); window.scrollTo(0, y3); const a3 = document.getElementById(pp.id); if (a3) a3.focus(); return; }
     const s = e.target.closest('select[data-lv]');
     if (s) { const k2 = curKey(), i = s.dataset.lv, v = +s.value; ST[k2] = ST[k2] || {}; ST[k2].lv = ST[k2].lv || {}; ST[k2].doo = ST[k2].doo || {};
       if (v) ST[k2].lv[i] = v; else delete ST[k2].lv[i];

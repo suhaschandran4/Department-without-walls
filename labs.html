@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.36">
+<link rel="stylesheet" href="styles.css?v=0.37">
 <style>
 details.lab{margin:0}
 .labs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
@@ -83,7 +83,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <a href="#judgment">Clinical judgement</a><a href="#contra">Contradictions</a><a href="#talk">Hard conversations</a><a href="#skills">Therapy micro-skills</a><a href="#ward">A ward morning</a><a href="#year">One patient, one year</a><a href="#rx">Prescribing reasoning</a><a href="#research">Research in miniature</a><a href="#claims">Check the claim</a><a href="#culture">Language and culture</a>
 <a href="#exam">Beyond the interview</a><a href="#sensitive">Sensitive interviewing</a><a href="#ethics">Ethics in ten situations</a></nav>
 
-<section id="judgment" data-h="9b866956f0">
+<section id="judgment" data-h="001dd5b9d8">
 <h2 style="margin-top:14px">Clinical judgement</h2>
 <p class="muted" style="max-width:76ch">Each case comes in parts. Write what you think before you open the next part: your hypotheses, what would change your mind, and what needs a senior. The cases include a diagnosis that should stay open, a medical cause behind a psychiatric label, two experienced consultants who disagree, and a textbook plan that cannot happen where you work.</p>
 <div class="labs" id="cjList"></div>
@@ -97,6 +97,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="tcBox"></div>
 <!-- /x34:threechairs -->
+<!-- x34:planwork -->
+<h3 style="margin-top:26px" id="planwork">Will the plan work here? <span class="clock">6 min each</span></h3>
+<p class="muted" style="max-width:76ch">You make a recommendation. The person who has to act on it gets the next word. Five invented exercises, for one resident or a pair: a referral, a family with one day to spare, a phrase in translation, a thesis calendar, and a signature asked for on a Friday.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div id="wpBox37"></div>
+<p class="small muted" style="max-width:76ch">Why the first exercise matters: at one Indian link clinic, joining patients to their District Mental Health Programme was possible for 32.6% of the 343 who were referred (Munikrishnappa and colleagues, 2025). That is one service, not a national figure. How it was read is under <a href="about.html#facts">what was read</a>.</p>
+<!-- /x34:planwork -->
 </section>
 
 <section id="talk" hidden data-h="97fa6f3d36">
@@ -135,11 +142,18 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h3 style="margin-top:26px" id="dayafter">The day after</h3><p class="muted" style="max-width:76ch">The patient has gone back to work. What does it cost them to stay there?</p><ul><li>How much effort does a working day take now, compared with before?</li><li>What has the person given up to keep working: sleep, family time, friends, rest?</li><li>Do colleagues or the employer know, and does the person want them to?</li><li>Is the work itself making things worse?</li><li>What would make the work manageable for the next year?</li><li>Is the person well outside work too, or only managing at work?</li></ul><p class="small muted">Going back to work is a milestone, not the end of recovery.</p>
 </section>
 
-<section id="rx" hidden data-h="7603b429bd">
+<section id="rx" hidden data-h="b06169fb4b">
 <h2 style="margin-top:14px">Prescribing reasoning</h2>
 <p class="muted" style="max-width:76ch">Exercises in how to think about medicines, not what to prescribe. None of them gives doses: check those in your textbook, your formulary and your unit protocol, and decide changes with your consultant.</p>
 <div class="labs" id="rxList"></div>
 <h3 style="margin-top:26px" id="notworking">When treatment is not working</h3><p class="muted" style="max-width:76ch">Before you write non-compliant or treatment-resistant, check seven explanations. Each points to a different next step.</p><table class="rub nwtab"><thead><tr><th scope="col">Look at</th><th scope="col">Ask</th></tr></thead><tbody><tr><th scope="row">Formulation</th><td>Did we understand the problem well enough?</td></tr><tr><th scope="row">Treatment</th><td>Was the treatment right for this problem and this person?</td></tr><tr><th scope="row">Carrying it out</th><td>Could the person realistically do it: cost, travel, time, side effects?</td></tr><tr><th scope="row">Communication</th><td>Was the plan understood as we meant it?</td></tr><tr><th scope="row">Relationship</th><td>Did the person and the team agree on the goal and the way there?</td></tr><tr><th scope="row">Circumstances</th><td>Did the person's circumstances allow change?</td></tr><tr><th scope="row">Measurement</th><td>Were we measuring the outcome that matters to the person?</td></tr></tbody></table><h4 style="margin:16px 0 4px">When help hurts</h4><ul><li>Has anything become harder since treatment began?</li><li>Could the treatment have effects nobody intended: side effects, dependence, a new label, time lost from work?</li><li>Has treatment added to stigma, or to conflict in the family?</li><li>Are we overlooking the person's own worries about the treatment?</li><li>Can we change the treatment together, rather than giving more of the same?</li></ul><p class="small muted">These add to the usual checks for side effects; they do not replace them. They lead to a discussion, not to a clinical conclusion.</p>
+<!-- x34:leftlist -->
+<h3 style="margin-top:26px" id="leftlist">The medicine that left the list <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">An interaction check looks at today's prescription. It cannot see a medicine that was stopped three weeks ago and is still acting. One invented list to begin with, then eight more that each stop you for a different reason.</p>
+<p class="small fict">Invented, and for rehearsal only. Its clinical points are not yet checked by a teacher or a pharmacist.</p>
+<div id="mlBox37"></div>
+<p class="small muted" style="max-width:76ch">Sent as a working exercise by an outside reviewer on 25 December 2026, and set here from the reviewer's own data. It takes no date, works out no interval for a person, and never says that a medicine may be started. What was read for it, and how, is under <a href="about.html#facts">what was read</a>.</p>
+<!-- /x34:leftlist -->
 </section>
 
 <section id="research" hidden data-h="0517647616">
@@ -157,7 +171,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </section>
 
 <p class="small muted" style="margin-top:22px;max-width:80ch">For learning. Every case here is fictional, and the discussion points are drafts awaiting review by teachers. Patient care follows your consultant's decisions and your institution's protocols.</p>
-<section id="exam" hidden data-h="cf373ca052">
+<section id="exam" hidden data-h="7830d31737">
 <h2>Beyond the interview</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">The examination that psychiatrists are tempted to skip: the body, the nervous system, bedside thinking tests, the laboratory sheet and the psychologist's report. What to look for, why, and when to ask someone else.</p>
 <div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> It states clinical facts. It is a guide to what to look for and why, not a protocol: your unit's protocols and your consultant decide what is done.</p></div>
@@ -192,6 +206,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p style="max-width:76ch">"I do not know, and I have asked medicine to see him" is a complete and respectable sentence. Write what you examined and what you did not. A note that says "systemic examination: normal" when nobody listened to the chest teaches the next doctor nothing and may mislead them.</p>
 </div>
 <p class="small muted">Practise the reasoning in <a href="cases.html#chart">The fragmented chart</a> and <a href="#rx">Prescribing reasoning</a>. Your posting in neurology is the place to be watched doing the examination: <a href="postings.html">Posting guides</a>.</p>
+<!-- x34:whatelse -->
+<h3 style="margin-top:26px" id="whatelse">What else could this be? <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">A psychiatric label can close a question too early. Tick the features of an invented presentation and see what should be thought of side by side, what to examine, which tests the findings might call for, and the reassurance that is false.</p>
+<p class="small fict">Invented, and for rehearsal only. Its clinical points are not yet checked by a teacher or a pharmacist.</p>
+<div id="mxBox37"></div>
+<p class="small muted" style="max-width:76ch">Sent as a working exercise by an outside reviewer on 25 December 2026, and set here from the reviewer's own data. The reviewer named British, American and Indian guidance as its basis. What was read for it, and how, is under <a href="about.html#facts">what was read</a>.</p>
+<!-- /x34:whatelse -->
 <div data-stamp="lab.exam" data-what="Beyond the interview"></div>
 </section>
 
@@ -245,18 +266,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.37. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.36"></script>
-<script src="core.js?v=0.36"></script>
-<script src="shell.js?v=0.36"></script>
-<script src="library.js?v=0.36"></script>
-<script src="learn.js?v=0.36"></script>
-<script src="labs.js?v=0.36"></script>
-<script src="extras.js?v=0.36"></script>
-<script src="sims35.js?v=0.36"></script>
+<script src="config.js?v=0.37"></script>
+<script src="core.js?v=0.37"></script>
+<script src="shell.js?v=0.37"></script>
+<script src="library.js?v=0.37"></script>
+<script src="learn.js?v=0.37"></script>
+<script src="labs.js?v=0.37"></script>
+<script src="extras.js?v=0.37"></script>
+<script src="sims35.js?v=0.37"></script>
+<script src="sims37.js?v=0.37"></script>
 </body>
 </html>

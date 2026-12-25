@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.36">
+<link rel="stylesheet" href="styles.css?v=0.37">
 <style>
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .joblist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
@@ -188,7 +188,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="scales" data-what="Rating scales: a directory"></div>
 </section>
 
-<section id="calls" hidden data-h="6a076afbe5">
+<section id="calls" hidden data-h="d04aef9e17">
 <!-- x34:callnow -->
 <div class="panel x36" id="callnow">
 <h3 style="margin-top:0">Calling a senior</h3>
@@ -239,6 +239,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small" style="margin:12px 0 0">When they refer to you: <a href="#notes:cl">how to reply to a referral</a>.</p>
 </form>
 </div>
+<!-- x34:rehearsecall -->
+<h3 style="margin-top:26px" id="rehearsecall">Rehearse a call: ten situations <span class="clock">1 min each</span></h3>
+<p class="muted" style="max-width:76ch">A call goes better when its first sentence has been said aloud once before. Ten invented situations from a night on call. For each, say your first action, then see one way to begin, one question to ask aloud, and the detail that was missing from what you were told.</p>
+<p class="small fict">Invented, and for rehearsal only. Its clinical points are not yet checked by a teacher or a pharmacist.</p>
+<div id="rcBox37"></div>
+<p class="small muted" style="max-width:76ch">Sent as a working exercise by an outside reviewer on 25 December 2026, and set here from the reviewer's own data. The reviewer named British, American and Indian guidance as its basis. What was read for it, and how, is under <a href="about.html#facts">what was read</a>.</p>
+<!-- /x34:rehearsecall -->
 </section>
 
 <section id="timeline" hidden data-h="ab2914d128">
@@ -285,17 +292,18 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.37. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.36"></script>
-<script src="core.js?v=0.36"></script>
-<script src="shell.js?v=0.36"></script>
-<script src="learn.js?v=0.36"></script>
-<script src="practice.js?v=0.36"></script>
-<script src="extras.js?v=0.36"></script>
-<script src="more19.js?v=0.36"></script>
+<script src="config.js?v=0.37"></script>
+<script src="core.js?v=0.37"></script>
+<script src="shell.js?v=0.37"></script>
+<script src="learn.js?v=0.37"></script>
+<script src="practice.js?v=0.37"></script>
+<script src="extras.js?v=0.37"></script>
+<script src="more19.js?v=0.37"></script>
+<script src="sims37.js?v=0.37"></script>
 </body>
 </html>

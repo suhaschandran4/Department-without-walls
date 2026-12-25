@@ -129,7 +129,7 @@
       { h: 3, t: 'Presenting problems' }, { p: w.prob || '' }, { h: 3, t: 'Formulation' }, { p: w.form || '' }, { h: 3, t: 'Goals' }, { p: w.goals || '' }, { h: 3, t: 'Sessions and what was done' }, { p: w.work || '' }, { h: 3, t: 'Outcome' }, { p: w.out || '' }, { h: 3, t: 'Reflection' }, { p: w.refl || '' }];
   }
   function tcList() {
-    $('tcList').innerHTML = TC.length ? TC.map((w) => '<li><button type="button" class="small" data-tcopen="' + w.id + '">' + D.esc((w.label || 'Untitled') + ' · ' + w.model) + '</button><button type="button" class="small" data-tcdel="' + w.id + '">Delete</button></li>').join('') : '<li class="muted">None written yet. The consensus asks for six to ten by the final exam.</li>';
+    $('tcList').innerHTML = TC.length ? TC.map((w) => '<li><button type="button" class="small" data-tcopen="' + w.id + '">' + D.esc((w.label || 'Untitled') + ' · ' + w.model) + '</button><button type="button" class="small" data-tcdel="' + w.id + '">Delete</button></li>').join('') : '<li class="muted">None written yet. The IPS and IToP consensus on psychotherapy training (2025) asks for six to ten by the final exam. Your programme may set its own number.</li>';
     $('tcCases').innerHTML = Array.from(new Set((D.store.get('therapy', null) || []).map((x) => (x.kase || '').trim()).filter(Boolean))).map((c) => '<option value="' + D.esc(c) + '">').join('');
   }
   $('tcSave').addEventListener('click', () => {
