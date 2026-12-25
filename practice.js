@@ -67,15 +67,16 @@
     const n = note();
     $('ntChips').innerHTML = NOTES.map((x) => '<button type="button" data-nt="' + x.k + '" aria-pressed="' + (x.k === n.k) + '">' + esc(x.n) + '</button>').join('');
     $('ntOut').innerHTML = '<div class="panel kit"><h2 style="margin:0 0 4px">' + esc(n.n) + '</h2><p class="muted" style="margin:0 0 12px">' + esc(n.why) + '</p>' +
+      /* 0.36: the three actions sit under the title, so that they are on the first screen */
+      '<div class="row noprint" style="margin:0 0 14px"><button type="button" class="primary small" id="ntCopy">Copy the blank template</button><button type="button" class="small" id="ntWord">Download Word</button><button type="button" class="small" id="ntPrint">Print</button></div>' +
       '<h3 style="margin:0 0 4px">Put in</h3><dl class="putin">' + n.put.map((p) => '<dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd>').join('') + '</dl>' +
       (n.out.length ? '<h3 style="margin:16px 0 4px">Leave out</h3><ul>' + n.out.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
       '<h3 style="margin:16px 0 4px">Before you sign</h3><ul>' + n.sign.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       (/^(trans|disc|emer|fam)$/.test(n.k) ? SHARE : '') +
       (n.more.length ? '<p class="small" style="margin:10px 0 0"><b>See also:</b> ' + n.more.map(([h, l]) => '<a href="' + h + '">' + esc(l) + '</a>').join(' · ') + '</p>' : '') +
-      '<div class="row noprint" style="margin-top:16px"><button type="button" class="primary small" id="ntCopy">Copy the blank template</button><button type="button" class="small" id="ntWord">Download Word</button><button type="button" class="small" id="ntPrint">Print</button></div>' +
       '<p class="small muted" style="margin:10px 0 0">A framework to learn from. Where your hospital has its own form, use that. Write real notes only in your hospital\'s record.</p></div>';
   }
-  $('ntChips').addEventListener('click', (e) => { const b = e.target.closest('[data-nt]'); if (!b) return; nk = b.dataset.nt; ntRender();
+  $('ntChips').addEventListener('click', (e) => { const b = e.target.closest('[data-nt]'); if (!b) return; nk = b.dataset.nt; ntRender(); { const o36 = $('ntOut').getBoundingClientRect(); if (o36.top > window.innerHeight * 0.4 || o36.top < 0) window.scrollTo({ top: Math.max(0, o36.top + window.scrollY - 96), behavior: 'auto' }); }   /* 0.36: the chosen note comes to the top of the screen, with its three buttons */
     try { history.replaceState(null, '', '#notes:' + nk); } catch (er) {}   /* 0.35: the address names the template on the screen, so a reload, a saved place or a copied link opens the same one */
   });
   $('ntOut').addEventListener('click', (e) => {

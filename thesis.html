@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.35">
+<link rel="stylesheet" href="styles.css?v=0.36">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -157,7 +157,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </section>
 
-<section id="protocol" hidden data-h="d2ba22054b">
+<section id="protocol" hidden data-h="54693cb49e">
 <h3>Protocol builder</h3>
 <p class="muted" style="max-width:70ch">Write each section here. It saves as you type, on this device. Download a Word file (Times New Roman 12, 1.5 spacing) when you are ready to send it to your guide. Follow your university's format where it differs.</p>
 <div class="row" style="margin:8px 0 4px"><button class="primary" type="button" id="pWord">Download Word file</button><button type="button" id="pCopy">Copy all</button><button type="button" id="pSS">Insert sample size text</button><button type="button" id="pTime">Insert timeline</button><span class="small muted" id="pCount"></span></div>
@@ -167,6 +167,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="grid3" id="revOut"></div>
 <div class="row"><button type="button" class="small" id="revCopy">Copy the questions</button><button type="button" class="small" id="revAI">Practise with AI</button></div>
 </details>
+<!-- x34:preflight -->
+<h3 style="margin-top:26px" id="preflight">Analysis preflight: draw the empty table first <span class="clock">10 min an objective</span></h3>
+<p class="muted" style="max-width:76ch">Before the protocol is final, draw the results table for each objective, with nothing in it. If you cannot draw it, the data you plan to collect may not answer the question.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div class="x36" data-held36><div class="wrap36"><table class="t36"><thead><tr><th scope="col">Objective</th><th scope="col">Outcome variable</th><th scope="col">Unit of analysis</th><th scope="col">Compared with</th><th scope="col">Time point</th><th scope="col">Proposed analysis</th></tr></thead><tbody><tr><td>A fictional example: to compare caregiver burden between two clinics</td><td>The score on one named burden scale</td><td>One caregiver</td><td>The other clinic</td><td>At the first visit</td><td>The difference in mean score, with its confidence interval</td></tr><tr><td>Your first objective</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p><b>Then ask, for each row.</b></p>
+<ol><li>Can the data you plan to collect fill this table?</li><li>Do you know the denominator?</li><li>Is the unit you observe the same as the unit you analyse? Three interviews with one family are not three families.</li><li>Is anyone measured more than once?</li><li>What will missing data do to the reading?</li><li>Does the sentence you hope to write claim a cause that this design cannot show?</li><li>Which of these needs a statistician before you begin?</li></ol>
+<p class="small muted" style="max-width:76ch">Take the rows you cannot fill, and the questions you cannot answer, to your guide. The table is for copying onto paper: enter nothing about a real participant here.</p>
+</div>
+<!-- /x34:preflight -->
 </section>
 
 <section id="ethics" hidden data-h="267af2acf7">
@@ -175,7 +185,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="panel"><div id="iecList"></div><p class="small muted" id="iecCount" style="margin:8px 0 0"></p></div>
 </section>
 
-<section id="recruitment" hidden data-h="ae867607bf">
+<section id="recruitment" hidden data-h="861dd2a4a8">
 <h3>Recruitment tracker</h3>
 <p class="muted" style="max-width:70ch">Log recruits every week. The chart shows your plan, your progress and where your current pace will take you.</p>
 <div class="calc">
@@ -195,6 +205,12 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="fig" id="rFig"><svg id="rSvg" role="img" aria-label="Recruitment chart"></svg></div>
 </div>
 </div>
+<!-- x34:whonever -->
+<h3 style="margin-top:26px" id="whonever">Who never made it into the dataset? <span class="clock">4 min</span></h3>
+<p class="muted" style="max-width:76ch">A result describes the people who were enrolled and measured. The people who were eligible and are not in the data can change what it means.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div id="wnBox"></div>
+<!-- /x34:whonever -->
 </section>
 
 <section id="tests" hidden data-h="31f0b82967">
@@ -315,7 +331,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="th.viva" data-what="Thesis viva"></div>
 </section>
 
-<section id="stuck" hidden data-h="bbeeaaed22">
+<section id="stuck" hidden data-h="b2c462a1c5">
 <h3>Troubleshooting</h3>
 <p class="muted" style="max-width:70ch">Most thesis problems are common, and most have a fix if you act early. Open the one that fits. Each ends with the one thing never to do.</p>
 <div id="stOut" style="max-width:860px"></div>
@@ -337,24 +353,46 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="gcBox"></div>
 <p class="small muted" style="max-width:76ch">The page decides nothing. Your guide, your department's research committee and your ethics committee do.</p>
 <!-- /x34:guidecancelled -->
+<!-- x34:goeswrong -->
+<h3 style="margin-top:26px" id="goeswrong">When research goes wrong <span class="clock">5 min a situation</span></h3>
+<p class="muted" style="max-width:76ch">Research teaching mostly shows studies that worked. Twelve short situations in which a sensible thesis ran into trouble. For each, answer the five questions before you open the reading.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div class="x36" data-held36>
+<ol><li>When could this first have been noticed?</li><li>What should have been checked?</li><li>What can still be saved?</li><li>What has to go back to the guide, the institution or the ethics committee?</li><li>How should the limitation be reported honestly?</li></ol>
+<details class="rxd"><summary>1. The sample exists on paper only</summary><div><p>The sample size of 120 was calculated correctly. In six months, 14 eligible people have attended.</p><p><b>The earliest sign.</b> A count of last year's clinic register, before the protocol was written.</p><p><b>One way through.</b> Count what the clinic really sees. With your guide, weigh wider criteria, a second site or a different design. A change to an approved protocol goes back to the committee. Report the sample you reached and how precise it is; a shortfall is not written up as the plan.</p></div></details>
+<details class="rxd"><summary>2. The scale needed permission</summary><div><p>Half the data are collected, on a scale that needs its owner's permission. Nobody asked for it.</p><p><b>The earliest sign.</b> The scale's licence page, on the day it was chosen.</p><p><b>One way through.</b> Stop using it, write to the owner now, and tell your guide. Ask the ethics committee what may be done with the data already collected. Do not assume that permission will be given afterwards.</p></div></details>
+<details class="rxd"><summary>3. No tested version in the language</summary><div><p>The questionnaire was translated by the resident the night before the first interview.</p><p><b>The earliest sign.</b> The choice of instrument: does a tested version exist in the language your participants speak?</p><p><b>One way through.</b> An untested translation cannot be reported as the validated scale. With your guide, choose between a proper translation and back-translation with a pilot, an instrument that already exists in the language, or reporting plainly that the translation is untested. Each is a change to take back to the committee.</p></div></details>
+<details class="rxd"><summary>4. Guide and statistician read the objective differently</summary><div><p>The guide believes the main objective is a prevalence. The statistician has planned a comparison of two groups.</p><p><b>The earliest sign.</b> The protocol, had an empty results table been drawn for each objective.</p><p><b>One way through.</b> One meeting with all three of you. Write the objective in one sentence and agree the empty table. If the approved objective changes, it goes back to the committee.</p></div></details>
+<details class="rxd"><summary>5. The data cannot answer the question</summary><div><p>The question was about change over time. Each person was seen once.</p><p><b>The earliest sign.</b> The empty results table: it would have had a column with nothing to put in it.</p><p><b>One way through.</b> The data describe one point in time. Say so, change the title and the claim to fit, and do not write as though change had been measured.</p></div></details>
+<details class="rxd"><summary>6. Follow-up is missing where it matters</summary><div><p>Those who did not come back at three months were the most impaired at the start.</p><p><b>The earliest sign.</b> The first ten follow-ups: compare those who returned with those who did not.</p><p><b>One way through.</b> Report how those lost differed at the start. Do not analyse the people who completed as though they were everyone. Ask a statistician how to show the range of what could be true. Following up by phone would be a change to the protocol.</p></div></details>
+<details class="rxd"><summary>7. Recruitment began before approval</summary><div><p>Twelve people were interviewed in the week before the ethics letter arrived.</p><p><b>The earliest sign.</b> The date on the approval letter, against the date of the first interview.</p><p><b>One way through.</b> This goes to your guide and the ethics committee today, in writing. Do not use, hide or quietly drop those interviews on your own decision. The committee decides what happens to them.</p></div></details>
+<details class="rxd"><summary>8. The person who did the ratings has left</summary><div><p>The research assistant who rated every interview has left. Someone else will rate the rest.</p><p><b>The earliest sign.</b> The day one person held a key task with nothing written down.</p><p><b>One way through.</b> Write the rating guide now. Train the new rater on fictional examples, and check agreement between the two raters wherever their work overlaps. Report the change of rater.</p></div></details>
+<details class="rxd"><summary>9. The guide has moved</summary><div><p>Your guide takes a post in another city, a year before you submit.</p><p><b>The earliest sign.</b> It could not have been foreseen. What could have been kept: copies of every approval, and the plan in writing.</p><p><b>One way through.</b> Ask the head of department, in writing, who the guide of record now is under your university's rules. Agree how the former guide stays involved and how authorship stands.</p></div></details>
+<details class="rxd"><summary>10. Two departments disagree about authorship</summary><div><p>The laboratory that ran the assays expects first authorship on the paper from your thesis.</p><p><b>The earliest sign.</b> Before the first sample was sent: authorship and ownership of the data, agreed in writing.</p><p><b>One way through.</b> A meeting with both guides. List what each person contributed against accepted authorship criteria, and write down and date what is agreed. The toolkit does not decide authorship.</p></div></details>
+<details class="rxd"><summary>11. Significant, and small</summary><div><p>The difference is statistically significant: 1.5 points on a 60-point scale.</p><p><b>The earliest sign.</b> The protocol: what size of difference would matter to a patient?</p><p><b>One way through.</b> Report the estimate with its interval. Say what size of difference matters and why. A p value does not stand in for importance.</p></div></details>
+<details class="rxd"><summary>12. Rejected three times</summary><div><p>Three journals have rejected the paper, each with comments about the comparison group.</p><p><b>The earliest sign.</b> The first set of reviewer comments.</p><p><b>One way through.</b> Treat comments that repeat as a review of the paper, not of you. Bring the claim down to what the design supports, choose a journal whose scope fits, and ask a senior to read your reply.</p></div></details>
+<p class="small muted" style="max-width:76ch">Each reading is one way through, not the only one. Your guide, your department's research committee and your ethics committee decide what happens in a real study.</p>
+</div>
+<!-- /x34:goeswrong -->
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.35"></script>
-<script src="core.js?v=0.35"></script>
-<script src="shell.js?v=0.35"></script>
-<script src="learn.js?v=0.35"></script>
-<script src="thesis.js?v=0.35"></script>
-<script src="thesis2.js?v=0.35"></script>
-<script src="pdata.js?v=0.35"></script>
-<script src="forms.js?v=0.35"></script>
-<script src="more19.js?v=0.35"></script>
-<script src="sims35.js?v=0.35"></script>
+<script src="config.js?v=0.36"></script>
+<script src="core.js?v=0.36"></script>
+<script src="shell.js?v=0.36"></script>
+<script src="learn.js?v=0.36"></script>
+<script src="thesis.js?v=0.36"></script>
+<script src="thesis2.js?v=0.36"></script>
+<script src="pdata.js?v=0.36"></script>
+<script src="forms.js?v=0.36"></script>
+<script src="more19.js?v=0.36"></script>
+<script src="sims35.js?v=0.36"></script>
+<script src="sims36.js?v=0.36"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.35">
+<link rel="stylesheet" href="styles.css?v=0.36">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,27 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.35.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.36.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, and Dr Priya Sridharan, Professor, both of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.35</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.36</summary><div><ul>
+<li>From two outside reviews of the live site on 24 December 2026: a design review with seven findings and a usability review with nine. Each fault below was first reproduced on version 0.35, then fixed, and its test is kept.</li>
+<li>Classroom view: a section shown large for a room no longer shows a form or anything typed into one. Every form, every typed field and the panel that holds it is hidden, and a line says so. Leaving Classroom view does not uncover them: a plain screen asks you to stop sharing first.</li>
+<li>Search: the words you type are no longer put into the address of the page that opens. They wait in this tab for a minute, are read once to mark the passage, and are then removed. An old link that still carries the words works, and the words are taken out of the address. Pressing Back from a result returns to the search with its results.</li>
+<li>Search: each note template has its own line. "Ward round note" opens the ward round note and "daily progress note" the daily progress note. "Calling a senior" finds the call page.</li>
+<li>Practice toolkit, calling a senior: the page opens with "Urgent? Call now." and opening words to read aloud, with nothing to fill in. The six lines to prepare, and the referral form, come after. The line "Nobody is criticised for calling" is replaced: no page can promise that. It now says to call again or follow your unit's escalation route.</li>
+<li>Practice toolkit, notes: Copy, Word and Print sit under the title of the note, and a note you choose comes to the top of the screen.</li>
+<li>Seen today: "A loop in Challenge view" on the home page now opens topics in Challenge view for that visit, and the page says why. A choice you make on the bar wins. An ordinary visit opens as before, and nothing is stored unless you choose it.</li>
+<li>Challenge view is one task that fits five minutes and has an end: say what you saw, change one fact, then keep, narrow or withdraw one phrase. A worked example is beside it. The longer tasks are offered apart, each with its own time, and none asks for "the opposite" of a question that has no opposite.</li>
+<li>Phenomenology lab: blunted affect and depressed mood are no longer offered as a choice between two. The pair now keeps apart what the person reports, what you see and hear, and what you infer, and has a new example.</li>
+<li>The notice about files not saved for offline use is short, names no files and is shown once in a visit. The file names are on this page, under offline use. On a touch screen the controls used most are at least 44 px tall.</li>
+<li>New, from working exercises sent by the reviewer, with the cases word for word: Two interviews, in Case Studio (one person, two interviews: how much of the history depends on the questions chosen), and Your first junior, in Academics under Teaching as a resident (teach a rule to a first-year who follows it to the letter, repair it, and be examined on what you first taught).</li>
+<li>New: Learning in progress, in My Record. A private list of skills you are still working on, from fixed choices, with where you have reached and what you need next. Two of the choices say that the chance to practise, or someone to watch, was not there: that is about access, not ability. It is kept on your device, and it is not a sign-off.</li>
+<li>New and shorter: What would make you change your mind? (a formulation in six steps, with two harder versions), When research goes wrong (twelve situations), Analysis preflight, Who never made it into the dataset?, a journal club sheet that asks where the paper shows each claim, and What did you not get to ask? after the clinic.</li>
+<li>Everything new is fictional where it tells a story, is labelled, and says "Not yet checked by a teacher". With withhold switched on, none of it is shown. The papers named in the new exercises were looked up in PubMed on 24 December 2026; the facts register on this page says what was read and what was not.</li>
+<li>Asked for by the reviews and not built, because the toolkit runs on your device with no accounts and no server: remote supervision, shared or cloud records, institutional dashboards, recordings of real consultations, automated ratings, and feedback written by AI. A new home page and a separate clinical, learning and teaching view of every tool are left for a later version.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.35</summary><div><ul>
 <li>From an outside audit of the live site on 23 December 2026, with twenty-one findings. Each fault below was first reproduced on version 0.34, then fixed, and its test is kept.</li>
 <li>Alcohol withdrawal: the seminar no longer asks "Why is thiamine given before glucose?". The question is now what must not wait in hypoglycaemia and why thiamine matters, with an answer card. The objective keeps clinical assessment apart from the CIWA-Ar, which measures how severe withdrawal is and does not make the diagnosis.</li>
 <li>Practice toolkit, notes: the transfer summary, the discharge summary and the emergency note no longer take it that the family is told. Each asks who may be told, on whose agreement, and who must not be contacted, and carries the same safeguard as the family meeting note. The address now names the template on the screen, so a reload or a copied link opens the same one.</li>
@@ -486,7 +503,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.35. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.36. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -661,15 +678,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.35"></script>
-<script src="core.js?v=0.35"></script>
-<script src="shell.js?v=0.35"></script>
-<script src="learn.js?v=0.35"></script>
+<script src="config.js?v=0.36"></script>
+<script src="core.js?v=0.36"></script>
+<script src="shell.js?v=0.36"></script>
+<script src="learn.js?v=0.36"></script>
 <script>
 {
   const D = window.DWW;

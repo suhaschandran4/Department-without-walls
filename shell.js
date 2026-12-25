@@ -639,7 +639,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody blush booth boring brien brush built cabled caches cakes caller calmed carer carter caste castes casts causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheek choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence coming committed compilation compliant concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory fatness feeds feeling feels fender fight filed filmv fines finger firms fiver flame flames flaws fleet flood flour forgot formication fraud froom funder garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heart heating herring hindu homer hopelessness hunts ileal imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher never nodes norman novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party paste patent patil peace pearson plainer plane planes plant plants plates plots plugs polite porter posing posted powder prespective preventing pride prime prince printer prite prize projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving realm relaxed relief rending repent replay replied resort resorting resorts rises rolls roots routs ruining ruler rulers safer sales scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick still stimulated stock storing storm stray streak string struck swamp swamps sweep sweet swore tablet tacks taken taker tanks tapes tasting teased telles testes thanking theme thick thinks threat threw ticks tiger tiring trade trail trailing trails transaction tread treaty trendy triad tribal trick tried truck tying undid unfit unite users vague valve valves verses vital voter waist waiting whale whole withheld woken woods wording world worlds worms wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attribution audio aware baked bashed basis beard beast beside biased binding black bland blink bloody blush booth boring brien brush built cabled cabling caches cakes caller calmed calming carer carter caste castes casts causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheek choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence coming committed compilation completing compliant computing concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory fatness feeds feeling feels fender fform fight filed filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication fraud froom funder funding garbling generic genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heart heating herring hindu homer hopelessness hunts ileal imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party paste patent patil peace pearson plainer plane planes plant plants plates plots plugs polite porter posing posted powder prespective preventing pride prime prince printer prite prize projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm relaxed relief remote rending repent replay replied resort resorting resorts rises rolls roots routs ruining ruler rulers safer sales scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoes shopping shops shore shots shout shown simply sings sites sixes skull slave slide slots smart smell snaps sneak spare spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starring stars startling starving stating stayed stays steam steep stepping stick stimulated stock storing storm stray streak string struck swamp swamps sweep sweet swore tablet tacking tacks taken taker talking tanks tapes tasting teased telles testes thanking theme thick thinks threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying undid unfit unite users vague valve valves verses vital voter waist waiting whale whole withheld woken woods wording world worlds worms wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -4414,3 +4414,150 @@
   ]);
 })();
 /* ---- TAIL35 end ---- */
+
+/* ---- TAIL36 begin: PG 0.36 and Faculty 0.28. Found in a usability review of 24 December 2026 and reproduced first; each is added here from outside the code it concerns. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW, HTML = document.documentElement; if (!D) return;
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  var SS = null; try { SS = window.sessionStorage; SS.getItem('x'); } catch (e) { SS = null; }
+  var KEY = (FA ? 'dwwf' : 'dww') + '_find36',   /* an underscore, not the store's dot: these three notes are not part of anyone's saved work and never go into a backup */
+       $ = function (id) { return document.getElementById(id); };
+  var file = function (u) { return String(u).split('#')[0].split('?')[0].split('/').pop() || 'index.html'; };
+
+  /* ================= 1. Classroom view never shows a form, or anything typed =================
+     Classroom view enlarges one section for a projector. A section may hold a form with a presenter's initials and ratings. In Classroom view every form,
+     every typed field and the panel that holds it is hidden, and a line says so. Leaving Classroom view does not uncover them: a plain screen asks the
+     teacher to stop sharing first. Nothing is deleted; the fields are as they were on the teacher's own page. */
+  var PRIV = ['[data-form]', '.fform', '[data-private]', '[data-keep36]', 'textarea', 'input:not([type=number]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit])'];
+  var hid = [], was = HTML.classList.contains('classroom');
+  function hidePrivate() {
+    [].forEach.call(document.querySelectorAll(PRIV.map(function (s) { return 'main ' + s; }).join(', ')), function (el) {
+      var box = el.closest('[data-form], .fform, [data-private], [data-keep36]') || el.closest('.panel, details, form') || el.closest('.field') || el;
+      if (hid.indexOf(box) < 0) { box.classList.add('cls-priv'); hid.push(box); }
+    });
+  }
+  function clsOn() {
+    hidePrivate();
+    if (hid.length && !$('clsNote')) { var n = document.createElement('p'); n.id = 'clsNote'; n.className = 'note'; n.textContent = 'Forms, and anything you have typed, are not shown in Classroom view. They are still on your own page.'; var m = document.querySelector('main'); if (m) m.insertBefore(n, m.firstChild); }
+  }
+  function clsOff() {
+    var n = $('clsNote'); if (n) n.remove();
+    hidePrivate();   /* a form drawn while Classroom view was on is covered too */
+    /* the plain screen is needed only if leaving would put a form on the screen; one in a tab that is not showing is simply released */
+    if (!hid.some(function (b) { var sec = b.closest('section'); return (!sec || !sec.hidden) && !b.closest('[hidden]'); })) { hid.forEach(function (b) { b.classList.remove('cls-priv'); }); hid = []; return; }
+    if ($('clsCover')) return;
+    var c = document.createElement('div'); c.id = 'clsCover'; c.className = 'clscover'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'clsCoverT');
+    c.innerHTML = '<p id="clsCoverT" style="font-size:1.2em"><b>Classroom view has ended.</b></p><p style="max-width:44ch">This page has forms on it. If your screen is still being shared or projected, stop sharing first.</p><button type="button" class="primary" id="clsShow">Show my page</button>';
+    document.body.appendChild(c);
+    $('clsShow').addEventListener('click', function () { hid.forEach(function (b) { b.classList.remove('cls-priv'); }); hid = []; c.remove(); var b = $('clsBtn'); if (b) b.focus(); });
+    setTimeout(function () { var b = $('clsShow'); if (b) b.focus(); }, 0);
+  }
+  try { new MutationObserver(function () { var now = HTML.classList.contains('classroom'); if (now === was) return; was = now; if (now) clsOn(); else clsOff(); }).observe(HTML, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+
+  /* ================= 2. The words of a search stay out of the address =================
+     A result found in the text used to open as page.html?find=the+words, which leaves what was typed in the browser's history and in any copied link.
+     The link now carries the page and section only. The words wait in this tab's temporary storage for a minute, are read once on arrival to mark
+     the passage, and are then removed. An old link that still carries them works, and the words are taken out of the address once the page has read them. */
+  var lastWords = '';
+  if (D.ftFind) { var ft0 = D.ftFind; D.ftFind = function (q) { var r = ft0(q) || []; r.forEach(function (x) { var m = /[?&]find=([^&#]+)/.exec(x.url || ''); if (!m) return; try { lastWords = decodeURIComponent(m[1]); } catch (e) { lastWords = ''; } x.url = x.bare; }); return r; }; }
+  if (D.ftList) { var fl0 = D.ftList; D.ftList = function (ft, hits) { return String(fl0(ft, hits) || '').replace(/<li><a href="/g, '<li><a data-ft36="1" href="'); }; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || !SS) return;
+    try {
+      if (a.hasAttribute('data-ft36') && lastWords) SS.setItem(KEY, JSON.stringify({ w: lastWords, f: file(a.getAttribute('href')), t: Date.now() }));
+      /* 3. and the search itself is remembered for this tab, so that Back returns to the results */
+      var q = $('sq'); if (a.closest('#sres') && q && q.value.trim()) SS.setItem(KEY + 'q', JSON.stringify({ q: q.value.trim().slice(0, 80), f: file(location.pathname), t: Date.now() }));
+    } catch (er) {}
+  }, true);
+  function mark36(ws, tries) {
+    var root = null, secs = document.querySelectorAll('main section[id]'), i, n;
+    for (i = 0; i < secs.length; i++) if (!secs[i].hidden && secs[i].getClientRects().length) { root = secs[i]; break; }
+    root = root || document.querySelector('main'); if (!root) return;
+    var alt = ws.map(function (w) { return w.toLowerCase().replace(/[^a-z0-9]/g, ''); }).filter(Boolean); if (!alt.length) return;
+    var re = new RegExp('(^|[^A-Za-z0-9])(' + alt.join('|') + ')[A-Za-z0-9]*', 'i'), tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), cand = [], opened = [];
+    while ((n = tw.nextNode())) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|BUTTON|MARK)$/.test(p.nodeName)) continue; if (n.nodeValue.length > 2 && re.test(n.nodeValue)) cand.push(n); }
+    cand.forEach(function (node) { var d = node.parentNode.closest('details:not([open])'); while (d) { if (opened.indexOf(d) < 0) { d.open = true; opened.push(d); } d = d.parentElement && d.parentElement.closest('details:not([open])'); } });
+    var nodes = cand.filter(function (node) { return node.parentNode.getClientRects().length > 0 && !node.parentNode.closest('[hidden]'); });
+    opened.forEach(function (d) { if (!nodes.some(function (node) { return d.contains(node); })) d.open = false; });
+    nodes.slice(0, 60).forEach(function (node) { var m = re.exec(node.nodeValue); if (!m) return; var mid = node.splitText(m.index + m[1].length); mid.splitText(m[0].length - m[1].length); var mk = document.createElement('mark'); mk.className = 'hit'; mid.parentNode.insertBefore(mk, mid); mk.appendChild(mid); });
+    var first = root.querySelector('mark.hit');
+    if (first) { try { first.scrollIntoView({ block: 'center' }); } catch (e) { first.scrollIntoView(); } return; }
+    if ((tries || 0) < 4) { setTimeout(function () { mark36(ws, (tries || 0) + 1); }, 500); return; }
+    if (root.querySelector('.ftnote')) return;
+    var nt = document.createElement('p'); nt.className = 'ftnote'; nt.setAttribute('role', 'status');
+    nt.innerHTML = 'The words you searched for, <b>' + D.esc(ws.join(' ')) + '</b>, are inside a tool in this part of the page: on one of its cards, in a case, or behind one of its choices or buttons. <button type="button" class="link">Close this note</button>';
+    var h = root.querySelector('h2'); if (h && h.parentNode === root) root.insertBefore(nt, h.nextSibling); else root.insertBefore(nt, root.firstChild);
+    nt.querySelector('button').addEventListener('click', function () { nt.remove(); });
+  }
+  window.addEventListener('load', function () {
+    if (/[?&]find=/.test(location.search)) {   /* an old link: the page has read the words; take them out of the address */
+      setTimeout(function () { try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])find=[^&#]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} }, 0); return;
+    }
+    var raw = null, o = null; try { raw = SS && SS.getItem(KEY); if (raw) SS.removeItem(KEY); o = raw && JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || !o.w || o.f !== file(location.pathname) || Date.now() - o.t > 60000) return;
+    setTimeout(function () { mark36(String(o.w).split(' '), 0); }, 350);
+  });
+  window.addEventListener('pageshow', function (e) {
+    var nav = (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (!(e.persisted || nav.type === 'back_forward')) return;
+    var raw = null, o = null; try { raw = SS && SS.getItem(KEY + 'q'); if (raw) SS.removeItem(KEY + 'q'); o = raw && JSON.parse(raw); } catch (er) { o = null; }
+    if (!o || !o.q || o.f !== file(location.pathname) || Date.now() - o.t > 600000 || $('sq') || !D.openSearch) return;
+    setTimeout(function () { if ($('sq')) return; D.openSearch(); var q = $('sq'); if (!q) return; q.value = o.q; q.dispatchEvent(new Event('input', { bubbles: true })); }, 250);
+  });
+
+  /* ================= 4. Each template and each task has its own line in the search ================= */
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
+    ['Chair a journal club: questions, timing and the close', 'teaching.html#chair', 'Chair', 'journal club chair chairing moderate moderator questions for the presenter'],
+    ['Journal club: session kits on reading a paper', 'teaching.html#teach', 'Find a kit', 'journal club kit kits how to read a paper critical appraisal session'],
+    ['Who did the thinking? Two candidates, the same answer, different prompts', 'exams.html#whothought', 'Exercise', 'examiner prompting leading question viva oral independent reasoning calibration'],
+    ['Two interviews: the history you did not take', 'lab.html#twointerviews', 'Exercise', 'two interviews history taking questions confirmation bias case conference slips'],
+    ['Before you remediate the resident', 'development.html#remediate', 'Exercise', 'remediate remediation poor knowledge struggling resident difficulty cannot present'],
+    ['What the department still owes: teaching planned and not given', 'department.html#debt', 'Tool', 'educational debt owes missed teaching recovery plan observed interviews supervision'],
+    ['One question, eight levels', 'lab.html#questiongym', 'Exercise', 'questioning gym questions levels recall interpretation transfer better questions on rounds'],
+    ['My teaching did not work', 'academy.html#didnotwork', 'Meeting', 'teaching failed did not work unsuccessful teaching review session'],
+    ['Five minutes on mood and affect: a ready session', 'teaching.html#moodaffect', 'Session', 'mood affect five minutes ready session pairs script blunted']
+  ] : [
+    ['Ward round note: a blank template', 'practice.html#notes:round', 'Template', 'ward round note rounds team decisions actions consultant round template'],
+    ['Daily ward progress note: a blank template', 'practice.html#notes:prog', 'Template', 'daily ward progress note inpatient change since yesterday template'],
+    ['Calling a senior: the opening words, with nothing to fill in', 'practice.html#callnow', 'Start here', 'calling a senior call calls consultant registrar escalate escalation urgent phone ring night'],
+    ['Two interviews: the history you did not take', 'cases.html#twointerviews', 'Exercise', 'two interviews history taking questions confirmation bias different histories'],
+    ['Your first junior: learn a rule by teaching it', 'academics.html#firstjunior', 'Exercise', 'first junior learning by teaching teach a rule counterexample'],
+    ['Learning in progress: skills you are still working on', 'record.html#inprogress', 'Tool', 'learning in progress unfinished learning no opportunity not observed skills list'],
+    ['What would make you change your mind? A formulation in six steps', 'cases.html#changemind', 'Exercise', 'formulation competing explanations change your mind without labels remove one factor'],
+    ['When research goes wrong: twelve situations', 'thesis.html#goeswrong', 'Exercise', 'research goes wrong failure thesis trouble sample permission authorship rejected'],
+    ['Analysis preflight: draw the empty results table', 'thesis.html#preflight', 'Check', 'analysis preflight empty table objective outcome unit of analysis denominator statistician'],
+    ['Journal club: say where the paper shows it', 'academics.html#sourcelocked', 'Sheet', 'journal club source claim evidence table figure overclaim appraisal'],
+    ['Who never made it into the dataset?', 'thesis.html#whonever', 'Exercise', 'selection bias denominator eligible enrolled missing dataset bounds'],
+    ['What did you not get to ask? Five kinds of gap in a history', 'seen.html#fivestates', 'Check', 'not asked missing information negative finding declined unclear history gap']
+  ]);
+
+  /* ================= 5. The notice about offline files is short, and is shown once =================
+     It used to name the files and could cover the menu. The file names are on the About page, under offline use, where the copy can be tried again. */
+  if (D.toast && !D.toast36) {
+    var toast0 = D.toast; D.toast36 = 1;
+    D.toast = function (m) {
+      if (typeof m === 'string' && /could not be kept \(/.test(m)) {
+        try { if (SS && SS.getItem(KEY + 'o')) return; if (SS) SS.setItem(KEY + 'o', '1'); } catch (e) {}
+        m = /typeface/.test(m) ? 'Every page is saved for offline use. Some fonts are not, so text may look different offline. Details: About, offline use.' : 'Some pages are not yet saved for offline use. They work online. Details: About, offline use.';
+      }
+      return toast0.apply(D, [m].concat([].slice.call(arguments, 1)));
+    };
+  }
+
+  /* ================= 6. The search button never drops to a row of its own =================
+     On a wide screen the name, the links and the search button share one row. With a wider typeface the button alone fell to a second row.
+     When that happens the links take the second row instead, which is how the top of the page already looks on a narrower screen. */
+  var rowT = 0;
+  function topRow() {
+    var W = document.querySelector('.top .wrap'), s = W && W.querySelector('.srch'), b = W && W.querySelector('.brand'), n = W && W.querySelector('.nav'); if (!s || !b || !n) return;
+    HTML.classList.remove('nav2');
+    if (!s.getClientRects().length || !n.getClientRects().length) return;
+    var sb = s.getBoundingClientRect(), bb = b.getBoundingClientRect();
+    if (sb.top > bb.bottom - 4) HTML.classList.add('nav2');   /* the button has left the top row, with the links or without them */
+  }
+  topRow(); window.addEventListener('load', topRow);
+  window.addEventListener('resize', function () { clearTimeout(rowT); rowT = setTimeout(topRow, 120); });
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(topRow); } catch (e) {}
+})();
+/* ---- TAIL36 end ---- */

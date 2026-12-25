@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.35">
+<link rel="stylesheet" href="styles.css?v=0.36">
 <style>
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .joblist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
@@ -188,7 +188,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="scales" data-what="Rating scales: a directory"></div>
 </section>
 
-<section id="calls" hidden data-h="b1dd78d971">
+<section id="calls" hidden data-h="6a076afbe5">
+<!-- x34:callnow -->
+<div class="panel x36" id="callnow">
+<h3 style="margin-top:0">Calling a senior</h3>
+<p style="font-size:1.12em;max-width:70ch"><b>Urgent? Call now.</b> If there is no answer, use your unit's next contact or its emergency route. Nothing on this page has to be filled in first.</p>
+<p class="tag36">Opening words, to read aloud</p>
+<p class="callwords">"I'm calling from ... about ... . The reason I need your help now is ... . I need you to ... ."</p>
+<details class="rxd"><summary>What to have ready, when time permits</summary><div><ul><li>The chart, the vital signs and the drug sheet.</li><li>What has changed, and what you have already done.</li><li>The one thing you need: a decision, advice, or for the senior to come.</li></ul></div></details>
+<details class="rxd"><summary>Read back and confirm</summary><div><p>Before the call ends, say back what will be done and who will do it. Write it down with the time. If you remain concerned afterwards, call again or follow your unit's escalation route. Asking for help is appropriate.</p></div></details>
+<p class="small muted" style="max-width:76ch">The six lines below are for a call you have a minute to prepare, and for rehearsal before a duty. The form beside them, for a referral to another service, is a separate task.</p>
+<p class="small muted" style="max-width:76ch">The opening words are a pattern to adapt, proposed in an outside review on 24 December 2026. Not yet checked by a teacher.</p>
+</div>
+<!-- /x34:callnow -->
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="panel" id="callForm" novalidate>
 <h3 style="margin-top:0">Before you call a senior</h3>
@@ -205,7 +217,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted" id="cMeta" role="status" style="margin:8px 0"></p>
 <div class="row"><button type="button" class="primary small" id="cCopy">Copy</button><button type="button" class="small" id="cClear">Clear</button></div>
 <h4 style="margin:16px 0 4px">On the call</h4>
-<ul style="margin:0;padding-left:20px"><li>Have the chart, the vital signs and the drug sheet in front of you.</li><li>If it is urgent, say so in the first sentence.</li><li>Write down what you are told, with the time, and read it back.</li><li>If you are still worried afterwards, call again. Nobody is criticised for calling.</li></ul>
+<ul style="margin:0;padding-left:20px"><li>Have the chart, the vital signs and the drug sheet in front of you.</li><li>If it is urgent, say so in the first sentence.</li><li>Write down what you are told, with the time, and read it back.</li><li>If you are still worried afterwards, call again or follow your unit's escalation route. Asking for help is appropriate.</li></ul>
 <p class="small" style="margin:10px 0 0"><a href="cases.html#present">SBAR and the first on-call card</a> · <a href="seen.html#first:night">Before your first night duty</a></p>
 </form>
 <form class="panel" id="refForm" novalidate>
@@ -273,17 +285,17 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.35"></script>
-<script src="core.js?v=0.35"></script>
-<script src="shell.js?v=0.35"></script>
-<script src="learn.js?v=0.35"></script>
-<script src="practice.js?v=0.35"></script>
-<script src="extras.js?v=0.35"></script>
-<script src="more19.js?v=0.35"></script>
+<script src="config.js?v=0.36"></script>
+<script src="core.js?v=0.36"></script>
+<script src="shell.js?v=0.36"></script>
+<script src="learn.js?v=0.36"></script>
+<script src="practice.js?v=0.36"></script>
+<script src="extras.js?v=0.36"></script>
+<script src="more19.js?v=0.36"></script>
 </body>
 </html>

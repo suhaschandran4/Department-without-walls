@@ -61,11 +61,16 @@
 
   /* ====================== support me, core, challenge me ====================== */
   L.LEVELS = [['s', 'Support me'], ['c', 'Core'], ['x', 'Challenge me']];
-  L.level = function (id) { return get('level', {})[id] || 'c'; };
-  L.setLevel = function (id, v) { var s = get('level', {}); if (v === 'c') delete s[id]; else s[id] = v; D.store.set('level', s); };
+  /* 0.36: a view asked for on arrival (seen.html#today:challenge) holds for this visit to the page and is never stored.
+     A choice the learner makes on the bar wins over it, and an ordinary visit opens as before. */
+  var ASKNAME = { x: 'challenge', s: 'support' }, askLv = ({ challenge: 'x', support: 's' })[(/:(challenge|support)$/.exec(location.hash || '') || [])[1]] || '', picked = {};
+  L.asked = function () { return askLv; };
+  L.askedName = function () { return ASKNAME[askLv] || ''; };
+  L.level = function (id) { return picked[id] || askLv || get('level', {})[id] || 'c'; };
+  L.setLevel = function (id, v) { picked[id] = v; var s = get('level', {}); if (v === 'c') delete s[id]; else s[id] = v; D.store.set('level', s); };
   L.levelBar = function (id) {
     var cur = L.level(id);
-    return '<div class="chips lvl" role="group" aria-label="How hard should this be?">' + L.LEVELS.map(function (l) { return '<button type="button" data-lvl="' + l[0] + '" data-id="' + esc(id) + '" aria-pressed="' + (cur === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div><span class="small muted" style="flex-basis:100%">Your choice for today. Only you see it, and it is not a grade.</span>';
+    return '<div class="chips lvl" role="group" aria-label="How hard should this be?">' + L.LEVELS.map(function (l) { return '<button type="button" data-lvl="' + l[0] + '" data-id="' + esc(id) + '" aria-pressed="' + (cur === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div><span class="small muted" style="flex-basis:100%">' + (askLv && !picked[id] ? (askLv === 'x' ? 'You asked for a challenge, so this opened in Challenge view. ' : 'You asked for support, so this opened in Support view. ') + 'Change it here at any time. ' : 'Your choice for today. ') + 'Only you see it, and it is not a grade.</span>';
   };
   /* what the toolkit already holds for a kit: answer cards, look-alike pairs and a reasoning case */
   L.forKit = function (id) {
@@ -111,14 +116,27 @@
   };
   function changeList(g) { return '<ul class="tell">' + (CHANGE[g] || CHANGE.def).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   L.challenge = function (o) {
-    var h = '', k = o.kits[0], qs = [];
+    /* 0.36: one task that fits five minutes and has an end. The longer tasks are offered apart, each with its own time,
+       and none asks for the opposite of a question that has no opposite. */
+    var h = '', k = o.kits[0], qs = [], ch = CHANGE[o.g] || CHANGE.def, clin = o.clinical !== false;
     o.kits.forEach(function (x) { x.q.forEach(function (q) { if (qs.length < 3) qs.push(q); }); });
-    h += '<h4>1. Take a side</h4>' + (qs.length ? '<ol class="tell">' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '<p style="margin:0">State the commonest view on this topic, and the strongest objection to it.</p>') + '<p class="small muted" style="margin:6px 0 0">Pick one. Argue it for two minutes, then argue the opposite as well as you can.</p>';
-    if (o.clinical !== false) h += '<h4>2. Change one fact</h4>' + changeList(o.g) + '<p class="small muted" style="margin:6px 0 0">For each: what would you now ask, test and fear? Take your answers to a teacher or the Open Clinic. There is no key.</p>';
-    else h += '<h4>2. Make it clinical</h4><p style="margin:0">Name one decision about a patient this week that this knowledge should change. If you cannot, ask a teacher why it is in the syllabus.</p>';
-    h += '<h4>3. Say it three ways</h4><ul class="tell"><li>In one sentence, for your consultant.</li><li>In three sentences, for a family, with no technical words.</li>' + (o.clinical !== false ? '<li>As a formulation, without using a diagnostic label.</li>' : '<li>As a diagram, drawn from memory.</li>') + '</ul>';
-    h += '<h4>4. Go to the evidence</h4><p style="margin:0">Find one paper from the last two years that would change ' + (k ? 'this kit' : 'what the textbook says') + ', and write a one-page <a href="academics.html#formats">evidence brief</a>.</p>';
-    h += '<h4>5. Teach it</h4><p style="margin:0">Present it to your <a href="academics.html#circles">Batch Circle</a>. Then write key points for its questions and send them, countersigned by a teacher, through <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute">Contribute</a>.</p>';
+    h += '<h4>What would change your description?</h4><ol class="tell">' +
+      '<li>' + (clin ? 'In two sentences, say what you saw in this patient and what you made of it.' : 'In two sentences, say what this topic tells you to do differently for a patient.') + '</li>' +
+      '<li>Now one fact is different. ' + (clin ? esc(ch[0]) : 'The best study you know had found the reverse.') + '</li>' +
+      '<li>Keep, narrow or withdraw one phrase of what you said, and say why. "I would keep it, because..." is a full answer if you can give the reason.</li></ol>' +
+      '<p class="small muted" style="margin:6px 0 0">About five minutes, aloud or on paper. You can finish here.</p>';
+    if (!(D.CFG && D.CFG.withhold)) h += '<details class="rxd"><summary>See a worked example</summary><div><p class="small fict">A fictional example, written for teaching. Not yet checked by a teacher.</p>' +
+      '<p><b>What was said and seen.</b> "Most mornings I feel terribly sad." During this brief interview the voice varies little in pitch. The person smiles briefly when describing a niece\'s joke.</p>' +
+      '<p><b>Two sentences.</b> "The person describes marked morning sadness. In this sample there was little variation in vocal pitch and a brief smile when discussing a joke."</p>' +
+      '<p><b>The fact that changes.</b> A colleague says the smile rules out sadness.</p>' +
+      '<p><b>Keep, narrow or withdraw.</b> Keep both sentences. The first is what the person reports and the second is what was seen and heard, and neither cancels the other. Withdraw any single word for the whole of the person\'s expression: one short sample cannot support it. A neutral next question: "What have mornings been like for you lately?"</p></div></details>';
+    h += '<details class="rxd"><summary>If you have longer: more tasks, each with its own time</summary><div><ul class="tell">' +
+      '<li><b>Change another fact (5 min each).</b> ' + (clin ? ch.slice(1).map(function (x) { return esc(x); }).join(' ') + ' For each: what would you now ask, test and fear? There is no key. Take your answers to a teacher or the Open Clinic.' : 'Name one decision about a patient this week that this knowledge should change. If you cannot, ask a teacher why it is in the syllabus.') + '</li>' +
+      '<li><b>Say it three ways (5 min).</b> In one sentence, for your consultant. In three sentences, for a family, with no technical words. ' + (clin ? 'As a formulation, without using a diagnostic label.' : 'As a diagram, drawn from memory.') + '</li>' +
+      (qs.length ? '<li><b>Defend one answer (5 min).</b> Answer one of these for two minutes, then say what finding would make your answer wrong. ' + qs.map(function (q) { return esc(q); }).join(' ') + '</li>' : '') +
+      '<li><b>Go to the evidence (about an hour, with a paper you can open).</b> Find one paper from the last two years that would change ' + (k ? 'this kit' : 'what the textbook says') + ', and write a one-page <a href="academics.html#formats">evidence brief</a>. If you can read only the abstract, say so in the brief.</li>' +
+      '<li><b>Teach it (10 min in your Batch Circle, after about 20 min of preparation).</b> Present it to your <a href="academics.html#circles">Batch Circle</a>. Later, if you wish, write key points for its questions and send them, countersigned by a teacher, through <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#contribute">Contribute</a>.</li>' +
+      '</ul><p class="small muted">Each is a separate piece of work. None is expected today.</p></div></details>';
     return h;
   };
 
