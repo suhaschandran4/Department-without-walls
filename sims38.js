@@ -1,0 +1,127 @@
+/* Department Without Walls, PG Edition 0.38: three things a unit of the department asked for on 28 December 2026.
+   1 the checklist of papers the unit uses on the day of an admission under the Mental Healthcare Act      (a sheet to print; nothing is typed)
+   2 the unit's template for a daily progress note on a person admitted under the Act                       (a sheet to print; nothing is typed)
+   3 seven moments in which a medical emergency sat behind a psychiatric label                               (an exercise; invented people, the unit's patterns)
+   The two sheets are the unit's own, copied from its files with only the abbreviations written out. The seven people are invented: the unit sent patterns,
+   and no detail of any patient is here. None of this has been checked by a teacher, a physician or the legal cell; with withhold: true in config.js none of it is shown.
+   Nothing here is a record of care or a clinical tool, and nothing typed anywhere on these blocks is kept or sent, because nothing is typed. */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var esc = D.esc, $ = function (id) { return document.getElementById(id); };
+  var HELD = !!(D.CFG && D.CFG.withhold);
+  var stopId = function (what) { return !!(D.idStop && D.idStop(what)); };
+  function boxOf(id) {
+    var b = $(id); if (!b) return null;
+    if (HELD) { b.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; return null; }
+    b.classList.add('x36'); b.classList.add('x37'); b.classList.add('x38'); return b;
+  }
+  function printOnly(el) {
+    if (stopId('printed')) return;
+    var done = function () { document.body.classList.remove('pk'); el.classList.remove('pk-on'); el.hidden = true; window.removeEventListener('afterprint', done); };
+    el.hidden = false; document.body.classList.add('pk'); el.classList.add('pk-on'); window.addEventListener('afterprint', done);
+    try { window.print(); } catch (e) { done(); } setTimeout(done, 60000);
+  }
+  function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (b && box.contains(b)) fn(b.getAttribute('data-a'), +b.getAttribute('data-n'), b); }); }
+  var btn = function (a, n, label, cls, pressed) { return '<button type="button" data-a="' + a + '" data-n="' + n + '"' + (cls ? ' class="' + cls + '"' : '') + (pressed === undefined ? '' : ' aria-pressed="' + (pressed ? 'true' : 'false') + '"') + '>' + esc(label) + '</button>'; };
+  var row = function () { return '<div class="row" style="margin:12px 0">' + [].slice.call(arguments).join('') + '</div>'; };
+  var card = function (title, body, strong) { return '<div class="card36' + (strong ? ' b36' : '') + '">' + (title ? '<p class="tag36">' + esc(title) + '</p>' : '') + body + '</div>'; };
+  var FROM = 'From Unit 3, Department of Psychiatry, St. John\'s Medical College. Copied from the unit\'s own sheet on 28 December 2026.';
+
+  /* ---------------------------------------------------------------- 1. the papers on the day of admission */
+  var PAPERS = ['Capacity assessment form', 'Signature of the nominated representative', 'Signatures of the psychiatrists', 'Form for the Mental Health Review Board (section 89)',
+    'Two copies of Aadhaar: the patient\'s and the nominated representative\'s', 'Review Board form and Aadhaar copies handed to the secretary', 'Progress notes', 'Order sheet',
+    'Investigations written on the blue sheet', 'Consent form for ECT, if it applies'];
+  function adSheet() {
+    return '<div class="sheet38"><h2>Documentation on admission: checklist for the resident</h2><p class="s38top">Patient\'s name ______________________ &nbsp; MRD number ____________ &nbsp; Date of admission ____________</p>' +
+      '<table class="t38"><thead><tr><th scope="col">No.</th><th scope="col">Documentation</th><th scope="col">Date of checking</th><th scope="col">Signature: consultant (Tuesday, Friday), senior resident (Monday, Thursday)</th></tr></thead><tbody>' +
+      PAPERS.map(function (t, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(t) + '</td><td></td><td></td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="s38foot">' + FROM + ' It is one unit\'s list of papers, and not a statement of what the Act requires. Use your own hospital\'s list. Fill this by hand, in the file; it is not kept on any device.</p></div>';
+  }
+  (function () {
+    var box = boxOf('adBox38'); if (!box) return;
+    box.innerHTML = card('The ten papers', '<ol class="l38">' + PAPERS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+      '<p class="small muted">On the unit\'s sheet each line has a date of checking and a signature: the consultant signs on Tuesdays and Fridays, the senior resident on Mondays and Thursdays.</p>') +
+      card('Before you use it', '<p>Ask three things on your first day: which of these your own unit asks for, who signs each, and where the Review Board form goes. A list from another unit is a start. It is not your hospital\'s procedure.</p>', true) +
+      row(btn('print', 0, 'Print the checklist', 'small')) + '<div id="adSheet38" hidden></div>';
+    wire(box, function (a) { if (a === 'print') { var s = $('adSheet38'); s.innerHTML = adSheet(); printOnly(s); } });
+  })();
+
+  /* ---------------------------------------------------------------- 2. the daily note */
+  var NOTE = [['Date', ''], ['Day of admission', ''], ['Admitted under section', '86 / 89 / 90'], ['Diagnosis: psychiatric', ''], ['Diagnosis: medical', ''],
+    ['Target symptoms', 'Risk of harm to self or others ______ &nbsp; Poor self-care, medically ill, catatonic ______ &nbsp; Others ______'],
+    ['Current status', 'Improved / declined / the same'], ['On examination', 'Pulse ____ &nbsp; BP ____ &nbsp; Respiratory rate ____ &nbsp; Intake and output ____ &nbsp; Oxygen saturation ____'],
+    ['Mental state examination', ''], ['Plan', 'Continue under section 86 / 89 / 90'], ['Supporting documents checked by the senior resident', 'Yes / No'],
+    ['Mental Health Review Board to be informed by (date)', ''], ['Risk assessment and capacity assessment done on (date)', ''],
+    ['Reason for continuing the admission: why the person cannot be in the community', ''], ['What was discussed with the nominated representative about the plan', 'Medical: ______ &nbsp; Psychosocial: ______'],
+    ['Aftercare and discharge plan, in detail', ''], ['Signature and seal', '']];
+  var TALL = { 8: 1, 13: 1, 14: 1, 15: 1 };
+  function pnSheet() {
+    return '<div class="sheet38"><h2>Progress note: a person admitted under the Mental Healthcare Act</h2><table class="t38 n38"><tbody>' +
+      NOTE.map(function (r, i) { return '<tr' + (TALL[i] ? ' class="tall38"' : '') + '><th scope="row">' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="s38foot">' + FROM + ' The unit drew it up to meet what the Act asks of the record; whether it does is for your legal cell to say. Fill this by hand, in the file; it is not kept on any device.</p></div>';
+  }
+  (function () {
+    var box = boxOf('pnBox38'); if (!box) return;
+    box.innerHTML = card('What the note has that an ordinary progress note may not', '<ul class="l38"><li><b>The section.</b> Each day\'s note names the section the person is admitted under, and the plan says whether the admission continues under it.</li>' +
+      '<li><b>The reason for still being in hospital.</b> In so many words: why this person cannot be in the community today.</li>' +
+      '<li><b>The dates.</b> When the Review Board is to be informed, and when risk and capacity were last assessed.</li>' +
+      '<li><b>The nominated representative.</b> What was discussed with them about the plan, medical and psychosocial.</li>' +
+      '<li><b>The body.</b> Pulse, blood pressure, respiratory rate, intake and output, and oxygen saturation, every day.</li>' +
+      '<li><b>The way out.</b> The aftercare and discharge plan, written from the first days.</li></ul>') +
+      card('The sections it names', '<p>Going by the Act\'s table of contents, section 86 is about independent admission, section 89 about supported admission for up to thirty days, and section 90 about supported admission beyond thirty days. Only the table of contents was read for this, on 28 December 2026. For what each section requires, read the Act and ask your consultant.</p>') +
+      row(btn('print', 0, 'Print the note', 'small')) + '<div id="pnSheet38" hidden></div>';
+    wire(box, function (a) { if (a === 'print') { var s = $('pnSheet38'); s.innerHTML = pnSheet(); printOnly(s); } });
+  })();
+
+  /* ---------------------------------------------------------------- 3. seven moments */
+  var R = 'r', T = 't', P = 'p';   /* the right first step, the trap, a part of the answer */
+  var CASES = [
+    { t: 'He says nothing hurts', who: 'Mr Raghavan is 68 and has lived with schizophrenia for thirty years. He is on the ward for a relapse. After lunch he vomits twice and sits bent forward with a hand on his upper belly. Asked if anything hurts, he says no. The nurse wonders about the tablet that was started on Monday.',
+      o: [['Ask for something for the vomiting, and see him on the evening round', T], ['See him now. Take his pulse and blood pressure yourself, look at him, ask for an ECG, and tell your senior and the duty physician', R], ['Stop the new tablet and watch him', P]],
+      was: 'An inferior wall myocardial infarction: a heart attack of the lower wall of the heart.', why: 'In an older person, and in someone with a long psychotic illness, a heart attack can come with no chest pain at all: vomiting, discomfort in the upper belly, sweating or breathlessness may be all there is. "Nothing hurts" is not reassurance from a man who reports pain poorly.' },
+    { t: 'He sees two of everything', who: 'Imran is 24 and came in three days ago with an acute psychotic episode. This morning he says he sees two of everything. When he looks to the left, his left eye does not move outward.',
+      o: [['Examine his eyes and the rest of his nervous system, look at his scalp, ask the family and the nurses about a fall or a blow, and tell your senior now', R], ['Note it with his other unusual experiences', T], ['Ask for an eye clinic appointment this week', P]],
+      was: 'A sixth nerve palsy from a head injury, which nobody had asked about.', why: 'A new sign in a cranial nerve is never explained by psychosis. A disturbed young man may have fallen or been struck before admission, or since, and may not say so. An eye that will not turn outward can be a sign of pressure inside the skull.' },
+    { t: 'Pain at two in the night', who: 'Kiran is 34 and was started on valproate two weeks ago for mania. At two in the night he has severe pain in the upper belly that goes through to his back, and he has vomited. He is rolling on the bed.',
+      o: [['Hold tonight\'s dose and look in again at six', P], ['Ask for an antacid and see him in the morning', T], ['See him now, take his observations, examine his abdomen, and tell your senior and the duty physician tonight, saying that he is newly on valproate', R]],
+      was: 'Pancreatitis, a rare and serious effect of valproate.', why: 'Belly pain on a psychiatry ward is easily called gastritis. Severe pain through to the back with vomiting, in the first weeks of this medicine, is for a physician tonight. What happens to the medicine is the consultant\'s decision, made with the physician.' },
+    { t: 'The chart says "not cooperative"', who: 'Mrs Lakshmi is 71. She has been mute and still for four days and has taken almost nothing by mouth. Her observation chart says "not cooperative" for three shifts. You press on her fingertip and the colour is slow to return. Her hands are cold.',
+      o: [['Record that she remains catatonic and that observations were not possible', T], ['Ask the nurses to encourage fluids and review her tomorrow', P], ['Take her pulse and blood pressure yourself now, look at her mouth and ask about urine, and tell your senior and the physician at once that she may be dangerously short of fluid', R]],
+      was: 'Hypovolaemic shock, after days of taking almost nothing.', why: '"Not cooperative" on a chart is a missing observation, not a normal one. A person who is mute and still cannot say she is thirsty, and an old person has little in reserve. A slow return of colour to the fingertip and cold hands are findings you can make in ten seconds.' },
+    { t: 'He will not eat the food', who: 'Arjun is 19. For ten days he has eaten very little, because he believes the ward food is poisoned. Today he climbs the stairs slowly, says his legs cramp, and looks worn out.',
+      o: [['Offer sealed food that he will accept, and go on working on the belief', P], ['Examine him, feel his pulse, ask today for his electrolytes and an ECG, and tell your senior', R], ['Put the weakness down to his illness', T]],
+      was: 'Hypokalaemia: a low level of potassium in the blood.', why: 'Refusing food is recorded as behaviour, and its effect on the body goes unmeasured. Weakness and cramps after days of poor intake are a reason to measure, today. Bringing food he will accept is right as well. It does not answer the question.' },
+    { t: 'A headache, a week in', who: 'Mr Joseph is 52 and was admitted a week ago for alcohol dependence. The withdrawal has settled. For two days he has had a headache and has slept more than before. His wife mentions that he fell in the bathroom last month.',
+      o: [['Give something for the headache, since the withdrawal is over', T], ['Check his blood pressure and review him tomorrow', P], ['Examine his nervous system, ask about the fall, and tell your senior today that he needs a physician\'s opinion and probably a scan', R]],
+      was: 'A subdural haematoma: a slow bleed inside the skull, from the fall a month before.', why: 'People who drink heavily fall more and bleed more easily, and such a bleed can show itself weeks after a fall that seemed minor. A new headache with drowsiness is not the tail of withdrawal.' },
+    { t: 'A week later he is no better', who: 'Mr Suresh is 48 and has drunk heavily for years. He came in quiet, drowsy and muddled, and his eyes did not move fully. The team treated this at once as the emergency it usually is in a man who drinks: a lack of a vitamin. That was right. A week later he is no better.',
+      o: [['Give it more time', T], ['Ask for something to help him sleep', P], ['Tell your consultant that the expected explanation has not answered, and ask what else gives this picture and what should be looked for now', R]],
+      was: 'Neurosyphilis, found when the team looked further.', why: 'The likely cause had to be treated first and fast, and it was. The error would have been to stop thinking once it had a name. When a person does not get better as expected, the first diagnosis goes back on the table.' }
+  ];
+  (function () {
+    var box = boxOf('meBox38'); if (!box) return;
+    var at = 0, pick = -1;
+    function draw(focus) {
+      var c = CASES[at], h = '<div class="row" role="group" aria-label="The seven moments" style="margin:10px 0">' + CASES.map(function (x, i) { return btn('go', i, String(i + 1), 'small', i === at); }).join('') + '</div>';
+      h += card((at + 1) + ' of ' + CASES.length + ': ' + c.t, '<p>' + esc(c.who) + '</p><p><b>What do you do first?</b></p><div class="opts38">' + c.o.map(function (o, i) { return btn('pick', i, o[0], 'opt38', pick < 0 ? undefined : i === pick); }).join('') + '</div>');
+      if (pick >= 0) {
+        var k = c.o[pick][1];
+        h += card(k === R ? 'That is the first step' : k === T ? 'That is how it is missed' : 'Reasonable, and not enough',
+          '<h4 tabindex="-1" style="margin:0 0 6px">' + esc('What it was: ' + c.was) + '</h4><p><b>Why it is missed.</b> ' + esc(c.why) + '</p>' +
+          (k === R ? '' : '<p><b>The first step.</b> ' + esc(c.o.filter(function (o) { return o[1] === R; })[0][0]) + '.</p>'), true) +
+          row(at < CASES.length - 1 ? btn('next', 0, 'The next one', 'primary small') : '', btn('again', 0, 'Choose again', 'small'));
+        if (at === CASES.length - 1) h += card('What the seven have in common', '<p>In each, something small was easy to put down to the illness, the medicine or the person\'s behaviour. In each, the first step was the same: go to the person, look, take the observations yourself, and tell a senior and a physician what you found. What happens next is theirs to decide with you.</p>');
+      }
+      box.innerHTML = h;
+      var f = focus === 'head' ? box.querySelector('h4') : focus === 'case' ? box.querySelector('button[data-a="go"][aria-pressed="true"]') : null; if (f) { try { f.focus(); } catch (e) {} }
+    }
+    wire(box, function (a, n) {
+      if (a === 'go') { at = n; pick = -1; draw('case'); }
+      else if (a === 'pick') { pick = n; draw('head'); }
+      else if (a === 'next') { at = Math.min(CASES.length - 1, at + 1); pick = -1; draw('case'); }
+      else if (a === 'again') { pick = -1; draw('case'); }
+    });
+    draw();
+  })();
+})();

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.37">
+<link rel="stylesheet" href="styles.css?v=0.39">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,38 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.37.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.39.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, and Dr Priya Sridharan, Professor, both of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.37</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.39</summary><div><ul>
+<li>From a final audit on 28 December 2026 that looked for what to cut, move and link. Nothing was added to this edition except one strip of six sentences.</li>
+<li>About this toolkit: the lists of what changed in older versions are folded under one line, "Earlier versions". The two latest are where they were. Nothing was deleted.</li>
+<li>With your teachers, under What good supervision looks like: What your teacher may use with you. A case-based discussion, the structured long case, an educational plan, the quarterly review, the supervision agreement and the night-call agreement, each in a sentence, with a link to the teacher's own page. The audit found that the Faculty Edition names these many times and this edition hardly at all.</li>
+<li>Search: "3 am", "2 am" and "middle of the night" now open Calling a senior: the opening words. Before, "3 am" opened the thesis deadlines.</li>
+<li>The four parts on calling a senior now say which one is for now, at night, and which three are for later.</li>
+<li>The home page opens with one sentence about being watched.</li>
+<li>Planned and not done: a card for 90 seconds at the top of the longest parts. On reading them, each already opens with its short form.</li>
+<li>Still missing, and found by the same audit: a part on an adult patient who cares for children.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.38</summary><div><ul>
+<li>Three things asked for by a unit of the department on 28 December 2026. Both of its files were read whole; each was a blank form with no patient's details.</li>
+<li>Practice toolkit, under Notes: Admission day: the papers. The unit's checklist of ten papers for the file of a person admitted under the Mental Healthcare Act, with a column for the date of checking and one for the signature. It prints as one page. It is one unit's list, and not a statement of what the Act requires.</li>
+<li>Practice toolkit, under Notes: A daily note for a person admitted under the Act. The unit's template for a progress note, which names the section each day, the reason the person is still in hospital, and what was discussed with the nominated representative. It prints as one page. Sections 86, 89 and 90 are described from the Act's table of contents only; what each requires was not read.</li>
+<li>Skills labs, under Beyond the interview: A medical emergency behind a psychiatric label. Seven invented moments, on seven patterns the unit wants its residents to catch. You choose a first step, then see what it was and why it is missed. It stops at the first step: go to the person, take the observations yourself, tell a senior and a physician. There are no doses and no score.</li>
+<li>All three are new and not yet checked by a teacher; the two sheets have not been read by the legal cell, and the seven moments have not been read by a physician. With withhold on in config.js none of them is shown. Nothing is typed into any of them, and nothing is kept.</li>
+<li>Six parts chosen from a note, a catalogue of 500 ideas and its companion, received on 28 December 2026, where they met a gap that the day's audit had found. The catalogue itself advises choosing a few and testing them, so most of it was left alone. Every person in them is invented, and none has been checked by a teacher; with withhold on, none is shown.</li>
+<li>Case Studio, under the reasoning tools: Who supplied the answer? A minute of teaching in which a resident answers well after a senior's question. You mark who first brought in each idea, then try the same minute again with a different question, and a new case a week later with no hint.</li>
+<li>Practice toolkit, under Say what you saw: The correction that never travelled. A patient corrects a sentence in your note. You sort six pieces of paper into corrected, still wrong, never wrong, and newly wrong, and write the two sentences that put it right.</li>
+<li>Skills labs, under Clinical judgement: Improved, by whose account? Four follow-up visits at which the note says the patient is better. In three, something was given up to get there. In one, nothing was.</li>
+<li>Skills labs, under Clinical judgement: The ordinary visit. Six visits that nobody would present. Four hold something that one question finds; in two the skill is to do no more than was needed.</li>
+<li>Skills labs, under Contradictions: Nine things worth reconsidering, each with when it is fair, when it fails and what to look for.</li>
+<li>Seminar in a Box, under Teaching as a resident: From resident to teacher. Six periods, from the first week with a junior to becoming an assistant professor, each with the parts of the two editions that belong to it.</li>
+<li>Printing one sheet no longer gives blank pages after it. The fault was reproduced on version 0.37: the cards for one case in Three Chairs came out as six pages, five of them blank. A sheet now prints on the pages it needs. The words on paper are the same.</li>
+<li>About this toolkit, under Who made this: what has been checked and what has not. Who wrote the words of the invented people, that no patient or relative has read them, and what the tests of 28 December did and did not cover.</li>
+<li>Also from that day's audit, and not changed: 382 buttons that a first pass could not press were pressed again one by one. None was dead. Ten say nothing when their form is empty.</li>
+</ul></div></details>
+<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (35)</summary><div style="padding-left:6px">
+<details style="margin-top:10px"><summary>What changed in version 0.37</summary><div><ul>
 <li>From an outside review of 25 December 2026, sent as a note, a working page, a pilot guide, a sheet of five exercises and a developer pack. Every file was read whole. Each fault below was first reproduced on version 0.36, then fixed, and its test is kept.</li>
 <li>Posting guides: paperwork has steps of its own. Collecting a completion certificate could be marked "Practised in simulation" or "Assessed by a supervisor". A document now has "Asked for", "Received" and "Received and checked", and the daily logbook has "Started" and "Up to date", each with its date. A mark made on either with the old steps shows as "Needs review" until you say where the paperwork stands.</li>
 <li>Posting guides, where there is no liaison service: "Fifty entries make a posting" has gone, and so has the advice to keep a referral register of your own. The line now says to use the record your hospital keeps, to review a few referrals with a supervisor, to keep any list of your own without names or hospital numbers, and to ask your programme what it expects. The guide sets no number.</li>
@@ -332,12 +360,6 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>After month 36 the home page shows the month you are in, not "Completed", and asks you to set your exam month.</li>
 <li>Spreadsheet exports can no longer start a cell with a formula.</li>
 </ul></div></details>
-<details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
-<p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
-<ul>
-<li><b>Thesis acceptance (version 0.10, 4 December 2026).</b> Earlier versions said, as a national rule, that the thesis must be accepted before you can sit the examination. The NMC MD Psychiatry guidelines set submission at least six months before the examinations. Whether the thesis must also be accepted before you sit is set by your university, so the plan, the thesis room and the focused-week notes now send you to its regulations.</li>
-<li><b>Tele MANAS tiers (version 0.10, 4 December 2026).</b> Earlier versions described the first tier as counsellors only. The first tier is the state Tele MANAS cells, with trained counsellors and mental health specialists. The second tier is specialists in District Mental Health Programme units and medical colleges (source 42).</li>
-</ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.9</summary><div><ul>
 <li>The home page asks how much time you have (5, 15 or 30 minutes) and fits "Do next" to it. Each step says what kind of work it is and why it is there.</li>
 <li>A date on the plan can be marked "Does not apply to me". It leaves the counts and is not recorded as done.</li>
@@ -399,6 +421,48 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>For teachers: a facilitator guide for every kit, a roster with names, a pack for first-time thesis guides and a contribution form.</li>
 <li>A reminder to back up, on the home page.</li>
 </ul></div></details>
+</div></details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
+<p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
+<ul>
+<li><b>Thesis acceptance (version 0.10, 4 December 2026).</b> Earlier versions said, as a national rule, that the thesis must be accepted before you can sit the examination. The NMC MD Psychiatry guidelines set submission at least six months before the examinations. Whether the thesis must also be accepted before you sit is set by your university, so the plan, the thesis room and the focused-week notes now send you to its regulations.</li>
+<li><b>Tele MANAS tiers (version 0.10, 4 December 2026).</b> Earlier versions described the first tier as counsellors only. The first tier is the state Tele MANAS cells, with trained counsellors and mental health specialists. The second tier is specialists in District Mental Health Programme units and medical colleges (source 42).</li>
+</ul></div></details>
+
+
+
+
+
+
+
 </div>
 <div class="panel" id="safeguards">
 <h2>Safeguards</h2>
@@ -511,6 +575,10 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2 id="made">Who made this</h2>
 <p>Department Without Walls was conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, as an initiative of the department and of the Indian Teachers of Psychiatry. The ideas, the choices and the responsibility for what is here are his.</p>
 <p>It was built with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. That is why every section carries a review stamp, and why nothing counts as checked until a teacher has read it. The toolkit itself contains no AI: nothing you type is sent to one.</p>
+<!-- x38:tested --><h3 id="tested" style="margin-top:22px">What has been checked, and what has not</h3>
+<p>Every person in the exercises is invented, and their words were written by the builder of the site with the help described above. No patient, relative or resident has read those words to say whether they ring true.</p>
+<p>The site is tested by script, in one browser on a computer. On 28 December 2026 that meant 1,452 presses of the buttons in 127 views, with no script error and nothing fetched from another site; 74 searches; every link between the editions; and five sheets that print alone. One view, the seminar calendar, has more buttons than the 170 the test presses in a view. No test on a phone or with a screen reader is on record here, and there is no record yet of a resident or a teacher being watched while using the site.</p>
+<!-- /x38:tested -->
 <h2 id="free" style="margin-top:30px">Why it is free</h2>
 <p>I made Department Without Walls because many colleges in India have too few psychiatry teachers, or no regular academic sessions, and their residents still have to plan their training, write a thesis, present cases and sit the same examination as everyone else. I had built toolkits for families and professionals in autism care, and the same idea seemed worth trying for residents and the people who teach them. It began in December 2026, and teachers and residents have shaped it since.</p>
 <p>It is free because I do not want money from it. I want it to help. It is an academic project of the Department of Psychiatry, St. John's Medical College, and the Indian Teachers of Psychiatry, in the way a department publishes a paper or runs a CME. Everything you type stays on your own device, so there is nothing to sell; and with no fees and no sponsor, only residents and teachers decide what goes into it.</p>
@@ -518,7 +586,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.37. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.39. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -693,15 +761,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.37. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.39. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.37"></script>
-<script src="core.js?v=0.37"></script>
-<script src="shell.js?v=0.37"></script>
-<script src="learn.js?v=0.37"></script>
+<script src="config.js?v=0.39"></script>
+<script src="core.js?v=0.39"></script>
+<script src="shell.js?v=0.39"></script>
+<script src="learn.js?v=0.39"></script>
 <script>
 {
   const D = window.DWW;
