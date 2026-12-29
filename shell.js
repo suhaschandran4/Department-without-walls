@@ -487,6 +487,33 @@
   /* 0.35: a few reviewed matches for a hard moment come before the ordinary results. A person who types "my patient died" or "got scolded" is not looking
      for the nearest title: the first lines say where the support is, and for criticism they offer three different doors. A fixed table; nothing is guessed. */
   var PINS_PG = [
+    /* pins42 begin */
+    [/^\W*i\W+need\W+personal\W+support\W*$/i, [
+      ['I need personal support', 'seen.html#hard', 'Shortcut', '']]],
+    [/^\W*i\W+need\W+help\W+on\W+duty\W*$/i, [
+      ['I need help on duty', 'practice.html', 'Shortcut', '']]],
+    [/^\W*i\W+need\W+to\W+call\W+my\W+senior\W*$/i, [
+      ['I need to call my senior', 'practice.html#calls', 'Shortcut', '']]],
+    [/^\W*i\W+need\W+to\W+write\W+a\W+clinical\W+note\W*$/i, [
+      ['I need to write a clinical note', 'practice.html#notes', 'Shortcut', '']]],
+    [/^\W*i\W+have\W+five\W+minutes\W+to\W+practise\W*$/i, [
+      ['I have five minutes to practise', 'seen.html', 'Shortcut', '']]],
+    [/^\W*i\W+need\W+to\W+check\W+a\W+deadline\W*$/i, [
+      ['I need to check a deadline', 'planner.html', 'Shortcut', '']]],
+    [/\bpersonal support\b|\bsupport for (me|myself)\b|^\W*i need (some )?(support|help for myself)\W*$/i, [
+      ['When the training is the hard part: first steps, and who can help', 'seen.html#hard', 'Support', '']]],
+    [/\bpocso\b|\breport(ing)? (a |an |of )?(child |sexual )?(abuse|offence|assault)\b|\b(abuse|neglect) report(ing)?\b|\bmandatory report/i, [
+      ['A concern about abuse or neglect: the first steps', 'seen.html#today:abuse', 'Start here', ''],
+      ['Child and adult abuse and neglect', 'academics.html#s83', 'Seminar', '']]],
+    [/\bdeadlines?\b|\bdue dates?\b|\bexam(ination)? dates?\b|\bwhen (is|are) my (exam|thesis|synopsis)/i, [
+      ['My 36 Months: your deadlines, to confirm with your department', 'planner.html', 'Tool', '']]],
+    [/\b(senior|consultant|sr)\b.{0,30}\b(not|isn.?t|won.?t|never) (picking|answering|responding|replying)\b|\b(can.?t|cannot|unable to) (reach|get) (my |the )?(senior|consultant)\b|\bno (answer|reply) from (my |the )?(senior|consultant)\b/i, [
+      ['Your senior is not answering: who to call next', 'practice.html#calls', 'If nobody answers', '']]],
+    [/\b(five|5) min(ute)?s?\b.{0,20}\bpracti[sc]e\b|\bquick practi[sc]e\b/i, [
+      ['Seen today: one topic becomes five minutes of questions', 'seen.html', 'Tool', '']]],
+    [/\bhow (do|can|should|to) (i |we |you )?use ((this|it)\W*$|(this |the )?(toolkit|site|app|website)\b)|\bwhere (do|should|to) (i |we )?(start|begin)\W*$|\bshow me around\b|\b(the |a )?tour\W*$|\bgetting started\b|\bnew here\b|\bhow (does )?this (toolkit |site )?works?\b/i, [
+      ['Show me around: the one-minute tour', 'index.html?tour=1', 'Start here', '']]],
+    /* pins42 end */
     [/\b(patient|client)s?\b.{0,40}\b(died|dead|dies|death|passed away|expired|killed (him|her|them)sel(f|ves)|committed suicide|completed suicide|died by suicide)\b|\b(lost|losing|death of|suicide of) (a|my|our|the|one of my) patients?\b/i, [
       ['When a patient of yours dies: the first hours, and what to leave to your seniors', 'common.html#after', 'Start here', ''],
       ['Support for you, in your department or outside it', 'seen.html#hard:patient dies', 'Support', ''],
@@ -656,7 +683,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked attribution audio aware baked bashed basis beard beast become beside biased binding bitter black bland blink bloody blush booth boring brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party patent patil peace pearson plainer plane planes plant plants plates plots plugs polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm relaxed relief remote rending repent replay replied resort resorting resorts reusing rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stray streak string struck swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unavoidable undid unfit unite users vague valve valves verses vital voter waist waiting whale whole withheld woken woods wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked attribution audio aware baked bashed basis beard beast become beside biased binding bitter black bland blink bloody blush booth boring brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party patent patil peace pearson plainer plane planes plant plants plates plots plugs polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm relaxed relief remote rending repent replay replied resort resorting resorts reusing rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unavoidable undid unfit unite users vague valve valves verses vital voter waist waiting whale whole withheld woken woods wording world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -1780,7 +1807,7 @@
        : { sel: ['[data-bb="rooms"]', '.top .nav'], h: 'The department, room by room', film: 'dates',
            t: 'Each room holds one part of residency: the plan and its deadlines, the thesis, seminars, cases, practice and the examination. The floor plan shows them all.' },
     { sel: ['.devbar', '.foot .wrap > div:last-child'], h: 'Your work stays with you',
-      t: 'Nothing you type leaves this phone or computer. Say whether the device is your own: on a shared one, nothing is kept after you close the tab. Never enter a patient\'s name or number.' },
+      t: 'Your work stays in this browser unless you copy, export or send it yourself. Say whether the device is your own: on a shared one, nothing is kept after you close the tab. Leave out every detail that could identify a patient.' },
     { sel: ['.foot a[href="about.html#data"]'], h: 'Keep a copy', film: 'backup',
       t: 'Your notes live only in this browser. Save a backup file now and then, and before you change phones. The same file carries your work to another device.' },
     { sel: ['.foot [data-report]'], h: 'Tell us what is wrong',
@@ -2251,7 +2278,7 @@
       'Enter the date you joined residency. The film uses 1 August 2026.',
       'Choose your course: MD Psychiatry or DNB Psychiatry.',
       'Add the synopsis, thesis and examination dates your department office gives you, where they differ from the usual ones.',
-      'Press Save my details. The plan for all three years appears, with every deadline and the posting for each month. It stays on this device.'] },
+      'Press Save my details. The plan for your whole course appears, with every deadline and the posting for each month. It stays on this device.'] },
     genogram: { label: 'Watch how to draw a genogram', title: 'Draw a genogram in Case Studio', src: 'howgeno.mp4', poster: 'howgeno.jpg', says: [
       'Open Case Studio and choose Genogram: three generations on one page.',
       'Start from the made-up example, or from a blank page.',
@@ -4767,3 +4794,21 @@
   ]);
 })();
 /* ---- TAIL41 end ---- */
+
+/* ---- TAIL42 begin: PG 0.42, Faculty 0.34. From a release review of 29 December 2026 that listed fifty criticisms a reader might make. Those marked as seen were
+   tried again on this build before anything was changed; build/p42.py says which were reproduced. This block: the tour can be found by searching for it, and
+   the page of clinical notes, which now holds the prescription and a unit's note under the Act, carries the higher risk class. The search pins are in the
+   block marked pins42, and the text corrections are made by build/p42.py. Nothing here is typed, kept or sent. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat([
+    ['Show me around: the one-minute tour', 'index.html?tour=1', 'Start here', 'tour how to use this toolkit how do i use it where do i start where to begin getting started new here first visit show me around guide me walkthrough walk through introduction help using this site']
+  ]);
+  if (!FA && D.riskOf) {
+    var r0 = D.riskOf;
+    D.riskOf = function (sid, key) { return key === 'practice.html#notes' ? 3 : r0(sid, key); };
+  }
+})();
+/* ---- TAIL42 end ---- */
