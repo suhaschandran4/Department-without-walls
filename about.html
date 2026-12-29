@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.40">
+<link rel="stylesheet" href="styles.css?v=0.41">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.40.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.41.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, Dr Priya Sreedaran, Professor, and Dr Bhuvaneshwari Sethuraman, Associate Professor, all of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.40</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.41</summary><div><ul>
+<li>From five notes sent by an outside reviewer on 29 December 2026. The first was a hypothetical exercise: sixty invented remarks of the kind residents, recent graduates and teachers might make in private. No one was surveyed, and its paper says so. Each of the sixty was looked for in the text of every section of both editions before anything was written. Thirty-three were already here, twenty in part, and seven were not.</li>
+<li>New, With your teachers: Two sides of the same room. Eleven moments you share with a teacher, each from both chairs, with where it goes wrong and one sentence each of you could say. Every line is invented.</li>
+<li>New, My 36 Months, After residency: The last 100 days. What is easy while you are still in the department and hard anywhere else. Its ticks stay on this device.</li>
+<li>New, Case Studio, Presentations: Where would they have stopped me? One invented presentation, sentence by sentence, with the points at which two seniors had heard enough.</li>
+<li>New, Seminar in a Box, Batch Circles: sixteen what-ifs for a meeting, six about your own training and ten about patients.</li>
+<li>New, Skills Lab: When a relative answers every question; When two guidelines disagree; Answering the wrong question (ten kinds of clinical question and ten common swaps); A medicine you inherited: nine questions; What your reaction may be telling you; Better in what?</li>
+<li>New, Case Studio, Psychotherapy log: A good ending. New, Thesis Navigator: Before you meet the statistician, and Before you move on: the thesis after you leave.</li>
+<li>These are ways of asking. None names a medicine, a dose or a legal test. One row in the reviewer's notes worded the test of capacity as English law does; the row here names the Mental Healthcare Act and gives no test.</li>
+<li>Left out until the right people have read them: a table separating risk, capacity and consent; a ledger of coercion; seven longer cases; a guide to the first three years after residency; and a list of what is expected at each stage of training.</li>
+<li>Nothing that was here before has been changed or removed.</li>
+<li>No teacher has yet read the parts that are new in this version.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.40</summary><div><ul>
 <li>From an outside review of the live site on 29 December 2026, made on version 0.39. Its three urgent findings were reproduced and corrected, and the same fault was looked for in every kit.</li>
 <li>Skills hours: each of the eighteen now says how it is run. The hour on restraint is on paper only: the section of the Act, an invented incident and a mock record. Nobody is held or restrained, in practice or in play. The hour on looking after yourself collects nothing and asks nobody to share.</li>
 <li>Seminars on abuse and neglect, suicide, self-harm, trauma and bereavement: the case is invented, the last ten minutes are a written round with volunteers, and anyone may pass at any point. The copied kit says the same.</li>
@@ -72,6 +85,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Asked for by the review and not done, because each needs a person: a separate checklist for each kind of admission under the Act (the legal cell); a reviewed answer on alcohol withdrawal for seminar 16 (a physician and a teacher); dates from the National Board by admission batch (the postgraduate office).</li>
 <li>No teacher has yet read the parts that are new or changed in this version.</li>
 </ul></div></details>
+<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (37)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.39</summary><div><ul>
 <li>From a final audit on 28 December 2026 that looked for what to cut, move and link. Nothing was added to this edition except one strip of six sentences.</li>
 <li>About this toolkit: the lists of what changed in older versions are folded under one line, "Earlier versions". The two latest are where they were. Nothing was deleted.</li>
@@ -82,7 +96,6 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Planned and not done: a card for 90 seconds at the top of the longest parts. On reading them, each already opens with its short form.</li>
 <li>Still missing, and found by the same audit: a part on an adult patient who cares for children.</li>
 </ul></div></details>
-<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (36)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.38</summary><div><ul>
 <li>Three things asked for by a unit of the department on 28 December 2026. Both of its files were read whole; each was a blank form with no patient's details.</li>
 <li>Practice toolkit, under Notes: Admission day: the papers. The unit's checklist of ten papers for the file of a person admitted under the Mental Healthcare Act, with a column for the date of checking and one for the signature. It prints as one page. It is one unit's list, and not a statement of what the Act requires.</li>
@@ -467,6 +480,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 
 
+
 <details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
 <p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
 <ul>
@@ -603,7 +617,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.40. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.41. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -778,15 +792,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.40. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.41. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.40"></script>
-<script src="core.js?v=0.40"></script>
-<script src="shell.js?v=0.40"></script>
-<script src="learn.js?v=0.40"></script>
+<script src="config.js?v=0.41"></script>
+<script src="core.js?v=0.41"></script>
+<script src="shell.js?v=0.41"></script>
+<script src="learn.js?v=0.41"></script>
 <script>
 {
   const D = window.DWW;

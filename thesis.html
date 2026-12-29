@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.40">
+<link rel="stylesheet" href="styles.css?v=0.41">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -213,16 +213,39 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <!-- /x34:whonever -->
 </section>
 
-<section id="tests" hidden data-h="31f0b82967">
+<section id="tests" hidden data-h="b5e71037d7">
 <h3>Which test?</h3>
 <p class="muted" style="max-width:70ch">Answer a few questions about one objective. Repeat for each objective. This is a starting point for the conversation with your guide or statistician.</p>
 <div class="calc">
 <div class="panel qs" id="tQs"></div>
 <div class="out" id="tOut" aria-live="polite"></div>
 </div>
+<!-- x34:statmeet -->
+<h3 style="margin-top:26px" id="statmeet">Before you meet the statistician <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">Many residents put off the meeting because they do not know what to bring. Bring six things, and it takes twenty minutes.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new41>
+<ol>
+<li>Your question, in one sentence.</li>
+<li>The main outcome and how it is measured: the scale, its range, and when it is recorded.</li>
+<li>What one row of your data will be: a person, a visit or an admission.</li>
+<li>An empty results table, with your headings and no numbers.</li>
+<li>What you expect to be missing, and why.</li>
+<li>The one thing you are unsure about. Say it first.</li>
+</ol>
+<p><b>An empty table to copy.</b> Change the rows to your own study and fill in nothing. The blanks show what you will need to collect, and what you will not.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th scope="col">Characteristic</th><th scope="col">Group A (n = __)</th><th scope="col">Group B (n = __)</th><th scope="col">Difference (95% CI)</th></tr></thead><tbody>
+<tr><td data-l="Characteristic"><b>Age in years, mean (SD)</b></td><td data-l="Group A (n = __)">__</td><td data-l="Group B (n = __)">__</td><td data-l="Difference (95% CI)">__</td></tr>
+<tr><td data-l="Characteristic"><b>Women, number (%)</b></td><td data-l="Group A (n = __)">__</td><td data-l="Group B (n = __)">__</td><td data-l="Difference (95% CI)">__</td></tr>
+<tr><td data-l="Characteristic"><b>Duration of illness in months, median (IQR)</b></td><td data-l="Group A (n = __)">__</td><td data-l="Group B (n = __)">__</td><td data-l="Difference (95% CI)">__</td></tr>
+<tr><td data-l="Characteristic"><b>Main outcome: score on ____, mean (SD)</b></td><td data-l="Group A (n = __)">__</td><td data-l="Group B (n = __)">__</td><td data-l="Difference (95% CI)">__</td></tr>
+</tbody></table></div>
+<p>Go before you collect anything, and again before you analyse. <a href="#sample-size">Sample size</a> comes before this meeting, and <a href="labs.html#research">Research in miniature</a> lets you practise on a made-up dataset first.</p>
+</div>
+<!-- /x34:statmeet -->
 </section>
 
-<section id="paper" hidden data-h="6a27f3c535">
+<section id="paper" hidden data-h="a347ad5c1d">
 <h3>Turn the thesis into a paper</h3>
 <p class="muted" style="max-width:70ch">PGMER-2023 counts a first-author paper, published or accepted, towards exam eligibility. A thesis of 80 pages becomes a paper of about 3,000 words. Here is how the pieces map.</p>
 <div class="scroll"><table class="stack">
@@ -268,6 +291,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <button type="button" id="coverCopy">Copy a cover letter</button>
 </div>
 </div>
+<!-- x34:movingon -->
+<h3 style="margin-top:26px" id="movingon">Before you move on: the thesis after you leave <span class="clock">3 min</span></h3>
+<p class="muted" style="max-width:76ch">A thesis is often submitted, and its paper lost, in the month its author changes hospital. Five things to agree with your guide in writing before you go.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new41>
+<ol>
+<li><b>Where the data stay.</b> In the place that your ethics approval and your institution allow. Ask what you may take with you. Often it is nothing that could identify a person.</li>
+<li><b>Who writes the first draft of the paper,</b> and by what date.</li>
+<li><b>Authorship.</b> By contribution, agreed now and written down. The criteria are earlier on this page.</li>
+<li><b>How you will reach each other,</b> and how often you will look at the draft together.</li>
+<li><b>What happens if there is no draft by that date.</b> Decide it now, while it is easy.</li>
+</ol>
+<p>Put the five into one email to your guide, and keep the reply.</p>
+</div>
+<!-- /x34:movingon -->
 </section>
 
 <section id="small" hidden data-h="8f63da3bf7">
@@ -378,21 +416,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.40. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.41. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.40"></script>
-<script src="core.js?v=0.40"></script>
-<script src="shell.js?v=0.40"></script>
-<script src="learn.js?v=0.40"></script>
-<script src="thesis.js?v=0.40"></script>
-<script src="thesis2.js?v=0.40"></script>
-<script src="pdata.js?v=0.40"></script>
-<script src="forms.js?v=0.40"></script>
-<script src="more19.js?v=0.40"></script>
-<script src="sims35.js?v=0.40"></script>
-<script src="sims36.js?v=0.40"></script>
+<script src="config.js?v=0.41"></script>
+<script src="core.js?v=0.41"></script>
+<script src="shell.js?v=0.41"></script>
+<script src="learn.js?v=0.41"></script>
+<script src="thesis.js?v=0.41"></script>
+<script src="thesis2.js?v=0.41"></script>
+<script src="pdata.js?v=0.41"></script>
+<script src="forms.js?v=0.41"></script>
+<script src="more19.js?v=0.41"></script>
+<script src="sims35.js?v=0.41"></script>
+<script src="sims36.js?v=0.41"></script>
 </body>
 </html>
