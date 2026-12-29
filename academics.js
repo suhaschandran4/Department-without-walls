@@ -162,7 +162,15 @@
 
 
   /* ---------- kits ---------- */
-  function planTable(key) { const f = FMT[key]; return '<h4>Session plan, 60 minutes</h4><table><tbody>' + f[1].map(([a, b]) => '<tr><td class="num" style="width:7.5em">' + D.esc(a) + '</td><td>' + D.esc(b) + '</td></tr>').join('') + '</tbody></table>'; }
+  function planRows(key, id) {
+    const rows = FMT[key][1].map((r) => r.slice()), f = id ? find(id) : null, x = f && f.x;
+    if (key === 'seminar' && x && X.sens && X.sens(x.t)) rows[0] = ['5 min', 'The chair opens with a short invented case that raises the topic'];
+    if (key === 'seminar' && x && X.sens && X.sens(x.t)) rows[3] = ['10 min', 'Written round: each resident writes one answer for themselves. Volunteers read theirs. Anyone may pass, and no one is called on by name'];
+    const kp = key === 'skills' && id && X.kplan ? X.kplan[id] : null;
+    if (kp) { if (kp.pgdemo) rows[0] = ['10 min', kp.pgdemo]; if (kp.pgprac) rows[1] = ['30 min', kp.pgprac]; if (kp.priv) { rows[2] = ['15 min', 'Questions about where help is. Nobody is asked what they wrote']; rows[3] = ['5 min', 'One thing you decide for yourself. You need not say it']; } }
+    return rows;
+  }
+  function planTable(key, id) { return '<h4>Session plan, 60 minutes</h4><table><tbody>' + planRows(key, id).map(([a, b]) => '<tr><td class="num" style="width:7.5em">' + D.esc(a) + '</td><td>' + D.esc(b) + '</td></tr>').join('') + '</tbody></table>'; }
   function list(arr, ordered) { return (ordered ? '<ol>' : '<ul>') + arr.map((x) => '<li>' + D.esc(x) + '</li>').join('') + (ordered ? '</ol>' : '</ul>'); }
   function actions(id, ai) { return '<div class="row noprint" style="margin-top:16px"><button type="button" class="small primary" data-act="copy" data-id="' + id + '">Copy kit</button><button type="button" class="small" data-act="print" data-id="' + id + '">Print</button>' + (ai ? '<button type="button" class="small" data-act="ai" data-id="' + id + '">Prepare with AI</button>' : '') + '<button type="button" class="small" data-act="rubric" data-id="' + id + '">Score the presenter</button>' + (/^[sjck]\d/.test(id) ? '<a class="btn small" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/teaching.html#teach:' + id + '">Facilitator guide (Faculty Edition)</a>' : '') + '</div>' + (id[0] === 's' ? sylRow(id) + lvlRow(id) : '') + (/^[sjck]\d/.test(id) ? D.stamp(id, 'Kit: ' + ((find(id) || {}).x || {}).t) : ''); }
   function lvlBody(id) {
@@ -185,8 +193,8 @@
     const x = f.x;
     if (f.kind === 'seminar') {
       return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Seminar, month ' + x.m + '</div><h2>' + D.esc(x.t) + '</h2><div class="meta"><span class="badge rule">' + D.esc(X.papers[x.p]) + '</span>' + (x.nmc || []).map((n) => '<span class="badge sug">NMC topic ' + n + ': ' + D.esc(X.syllabus[n - 1]) + '</span>').join('') + '</div>' +
-        '<h4>By the end, residents can</h4>' + list(x.o) + '<h4>Read</h4><p>' + D.esc(x.r) + '</p><p class="small muted">' + D.esc(X.abbr) + '</p>' + planTable('seminar') +
-        '<h4>Discussion questions</h4>' + list(x.q, true) + insertHTML(id) + '<h4>Viva round</h4>' + list(x.v, true) + '<h4>Practice question</h4><p>' + D.esc(x.e) + '</p><p class="small muted">Written in university style for practice. It is not taken from a past paper.</p>' + actions(id, true) + '</div>';
+        '<h4>By the end, residents can</h4>' + list(x.o) + '<h4>Read</h4><p>' + D.esc(x.r) + '</p><p class="small muted">' + D.esc(X.abbr) + '</p>' + planTable('seminar', id) + (X.sens && X.sens(x.t) ? '<p class="note" data-sens40>' + D.esc(X.sensLine) + '</p>' : '') +
+        '<h4>Discussion questions</h4>' + list(x.q, true) + insertHTML(id) + '<h4>' + (X.sens && X.sens(x.t) ? 'Questions for the written round' : 'Viva round') + '</h4>' + list(x.v, true) + '<h4>Practice question</h4><p>' + D.esc(x.e) + '</p><p class="small muted">Written in university style for practice. It is not taken from a past paper.</p>' + actions(id, true) + '</div>';
     }
     if (f.kind === 'journal') {
       return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Journal club, month ' + x.m + '</div><h2 style="font-size:24px">' + D.esc(x.t) + '</h2><div class="meta"><span class="badge rule">' + D.esc(x.f) + '</span></div><p>' + D.esc(x.n) + '</p>' + planTable('journal') +
@@ -197,7 +205,7 @@
         '<h4>Discuss</h4>' + list(x.d, true) + '<h4>The formulation challenge</h4><p>' + D.esc(x.f) + '</p><h4>Exam angle</h4><p>' + D.esc(x.x) + '</p><p><a href="cases.html#record">Write the case up in Case Studio</a></p>' + actions(id, true) + '</div>';
     }
     if (f.kind === 'skills') {
-      return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Skills hour, month ' + x.m + '</div><h2>' + D.esc(x.t) + '</h2><p>' + D.esc(x.w) + '</p><h4>What you will do</h4>' + list(x.d, true) + (x.r ? '<h4>Read</h4><p>' + D.esc(x.r) + '</p>' : '') + planTable('skills') + actions(id, false) + '</div>';
+      return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Skills hour, month ' + x.m + '</div><h2>' + D.esc(x.t) + '</h2><p>' + D.esc(x.w) + '</p><h4>What you will do</h4>' + list(x.d, true) + (x.r ? '<h4>Read</h4><p>' + D.esc(x.r) + '</p>' : '') + planTable('skills', id) + ((X.kplan || {})[id] && X.kplan[id].pg ? '<p class="note" data-kp40>' + D.esc(X.kplan[id].pg) + '</p>' : '') + actions(id, false) + '</div>';
     }
     if (f.kind === 'forum') {
       return '<div class="panel kit" data-kit="' + id + '"><div class="small muted">Research forum, month ' + x.m + '</div><h2>Research forum</h2><p>Two or three residents present a protocol, their recruitment or their results. Reviewers use the Thesis Clinic form so that feedback is specific, and each resident leaves with one change to make before next month.</p>' + planTable('forum') + '<p><a href="thesis.html#clinic">Open the Thesis Clinic form</a></p>' + actions(id, false) + '</div>';
@@ -214,8 +222,8 @@
   }
   function kitText(id) {
     const f = find(id); if (!f || !f.x) return ''; const x = f.x; const L = [];
-    const plan = (k) => ['', 'Session plan', ...FMT[k][1].map(([a, b]) => a + ': ' + b)];
-    if (f.kind === 'seminar') L.push('Seminar, month ' + x.m + ': ' + x.t, X.papers[x.p], '', 'Objectives', ...x.o.map((o) => '- ' + o), '', 'Read: ' + x.r, ...plan('seminar'), '', 'Discussion questions', ...x.q.map((q, i) => (i + 1) + '. ' + q), ...insertText(id), '', 'Viva round', ...x.v.map((q, i) => (i + 1) + '. ' + q), '', 'Practice question: ' + x.e);
+    const plan = (k) => ['', 'Session plan', ...planRows(k, id).map(([a, b]) => a + ': ' + b), ...(k === 'seminar' && X.sens && X.sens(x.t) ? [X.sensLine] : []), ...(k === 'skills' && (X.kplan || {})[id] && X.kplan[id].pg ? [X.kplan[id].pg] : [])];
+    if (f.kind === 'seminar') L.push('Seminar, month ' + x.m + ': ' + x.t, X.papers[x.p], '', 'Objectives', ...x.o.map((o) => '- ' + o), '', 'Read: ' + x.r, ...plan('seminar'), '', 'Discussion questions', ...x.q.map((q, i) => (i + 1) + '. ' + q), ...insertText(id), '', (X.sens && X.sens(x.t) ? 'Questions for the written round' : 'Viva round'), ...x.v.map((q, i) => (i + 1) + '. ' + q), '', 'Practice question: ' + x.e);
     else if (f.kind === 'journal') L.push('Journal club, month ' + x.m, x.t, 'Focus: ' + x.f, x.n, ...plan('journal'), '', 'Appraisal checklist', ...APPRAISE.map((q, i) => (i + 1) + '. ' + q), '', 'Questions', ...x.q.map((q, i) => (i + 1) + '. ' + q));
     else if (f.kind === 'case') L.push('Case conference: ' + x.t, 'Bring: a de-identified case record with MSE, diagnostic summary, formulation and plan. Also: ' + x.b + '.', ...plan('case'), '', 'Discuss', ...x.d.map((q, i) => (i + 1) + '. ' + q), '', 'Formulation challenge: ' + x.f, 'Exam angle: ' + x.x);
     else if (f.kind === 'skills') L.push('Skills hour, month ' + x.m + ': ' + x.t, x.w, '', 'What you will do', ...x.d.map((q, i) => (i + 1) + '. ' + q), x.r ? 'Read: ' + x.r : '', ...plan('skills'));
@@ -225,9 +233,9 @@
   }
   function aiPrompt(id) {
     const f = find(id); const x = f.x;
-    if (f.kind === 'seminar') return 'I am an MD Psychiatry resident in India preparing a seminar on "' + x.t + '". Act as a senior psychiatry teacher.\n1. Ask me eight viva questions on this topic, one at a time. Wait for my answer each time, then tell me what I missed.\n2. Then suggest an outline for a 25-minute presentation that meets these objectives: ' + x.o.join('; ') + '.\nBase your answers on standard textbooks (Kaplan and Sadock, the New Oxford Textbook of Psychiatry, Fish, Lishman, Stahl) and the Indian Psychiatric Society clinical practice guidelines. Say clearly when you are unsure. Do not invent references; I will check every one.';
+    if (f.kind === 'seminar') return 'I am an MD Psychiatry resident in India preparing a seminar on "' + x.t + '". Act as a senior psychiatry teacher.\n1. Ask me eight viva questions on this topic, one at a time. Wait for my answer each time, then tell me what I missed.\n2. Then suggest an outline for a 25-minute presentation that meets these objectives: ' + x.o.join('; ') + '.\nBase your answers on standard textbooks (Kaplan and Sadock, the New Oxford Textbook of Psychiatry, Fish, Lishman, Stahl) and the Indian Psychiatric Society clinical practice guidelines. Say clearly when you are unsure. Do not invent references; I will check every one. Use invented examples only: I will not give you any detail of a patient, a colleague or myself. For any point of Indian law, name the Act and the section, and remind me to read the section itself: a textbook is not the source for the law.';
     if (f.kind === 'journal') return 'I am presenting this paper at a journal club: ' + x.t + '. I have read it. Act as a critical appraisal tutor. Ask me, one at a time, the questions a good appraisal needs: the research question, design, participants, measurement, results, bias, and whether it applies to patients in India. After each answer, tell me what I missed. Do not summarise the paper for me and do not invent details about it. If you do not know something about the paper, say so.';
-    return 'Act as an MD Psychiatry examiner in India. I will present a de-identified case of ' + x.t.toLowerCase() + ', with no names or identifying details. After my presentation, ask me ten viva questions one at a time, moving from the formulation to the differentials, investigations and management, and tell me what I missed after each answer. Base your feedback on standard textbooks and the Indian Psychiatric Society clinical practice guidelines, and say when you are unsure.';
+    return 'Act as an MD Psychiatry examiner in India. I will present an invented case of ' + x.t.toLowerCase() + ' that I have made up for practice. It is not a real patient, and I will not give you any detail of one. After my presentation, ask me ten viva questions one at a time, moving from the formulation to the differentials, investigations and management, and tell me what I missed after each answer. Base your feedback on standard textbooks and the Indian Psychiatric Society clinical practice guidelines, and say when you are unsure.';
   }
   function rubric(id) {
     const f = find(id); const topic = f && f.x ? f.x.t : '';

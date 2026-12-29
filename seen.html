@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.39">
+<link rel="stylesheet" href="styles.css?v=0.40">
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
 (function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
 addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
@@ -293,7 +293,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="rules" data-what="Leave and hours"></div>
 </section>
 
-<section id="unwritten" hidden data-h="5c91c61846">
+<section id="unwritten" hidden data-h="d543f81958">
 <h2 style="margin-top:14px">Things nobody tells you</h2>
 <p class="muted" style="max-width:74ch">The parts of residency that are learned by watching, if you are lucky: how to ask, how to disagree, what to do after a mistake. Each one has words to try and a next step.</p>
 <div id="unwOut"></div>
@@ -334,6 +334,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="afBox"></div>
 <!-- /x34:afraidtoask -->
+<!-- x34:sevrel -->
+<h3 style="margin-top:26px" id="sevrel">One teacher, several relationships</h3>
+<p class="muted" style="max-width:76ch">Why disagreeing about one thing can feel as if it puts everything else at risk.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new40>
+<p>The same teacher may supervise your patients, teach you, examine you, approve your leave, guide your thesis and one day write your reference. That is why a disagreement about a diagnosis can feel as if it endangers all the rest. Usually it does not, and most teachers would rather be asked.</p>
+<p>Two things help. Say which matter you are raising: "This is about Mr K's discharge, not about my leave." And when the worry is about the teacher who also assesses you, take it first to someone who does not: another teacher, your mentor, or the person your department names for this. See <a href="#hard">When the training is the hard part</a>.</p>
+</div>
+<!-- /x34:sevrel -->
 </section>
 
 <section id="hard" hidden data-h="4ab84ee5fd">
@@ -354,23 +363,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.39. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.40. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.39"></script>
-<script src="core.js?v=0.39"></script>
-<script src="shell.js?v=0.39"></script>
-<script src="library.js?v=0.39"></script>
-<script src="learn.js?v=0.39"></script>
-<script src="curriculum.js?v=0.39"></script>
-<script src="clinical.js?v=0.39"></script>
-<script src="seen.js?v=0.39"></script>
-<script src="extras.js?v=0.39"></script>
-<script src="guides.js?v=0.39"></script>
-<script src="debrief.js?v=0.39"></script>
-<script src="sims35.js?v=0.39"></script>
-<script src="sims36.js?v=0.39"></script>
+<script src="config.js?v=0.40"></script>
+<script src="core.js?v=0.40"></script>
+<script src="shell.js?v=0.40"></script>
+<script src="library.js?v=0.40"></script>
+<script src="learn.js?v=0.40"></script>
+<script src="curriculum.js?v=0.40"></script>
+<script src="clinical.js?v=0.40"></script>
+<script src="seen.js?v=0.40"></script>
+<script src="extras.js?v=0.40"></script>
+<script src="guides.js?v=0.40"></script>
+<script src="debrief.js?v=0.40"></script>
+<script src="sims35.js?v=0.40"></script>
+<script src="sims36.js?v=0.40"></script>
 </body>
 </html>

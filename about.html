@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.39">
+<link rel="stylesheet" href="styles.css?v=0.40">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,26 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.39.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.40.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
-<p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, and Dr Priya Sridharan, Professor, both of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.39</summary><div><ul>
+<p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, Dr Priya Sreedaran, Professor, and Dr Bhuvaneshwari Sethuraman, Associate Professor, all of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.40</summary><div><ul>
+<li>From an outside review of the live site on 29 December 2026, made on version 0.39. Its three urgent findings were reproduced and corrected, and the same fault was looked for in every kit.</li>
+<li>Skills hours: each of the eighteen now says how it is run. The hour on restraint is on paper only: the section of the Act, an invented incident and a mock record. Nobody is held or restrained, in practice or in play. The hour on looking after yourself collects nothing and asks nobody to share.</li>
+<li>Seminars on abuse and neglect, suicide, self-harm, trauma and bereavement: the case is invented, the last ten minutes are a written round with volunteers, and anyone may pass at any point. The copied kit says the same.</li>
+<li>Admission day: the papers. One unit's list is now grouped by kind of admission, and opens with the question of which kind this is. Section 86 of the Act was read: at an independent admission the hospital shall not require a nominated representative or a relative to consent or to be present. The line about identity papers is left out until the hospital's legal cell has read it.</li>
+<li>Where a sexual offence against a child is known or feared, the first step now says what to do if your consultant cannot be reached.</li>
+<li>Prepare with AI: the prompts ask for invented cases only and send you to the Act itself for any point of law. The case prompt no longer invites a real case.</li>
+<li>A kit on a subject that bears on safety or the law shows the higher risk class on its stamp. Before, every kit took the class of its template.</li>
+<li>Your data, on this page: what GitHub logs of a visit, and what leaves your device when you send it yourself. Report an error: leave out residents as well as patients, and nobody is credited by name without being asked.</li>
+<li>New, asked for by the author. A poster and an oral paper, under Conferences in the Academics room: from two teaching sessions and published guides, with a check to print. Prescription, as a kind of clinical note in the Practice toolkit. Discharge summaries, daily progress notes and OPD notes were already there; the search now finds them by those words.</li>
+<li>New, from the same review's list of what to build next, where this edition had nothing. The patient who is also a parent: who depends on this person? Six invented moments in the Practice toolkit, under Clinical notes, and a line for it in the admission note and the emergency note. One teacher, several relationships, under Things nobody tells you.</li>
+<li>New, sent by an outside reviewer. The Long Round, a story of three minutes that opens on its own page, and The last grand round, five questions for your last day in the department. Both are under After residency, in My 36 Months. The story is the reviewer's working prototype, placed as it was sent with five small changes.</li>
+<li>Reviewers so far: Dr Bhuvaneshwari Sethuraman is added.</li>
+<li>Asked for by the review and not done, because each needs a person: a separate checklist for each kind of admission under the Act (the legal cell); a reviewed answer on alcohol withdrawal for seminar 16 (a physician and a teacher); dates from the National Board by admission batch (the postgraduate office).</li>
+<li>No teacher has yet read the parts that are new or changed in this version.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.39</summary><div><ul>
 <li>From a final audit on 28 December 2026 that looked for what to cut, move and link. Nothing was added to this edition except one strip of six sentences.</li>
 <li>About this toolkit: the lists of what changed in older versions are folded under one line, "Earlier versions". The two latest are where they were. Nothing was deleted.</li>
 <li>With your teachers, under What good supervision looks like: What your teacher may use with you. A case-based discussion, the structured long case, an educational plan, the quarterly review, the supervision agreement and the night-call agreement, each in a sentence, with a link to the teacher's own page. The audit found that the Faculty Edition names these many times and this edition hardly at all.</li>
@@ -66,6 +82,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Planned and not done: a card for 90 seconds at the top of the longest parts. On reading them, each already opens with its short form.</li>
 <li>Still missing, and found by the same audit: a part on an adult patient who cares for children.</li>
 </ul></div></details>
+<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (36)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.38</summary><div><ul>
 <li>Three things asked for by a unit of the department on 28 December 2026. Both of its files were read whole; each was a blank form with no patient's details.</li>
 <li>Practice toolkit, under Notes: Admission day: the papers. The unit's checklist of ten papers for the file of a person admitted under the Mental Healthcare Act, with a column for the date of checking and one for the signature. It prints as one page. It is one unit's list, and not a statement of what the Act requires.</li>
@@ -83,7 +100,6 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>About this toolkit, under Who made this: what has been checked and what has not. Who wrote the words of the invented people, that no patient or relative has read them, and what the tests of 28 December did and did not cover.</li>
 <li>Also from that day's audit, and not changed: 382 buttons that a first pass could not press were pressed again one by one. None was dead. Ten say nothing when their form is empty.</li>
 </ul></div></details>
-<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (35)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.37</summary><div><ul>
 <li>From an outside review of 25 December 2026, sent as a note, a working page, a pilot guide, a sheet of five exercises and a developer pack. Every file was read whole. Each fault below was first reproduced on version 0.36, then fixed, and its test is kept.</li>
 <li>Posting guides: paperwork has steps of its own. Collecting a completion certificate could be marked "Practised in simulation" or "Assessed by a supervisor". A document now has "Asked for", "Received" and "Received and checked", and the daily logbook has "Started" and "Up to date", each with its date. A mark made on either with the old steps shows as "Needs review" until you say where the paperwork stands.</li>
@@ -450,6 +466,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 
 
+
 <details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
 <p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
 <ul>
@@ -500,7 +517,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="grid2">
 <div>
 <h2>Your data</h2>
-<p>There is no login and no tracking, and nothing you type is sent to a server: the pages come from GitHub Pages, and your work stays in this browser. On your own device, everything you type is kept in this browser. It does not move to your other devices, and clearing your browser data erases it. On a shared computer, nothing is kept after you close the tab.</p>
+<p>There is no login and no tracking, and nothing you type is sent to a server: the pages come from GitHub Pages, and your work stays in this browser. GitHub, which serves the pages, logs the internet address of each visit for security, as its own documentation says; that log holds nothing you type. What you send out yourself does leave the device: text you copy, a file you download, an error report you send by email, or a date you add to a calendar in another service. On your own device, everything you type is kept in this browser. It does not move to your other devices, and clearing your browser data erases it. On a shared computer, nothing is kept after you close the tab.</p>
 <p id="devState"></p>
 <p><button type="button" id="bDev"></button></p>
 <p>Save a backup file once a month. To move to a new phone or laptop, save a backup here and restore it there. A backup holds everything you typed, your private reflections included. Keep it where only you can open it, and do not send it to a group.</p>
@@ -586,7 +603,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.39. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.40. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -761,15 +778,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.39. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.40. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.39"></script>
-<script src="core.js?v=0.39"></script>
-<script src="shell.js?v=0.39"></script>
-<script src="learn.js?v=0.39"></script>
+<script src="config.js?v=0.40"></script>
+<script src="core.js?v=0.40"></script>
+<script src="shell.js?v=0.40"></script>
+<script src="learn.js?v=0.40"></script>
 <script>
 {
   const D = window.DWW;

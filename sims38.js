@@ -26,23 +26,29 @@
   var btn = function (a, n, label, cls, pressed) { return '<button type="button" data-a="' + a + '" data-n="' + n + '"' + (cls ? ' class="' + cls + '"' : '') + (pressed === undefined ? '' : ' aria-pressed="' + (pressed ? 'true' : 'false') + '"') + '>' + esc(label) + '</button>'; };
   var row = function () { return '<div class="row" style="margin:12px 0">' + [].slice.call(arguments).join('') + '</div>'; };
   var card = function (title, body, strong) { return '<div class="card36' + (strong ? ' b36' : '') + '">' + (title ? '<p class="tag36">' + esc(title) + '</p>' : '') + body + '</div>'; };
-  var FROM = 'From Unit 3, Department of Psychiatry, St. John\'s Medical College. Copied from the unit\'s own sheet on 28 December 2026.';
+  var FROM = 'From Unit 3, Department of Psychiatry, St. John\'s Medical College. Adapted from the unit\'s own sheet: copied on 28 December 2026, and regrouped by kind of admission on 29 December 2026 after an outside review.';
 
-  /* ---------------------------------------------------------------- 1. the papers on the day of admission */
-  var PAPERS = ['Capacity assessment form', 'Signature of the nominated representative', 'Signatures of the psychiatrists', 'Form for the Mental Health Review Board (section 89)',
-    'Two copies of Aadhaar: the patient\'s and the nominated representative\'s', 'Review Board form and Aadhaar copies handed to the secretary', 'Progress notes', 'Order sheet',
-    'Investigations written on the blue sheet', 'Consent form for ECT, if it applies'];
+  /* ---------------------------------------------------------------- 1. the papers on the day of admission
+     0.40: the unit's ten lines stood as one list, and a reader could take all ten for what the Act asks at every admission. They are now grouped by the kind of
+     admission, the page and the sheet open with the question of which kind this is, and the line about identity papers is left out until the legal cell has read it. */
+  var ROUTE = 'First settle, with your senior, which kind of admission this is. An adult who asks to be admitted and can decide for themselves comes in as an independent patient, and the Act says the hospital shall not require the consent or the presence of a nominated representative, a relative or a care-giver (section 86). A minor, and an adult who cannot decide, are admitted under other sections, each with its own papers.';
+  var PAPERS = [['In this unit, at its admissions', ['Capacity assessment form', 'Signatures of the psychiatrists', 'Progress notes', 'Order sheet', 'Investigations written on the blue sheet']],
+    ['Only at a supported admission (section 89)', ['Signature of the nominated representative', 'Form for the Mental Health Review Board (section 89)', 'Review Board form handed to the secretary']],
+    ['Only if it applies', ['Consent form for ECT']]];
+  var IDLINE = 'The unit\'s sheet also has a line about identity papers. It is left out here until the hospital\'s legal cell has said which papers may be asked for, from whom, and where copies are kept.';
   function adSheet() {
-    return '<div class="sheet38"><h2>Documentation on admission: checklist for the resident</h2><p class="s38top">Patient\'s name ______________________ &nbsp; MRD number ____________ &nbsp; Date of admission ____________</p>' +
+    var n = 0;
+    return '<div class="sheet38"><h2>Documentation on admission: one unit\'s checklist</h2><p class="s38top"><b>' + esc(ROUTE) + '</b></p><p class="s38top">Patient\'s name ______________________ &nbsp; MRD number ____________ &nbsp; Date of admission ____________ &nbsp; Admitted under section ______</p>' +
       '<table class="t38"><thead><tr><th scope="col">No.</th><th scope="col">Documentation</th><th scope="col">Date of checking</th><th scope="col">Signature: consultant (Tuesday, Friday), senior resident (Monday, Thursday)</th></tr></thead><tbody>' +
-      PAPERS.map(function (t, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(t) + '</td><td></td><td></td></tr>'; }).join('') + '</tbody></table>' +
-      '<p class="s38foot">' + FROM + ' It is one unit\'s list of papers, and not a statement of what the Act requires. Use your own hospital\'s list. Fill this by hand, in the file; it is not kept on any device.</p></div>';
+      PAPERS.map(function (g) { return '<tr><th scope="rowgroup" colspan="4" style="text-align:left">' + esc(g[0]) + '</th></tr>' + g[1].map(function (t) { n++; return '<tr><td>' + n + '</td><td>' + esc(t) + '</td><td></td><td></td></tr>'; }).join(''); }).join('') + '</tbody></table>' +
+      '<p class="s38foot">' + FROM + ' It is one unit\'s list of papers, and not a statement of what the Act requires. Not yet checked by a teacher or by the legal cell. Use your own hospital\'s list. Fill this by hand, in the file; it is not kept on any device.</p></div>';
   }
   (function () {
     var box = boxOf('adBox38'); if (!box) return;
-    box.innerHTML = card('The ten papers', '<ol class="l38">' + PAPERS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
-      '<p class="small muted">On the unit\'s sheet each line has a date of checking and a signature: the consultant signs on Tuesdays and Fridays, the senior resident on Mondays and Thursdays.</p>') +
-      card('Before you use it', '<p>Ask three things on your first day: which of these your own unit asks for, who signs each, and where the Review Board form goes. A list from another unit is a start. It is not your hospital\'s procedure.</p>', true) +
+    box.innerHTML = card('Before any list: which admission is this?', '<p>' + esc(ROUTE) + '</p><p class="small muted">Read from the Act on 29 December 2026 (sections 86, 87, 89 and 90). Not checked by a lawyer. State rules, your Review Board\'s forms and your hospital\'s procedure add to it.</p>', true) +
+      card('One unit\'s papers, by kind of admission', PAPERS.map(function (g) { return '<p style="margin:8px 0 2px"><b>' + esc(g[0]) + '</b></p><ul class="l38">' + g[1].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }).join('') +
+        '<p class="small muted">On the unit\'s sheet each line has a date of checking and a signature: the consultant signs on Tuesdays and Fridays, the senior resident on Mondays and Thursdays. ' + esc(IDLINE) + '</p>') +
+      card('Before you use it', '<p>Ask three things on your first day: which of these your own unit asks for, who signs each, and where the Review Board form goes. A list from another unit is a start. It is not your hospital\'s procedure, and it is not the law.</p>') +
       row(btn('print', 0, 'Print the checklist', 'small')) + '<div id="adSheet38" hidden></div>';
     wire(box, function (a) { if (a === 'print') { var s = $('adSheet38'); s.innerHTML = adSheet(); printOnly(s); } });
   })();

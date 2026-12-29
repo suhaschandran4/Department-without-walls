@@ -58,6 +58,18 @@
       put: [['Why transferred', 'And to whom'], ['Diagnosis and current problems', 'Psychiatric and medical'], ['Course so far', 'In brief'], ['Current medicines', 'With the time of the last dose given'], ['Risk and observation', 'Current level'], ['Legal basis', 'And which forms go with the patient'], ['Pending', 'Results and referrals outstanding'], ['What was explained', 'To the patient'], ['Who may be told', 'Who the patient agreed can know about the transfer and in what role; anyone who must not be contacted; and, if the patient cannot decide, the nominated representative or the basis for telling someone'], ['Contact', 'A named person and a number']],
       out: [], sign: ['The receiving team has agreed to take the patient', 'Those the patient agreed could be told know where the patient is going. If no one was told, the note says why'], more: [] }
   ];
+  /* 0.40: a prescription as a kind of note. New, so it is held back with the other unreviewed parts. It names what a prescription carries; it gives no medicine and no dose. */
+  if (!(D.CFG && D.CFG.withhold)) NOTES.push({ k: 'rx', n: 'Prescription', fresh: 1, why: 'It is read by a pharmacist who has never met the patient, and by a family at home with nobody to ask.',
+    put: [['Date, and who it is for', 'Name, age and sex, and weight for a child. On the paper itself, never in this toolkit'], ['Each medicine', 'The generic name written out in full, with its form and strength'],
+      ['How much, and when', 'The amount at each time, and the times in words: "one tablet after breakfast and one at bedtime"'], ['For how long', 'The number of days or weeks, and the total quantity to dispense'],
+      ['What changed today', 'What was started, stopped or changed, in a line the family can read'], ['As-needed medicines', 'What it is for, the amount each time, the shortest gap between two doses and the most in a day'],
+      ['What to come back for', 'The two or three effects that should bring them back early, in the family\'s own language'], ['Next visit', 'A date, and where'], ['Who wrote it', 'Your name, qualification and registration number, written so that they can be read, with your signature']],
+    out: ['Abbreviations that a family cannot read, unless the words are written beside them', 'A decimal point that can be misread: write "0.5", never ".5", and "5", never "5.0"', 'A medicine with no duration', 'A brand name with no generic name'],
+    sign: ['You read it to the patient or the family, and they said it back to you', 'It matches the medicines in the notes, and in the discharge summary if there is one', 'Allergies and the other medicines being taken were asked about, and are in the notes', 'Your consultant has seen any medicine you have not prescribed before', 'Where your hospital or the law asks for a special form or a second copy for this medicine, that form was used'],
+    more: [['academics.html#k10', 'Skills hour: prescribing safely']] });
+  /* 0.40: the admission note and the emergency note each ask who depends on the person. See practice.html#dependants. */
+  if (!(D.CFG && D.CFG.withhold)) NOTES.forEach((n) => { if (n.k === 'adm' || n.k === 'emer') n.put.push(['Who depends on them', 'Children, an elderly or disabled relative, anyone they look after: who is with them now, and until when']); });
+
   let nk = 'opdf';
   const note = () => NOTES.find((x) => x.k === nk) || NOTES[0];
   const blank = (n) => [n.n.toUpperCase(), ''].concat(n.put.map((p) => p[0] + ' (' + p[1].charAt(0).toLowerCase() + p[1].slice(1) + '):\n'), n.sign.length ? ['Before I sign:'].concat(n.sign.map((s) => '[ ] ' + s)) : []).join('\n');
@@ -66,7 +78,7 @@
   function ntRender() {
     const n = note();
     $('ntChips').innerHTML = NOTES.map((x) => '<button type="button" data-nt="' + x.k + '" aria-pressed="' + (x.k === n.k) + '">' + esc(x.n) + '</button>').join('');
-    $('ntOut').innerHTML = '<div class="panel kit"><h2 style="margin:0 0 4px">' + esc(n.n) + '</h2><p class="muted" style="margin:0 0 12px">' + esc(n.why) + '</p>' +
+    $('ntOut').innerHTML = '<div class="panel kit"><h2 style="margin:0 0 4px">' + esc(n.n) + '</h2><p class="muted" style="margin:0 0 12px">' + esc(n.why) + '</p>' + (n.fresh ? '<p class="small fict">New. Not yet checked by a teacher.</p>' : '') +
       /* 0.36: the three actions sit under the title, so that they are on the first screen */
       '<div class="row noprint" style="margin:0 0 14px"><button type="button" class="primary small" id="ntCopy">Copy the blank template</button><button type="button" class="small" id="ntWord">Download Word</button><button type="button" class="small" id="ntPrint">Print</button></div>' +
       '<h3 style="margin:0 0 4px">Put in</h3><dl class="putin">' + n.put.map((p) => '<dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd>').join('') + '</dl>' +
@@ -271,7 +283,7 @@
 
   /* ====================== what are you trying to do? ====================== */
   const JOBS = [
-    ['Write a useful OPD follow-up note', '#notes:opdf', 'follow up followup review'], ['Write a discharge summary', '#notes:disc', 'discharge'], ['Write an admission note', '#notes:adm', 'admit ward'],
+    ['Write a useful OPD follow-up note', '#notes:opdf', 'follow up followup review'], ['Write a discharge summary', '#notes:disc', 'discharge'], ...((D.CFG && D.CFG.withhold) ? [] : [['Write a prescription a family can follow', '#notes:rx', 'prescribe prescription medicine tablets']]), ['Write an admission note', '#notes:adm', 'admit ward'],
     ['Write a daily progress note', '#notes:prog', 'ward progress'], ['Write up a ward round', '#notes:round', 'rounds decisions'], ['Write an emergency assessment', '#notes:emer', 'casualty on call night'],
     ['Reply to a referral from another department', '#notes:cl', 'liaison consultation cl'], ['Give a short, safe handover', '#notes:hand', 'handover shift duty i-pass'], ['Write a transfer summary', '#notes:trans', 'transfer'],
     ['Write up a family meeting', '#notes:fam', 'family'], ['Write a psychotherapy session note', '#notes:psy', 'therapy process'],
