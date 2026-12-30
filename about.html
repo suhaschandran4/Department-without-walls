@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.42">
+<link rel="stylesheet" href="styles.css?v=0.43">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,24 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.42.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.43.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, Dr Priya Sreedaran, Professor, and Dr Bhuvaneshwari Sethuraman, Associate Professor, all of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.42</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.43</summary><div><ul>
+<li>From two reviews of the live site at version 0.42, written on 30 December 2026, and six longer papers that the author brought. Each finding was tried again on this build before anything was changed. This version corrects what was reproduced and shortens some routes. It adds no new part.</li>
+<li>My training map: "Not sure" and "Sometimes" no longer sit under a heading that begins "No". "Not sure" asks you to find out first whether the thing exists and how a resident gets a place. The copy for a mentor lists what you were not sure of, and how many questions you left.</li>
+<li>Seminar in a Box: choosing another session from Search, or going Back and Forward, now changes the session on the screen as well as the address.</li>
+<li>Search: when a phrase such as "perinatal psychiatry" finds nothing, it is tried again without the word psychiatry. Each posting guide can now be found. Ten sentences in a resident's own words lead to a part that exists, among them "I think I made it worse", "the resident before me prescribed all of this" and "I am finishing, but I do not feel ready". On mother and baby units and on psychiatry in prisons the toolkit has nothing yet, and Search says so.</li>
+<li>A flashcard on valproate: an exception it carried is gone. It points to the World Health Organization's statement of 2 May 2023 and to your consultant, and waits for a specialist's review. One seminar question that set lithium against valproate as a choice is reworded.</li>
+<li>The monthly form for a department that is trying the toolkit can now be answered by someone who never opened it, could not open it, or stopped. It asks what the toolkit replaced and whether using it felt compulsory, and it goes to someone who does not assess you.</li>
+<li>The forensic posting guide no longer says to read real reports "with the names removed".</li>
+<li>On the home page, one line: you are not expected to finish this toolkit.</li>
+<li>Corrections, on this page: six entries are added.</li>
+<li>Looked at and left as they are: Viva practice has no perinatal, geriatric or forensic heading, because there are no cards for them yet; the topic numbers of the seminar on women's mental health, which need the Commission's own document; and the law named in the two forensic seminars, which needs a forensic psychiatrist and a lawyer.</li>
+<li>Not built, on purpose, two days before the release: a route through perinatal psychiatry, a forensic case file, a count of the hours a residency asks for, a planner for a department's year, and an edition that a department fits to itself. The reviews describe each as work for people with the right training, or for the release after this one.</li>
+<li>No teacher has yet read the parts that are changed in this version.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.42</summary><div><ul>
 <li>From a release review of 29 December 2026 that listed fifty criticisms a reader might make, written on the live site at version 0.41. Each finding it marked as seen was tried again on this build before anything was changed. This version corrects what was reproduced, and adds no new part.</li>
 <li>Search: typing a home page shortcut's own words now leads first to the page that shortcut opens. The same holds for personal support, POCSO and reporting abuse, a deadline, a senior who cannot be reached, and "how to use this", which opens the tour. Every build types each shortcut to check.</li>
 <li>Who depends on this person?: in "Do not tell my family", the reply no longer promises secrecy. It says the limits will be explained first, and leaves what they are to your consultant and your hospital's procedure. In "What the child said", the page asks about food, supervision and safety today, before the family leaves. The opening card no longer says that most people are relieved to be asked.</li>
@@ -70,6 +84,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Not done, because each needs a person: the unit's admission checklist read by the legal cell; the sections that each named reviewer read; examination and thesis dates from the National Board and the university; and the decision whether the public copy holds back what no teacher has read.</li>
 <li>No teacher has yet read the parts that are changed in this version.</li>
 </ul></div></details>
+<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (39)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.41</summary><div><ul>
 <li>From five notes sent by an outside reviewer on 29 December 2026. The first was a hypothetical exercise: sixty invented remarks of the kind residents, recent graduates and teachers might make in private. No one was surveyed, and its paper says so. Each of the sixty was looked for in the text of every section of both editions before anything was written. Thirty-three were already here, twenty in part, and seven were not.</li>
 <li>New, With your teachers: Two sides of the same room. Eleven moments you share with a teacher, each from both chairs, with where it goes wrong and one sentence each of you could say. Every line is invented.</li>
@@ -83,7 +98,6 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Nothing that was here before has been changed or removed.</li>
 <li>No teacher has yet read the parts that are new in this version.</li>
 </ul></div></details>
-<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (38)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.40</summary><div><ul>
 <li>From an outside review of the live site on 29 December 2026, made on version 0.39. Its three urgent findings were reproduced and corrected, and the same fault was looked for in every kit.</li>
 <li>Skills hours: each of the eighteen now says how it is run. The hour on restraint is on paper only: the section of the Act, an invented incident and a mock record. Nobody is held or restrained, in practice or in play. The hour on looking after yourself collects nothing and asks nobody to share.</li>
@@ -496,6 +510,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 
 
+
 <details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
 <p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
 <ul>
@@ -510,6 +525,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li><b>MD, DNB and DPM (version 0.42).</b> The home page said to enter "MD or DNB", and the film on setting dates spoke of "all three years". The plan also covers DPM and the two-year DNB, and both now say so.</li>
 <li><b>Skills hours, and five kinds of seminar (version 0.40, 29 December 2026).</b> Every skills hour showed one plan: a demonstration, and then practice in pairs or threes. For the hour on restraint that could be read as practising a hold; it is now on paper only. Seminars on abuse and neglect, suicide, self-harm, trauma and bereavement had a round in which each resident answered aloud; it is now a written round with volunteers, and anyone may pass.</li>
 <li><b>The words "outside reviewer" (versions 0.40 and 0.41).</b> Several parts said they came from "a note sent by an outside reviewer". Those notes were brought by the author. Two of them, the hypothetical exercise What training misses and the story The Long Round, were made with an AI tool. None was a review by a teacher, and none was peer review. Those parts now say "a note the author brought". The lists of changes for those versions keep the words they had. Teachers who have read parts of the toolkit are named on this page.</li>
+<!-- c43 -->
+<li><b>My training map (version 0.43, 30 December 2026).</b> An answer of "Not sure" or "Sometimes" was shown under a heading that began "No", as if the answer had been "Never", and "Not sure" was left out of the copy for a mentor. Each answer now has its own words. "Not sure" asks you to find out first whether the thing exists and how a resident gets a place.</li>
+<li><b>A flashcard on valproate (version 0.43, 30 December 2026).</b> The card said to avoid valproate in women who may become pregnant "unless nothing else works". The World Health Organization's statement of 2 May 2023 says it should not be prescribed to women and girls who could become pregnant. The exception is gone. The card now points to that statement and to your consultant, says that nobody stops a medicine on their own, and is waiting for a specialist's review.</li>
+<li><b>Seminar in a Box (version 0.43).</b> Choosing another session from Search changed the address and left the earlier session on the screen, so a copied link could name one session while the page showed another. The page now follows the address.</li>
+<li><b>Search (version 0.43).</b> "Perinatal psychiatry" found nothing although "perinatal" found the seminar, and no posting guide could be found by Search at all. Both are corrected. On mother and baby units and on psychiatry in prisons the toolkit has nothing yet; Search now says so, and offers the nearest part.</li>
+<li><b>The monthly form (version 0.43).</b> Its lowest answer to "How often I opened it" was "Once", which left out anyone who never opened the toolkit, could not open it, or stopped. Those answers are added, with two questions: what it replaced, and whether using it felt compulsory. The form now goes to someone who does not assess you.</li>
+<li><b>The forensic posting guide (version 0.43).</b> It said to read real reports "with the names removed". A name is not the only detail that identifies a person. It now says to use written examples, or real reports only as your department's rules allow, with every identifying detail removed.</li>
 </ul></div></details>
 
 
@@ -641,7 +663,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.42. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.43. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -816,15 +838,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.42. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.43. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.42"></script>
-<script src="core.js?v=0.42"></script>
-<script src="shell.js?v=0.42"></script>
-<script src="learn.js?v=0.42"></script>
+<script src="config.js?v=0.43"></script>
+<script src="core.js?v=0.43"></script>
+<script src="shell.js?v=0.43"></script>
+<script src="learn.js?v=0.43"></script>
 <script>
 {
   const D = window.DWW;

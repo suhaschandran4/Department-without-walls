@@ -487,6 +487,48 @@
   /* 0.35: a few reviewed matches for a hard moment come before the ordinary results. A person who types "my patient died" or "got scolded" is not looking
      for the nearest title: the first lines say where the support is, and for criticism they offer three different doors. A fixed table; nothing is guessed. */
   var PINS_PG = [
+    /* pins43 begin */
+    [/\bmother.{0,5}baby\b|\bmbu\b/i, [
+      ['Nothing yet on mother and baby units. The nearest part is this seminar', 'academics.html#s48', 'Nearest', '']]],
+    [/\bperi.?natal\b|\bpost.?partum\b|\bpost.?natal\b|\bpuerper\w+|\bmother.{0,5}baby\b|\bmbu\b|\bmaternal mental/i, [
+      ['Women\'s mental health: PMDD, perinatal and postpartum disorders', 'academics.html#s48', 'Seminar', ''],
+      ['A postpartum or perinatal disorder', 'seen.html#today:perinatal', 'Seen today', '']]],
+    [/\bprisons?\b|\bjails?\b|\bcustod(y|ial)\b|\bcorrectional\b|\bundertrials?\b/i, [
+      ['Nothing yet on psychiatry in prisons. The nearest part is the forensic posting guide', 'postings.html#foren', 'Nearest', ''],
+      ['Forensic psychiatry I: criminal responsibility and fitness to stand trial', 'academics.html#s73', 'Seminar', '']]],
+    [/\bold.?age\b|\bolder (adults?|people|persons?|patients?)\b|\belderly\b|\blate.?life\b|\bpsychogeriatric/i, [
+      ['Geriatric psychiatry: depression, psychosis and prescribing in older adults', 'academics.html#s52', 'Seminar', ''],
+      ['Posting guide: Old age psychiatry', 'postings.html#geri', 'Posting guide', '']]],
+    [/\bguide\b.{0,30}\b(does not|doesn.?t|won.?t|never|not)\b.{0,12}\b(listen\w*|read\w*|repl(y|ies)|respond\w*|meet\w*|available)\b/i, [
+      ['Little or no supervision, or a guide you rarely see', 'seen.html#hard:supervision', 'Support', ''],
+      ['What good supervision looks like', 'common.html#super', 'Read', '']]],
+    [/\b(patient|he|she|they)\b.{0,15}\brefus\w+\b.{0,60}\bfamil|\bfamil\w+\b.{0,40}\b(agrees?|wants?|insists?|consents?)\b.{0,50}\brefus\w+|\brefus\w+\b.{0,30}\b(treatment|admission|medicine|medication)\b/i, [
+      ['Capacity, consent or admission under the Mental Healthcare Act', 'seen.html#today:capacity', 'Seen today', ''],
+      ['Ethics in ten situations', 'labs.html#ethics', 'Skills Lab', '']]],
+    [/\bdisagree\w*\b.{0,40}\b(diagnos\w+|senior|consultant|unit head|plan)\b|\b(diagnos\w+)\b.{0,20}\b(is |seems |looks )?wrong\b/i, [
+      ['Things nobody tells you: disagreeing with a senior', 'seen.html#unwritten', 'Words to try', ''],
+      ['Clinical judgement: keeping a diagnosis open, and two consultants who disagree', 'labs.html#judgment', 'Practice', '']]],
+    [/\bmade (it|things|him|her|them|the patient) worse\b|\bmy (own )?(mistake|error|fault)\b|\bi (have |had )?made (a|an) (mistake|error)\b|\bafter (a|an|my) (mistake|error)\b/i, [
+      ['After a serious event', 'common.html#after', 'Start here', ''],
+      ['Things nobody tells you: what to do after a mistake', 'seen.html#unwritten', 'Words to try', '']]],
+    [/\bno (psycho)?therapy (supervis\w+|teacher)\b|\b(psycho)?therapy\b.{0,30}\b(no|without|nobody)\b.{0,20}\bsupervis\w+|\b(no|without)\b.{0,12}\b(psycho)?therapy supervis\w+/i, [
+      ['My training map: what to use, and what to ask for, when something is missing', 'planner.html#gaps', 'Tool', ''],
+      ['Psychotherapy log', 'cases.html#therapy', 'Tool', '']]],
+    [/\b(record|notes?|chart|file)\b.{0,25}\b(says?|shows?|states?)\b.{0,25}\b(different\w*|otherwise|something else|the opposite)\b/i, [
+      ['The fragmented chart', 'cases.html#chart', 'Case Studio', ''],
+      ['Contradictions', 'labs.html#contra', 'Skills Lab', '']]],
+    [/\b(what|how) to say in (the|my|a) viva\b|\bviva\b.{0,30}\b(blank|freez\w+|froze|nervous|scared|stuck|do(n.?t| not) know)\b|\b(do(n.?t| not) know|scared|nervous)\b.{0,30}\bviva\b/i, [
+      ['Viva practice', 'cases.html#viva', 'Case Studio', ''],
+      ['Where would they have stopped me?', 'cases.html#stopme', 'Practice', '']]],
+    [/\b(resident|doctor|unit|someone|somebody|registrar)\b.{0,20}\bbefore me\b|\binherit\w*\b.{0,25}\b(prescription|medicines?|medication|drugs?|patient)\b|\b(prescription|medicines?|medication)\b.{0,25}\b(inherit\w*|somebody else|someone else|previous (resident|doctor|unit))\b/i, [
+      ['A medicine you inherited: nine questions', 'labs.html#inherited', 'Skills Lab', '']]],
+    [/\b(scared|afraid|worried|guilty|anxious)\b.{0,25}\b(of |about )?(taking |to take |asking for )?(leave|a day off|time off)\b|\b(can i|how do i|is it ok(ay)? to) (take|ask for) (leave|time off)\b/i, [
+      ['When the training is the hard part', 'seen.html#hard', 'Support', ''],
+      ['Plans for the weeks ahead: a plan from today, after time away', 'planner.html#catchup', 'Tool', '']]],
+    [/\bdo(n.?t| not) feel ready\b|\bnot (feel(ing)? )?ready\b.{0,30}\b(to practi[sc]e|for (independent|private) practice|to finish|to be a consultant)\b|\b(finishing|about to finish|final year)\b.{0,40}\bnot\b.{0,12}\bready\b/i, [
+      ['The last 100 days', 'planner.html#last100', 'Checklist', ''],
+      ['After residency', 'planner.html#after', 'Read', '']]],
+    /* pins43 end */
     /* pins42 begin */
     [/^\W*i\W+need\W+personal\W+support\W*$/i, [
       ['I need personal support', 'seen.html#hard', 'Shortcut', '']]],
@@ -659,7 +701,7 @@
   }
   D.searchPins = pinsFor;
   function runSearch(q, near) {
-    var p = pinsFor(q), r = runSearch0(q, near); if (!p.length) return r;
+    var p = pinsFor(q), r = runSearch0(q, near); if (!r.length && !near) { var q43 = String(q).replace(/\bpsychiatr(y|ic|ist|ists)\b/gi, ' ').replace(/\s+/g, ' ').trim(); if (q43 && q43.length < String(q).trim().length) r = runSearch0(q43, near); } if (!p.length) return r;
     var base = function (h) { return String(h).split(':')[0]; };
     return p.concat(r.filter(function (e) { return !p.some(function (x) { return base(x[1]) === base(e[1]); }); })).slice(0, 14);
   }
@@ -683,7 +725,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked attribution audio aware baked bashed basis beard beast become beside biased binding bitter black bland blink bloody blush booth boring brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party patent patil peace pearson plainer plane planes plant plants plates plots plugs polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm relaxed relief remote rending repent replay replied resort resorting resorts reusing rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unavoidable undid unfit unite users vague valve valves verses vital voter waist waiting whale whole withheld woken woods wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked attribution audio aware baked bashed basis beard beast become beside biased binding bitter black bland blink bloody blush booth boring brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party patent patil peace pearson plainer plane planes plant plants plates plots plugs poison polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm relaxed relief remote rending repent replay replied resort resorting resorts reusing reword rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unavoidable undid unfit unite users vague valve valves verses vital voter waist waiting warms warns warps whale whole withheld woken woods wording world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -4812,3 +4854,27 @@
   }
 })();
 /* ---- TAIL42 end ---- */
+
+/* ---- TAIL43 begin: PG 0.43, Faculty 0.35. Corrections after two reviews of the live sites on 30 December 2026; build/p43.py says which were
+   reproduced. This block: each posting guide can be found by Search (the rows are made from postings.js when the site is built). The search pins are
+   in the block marked pins43, and the text corrections are made by build/p43.py. Nothing here is typed, kept or sent. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat([
+    ['Posting guide: General adult psychiatry', 'postings.html#gen', 'Posting guide', 'general adult psychiatry ward and opd posting rotation what to see and what to do under supervision general adult ward opd'],
+    ['Posting guide: Emergency and on-call', 'postings.html#emer', 'Posting guide', 'emergency and on-call casualty and night duty posting rotation what to see and what to do under supervision emergency casualty on call night duty'],
+    ['Posting guide: Child and adolescent psychiatry', 'postings.html#cap', 'Posting guide', 'child and adolescent psychiatry clinic, ward and school liaison posting rotation what to see and what to do under supervision child adolescent cap school'],
+    ['Posting guide: Addiction psychiatry', 'postings.html#add', 'Posting guide', 'addiction psychiatry de-addiction ward and clinic posting rotation what to see and what to do under supervision addiction de-addiction alcohol substance'],
+    ['Posting guide: Consultation-liaison psychiatry', 'postings.html#cl', 'Posting guide', 'consultation-liaison psychiatry medical and surgical wards posting rotation what to see and what to do under supervision consultation liaison medical wards'],
+    ['Posting guide: Neurology', 'postings.html#neuro', 'Posting guide', 'neurology ward, opd, eeg and imaging posting rotation what to see and what to do under supervision neurology neuropsychiatry'],
+    ['Posting guide: Internal medicine', 'postings.html#med', 'Posting guide', 'internal medicine if your rota includes it posting rotation what to see and what to do under supervision '],
+    ['Posting guide: Old age psychiatry', 'postings.html#geri', 'Posting guide', 'old age psychiatry memory clinic and wards posting rotation what to see and what to do under supervision geriatric old age elderly older adults dementia'],
+    ['Posting guide: Community psychiatry and rehabilitation', 'postings.html#comm', 'Posting guide', 'community psychiatry and rehabilitation outreach, day care and disability posting rotation what to see and what to do under supervision community rehabilitation district'],
+    ['Posting guide: District Residency Programme', 'postings.html#drp', 'Posting guide', 'district residency programme three months in a district hospital posting rotation what to see and what to do under supervision '],
+    ['Posting guide: Forensic psychiatry', 'postings.html#foren', 'Posting guide', 'forensic psychiatry the act, courts and certificates posting rotation what to see and what to do under supervision forensic court certificates capacity prison custody'],
+    ['Posting guide: Clinical psychology', 'postings.html#psy', 'Posting guide', 'clinical psychology assessment and therapy posting rotation what to see and what to do under supervision '],
+    ['Posting guide: Elective', 'postings.html#elect', 'Posting guide', 'elective your choice posting rotation what to see and what to do under supervision ']
+  ]);
+})();
+/* ---- TAIL43 end ---- */

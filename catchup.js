@@ -64,23 +64,23 @@
     const order = GAPQ.filter(([k]) => G[k] === 'n').concat(GAPQ.filter(([k]) => G[k] === 's'), GAPQ.filter(([k]) => G[k] === 'u'));
     $('gOut').innerHTML = '<div class="panel"><h3 style="margin-top:0">Your training map</h3>' +
       '<div class="gmap" aria-hidden="true">' + GAPQ.map(([k]) => '<i class="' + (G[k] || '') + '" title=""></i>').join('') + '</div>' +
-      '<div class="gkey"><span><i style="background:var(--ok)"></i>Regular ' + cnt.r + '</span><span><i style="background:var(--gold)"></i>Sometimes ' + cnt.s + '</span><span><i style="background:var(--accent)"></i>Never ' + cnt.n + '</span><span><i style="background:var(--line)"></i>Not sure or not answered ' + (GAPQ.length - cnt.r - cnt.s - cnt.n) + '</span></div>' +
+      '<div class="gkey"><span><i style="background:var(--ok)"></i>Regular ' + cnt.r + '</span><span><i style="background:var(--gold)"></i>Sometimes ' + cnt.s + '</span><span><i style="background:var(--accent)"></i>Never ' + cnt.n + '</span><span><i style="background:var(--line)"></i>Not sure ' + cnt.u + '</span><span><i style="background:var(--line)"></i>Not answered ' + (GAPQ.length - n) + '</span></div>' +
       (order.length ? '<p class="small muted" style="margin:0">Start with the red ones. The plan from today uses these answers too.</p>' : '<p style="margin:0">You can reach everything on the list. Use the toolkit to make the most of it.</p>') +
       '<div class="row" style="margin-top:12px"><button type="button" class="small primary" id="gCopy">Copy for my mentor</button><a class="btn small" href="#catchup">Make a plan from today</a></div></div>' +
       order.map(([k]) => {
         const g = GAP[k];
-        return '<div class="gcard ' + G[k] + '"><h4>' + D.esc(g.t) + (G[k] === 's' ? ' <span class="badge sug">Sometimes</span>' : (G[k] === 'u' ? ' <span class="badge sug">Not sure</span>' : '')) + '</h4>' +
-          '<p><b>In this toolkit:</b></p><ul>' + kitsFor(k).map(([h, t]) => '<li><a href="' + h + '">' + D.esc(t) + '</a></li>').join('') + '</ul>' +
-          '<p><b>Ask for:</b> ' + D.esc(g.ask) + '</p><p class="small muted">' + D.esc(g.why) + '</p></div>';
+        return '<div class="gcard ' + G[k] + '"><h4>' + D.esc(G[k] === 'n' ? g.t : ((GAPQ.find(([x]) => x === k) || [])[1] || g.t)) + (G[k] === 's' ? ' <span class="badge sug">Sometimes</span>' : (G[k] === 'u' ? ' <span class="badge sug">Not sure</span>' : '')) + '</h4>' +
+          (G[k] === 'u' ? '<p><b>Find out first:</b> whether this exists in your department, and how a resident gets a place. Ask a senior resident, your guide or whoever coordinates postgraduate teaching. Sometimes it exists and nobody has said how to reach it. Then come back and change this answer.</p>' : (G[k] === 's' ? '<p>You said this happens sometimes. Note when it happened and when it was cancelled: two dated examples are easier to act on than "not enough".</p>' : '')) + '<p><b>In this toolkit' + (G[k] === 'u' ? ', meanwhile' : '') + ':</b></p><ul>' + kitsFor(k).map(([h, t]) => '<li><a href="' + h + '">' + D.esc(t) + '</a></li>').join('') + '</ul>' +
+          (G[k] === 'u' ? '' : '<p><b>Ask for:</b> ' + D.esc(g.ask) + '</p>') + '<p class="small muted">' + D.esc(g.why) + '</p></div>';
       }).join('');
     $('gCopy').addEventListener('click', () => {
       const grp = (v) => GAPQ.filter(([k]) => G[k] === v).map(([, t]) => '- ' + t);
       const lines = ['What I can get in my training (from Department Without Walls)', ''];
       if (cnt.r) lines.push('Regularly:', ...grp('r'), '');
       if (cnt.s) lines.push('Sometimes:', ...grp('s'), '');
-      if (cnt.n) lines.push('Not available:', ...grp('n'), '');
+      if (cnt.n) lines.push('Not available:', ...grp('n'), ''); if (cnt.u) lines.push('Not sure whether these exist here, or how a resident gets a place:', ...grp('u'), ''); if (n < GAPQ.length) lines.push('Not answered: ' + (GAPQ.length - n) + ' of ' + GAPQ.length + '.', '');
       const asks = GAPQ.filter(([k]) => G[k] === 'n' || G[k] === 's').map(([k]) => '- ' + GAP[k].ask);
-      if (asks.length) lines.push('What I would like to ask for:', ...asks);
+      if (asks.length) lines.push('What I would like to ask for:', ...asks); if (cnt.u) lines.push('', 'What I would like to find out: whether the things I was not sure of are available here, and how a resident gets a place.');
       D.copy(lines.join('\n'));
     });
   }

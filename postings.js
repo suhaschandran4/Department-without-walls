@@ -147,7 +147,7 @@
     foren: ['If you see little forensic work', [
       'Ask for two weeks at the nearest state psychiatric hospital, where court-ordered admissions and certificates are routine.',
       'Go with a consultant who is summoned to court, and sit in on a medical board or a disability board.',
-      'Read five real reports with your consultant, with the names removed: fitness to stand trial, a disability certificate, a capacity assessment, a fitness certificate and a reply to a court.',
+      'Read five reports with your consultant: fitness to stand trial, a disability certificate, a capacity assessment, a fitness certificate and a reply to a court. Use written examples, or real ones only as your department\'s rules allow and with every detail that could identify a person removed. A name is not the only such detail.',
       'Write one practice report of each kind and have it corrected.']],
     psy: ['If there is no clinical psychologist', [
       'Ask your HOD to arrange sessions with a psychology department or a nearby institution, in person or online.',

@@ -350,6 +350,8 @@
   renderLib(); renderAtt();
   const h = (location.hash || '').slice(1);
   if (/^[sjk]\d+$/.test(h)) { openItem(h, 'cal'); }
+  /* 0.43: choosing another session from Search changed the address and left the earlier kit on the screen. The page now follows the address, Back and Forward included. If another tab is open, the calendar is shown first. */
+  window.addEventListener('hashchange', () => { const x = (location.hash || '').slice(1); if (/^c\d+$/.test(x)) { try { history.replaceState(null, '', '#library'); window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} openItem(x, 'lib'); return; } if (!/^[sjk]\d+$/.test(x)) return; const cal43 = document.getElementById('calendar'); if (cal43 && cal43.hidden) { try { history.replaceState(null, '', '#calendar'); window.dispatchEvent(new HashChangeEvent('hashchange')); history.replaceState(null, '', '#' + x); } catch (e) {} } openItem(x, 'cal'); });
 
   /* ---------- prepare a presentation ---------- */
   const PREP = {
