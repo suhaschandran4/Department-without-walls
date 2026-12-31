@@ -731,7 +731,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked attribution audio aware baked bashed basis beard beast become beside biased binding bitter black bland blink bloody blush booth boring brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel license liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsons party patent patil peace pearson plainer plane planes plant plants plates plots plugs poison polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm relaxed relief remote rending repent replay replied resort resorting resorts reusing reword rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unavoidable undid unfit unite users vague valve valves verses vital voter waist waiting warms warns warps whale whole withheld woken woods wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked audio aware baked bashed basis beard beast become beside bfound biased binding bitter black bland blink bloody blush booth boring bread brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract contracts convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing donor drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication foster fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel lifts liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsed parsons party passer patent patil peace pearson plainer plane planes plant plants plates plots plugs poison polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm refute relaxed relief remote render rending repent replay replied resort resorting resorts reusing reword rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming selfw semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skips skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports spout squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stranger stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unable unavoidable undid unfit unite users vague valve valves verses vital voter waist wanting warms warns warps wasting whale whole withheld woken woods wording world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -783,7 +783,7 @@
     var q = document.getElementById('sq'), r = document.getElementById('sres');
     var show = function () {
       var v = q.value.trim(); if (!v) { r.innerHTML = '<li class="muted">A task, a topic or a tool. For example: discharge summary, catatonia, sample size.</li>'; return; }
-      var hits = runSearch(v), used = '', ft = D.ftFind ? D.ftFind(v) : [];
+      var hits = D.withLead45 ? D.withLead45(v, runSearch(v)) : runSearch(v), used = '', ft = D.ftFind ? D.ftFind(v) : [];
       if (!hits.length && !ft.length) { used = respell(v); hits = used ? runSearch(used) : []; if (!hits.length) used = ''; else if (D.ftFind) ft = D.ftFind(used); }
       r.innerHTML = (hits.length || ft.length) ? (used ? '<li class="muted sfix">No match for <b>' + D.esc(v) + '</b>. Showing <b>' + D.esc(used) + '</b> instead.</li>' : '') + hits.map(function (e) { return '<li><a href="' + e[1] + '"><span>' + D.esc(e[0]) + '</span><small>' + D.esc(e[2]) + '</small></a></li>'; }).join('') + (D.ftList ? D.ftList(ft, hits) : '') : '<li class="muted">Nothing found. Try a shorter word.</li>';
     };
@@ -4994,3 +4994,306 @@
   }
 })();
 /* ---- TAIL44 end ---- */
+
+/* ---- TAIL45 begin: PG 0.45, Faculty 0.37, 31 December 2026. From an outside audit of PG 0.44 and Faculty 0.36, each finding tried here first
+   (qa/repro45.py, qa/plans45.py, qa/r45/). Nothing here is kept or sent, and nothing typed goes into an address.
+   1. What the words may mean. A phrase whose meaning is uncertain ("I am struggling", "not responding", "I made a mistake") used to lead with a study
+      page. It now gets a short note that asks who or what is meant and offers each route. A list of phrases can never be complete, and the notes say
+      that the hospital's own route comes first. Words about a thesis guide no longer bring up the note about a senior on duty.
+   2. One answer in every box. The Faculty home page's task box and the Tools desk's two boxes, and in PG the "seen today" box, show the same note
+      as Search for the same words. For words about something that has just happened they show the note and nothing beside it.
+   3. Faculty: a form opened by its own address names itself in the tab and carries the review status of the part it belongs to. With withhold: true,
+      a form whose part is held back is held back on the Tools desk too.
+   4. Faculty: the observation loop writes its choice into the address (the name of the choice only), so a reload or a copied link opens the same one.
+   5. Faculty: "Download all as one Word file" asks first, and says how many entries the file will hold.
+   6. PG: a DNB date that is only a planning estimate says so in its title, so the calendar entry and the printout say it too.
+   7. "Copy this" buttons for the two short templates on the About page.
+   8. A sheet to print and fill in by hand: the part of the page marked for it, alone on the paper, with the edition, the version and the day. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var file = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
+  var ev = function (q) { return D.searchEvent44 ? D.searchEvent44(q) : ''; };
+
+  /* ---------- 1. what the words may mean ---------- */
+  var SELFW = /\b(struggl\w*|not coping|can.?t cope|cannot cope|overwhelm\w*|exhaust\w*|burn(t|ed|ing)? ?out|too tired|so tired|very tired|always tired|personal (support|help)|need(ing)? support|support for (me|myself)|someone to talk to|want to (quit|leave|give up|resign)|thinking of (leaving|quitting|resigning)|can.?t do this|cannot do this|can.?t (take|manage) (it|this)( any ?more)?|lonely|homesick|distress\w*|breaking down|crying|in tears)\b/i;
+  var IME = /(^|\s)(i|i.?m|im|me|myself|my own)(\s|$|[.,!?])/i;
+  var STUDY = /\b(statistic\w*|stats|thesis|dissertation|exams?|viva|seminars?|paper|journal|research|protocol|synopsis|writing|present\w*|english|reading|sample size|spss|analys[ie]s|p.?values?|theory|mcqs?|osces?|logbook|phenomenology|formulation|psychopharmacology|pharmacology|psychotherapy|neurology|interview\w*)\b/i;
+  var LEARNER = /\b(residents?|pgs?|students?|trainees?|juniors?|fellows?|mentees?|batch)\b/i;
+  var BARE = /^\s*(is |are |he is |she is |they are |still )?(not|n.?t) (responding|answering|replying)\s*[?.!]*\s*$|^\s*no (response|reply|answer)\s*[?.!]*\s*$/i;
+  var GUIDE = /\b(thesis|guide|co.?guide|research supervisor|dissertation)\b/i;
+  var ONDUTY = /\b(patients?|pt|duty|on.?call|night|ward|emergency|casualty|icu|admission|urgent)\b/i;
+  var QUIET = /\b(not|n.?t|never|no|hard|un)\w*\s+(to\s+)?(respond\w*|repl\w*|answer\w*|reach\w*|available|meet\w*|read\w*)\b|\bunreachable\b|\bignor\w*\b|\bno (reply|answer|response)\b|\bdoes not (reply|answer|respond|meet)\b/i;
+  var MISTAKE = /\b(i|we)\b[^.]{0,24}\b(made|make|did|committed)\b[^.]{0,16}\b(mistake|error|blunder)\b|\bmy (mistake|error)\b|\bi (was|got it) wrong\b/i;
+
+  var AMB = FA ? [
+    [function (q) { return BARE.test(q); }, 'Who is not responding?',
+      'A patient or a resident who cannot be roused: use your hospital\u2019s emergency route now. This toolkit does not provide care or a helpline. For anything else, choose below.',
+      [['supervision.html#calls', 'A resident is calling about a patient'], ['assessment.html#feedback', 'A resident who does not respond to feedback'], ['research.html#trouble', 'A thesis student who has gone quiet']]],
+    [function (q) { return LEARNER.test(q) && /\bstruggl\w*/i.test(q); }, 'Support and learning are two questions',
+      'Ask first whether the resident is all right, and only then what they have not yet learned. The first page is about the person. The second is about the training.',
+      [['safe.html#distress', 'The person: a resident in distress, what to do first'], ['development.html#stalls', 'The training: when progress stalls, opportunity first']]],
+    [function (q) { return MISTAKE.test(q) && !LEARNER.test(q); }, 'What kind of mistake?',
+      'If a patient may have been affected, follow your hospital\u2019s reporting procedure first. This toolkit does not replace it.',
+      [['safe.html#errors', 'An error in care: what the department does next'], ['learning.html#retraction', 'Something you taught that was wrong: taking it back'], ['commons.html#wellbeing', 'For you: looking after yourselves']]],
+    [function (q) { return IME.test(q) && SELFW.test(q) && !LEARNER.test(q) && !STUDY.test(q); }, 'Is this about you, or about a resident?',
+      'This edition is written for teachers at work. It does not provide care or a helpline. If you are at risk now, use your hospital\u2019s emergency route or tell a person you trust today.',
+      [['commons.html#wellbeing', 'For you: looking after yourselves, and what a department can change'], ['safe.html#distress', 'For a resident: a resident in distress, what to do first']]]
+  ] : [
+    [function (q) { return BARE.test(q); }, 'Who, or what, is not responding?',
+      'A patient who cannot be roused: call your senior or use your unit\u2019s emergency route now. This toolkit does not provide care or a helpline. For anything else, choose below.',
+      [['practice.html#calls', 'A senior who is not answering: who to call next, and what to say'], ['thesis.html#stuck', 'A thesis guide who is hard to reach'], ['seen.html#today:trd', 'Depression that is not responding to treatment'], ['seen.html#today:trs', 'Schizophrenia that is not responding to treatment']]],
+    [function (q) { return IME.test(q) && SELFW.test(q) && !STUDY.test(q); }, 'If this is about you',
+      'Start with the first page below: first steps, and who can help inside and outside your department. This toolkit cannot tell you whether to carry on with a duty. If you are not sure, tell your senior or whoever is in charge of the roster now. If you meant a subject you find hard, add its name: for example "struggling with statistics".',
+      [['seen.html#hard', 'When the training is the hard part: first steps and who can help'], ['seen.html#rules', 'Leave and hours: what the regulation says']]]
+  ];
+  function amb(q) {
+    for (var i = 0; i < AMB.length; i++) if (AMB[i][0](q)) return { title: AMB[i][1], text: AMB[i][2], links: AMB[i][3], amb: 1 };
+    return null;
+  }
+  var LEAD = FA ? [
+    [function (q) { return /\bfeedback\b/i.test(q) && /\b(not respond\w*|no change|not chang\w*|not improv\w*|ignor\w*|not listen\w*|does not (listen|work)|doesn.?t (listen|work)|not working|same mistakes?|again and again)\b/i.test(q); },
+      [['Feedback that helps', 'assessment.html#feedback', 'Tool', ''], ['What did I supply? Before you judge a second attempt', 'assessment.html#supplied', 'Tool', ''], ['When progress stalls: opportunity first', 'development.html#stalls', 'Tool', '']]],
+    [function (q) { return /\b(paper|manuscript|article|submission)\b[^.]{0,30}\breject\w*|\breject\w*\b[^.]{0,30}\b(paper|manuscript|article|journal)\b|\bdesk reject\w*/i.test(q); },
+      [['Conferences and journals', 'academy.html#conf', 'Tool', ''], ['Reviewing a manuscript: what a reviewer looks for', 'academy.html#peer', 'Tool', '']]]
+  ] : [
+    [function (q) { return GUIDE.test(q) && QUIET.test(q) && !ONDUTY.test(q); },
+      [['When the thesis is stuck: my guide is hard to reach', 'thesis.html#stuck', 'Tool', '']]],
+    [function (q) { return /\bchild (sexual )?abuse\b|\babused child\b|\bchild protection\b|\bsafeguarding\b/i.test(q) && !/\b(seminar|kit|lecture|class|reading|topic|chapter|mcqs?|exam|viva|journal)\b/i.test(q); },
+      [['A concern about abuse or neglect: what to do today', 'seen.html#today:abuse', 'Tool', '']]],
+    [function (q) { return /\bpresent(ing)? (a |the |my |your )?(case|patient|long case|short case)\b|\bcase presentation\b/i.test(q); },
+      [['Presenting a case: the order, then the interruption', 'cases.html#present', 'Tool', '']]],
+    [function (q) { return /\b(paper|manuscript|article|submission)\b[^.]{0,30}\breject\w*|\breject\w*\b[^.]{0,30}\b(paper|manuscript|article|journal)\b|\bdesk reject\w*/i.test(q); },
+      [['Journals and reviewers', 'thesis.html#journal', 'Tool', ''], ['Thesis to paper', 'thesis.html#paper', 'Tool', '']]]
+  ];
+  function lead(q) {
+    var out = [];
+    LEAD.forEach(function (l) { if (l[0](q)) l[1].forEach(function (e) { out.push(e); }); });
+    return out;
+  }
+  D.searchLead45 = function (q) { q = String(q || ''); return ev(q) ? [] : lead(q); };
+
+  var help1 = D.searchHelp, run1 = D.runSearch;
+  if (typeof help1 === 'function') {
+    D.searchHelp = function (q) {
+      q = String(q || '');
+      var h = help1(q);
+      /* words about a thesis guide are not a call that a senior on duty has not answered. Any word about a patient or a duty keeps the note. */
+      if (h && !ev(q) && /not answering/i.test(h.title || '') && GUIDE.test(q) && !ONDUTY.test(q)) h = null;
+      /* Faculty: "I am burnt out" is about the teacher, and the older note is about a resident */
+      if (FA && h && /^A resident who is struggling$/.test(h.title || '') && IME.test(q) && !LEARNER.test(q)) h = null;
+      return h || amb(q);
+    };
+  }
+  /* the leading results are put in front of whatever the search found, in the search box itself (one line of shell.js calls this) and for every other box */
+  D.withLead45 = function (q, r) {
+    r = r || []; var p = D.searchLead45(q);
+    if (!p.length) return r;
+    return p.concat(r.filter(function (e) { return !p.some(function (x) { return x[1] === e[1]; }); })).slice(0, 14);
+  };
+  if (typeof run1 === 'function') D.runSearch = function (q) { return D.withLead45(q, run1(q) || []); };
+
+  /* ---------- 2. one answer in every box ---------- */
+  function noteHTML(h) {
+    return '<b>' + esc(h.title) + '</b>' + (h.text ? '<p style="margin:4px 0 6px">' + esc(h.text) + '</p>' : '') +
+      '<ul style="margin:6px 0 0 18px">' + (h.links || []).map(function (l) { return '<li><a href="' + esc(l[0]) + '">' + esc(l[1]) + '</a></li>'; }).join('') + '</ul>';
+  }
+  /* input: the box. where(): the node the note goes straight after, asked each time because a page may move its box after loading. hide: what is hidden while the words are about something that has just happened. */
+  function attach(input, where, hide) {
+    if (!input || input._n45) return; input._n45 = 1;
+    var note = document.createElement('div'); note.className = 'note warn n45'; note.setAttribute('role', 'status'); note.hidden = true;
+    var put = function () { var a = where(note); if (a && a.parentNode && a.nextElementSibling !== note) a.parentNode.insertBefore(note, a.nextSibling); };
+    put();
+    var run = function () {
+      put();
+      var q = (input.value || '').trim(), h = q && D.searchHelp ? D.searchHelp(q) : null, e = !!(h && ev(q));
+      if (h) { var html = noteHTML(h) + (e ? '<p class="small" style="margin:8px 0 0">For these words this box shows only this note.</p>' : ''); if (note.innerHTML !== html) note.innerHTML = html; }
+      note.hidden = !h;
+      (hide ? hide() : []).forEach(function (el) { if (el) el.classList.toggle('h45', e); });
+    };
+    input.addEventListener('input', run); input.addEventListener('change', run); input.addEventListener('search', run);
+    window.addEventListener('hashchange', function () { setTimeout(run, 120); });
+    setTimeout(run, 60); setTimeout(run, 900);
+    return run;
+  }
+  function boxes() {
+    var after = function (el) { return function () { return el.closest('.field') || el; }; };
+    if (FA) {
+      var tq = $('taskQ'), tm = $('taskMsg');
+      if (tq && tm) attach(tq, function (n) { var p = tm.previousElementSibling; return p === n ? p.previousElementSibling : p; }, function () { return [tm]; });
+      var a = $('tlTop'); if (a) attach(a, after(a));
+      var b = $('tlQ'); if (b) attach(b, after(b), function () { return [$('tlOut'), $('tlN')]; });
+    } else {
+      var dq = $('deskQ');
+      if (dq) attach(dq, function (n) { var none = $('sqNone'); if (none) { var p = none.previousElementSibling; return p === n ? p.previousElementSibling : p; } return dq.closest('form') || dq.closest('.field') || dq; }, function () { return [$('sqNone')]; });
+    }
+  }
+  boxes(); setTimeout(boxes, 500); setTimeout(boxes, 1500);
+
+  /* ---------- 3. Faculty: a form opened by its own address ---------- */
+  if (FA && file === 'tools.html') {
+    var base45 = document.title, CFG = D.CFG || {};
+    var form45 = function () {
+      var h = (location.hash || '').slice(1), id = h.indexOf('f:') === 0 ? h.slice(2) : '', F = id ? (window.DWWF_FORMS || {})[id] : null, view = $('toolView');
+      try { document.title = F ? F.t + ' | ' + base45 : base45; } catch (e) {}
+      if (!F || !view || view.querySelector('.fs45')) return;
+      var room = F.room || '', sid = room ? room.replace(/\.html#?/, '.').replace(/\.$/, '') : '';
+      var held = !!(CFG.withhold && sid && D.riskOf && D.riskOf(sid, room) === 3 && !((CFG.credits || {})[sid] || {}).r && !/^safe\.html#distress$/.test(room));
+      var d = document.createElement('div'); d.className = 'fs45';
+      d.innerHTML = '<p class="small" style="margin:0 0 6px">' + (room
+        ? 'This form belongs to a part of this edition that has guidance around it. Its review status is that part\u2019s, shown here. <a href="' + esc(room) + '">Read that part before the form is used</a>.'
+        : 'This form stands alone on the Tools desk. Its review status is shown here.') + '</p>' + (D.stamp ? D.stamp(sid || 'tools', F.t) : '') +
+        '<p class="small muted" style="margin:6px 0 0">A form is a prompt for your department\u2019s own decisions. Your hospital\u2019s procedures come first. It is not an assessment record and not a clinical protocol.</p>';
+      var first = view.firstElementChild; view.insertBefore(d, first ? first.nextSibling : null);
+      if (held) { var f = view.querySelector('[data-form]'); if (f) f.innerHTML = '<div class="note warn"><p><b>Held back until a teacher has checked it.</b> This form belongs to a part that bears on safety in real care or on the law, and no reviewer has been recorded for that part yet. Follow your hospital\u2019s own procedure.</p></div>'; }
+    };
+    window.addEventListener('hashchange', function () { setTimeout(form45, 0); });
+    setTimeout(form45, 0); setTimeout(form45, 400);
+  }
+
+  /* ---------- 4. Faculty: the observation loop keeps its choice in the address ---------- */
+  if (FA) setTimeout(function () {
+    var pick = $('lpPick'), L = window.DWWF_LOOP || []; if (!pick || !L.length) return;
+    var SKIP = { the: 1, and: 1, with: 1, what: 1, that: 1, from: 1, into: 1, keep: 1, stay: 1, does: 1, not: 1, are: 1, was: 1, instead: 1, misses: 1, mixes: 1, uses: 1, use: 1, run: 1, runs: 1, going: 1, has: 1, too: 1, much: 1, but: 1 };
+    var used = {}, keys = L.map(function (x, i) {
+      var w = String(x.t || '').toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(function (s) { return s.length > 2 && !SKIP[s]; }).slice(0, 3).join('-') || ('choice-' + (i + 1));
+      while (used[w]) w += '-2'; used[w] = 1; return w;
+    });
+    var fromHash = function () { var m = /^#loop:([a-z0-9-]+)$/.exec(location.hash || ''); if (!m) return; var i = keys.indexOf(m[1]); if (i >= 0 && String(pick.value) !== String(i)) { pick.value = String(i); pick.dispatchEvent(new Event('change', { bubbles: true })); } };
+    pick.addEventListener('change', function () { var k = keys[+pick.value]; if (!k) return; try { history.replaceState(null, '', '#loop:' + k); } catch (e) {} });
+    var p = document.createElement('p'); p.className = 'small muted'; p.id = 'lpAddr45'; p.style.margin = '6px 0 0';
+    p.textContent = 'The address of this page names the choice above and nothing else, so a link you copy opens the same one. Nothing about any resident is in it.';
+    var f = pick.closest('.field'); if (f && !$('lpAddr45')) f.parentNode.insertBefore(p, f.nextSibling);
+    window.addEventListener('hashchange', fromHash); fromHash();
+  }, 120);
+
+  /* ---------- 5. Faculty: one file with every saved entry asks first ---------- */
+  if (FA) document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b || b._ok45 || !/^Download all as one Word file$/.test((b.textContent || '').trim()) || !D.modal) return;
+    var box = b.closest('.panel') || document, items = box.querySelectorAll('.loglist li'), n = items.length;
+    if (!n) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    D.modal('One file with every saved entry', '<p style="margin-top:0">This file will hold all <b>' + n + '</b> ' + (n === 1 ? 'entry' : 'entries') + ' saved in this list on this device, one after another.</p>' +
+      '<p>A file like this is easy to forward and hard to take back. If one person needs one entry, open that entry and download it alone.</p>' +
+      '<p class="small muted" style="margin-bottom:0">Once downloaded, the file is outside the toolkit: it stays wherever your device saved it until you delete it.</p>',
+      [{ label: 'Cancel' }, { label: 'Download all ' + n, primary: true, fn: function () { b._ok45 = 1; try { b.click(); } finally { b._ok45 = 0; } } }]);
+  }, true);
+
+  /* ---------- 6. PG: a planning estimate says so in its title ---------- */
+  if (!FA && typeof D.milestones === 'function' && !D.milestones.m45) {
+    var ms0 = D.milestones;
+    D.milestones = function () {
+      var L = ms0.apply(this, arguments) || [];
+      L.forEach(function (m) { if (m && m.cf && m.t && !/^Planning estimate: /.test(m.t)) m.t = 'Planning estimate: ' + m.t; });
+      return L;
+    };
+    D.milestones.m45 = true;
+  }
+
+  /* ---------- 7. copy a short template ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-copy45]') : null; if (!b) return;
+    var src = $(b.getAttribute('data-copy45')); if (!src) return;
+    var t = (src.innerText || src.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+    if (D.copy) D.copy(t); else if (navigator.clipboard) navigator.clipboard.writeText(t);
+  });
+
+  /* ---------- 8. a sheet to print and fill in by hand ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-print45]') : null; if (!b) return;
+    var src = $(b.getAttribute('data-print45')); if (!src) return;
+    var h = $('printHost'); if (!h) { h = document.createElement('div'); h.id = 'printHost'; document.body.appendChild(h); }
+    var ver = (D.CFG && D.CFG.version) || '', day = D.fmt && D.today ? D.fmt(D.today()) : '';
+    h.innerHTML = '<div class="sheet45">' + src.innerHTML + '<p class="s45foot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' Edition' + (ver ? ' ' + esc(ver) : '') + (day ? '. Printed on ' + esc(day) : '') +
+      '. Filled in by hand: the toolkit keeps none of it. Your hospital\u2019s own procedure comes first.</p></div>';
+    document.documentElement.classList.add('printhost');
+    var done = function () { document.documentElement.classList.remove('printhost'); h.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    if (D.inClaude) { done(); if (D.printPage) D.printPage(); return; }
+    try { window.print(); } catch (x) { done(); }
+    setTimeout(done, 60000);
+  });
+})();
+/* the new parts, by name, for Search */
+(function () { var D = window.DWW; if (!D) return; var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
+    ['The department is the case: five short rounds', 'department.html#deptcase', 'Exercise', 'department is the case rounds whose words bus to work stronger resident simpson paradox clinic that got faster waiting list thursday class blind spot patient version recovery assessment bias examiner wrong'],
+    ['What has nobody watched yet?', 'department.html#watched', 'Tool', 'missing opportunity blind spot audit never observed family meeting direct observation opportunity to learn eight rungs sheet print'],
+    ['One question for the end of a week', 'safe.html#familytest', 'Tool', 'hidden curriculum what residents learn from watching us own family role model'],
+    ['For the duty room: a sheet your unit fills in by hand', 'department.html#unitsheet', 'Sheet', 'on call card numbers contacts duty room poster wall extension security casualty who to call unit sheet print blank local services'],
+    ['Four broad seminars, four small tasks', 'teaching.html#smalltasks', 'Exercise', 'perinatal timeline old age geriatric medicines lists forensic report sentence malingering child adolescent trial claim one minute check exit task'],
+    ['What did I supply? Before you judge a second attempt', 'assessment.html#supplied', 'Exercise', 'prompt cue hint supplied teacher reasoning second attempt improves only when prompted whose thinking transfer'],
+    ['"34 of what?": the first question of a recruitment meeting', 'research.html#ofwhat', 'Tool', 'denominator recruitment target 122 97 screened eligible consented usable attrition loss behind thesis meeting'],
+    ['A journal club in five minutes, with nothing but a room', 'teaching.html#fivejc', 'Tool', 'five minute journal club no equipment attrition missing randomised retention forty'],
+    ['Teaching in the minutes you have: six cards', 'teaching.html#minutes', 'Tool', 'no time protected time one question note remote telephone do not know one patient mini-cex cbd monday orientation'],
+    ['Two readings before a mark', 'exams.html#tworeadings', 'Exercise', 'examiner fluency eloquent delivery accent language second calibrate disagreement re-mark'],
+    ['Twelve situations few teachers were prepared for', 'academy.html#twelve', 'Tool', 'unprepared impressive reasons poorly two consultants disagree frightened head overburdened wrong explanation statistician prompted five minutes disagrees'],
+    ['When the mentor later examines', 'mentoring.html#twohats', 'Tool', 'mentor examiner conflict of role two hats private notes confidential step aside recuse'],
+    ['Before your department uses it: one page', 'department.html#onepage', 'Tool', 'head of department hod dean adopt adoption brief inspector logbook what it is not'],
+    ['Left out on purpose, and not here yet', 'about.html#leftout', 'About', 'refuse refusal never will not build declined missing gaps backlog incomplete licence maintainer kept']
+  ] : [
+    ['Before a patient leaves your hands: four lines', 'seen.html#whatnext', 'Tool', 'what happened next handover outcome follow up expect surprise formulation uncertain decision and outcome good decision bad outcome'],
+    ['The department is the case: five short rounds', 'common.html#deptcase', 'Exercise', 'department is the case rounds whose words bus to work stronger resident simpson paradox clinic that got faster waiting list thursday class blind spot patient version recovery assessment bias'],
+    ['Who to call: a sheet to print and fill in by hand', 'practice.html#unitsheet', 'Sheet', 'on call card numbers contacts duty room poster wall extension security casualty who to call unit sheet print blank local services'],
+    ['Four broad seminars, four small tasks', 'academics.html#smalltasks', 'Exercise', 'perinatal timeline old age geriatric medicines lists forensic report sentence malingering child adolescent trial claim one minute check exit task'],
+    ['The second attempt: the same skill, a different case', 'cases.html#secondtry', 'Exercise', 'second attempt prompt cue hint whose thinking teacher supplied transfer reasoning source attribution agenda denominator independent'],
+    ['Six numbers that are not the same number: screened, eligible, approached, consented, usable, analysed', 'thesis.html#denominators', 'Tool', 'denominator screened eligible approached consented usable analysed attrition loss recruitment target 97 122'],
+    ['When the day does not go to plan: twelve short cards', 'seen.html#offplan', 'Tool', 'notes missing file lost two seniors disagree conflicting advice handover intern non-psychiatrist covering unit senior in meeting recording phone think far away telephone advice late information first day missed something'],
+    ['Left out on purpose, and not here yet', 'about.html#leftout', 'About', 'refuse refusal never will not build declined missing gaps backlog incomplete licence maintainer kept']
+  ]);
+})();
+/* ---- TAIL45 end ---- */
+
+/* ---- TAIL46 begin: PG 0.46, Faculty 0.38, 31 December 2026 (evening). Two entries for Search: the licence and the dedication. Nothing is kept or sent. */
+(function () { var D = window.DWW; if (!D) return;
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat([
+    ['Licence: how you may use this toolkit', 'about.html#licence', 'About', 'licence license copyright creative commons cc by nc sa photocopy photocopies print copy share reuse adapt translate credit attribution commercial sell permission terms logo'],
+    ['Dedication', 'about.html#dedication', 'About', 'dedication dedicated teachers ashok manohari']
+  ]);
+})();
+/* ---- TAIL46 end ---- */
+
+/* ---- TAIL47 begin: PG 0.47, Faculty 0.39, 31 December 2026 (night). Entries for Search, and a link to a part inside a closed panel opens that panel. Nothing is kept or sent. */
+(function () { var D = window.DWW; if (!D) return; var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
+    ['You have just been asked to…', 'academy.html#asked', 'Tool', 'new role responsibility asked first time navigator examiner judge chair committee inspector assessor panel reviewer editor keynote moderator organiser coordinator convenor office bearer'],
+    ['Before any new role: seven questions', 'academy.html#sevenq', 'Tool', 'committee member terms of reference remit confidentiality conflict of interest decline say no ethics committee iec internal committee posh anti-ragging safeguarding'],
+    ['First times: cards for roles nobody trained you for', 'academy.html#firsts', 'Tool', 'programme director coordinator inspection inspector assessor interview selection panel sponsor grant principal investigator research group donor csr fundraising mou visitor observer only psychiatrist technology app ai buy book editor leaflet patient education committee chair policy sabbatical association return after leave rejected unsuccessful mid career advisory board ngo school company correction erratum'],
+    ['Two roles at once: ten pairs that pull against each other', 'academy.html#rolepairs', 'Tool', 'conflict of interest dual role recuse step aside mentor examiner researcher ethics committee'],
+    ['Ending a role: what the next person needs', 'academy.html#handingover', 'Tool', 'handover hand over role successor leaving stepping down term ends'],
+    ['Fifteen minutes before', 'academy.html#fifteen', 'Tool', 'just before keynote viva meeting interview workshop nervous last minute'],
+    ['A journalist has just called', 'academy.html#media', 'Tool', 'media press journalist reporter interview tv television newspaper podcast social media quote comment celebrity'],
+    ['Before you present or publish something you made', 'academy.html#invented', 'Tool', 'patent invention invented intellectual property ipr copyright scale app device inventor ownership disclosure'],
+    ['Giving a talk: one sentence first', 'academy.html#talk', 'Tool', 'keynote invited talk guest lecture slides presentation speaker hostile question projector'],
+    ['Twelve pulls on a judge', 'academy.html#judgepull', 'Exercise', 'judge judging bias poster paper award fluent english two abstracts calibrate'],
+    ['A workshop is not a long lecture', 'teaching.html#workshop', 'Tool', 'workshop design facilitator run sheet task debrief'],
+    ['Teaching doctors who are not psychiatrists', 'teaching.html#nonpsych', 'Tool', 'primary care doctors medical officers interns physicians paediatricians district on-consultation training nimhans see try do'],
+    ['Elicit, do not teach', 'exams.html#elicit', 'Exercise', 'examiner viva leading question prompt rescue drill'],
+    ['Three minutes before the first candidate', 'exams.html#biasbrief', 'Tool', 'examiner bias brief first impression language accent nerves anxiety tired marking previous candidate'],
+    ['The last month, and after the result', 'exams.html#lastmonth', 'Tool', 'final examination last month failed fail unsuccessful next attempt result passed'],
+    ['The work nobody counts', 'department.html#uncounted', 'Tool', 'invisible labour uncounted work roster minutes fair share rotation'],
+    ['What can we stop doing?', 'department.html#stop', 'Exercise', 'stop doing subtraction forms registers meetings duplicate paperwork'],
+    ['Before a teacher leaves: seven questions', 'department.html#legacy', 'Tool', 'retire retirement senior teacher leaving wisdom memory']
+  ] : [
+    ['Thirty days before the examination', 'atlas.html#thirty', 'Tool', 'exam month final examination revision plan 30 days last month viva mind goes blank practical theory university'],
+    ['After the examination', 'planner.html#afterexam', 'Tool', 'after exam result waiting passed first three months letter to myself'],
+    ['The next attempt', 'planner.html#nextattempt', 'Tool', 'failed fail did not pass unsuccessful repeat supplementary result reappear exam examination the'],
+    ['Slips for two', 'common.html#slips', 'Tool', 'peer observation slip second reader handover night duty buddy checklist batchmate'],
+    ['The reverse viva', 'common.html#reverseviva', 'Tool', 'reverse viva think aloud ask the teacher change chairs'],
+    ['Two notebooks', 'record.html#twobooks', 'Tool', 'reflection private diary journal portfolio honest second notebook'],
+    ['Coming back after time away', 'seen.html#comingback', 'Tool', 'return back from after leave maternity parental illness gap rejoin break absence']
+  ]);
+  function open47() {
+    var id = (location.hash || '').slice(1); if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id)) return;
+    var el = document.getElementById(id); if (!el || !el.closest('[data-new45]')) return;
+    var d = el.closest('details'), hit = false;
+    while (d) { if (!d.open) { d.open = true; hit = true; } d = d.parentElement ? d.parentElement.closest('details') : null; }
+    if (hit) setTimeout(function () { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }, 80);
+  }
+  window.addEventListener('hashchange', function () { setTimeout(open47, 30); }); setTimeout(open47, 120);
+})();
+/* ---- TAIL47 end ---- */

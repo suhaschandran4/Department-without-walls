@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.44">
+<link rel="stylesheet" href="styles.css?v=0.47">
 <style>
 .route{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));position:relative;margin:20px 0 10px}
 .route::before{content:"";position:absolute;left:4.5%;right:4.5%;top:23px;height:6px;background:var(--line);border-radius:3px}
@@ -96,13 +96,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <a href="#feasibility">Feasibility check</a><a href="#design">Choose a design</a><a href="#sample-size">Sample size</a><a href="#protocol">Protocol builder</a><a href="#ethics">Ethics checklist</a><a href="#recruitment">Recruitment tracker</a><a href="#tests">Which test?</a><a href="#paper">Thesis to paper</a><a href="#small">Poster, letter, case report</a><a href="#clinic">Thesis Clinic form</a><a href="#stuck">Troubleshooting</a>
 <a href="#journal">Journals and reviewers</a><a href="#viva">Thesis viva</a></nav>
 
-<section id="feasibility" data-h="bb6dac7ec9">
+<section id="feasibility" data-h="b5a55b8852">
 <h3>Will it finish in time?</h3>
 <p class="muted" style="max-width:70ch">Most theses that overrun were never feasible. Put in honest numbers from your OPD or ward registers.</p>
 <div class="calc">
 <div class="panel">
 <div class="fields">
-<div class="field"><label for="fN">Sample size needed</label><input id="fN" type="number" min="1" inputmode="numeric"></div>
+<div class="field"><label for="fN">People with complete data needed<span class="hint">From your sample-size calculation: the number with complete data, not the number to approach</span></label><input id="fN" type="number" min="1" inputmode="numeric"></div>
 <div class="field"><label for="fPer">Patients you can screen in a week<span class="hint">Count them from the OPD or ward register</span></label><input id="fPer" type="number" min="0" step="0.5" inputmode="decimal"></div>
 <div class="field"><label for="fElig">Eligible after screening (%)<span class="hint">Meet every inclusion and no exclusion criterion</span></label><input id="fElig" type="number" min="0" max="100" inputmode="numeric"></div>
 <div class="field"><label for="fAgree">Of those eligible, agree to take part (%)</label><input id="fAgree" type="number" min="1" max="100" inputmode="numeric"></div>
@@ -137,7 +137,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="dOut"></div>
 </section>
 
-<section id="sample-size" hidden data-h="1d25db920b">
+<section id="sample-size" hidden data-h="d3705fb33e">
 <h3>Sample size</h3>
 <p class="muted" style="max-width:70ch">Choose your design, enter assumptions from published studies, and copy the worked sum into your protocol. Show it to a statistician before you freeze it.</p>
 <div class="calc">
@@ -185,18 +185,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="panel"><div id="iecList"></div><p class="small muted" id="iecCount" style="margin:8px 0 0"></p></div>
 </section>
 
-<section id="recruitment" hidden data-h="861dd2a4a8">
+<section id="recruitment" hidden data-h="bee3e85367">
 <h3>Recruitment tracker</h3>
-<p class="muted" style="max-width:70ch">Log recruits every week. The chart shows your plan, your progress and where your current pace will take you.</p>
+<p class="muted" style="max-width:70ch">Say what you are counting, then log that number every week. The chart shows your plan, your progress and where your current pace will take you.</p>
 <div class="calc">
 <div class="panel">
 <div class="fields">
-<div class="field"><label for="rTarget">Target sample</label><input id="rTarget" type="number" min="1" inputmode="numeric"></div>
+<div class="field"><label for="rTarget">Target<span class="hint">The same kind of number as you count each week</span></label><input id="rTarget" type="number" min="1" inputmode="numeric"></div>
+<div class="field"><label for="rKind">What you count each week</label><select id="rKind"><option value="">Choose one</option><option value="usable">People with complete, usable data</option><option value="consent">People who consented</option><option value="approach">People approached</option></select></div>
 <div class="field"><label for="rStart">Recruitment started</label><input id="rStart" type="date"></div>
 <div class="field"><label for="rEnd">Planned end</label><input id="rEnd" type="date"></div>
 </div>
-<h4 style="margin:6px 0">Add recruits</h4>
-<div class="fields"><div class="field"><label for="rDate">Week ending<span class="hint">A week is the seven days up to this date</span></label><input id="rDate" type="date"></div><div class="field"><label for="rN">Number recruited that week</label><input id="rN" type="number" min="0" inputmode="numeric"></div></div>
+<h4 style="margin:6px 0">Add a week</h4>
+<div class="fields"><div class="field"><label for="rDate">Week ending<span class="hint">A week is the seven days up to this date</span></label><input id="rDate" type="date"></div><div class="field"><label for="rN">Number that week</label><input id="rN" type="number" min="0" inputmode="numeric"></div></div>
 <button type="button" class="primary" id="rAdd">Add to log</button>
 <details style="margin-top:14px"><summary>Log entries</summary><div id="rLog"></div></details>
 </div>
@@ -211,6 +212,30 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="wnBox"></div>
 <!-- /x34:whonever -->
+<!-- x34:denominators -->
+<h3 style="margin-top:26px" id="denominators">Six numbers that are not the same number <span class="clock">3 min</span></h3>
+<p class="muted" style="max-width:76ch">Screened, eligible, approached, consented, with usable data, analysed. A study loses people between each pair, and a percentage means nothing until you know which of these it is a percentage of.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<div class="wrap36"><table class="t36"><thead><tr><th scope="col">Number</th><th scope="col">Who is in it</th><th scope="col">Where it is used in this toolkit</th></tr></thead><tbody>
+<tr><td>Screened</td><td>Everyone you looked at to see whether they could take part.</td><td>Feasibility check: "patients you can screen in a week".</td></tr>
+<tr><td>Eligible</td><td>Those who met your criteria.</td><td>Feasibility check: a percentage of those screened.</td></tr>
+<tr><td>Approached</td><td>Those you asked. In many studies this is everyone eligible.</td><td>Sample size: "plan to approach".</td></tr>
+<tr><td>Consented</td><td>Those who agreed.</td><td>Feasibility check: a percentage of those eligible.</td></tr>
+<tr><td>With usable data</td><td>Those whose forms are complete enough to analyse.</td><td>Sample size: "with complete data". Feasibility check: what you need. Recruitment tracker: one of three things it can count.</td></tr>
+<tr><td>Analysed</td><td>Those in the analysis you report. After follow-up this can be fewer again.</td><td>Your results table.</td></tr>
+</tbody></table></div>
+<p><b>A worked example, invented.</b> A sample-size calculation gives 97 people with complete data. In a week you can screen 10. Six in ten are eligible, seven in ten of those agree, and nine in ten of those give usable data. That is 10 x 0.60 x 0.70 x 0.90 = 3.78 people with usable data a week.</p>
+<ul>
+<li>97 with usable data takes 97 / 3.78 = 25.7, so 26 weeks.</li>
+<li>If 122 is copied in as the target, the same pace takes 33 weeks. Seven weeks of a thesis depend on the label.</li>
+<li>Of those eligible, 0.70 x 0.90 = 0.63 end up with usable data. That is a loss of 37 per cent, so about 154 people are approached to reach 97. A flat "20 per cent loss" would have said 122. Use one figure for loss and know where it came from. Do not apply both.</li>
+</ul>
+<p><b>Before you say you are behind.</b> Say which of the six you are counting, and which of the six your target is. Then say where people are being lost: fewer found, fewer eligible, fewer agreeing, or fewer finishing. Each has a different remedy, and a change to the protocol needs your guide and the ethics committee before it is made.</p>
+<p class="small">Ask a statistician to check the rounding and the figure for loss before it goes into a protocol. For guides, in the Faculty Edition: <a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/research.html#ofwhat">"34 of what?"</a>.</p>
+<p class="small muted">From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:denominators -->
 </section>
 
 <section id="tests" hidden data-h="b5e71037d7">
@@ -416,21 +441,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.47. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.44"></script>
-<script src="core.js?v=0.44"></script>
-<script src="shell.js?v=0.44"></script>
-<script src="learn.js?v=0.44"></script>
-<script src="thesis.js?v=0.44"></script>
-<script src="thesis2.js?v=0.44"></script>
-<script src="pdata.js?v=0.44"></script>
-<script src="forms.js?v=0.44"></script>
-<script src="more19.js?v=0.44"></script>
-<script src="sims35.js?v=0.44"></script>
-<script src="sims36.js?v=0.44"></script>
+<script src="config.js?v=0.47"></script>
+<script src="core.js?v=0.47"></script>
+<script src="shell.js?v=0.47"></script>
+<script src="learn.js?v=0.47"></script>
+<script src="thesis.js?v=0.47"></script>
+<script src="thesis2.js?v=0.47"></script>
+<script src="pdata.js?v=0.47"></script>
+<script src="forms.js?v=0.47"></script>
+<script src="more19.js?v=0.47"></script>
+<script src="sims35.js?v=0.47"></script>
+<script src="sims36.js?v=0.47"></script>
 </body>
 </html>

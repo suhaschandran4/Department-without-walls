@@ -37,15 +37,15 @@
     return {
       example: true, stage: 6,
       checks: { 0: [1, 1, 1, 1], 1: [1, 1, 1, 1], 2: [1, 1, 1, 1], 3: [1, 1, 1], 4: [1, 1, 1, 1, 1], 5: [1, 1, 1], 6: [1, 1, 0] },
-      feas: { n: 122, per: 10, elig: 60, agree: 70, keep: 90, follow: 0, win: 60, finer: { i: 'y', n: 'u', e: 'y', r: 'y' }, flags: { copyright: true } },
-      ss: { type: 'prop', v: { p: 50, d: 10, conf: 95, N: '', nr: 20 } },
+      feas: { n: 97, per: 10, elig: 60, agree: 70, keep: 90, follow: 0, win: 60, finer: { i: 'y', n: 'u', e: 'y', r: 'y' }, flags: { copyright: true } },
+      ss: { type: 'prop', v: { p: 50, d: 10, conf: 95, N: '', nr: 37 } },
       proto: {
         title: 'Medication adherence and its correlates in outpatients with bipolar disorder: a cross-sectional study at a tertiary hospital in South India',
         question: 'Among adult outpatients with bipolar disorder in remission, what proportion are not adherent to their mood stabiliser, and which clinical and social factors are associated with non-adherence?',
         aims: 'Aim: To study medication adherence and its correlates in outpatients with bipolar disorder.\n\nObjectives:\n1. To estimate the proportion of outpatients with bipolar disorder who are not adherent to their mood stabiliser.\n2. To compare clinical and sociodemographic factors between adherent and non-adherent patients.\n3. To study the association of insight and attitude to medication with adherence.'
       },
       iec: { protocol: 1, pis: 1, icf: 1, crf: 1, scales: 1, cv: 1, letters: 1, coi: 1, budget: 1, risk: 1, data: 1 },
-      rec: { target: 122, start: D.iso(start), end: D.iso(D.addDays(start, 7 * 60)), log: log },
+      rec: { target: 97, kind: 'usable', start: D.iso(start), end: D.iso(D.addDays(start, 7 * 60)), log: log },
       paper: {}
     };
   }
@@ -167,7 +167,7 @@
       else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
     });
     let h = '';
-    const need = [['n', 'the sample size'], ['per', 'the patients you can screen in a week'], ['agree', 'the share who agree'], ['win', 'the weeks you have']].filter(([k]) => F[k] === null).map((x) => x[1]);
+    const need = [['n', 'the number of people with complete data you need'], ['per', 'the patients you can screen in a week'], ['agree', 'the share who agree'], ['win', 'the weeks you have']].filter(([k]) => F[k] === null).map((x) => x[1]);
     if (bad.length) {
       h += '<p class="verdict r">Check the ' + (bad.length === 1 ? 'figure' : 'figures') + ' marked</p><p>No forecast is worked out while a figure is outside its range: ' + D.esc(bad.join('; ')) + '. Correct it and the forecast appears.</p>';
     } else if (!need.length) {
@@ -187,7 +187,7 @@
           '<div class="meter ' + (v[0] === 'g' ? '' : 'coral') + '" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(share * 100)) + '%"></i></div>' +
           '<p class="verdict ' + v[0] + '">' + D.esc(v[1]) + '</p>' +
           (blank.length ? '<p>This is what it would take if ' + (blank.length === 2 ? 'everyone screened were eligible and everyone who agreed gave usable data' : (F.elig === null ? 'everyone screened were eligible' : 'everyone who agreed gave usable data')) + '. That is rarely so. Put in your own figure and a verdict is given.</p>' : '') +
-          '<p>' + each + ' Recruiting ' + n + ' takes about ' + wRec + ' weeks.' + (fol ? ' The last person\'s follow-up ends in week ' + total + '.' : '') + '</p>' +
+          '<p>' + each + ' Reaching ' + n + ' people with usable data takes about ' + wRec + ' weeks.' + (fol ? ' The last person\'s follow-up ends in week ' + total + '.' : '') + '</p>' +
           '<p id="feasWin">' + (fol ? (lastIn >= 1 ? 'For the last follow-up to fit in ' + win + ' weeks, the last person has to be recruited by week ' + lastIn + '.' : 'Follow-up alone (' + fol + ' weeks) is as long as the time you have, so no one can be recruited and followed up within it.') + ' ' : '') +
           (share <= 1 ? 'Recruitment fits' + (fol ? ', and follow-up ends ' + (win - total) + ' weeks before the end of data collection' : ' with ' + (win - total) + ' weeks to spare') + '.' : 'As planned it runs ' + (total - win) + ' weeks past the time you have.') + ' Agree the date the data are locked with your guide.</p>' +
           '<p class="small">If recruitment runs at half that pace, as it often does at the start, it takes about ' + slow + ' weeks' + (slow > win ? ', which is more than you have' : '') + '.</p>' +
@@ -281,6 +281,8 @@
     }
     if (t === 'diag') {
       const Z = ZC[v.conf] || 1.96, se = num('se') / 100, sp = num('sp') / 100, d = num('d') / 100, pr = num('prev') / 100;
+      /* 0.45: a figure of 0 or 100 per cent used to leave the result blank, with nothing to say which box was wrong */
+      { const bad45 = [['se', 'Expected sensitivity'], ['sp', 'Expected specificity'], ['prev', 'Prevalence']].filter(([k]) => String(v[k] === undefined || v[k] === null ? '' : v[k]).trim() !== '' && !(num(k) > 0 && num(k) < 100)); if (bad45.length) return { err: bad45.map((x) => x[1]).join(' and ') + ' must be more than 0% and less than 100%. At exactly 0% or 100% this formula gives zero, which is not a sample size. Use the figure from your source study, and cite it.' }; }
       if (!(se > 0 && se < 1 && sp > 0 && sp < 1 && d > 0 && pr > 0 && pr < 1)) return null;
       const a = Z * Z * se * (1 - se) / (d * d), b = Z * Z * sp * (1 - sp) / (d * d); const nSe = Math.ceil(a / pr), nSp = Math.ceil(b / (1 - pr)); const n = Math.max(nSe, nSp);
       return { n: n, unit: 'participants', sum: 'Cases needed for sensitivity = Z² × Se(1 − Se) / d² = ' + a.toFixed(1) + '\nTotal for sensitivity = ' + a.toFixed(1) + ' / ' + pr + ' = ' + nSe + '\nNon-cases for specificity = Z² × Sp(1 − Sp) / d² = ' + b.toFixed(1) + '\nTotal for specificity = ' + b.toFixed(1) + ' / ' + (1 - pr).toFixed(2) + ' = ' + nSp + '\nSample size = the larger: ' + n,
@@ -414,7 +416,7 @@
     const r = T.rec = T.rec || { log: [] };
     if (!r.start && P && P.join) { const ms = D.milestones(P); const a = ms.find((m) => m.id === 'dcstart'), b = ms.find((m) => m.id === 'dcend'); if (a) r.start = D.iso(a.d); if (b) r.end = D.iso(b.d); }
     if (!r.target && T.feas && +T.feas.n) r.target = +T.feas.n;
-    $('rTarget').value = r.target || ''; $('rStart').value = r.start || ''; $('rEnd').value = r.end || ''; $('rDate').value = D.iso(D.today());
+    $('rTarget').value = r.target || ''; if ($('rKind')) { $('rKind').value = r.kind || ''; $('rKind').addEventListener('change', () => { r.kind = $('rKind').value; save(); recOut(); }); } $('rStart').value = r.start || ''; $('rEnd').value = r.end || ''; $('rDate').value = D.iso(D.today());
     [['rTarget', 'target'], ['rStart', 'start'], ['rEnd', 'end']].forEach(([id, k]) => $(id).addEventListener('input', () => { r[k] = $(id).value; save(); recOut(); }));
     if (!$('rMsg')) { const m = document.createElement('p'); m.id = 'rMsg'; m.className = 'small'; m.setAttribute('role', 'status'); m.setAttribute('aria-live', 'polite'); m.style.margin = '8px 0 0'; ($('rAdd').closest('.row') || $('rAdd')).insertAdjacentElement('afterend', m); }
     /* 0.34: what is logged is what has happened. A decimal, a week that has not ended, or a date before the start is refused aloud;
@@ -477,6 +479,17 @@
     const need = e && left > 0 && !past ? left / wLeft : 0;
     return { target, s, e, pts, cum, rate, finish, need, left, last, past, basis, doubt, why, n: pts.length, counted, over, miss: Math.max(0, Math.floor(D.days(s, today) / 7) - pts.length) };
   }
+  /* 0.45: the tracker says what it counts. A target copied from the sample-size tool can be the number with complete data or the number to approach, and they are not the same number. */
+  function noun45() { return ({ usable: 'with usable data', consent: 'consented', approach: 'approached' })[(T.rec || {}).kind || ''] || 'recruited'; }
+  function kind45(st) {
+    const k = (T.rec || {}).kind || ''; let sr = null; try { sr = ssCalc(); } catch (e) { sr = null; }
+    if (!k) return '<p class="note" id="rKindNote" style="margin:0 0 10px">Say what this tracker counts, in the box beside the target: people approached, people who consented, or people with complete data. The same log means something different for each, and so does the target.</p>';
+    if (sr && sr.n && sr.approach && sr.approach !== sr.n) {
+      if (k !== 'approach' && st.target === sr.approach) return '<p class="note warn" id="rKindNote" style="margin:0 0 10px"><b>Check the target.</b> ' + st.target + ' is the number to approach in your sample-size calculation. This tracker counts people ' + noun45() + (k === 'usable' ? ', and for that the calculation gives ' + sr.n : '') + '. Agree with your guide which number your analysis needs.</p>';
+      if (k === 'approach' && st.target === sr.n) return '<p class="note warn" id="rKindNote" style="margin:0 0 10px"><b>Check the target.</b> ' + st.target + ' is the number with complete data in your sample-size calculation. This tracker counts people approached, and the calculation says to approach ' + sr.approach + '. Agree with your guide which number your analysis needs.</p>';
+    }
+    return '';
+  }
   function recOut() {
     const r = T.rec; const st = recStats();
     const whyX = st && st.why ? st.why : () => '';
@@ -489,8 +502,8 @@
     else if (st.past) { v = ['r', 'Past the planned end']; msg = 'The planned end, ' + D.fmt(st.e) + ', has passed with ' + st.left + ' still to recruit. At ' + st.rate.toFixed(1) + ' a week you would finish on ' + D.fmt(st.finish) + '. No weekly target is given for a date that has gone by: agree a new end date with your guide and enter it here. The date your committee approved stays as it is in your protocol.'; }
     else if (st.e && st.finish > st.e) { v = ['r', 'Behind plan']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + Math.round(D.days(st.e, st.finish) / 7) + ' weeks after your planned end. To finish by ' + D.fmt(st.e) + ' you need ' + st.need.toFixed(1) + ' a week.'; }
     else { v = ['g', 'On track']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + (st.e ? ', ' + Math.round(D.days(st.finish, st.e) / 7) + ' weeks before your planned end.' : '.'); }
-    $('rOut').innerHTML = '<div class="big">' + st.cum + ' <small>of ' + st.target + ' recruited</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>' +
-      '<p class="small muted" style="margin:8px 0 0">Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '. The pace is ' + st.counted + ' recruited over ' + (Math.round(st.over * 10) / 10) + (st.over === 1 ? ' week' : ' weeks') + ' (' + st.basis + ').' + (st.miss ? ' ' + st.miss + (st.miss === 1 ? ' week since the start has' : ' weeks since the start have') + ' no entry.' : '') + ' A week with no entry is read as not recorded, not as nobody recruited: enter 0 for a week in which you recruited no one.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
+    $('rOut').innerHTML = kind45(st) + '<div class="big">' + st.cum + ' <small>of ' + st.target + ' ' + noun45() + '</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>' +
+      '<p class="small muted" style="margin:8px 0 0">Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '. The pace is ' + st.counted + ' ' + noun45() + ' over ' + (Math.round(st.over * 10) / 10) + (st.over === 1 ? ' week' : ' weeks') + ' (' + st.basis + ').' + (st.miss ? ' ' + st.miss + (st.miss === 1 ? ' week since the start has' : ' weeks since the start have') + ' no entry.' : '') + ' A week with no entry is read as not recorded, not as nobody recruited: enter 0 for a week in which you recruited no one.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
     drawRec();
   }
   function drawRec() {

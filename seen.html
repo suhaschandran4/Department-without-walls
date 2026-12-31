@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.44">
+<link rel="stylesheet" href="styles.css?v=0.47">
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
 (function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
 addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
@@ -56,7 +56,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="loop" hidden></div>
 </section>
 
-<section id="debrief" hidden data-h="9bb255e7e1">
+<section id="debrief" hidden data-h="810e72a185">
 <!-- x34:afterclinic -->
 <div class="ad" id="afterclinic">
 <h3 style="margin-top:14px">After the clinic: what will I do next time? <span class="clock">20 seconds to 3 minutes</span></h3>
@@ -198,6 +198,30 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small" style="max-width:76ch">Silence in a note is not a negative finding. To see how the questions you chose shaped what you heard, try <a href="cases.html#twointerviews">Two interviews</a>. Use invented wording here; a real note belongs in your hospital's record.</p>
 </div>
 <!-- /x34:fivestates -->
+<!-- x34:whatnext -->
+<h3 style="margin-top:26px" id="whatnext">Before a patient leaves your hands: four lines <span class="clock">1 min</span></h3>
+<p class="muted" style="max-width:76ch">A night admission goes to the ward. A referral goes back to medicine. A posting ends. You may never hear what happened, and a guess that is never checked teaches you nothing.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<p><b>Before you hand over,</b> say four things to yourself, or to the colleague who takes over:</p>
+<ol>
+<li>What I expect to happen.</li>
+<li>What would surprise me.</li>
+<li>What would make me think again about the formulation.</li>
+<li>What I am still unsure of. Say this one aloud in the handover.</li>
+</ol>
+<p><b>Then ask.</b> Whether a resident may learn what happened to a patient who has moved on, and how, is for your unit to say. Ask your senior. These four lines are not typed here, and the toolkit keeps nothing about any patient.</p>
+<p><b>When you do hear,</b> keep two questions apart: was the reasoning sound, and did it go well?</p>
+<div class="wrap36"><table class="t36"><thead><tr><th scope="col">The reasoning</th><th scope="col">How it went</th><th scope="col">What to do with it</th></tr></thead><tbody>
+<tr><td>Sound</td><td>Well</td><td>Keep the reasoning. Notice that it was not tested hard.</td></tr>
+<tr><td>Sound</td><td>Badly</td><td>A bad outcome does not make the reasoning wrong. Go through it with a senior before you change how you work.</td></tr>
+<tr><td>Flawed</td><td>Well</td><td>The square that teaches least, because nothing tells you. The four lines are for this one: a surprise you named beforehand is one you can see.</td></tr>
+<tr><td>Flawed</td><td>Badly</td><td>Take it to supervision. Do not carry it alone, and do not decide alone what it means.</td></tr>
+</tbody></table></div>
+<p class="small">To practise on invented patients, where the next piece of evidence is on the page: <a href="common.html#deptcase">The department is the case</a> and <a href="cases.html#secondtry">The second attempt</a>.</p>
+<p class="small muted">From a note sent by an outside reviewer on 31 December 2026, reworded. It teaches a habit of thought. It is not a procedure of any hospital.</p>
+</div>
+<!-- /x34:whatnext -->
 </section>
 
 <section id="feedback" hidden data-h="c01389df88">
@@ -293,7 +317,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="rules" data-what="Leave and hours"></div>
 </section>
 
-<section id="unwritten" hidden data-h="d543f81958">
+<section id="unwritten" hidden data-h="98d9dbf6fd">
 <h2 style="margin-top:14px">Things nobody tells you</h2>
 <p class="muted" style="max-width:74ch">The parts of residency that are learned by watching, if you are lucky: how to ask, how to disagree, what to do after a mistake. Each one has words to try and a next step.</p>
 <div id="unwOut"></div>
@@ -343,12 +367,85 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>Two things help. Say which matter you are raising: "This is about Mr K's discharge, not about my leave." And when the worry is about the teacher who also assesses you, take it first to someone who does not: another teacher, your mentor, or the person your department names for this. See <a href="#hard">When the training is the hard part</a>.</p>
 </div>
 <!-- /x34:sevrel -->
+<!-- x34:offplan -->
+<h3 style="margin-top:26px" id="offplan">When the day does not go to plan: twelve short cards <span class="clock">1 min a card</span></h3>
+<p class="muted" style="max-width:76ch">For the moments nobody teaches: the file is missing, two seniors disagree, a relative starts recording. Each card says what to do, what to write, whom to tell, and one question for supervision. None of it is clinical advice. Your hospital's procedure and your senior come first.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<details class="rxd"><summary>The old notes are missing</summary><div><p><b>Do.</b> Say so at the start. Ask the person and the family what they understand the last plan to have been, and take it as their account. Look for what does exist: a prescription slip, a discharge summary, the ward or pharmacy register.</p>
+<p><b>Write.</b> "Old record not available at this visit. History below is from [who]." Then what you could not confirm.</p>
+<p><b>Tell.</b> Your senior, before anything is changed that depends on the missing record.</p>
+<p><b>Bring this to supervision.</b> "What would I have done differently if the file had been there?"</p></div></details>
+<details class="rxd"><summary>Two seniors have given different advice</summary><div><p><b>Do.</b> Do not choose between them quietly. Go to the senior responsible for this patient today and say both: "Dr A advised this yesterday. You are advising that. Which do I follow?" Where your hospital's procedure says who decides, that person decides.</p>
+<p><b>Write.</b> What was advised, by whom and when, and which you followed on whose instruction. Do not write that either was wrong.</p>
+<p><b>Tell.</b> The other senior, if their plan was not followed, so that they do not assume it was.</p>
+<p><b>Bring this to supervision.</b> "How do I raise a difference between two seniors without taking a side?"</p></div></details>
+<details class="rxd"><summary>Handing over to someone who is not a psychiatrist</summary><div><p><b>Do.</b> Three sentences, with no abbreviations. Who this is and why they are here, in plain words. What must happen in the next few hours, and what would make them call. Whom to call, by name and number. Ask them to say it back.</p>
+<p><b>Write.</b> The same three sentences, with the time and the name of the person you handed over to.</p>
+<p><b>Tell.</b> The person, face to face or by telephone. A note left on a desk is not a handover.</p>
+<p><b>Bring this to supervision.</b> One handover you gave, read out, for a senior to edit.</p></div></details>
+<details class="rxd"><summary>Covering a unit you do not know</summary><div><p><b>Do.</b> Before you see anyone, find out three things. Whose patients these are today and who the senior is for them. Where the notes are kept. How this unit expects to be told things: by a call or a message, and how soon.</p>
+<p><b>Write.</b> "Covering for the unit of Dr [name]" at the top of each entry.</p>
+<p><b>Tell.</b> That unit's senior: that you have started, and how to reach you.</p>
+<p><b>Bring this to supervision.</b> "What did that unit do differently, and why?"</p></div></details>
+<details class="rxd"><summary>The senior is in a meeting, a class or a theatre</summary><div><p><b>Do.</b> Decide first whether it can wait until they are out. If it cannot, that is what your unit's next contact is for. Use it. Do not wait outside a door. If it can wait, send one message that can be read in ten seconds: who, what you need decided, and by when.</p>
+<p><b>Write.</b> The time you tried, and whom you reached.</p>
+<p><b>Tell.</b> Whoever you reached, in the words on <a href="practice.html#calls">Calls and referrals</a>.</p>
+<p><b>Bring this to supervision.</b> "What should I never wait for?"</p></div></details>
+<details class="rxd"><summary>A relative starts recording on a phone</summary><div><p><b>Do.</b> Stay calm and carry on. You may say: "I can see you are recording. Please keep it to yourselves: other patients can be heard in this room." Do not take the phone. If your hospital has a rule about recording, follow it and say so plainly. If you are not sure whether to go on, ask your senior.</p>
+<p><b>Write.</b> That the consultation was recorded, by whom, and what you said about it.</p>
+<p><b>Tell.</b> Your senior, the same day.</p>
+<p><b>Bring this to supervision.</b> "What is our hospital's rule on recording, and whom do I ask?"</p></div></details>
+<details class="rxd"><summary>You need a minute to think</summary><div><p><b>Do.</b> Say so. "I want to get this right. Give me a minute to look at your notes." Or: "I would like to check one thing with my senior before I answer." People almost always accept this, and it is better than a confident guess.</p>
+<p><b>Write.</b> Nothing special. If you asked a senior, write that you did and what was advised.</p>
+<p><b>Tell.</b> Nobody, unless the answer changed the plan.</p>
+<p><b>Bring this to supervision.</b> The question you could not answer.</p></div></details>
+<details class="rxd"><summary>The family lives far away and may not come back</summary><div><p><b>Do.</b> Ask how far, how they travel, what it costs and who can bring them. Do today what cannot wait for a second visit. Agree what they should do, and where nearer home they can go, if things get worse. Give the plan in writing, in words they or a local doctor can use.</p>
+<p><b>Write.</b> A note that a doctor who has never met them could continue from: what was found, what was started and why, and what you were unsure of.</p>
+<p><b>Tell.</b> Your senior, before the family leaves.</p>
+<p><b>Bring this to supervision.</b> "What did I leave undone, and did it matter?"</p></div></details>
+<details class="rxd"><summary>Advice given on the telephone</summary><div><p><b>Do.</b> Ask who is calling, about whom, and whether the person can be seen instead. Say what you cannot judge without seeing them.</p>
+<p><b>Write.</b> In the same shift: the time, who called, what they said, what you advised, and whom you informed.</p>
+<p><b>Tell.</b> Your senior, as your unit's rule for telephone advice says. If the unit has no rule, ask for one.</p>
+<p><b>Bring this to supervision.</b> The note of one call.</p></div></details>
+<details class="rxd"><summary>Information arrives late</summary><div><p><b>Do.</b> A relative telephones in the middle of the consultation, or the old records appear at the end. Ask one question: does this change what must happen today? If it does, stop and say so.</p>
+<p><b>Write.</b> A late addition, with its source and the time. Do not rewrite the earlier note to look as though you knew.</p>
+<p><b>Tell.</b> Your senior before the person leaves, if it changes today's plan.</p>
+<p><b>Bring this to supervision.</b> "Which of my conclusions did it change, and which survived?"</p></div></details>
+<details class="rxd"><summary>Your first day in this hospital</summary><div><p><b>Do.</b> Find out five things before lunch, and write them inside your own diary. Where the notes are kept, and how to get an old file. Who the senior is for your patients today, and how to reach them. What "inform the senior" means here: which things, and how fast. Where a person who needs help after hours is sent. Where the forms are.</p>
+<p><b>Write.</b> Nothing here. The toolkit holds no hospital's numbers, because a wrong number is worse than a blank. If the duty room has no <a href="practice.html#unitsheet">sheet of who to call</a>, print one and ask a senior to fill it in.</p>
+<p><b>Tell.</b> A co-resident who started last year. Ask what they wish they had been told.</p>
+<p><b>Bring this to supervision.</b> "Which of the five did nobody know the answer to?"</p></div></details>
+<details class="rxd"><summary>You realise later that you missed something</summary><div><p><b>Do.</b> Tell your senior the same day, plainly: what was missed, when you noticed, and what you think needs doing. Do not wait to see whether it matters.</p>
+<p><b>Write.</b> An addition to the notes, dated and timed now, that says what was missed and what was done. Never alter the earlier entry.</p>
+<p><b>Tell.</b> Your senior first. Then read <a href="common.html#after">After a difficult event</a>.</p>
+<p><b>Bring this to supervision.</b> "What made it easy to miss?"</p></div></details>
+<p><b>What these cards are not.</b> They do not say what treatment to give, and they do not replace your unit's own procedure. Where the two differ, follow your unit and tell us, so that the card can be corrected.</p>
+<p class="small muted">From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:offplan -->
 </section>
 
-<section id="hard" hidden data-h="4ab84ee5fd">
+<section id="hard" hidden data-h="3348dacb16">
 <h2 style="margin-top:14px">When the training is the hard part</h2>
 <p class="muted" style="max-width:74ch">Some problems are not solved by studying harder: too much work, too little supervision, how people treat you, your own health. Here are first steps and who can help with each.</p>
 <div id="hardOut"></div>
+<!-- x34:comingback -->
+<h3 style="margin-top:26px" id="comingback">Coming back after time away <span class="clock">3 min</span></h3>
+<p class="muted" style="max-width:76ch">After an illness, a family need, parental leave or any long gap.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<ul>
+<li><b>Before the first day,</b> ask your guide for fifteen minutes. Ask what has changed: the people, the rota, the systems. Ask which posting you return to.</li>
+<li><b>What a long leave does to your course, your stipend and your examination date</b> is set by the regulations and by your university. What this toolkit has read is under <a href="#rules">Leave and hours: what the regulation says</a>. The PG office has the rest.</li>
+<li><b>You owe nobody the reason</b> beyond what the leave form asked for.</li>
+<li><b>In the first week,</b> say this once to your supervisor: "I have been away for some months. I would like to be watched doing this once before I do it alone."</li>
+<li><b>Tell one batchmate</b> what would help.</li>
+</ul>
+<p>Time away from practice is not a loss of ability. Ask to be watched the first few times, as you were when you began.</p>
+<p class="small muted">From notes sent on the evening of 31 December 2026, reworded. No rule of any university is stated here: your PG office and your university say what applies to you.</p>
+</div>
+<!-- /x34:comingback -->
 </section>
 
 <section id="first" hidden data-h="519b1144b0">
@@ -363,23 +460,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.47. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.44"></script>
-<script src="core.js?v=0.44"></script>
-<script src="shell.js?v=0.44"></script>
-<script src="library.js?v=0.44"></script>
-<script src="learn.js?v=0.44"></script>
-<script src="curriculum.js?v=0.44"></script>
-<script src="clinical.js?v=0.44"></script>
-<script src="seen.js?v=0.44"></script>
-<script src="extras.js?v=0.44"></script>
-<script src="guides.js?v=0.44"></script>
-<script src="debrief.js?v=0.44"></script>
-<script src="sims35.js?v=0.44"></script>
-<script src="sims36.js?v=0.44"></script>
+<script src="config.js?v=0.47"></script>
+<script src="core.js?v=0.47"></script>
+<script src="shell.js?v=0.47"></script>
+<script src="library.js?v=0.47"></script>
+<script src="learn.js?v=0.47"></script>
+<script src="curriculum.js?v=0.47"></script>
+<script src="clinical.js?v=0.47"></script>
+<script src="seen.js?v=0.47"></script>
+<script src="extras.js?v=0.47"></script>
+<script src="guides.js?v=0.47"></script>
+<script src="debrief.js?v=0.47"></script>
+<script src="sims35.js?v=0.47"></script>
+<script src="sims36.js?v=0.47"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.44">
+<link rel="stylesheet" href="styles.css?v=0.47">
 <style>
 .statline{display:flex;flex-wrap:wrap;gap:6px 24px;margin:8px 0 14px;color:var(--muted);font-weight:600}
 .statline b{color:var(--ink);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;margin-right:4px}
@@ -135,7 +135,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="bulkBox" style="margin-top:14px"></div>
 </section>
 
-<section id="mock" hidden data-h="e7cfe37c54">
+<section id="mock" hidden data-h="31050fae42">
 <h2 style="margin-top:12px">Make a mock paper</h2>
 <p class="muted" style="max-width:72ch">Draws questions from the bank in your university's pattern. When the bank is thin, it adds practice questions from Seminar in a Box, marked as such. If your paper has a different pattern, enter it once under <a href="planner.html#details">Your details</a> in My 36 Months and it appears here.</p>
 <div class="grid2" style="align-items:start">
@@ -151,6 +151,27 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="mOut"></div>
 </div>
 <div class="note" style="margin-top:18px"><p><span class="status prop">Proposed: not running</span> <b>A common formative paper.</b> In the United States, psychiatry residents sit the same in-training paper every year, for feedback by topic. IToP has not set one up. If two or three departments agree to sit the same mock paper in the same week, each resident can see their own profile by topic. Nobody is ranked, and it counts for nothing. Teachers will find the outline in the Faculty Edition: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#paper" target="_blank" rel="noopener">A common formative paper</a>.</p></div>
+<!-- x34:thirty -->
+<h3 style="margin-top:26px" id="thirty">Thirty days before the examination <span class="clock">a plan for the month</span></h3>
+<p class="muted" style="max-width:76ch">A plan for the last month, built from what is already in this room. Your university's scheme and dates decide everything, so read them first and ask the PG office what you are unsure of.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<div class="wrap36"><table class="t36"><thead><tr><th scope="col">When</th><th scope="col">What the days are for</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Days 30 to 22: map</td><td>One page listing every paper and every part of the practical your university sets. Mark each topic: can explain aloud, would recognise, cannot. No new books.</td><td><a href="#atlas">Past paper atlas</a>; <a href="record.html#syllabus">Syllabus map</a></td></tr><tr><td>Days 21 to 15: fill</td><td>Only the "cannot" column. One timed answer every day.</td><td><a href="#writing">Answer writing</a></td></tr><tr><td>Days 14 to 8: say it aloud</td><td>A long case against the clock. Viva cards with a partner. One full mock paper.</td><td><a href="cases.html#timer">Long-case timer</a>; <a href="cases.html#viva">Viva practice</a>; <a href="#mock">Mock paper</a></td></tr><tr><td>Days 7 to 2: narrow</td><td>Only your mistake notebook and your own cards. Fix the hour you sleep. Papers, travel and what you must carry: follow your university's instructions.</td><td><a href="#mistakes">Mistake notebook</a>; <a href="#cards">Question cards</a></td></tr><tr><td>The day before</td><td>Nothing new. Pack, eat, sleep.</td><td></td></tr></tbody></table></div>
+<p><b>Three shapes of day,</b> the same three as in <a href="academics.html#reading">How to study psychiatry</a>. On a heavy duty day, ten minutes: five viva cards, aloud. On an ordinary day, thirty minutes: one timed answer, checked against the guide. With protected time, sixty to ninety minutes: one long case aloud with the timer, or one section of a paper.</p>
+<p><b>Ask a senior who sat last year three things.</b> What was put in front of you that you had never practised? What took longer than you expected? What would you not spend time on again?</p>
+<h4 style="margin-top:18px">In the hall, when your mind goes blank</h4>
+<ul>
+<li>"May I take a moment?" is a fair thing to say.</li>
+<li>Say what you do know, and where your knowledge stops.</li>
+<li>"I do not know. I would look it up, and ask my senior" is better than a guess dressed as an answer.</li>
+<li>Do not argue with an examiner. Say what you would do and why.</li>
+<li>One bad station is one station. Walk into the next one as a new candidate.</li>
+</ul>
+<p><b>If the month is going badly,</b> tell one teacher now and not after the result: <a href="seen.html#hard">When the training is the hard part</a>.</p>
+<p class="small">The Faculty Edition has the department's side of this month, in the Examiner's Room.</p>
+<p class="small muted">From notes sent on the evening of 31 December 2026, reworded. No rule of any university is stated here: your PG office and your university say what applies to you.</p>
+</div>
+<!-- /x34:thirty -->
 </section>
 
 <section id="writing" hidden data-h="e71fe1b823">
@@ -267,18 +288,18 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.47. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.44"></script>
-<script src="core.js?v=0.44"></script>
-<script src="shell.js?v=0.44"></script>
-<script src="learn.js?v=0.44"></script>
-<script src="curriculum.js?v=0.44"></script>
-<script src="atlas.js?v=0.44"></script>
-<script src="mistakes.js?v=0.44"></script>
-<script src="cards.js?v=0.44"></script>
+<script src="config.js?v=0.47"></script>
+<script src="core.js?v=0.47"></script>
+<script src="shell.js?v=0.47"></script>
+<script src="learn.js?v=0.47"></script>
+<script src="curriculum.js?v=0.47"></script>
+<script src="atlas.js?v=0.47"></script>
+<script src="mistakes.js?v=0.47"></script>
+<script src="cards.js?v=0.47"></script>
 </body>
 </html>
