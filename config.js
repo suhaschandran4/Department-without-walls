@@ -1,8 +1,8 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.43',
-  updated: '2026-12-30',
+  version: '0.44',
+  updated: '2026-12-31',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* Where error reports and suggestions go.
