@@ -121,7 +121,7 @@
     const topics = DATA ? DATA.seminars.filter((x) => x.m === k) : [];
     const th = D.store.get('thesis', null);
     const tp = D.store.get('therapy', []) || [];
-    const hrs = tp.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const hrs = tp.filter((x) => D.tpCounts(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
     let thesis = '<a href="thesis.html">Set your thesis stage</a>';
     if (th && th.stage !== undefined) {
       thesis = 'Stage: ' + D.esc(D.THESIS_STAGES[th.stage] || '');
@@ -384,7 +384,7 @@
     const ms = D.milestones(P); const late = ms.filter((m) => D.msStatus(m, P, t) === 'late'); const next = ms.filter((m) => D.msStatus(m, P, t) !== 'done' && m.d >= t).slice(0, 4);
     const done = ms.filter((m) => D.msStatus(m, P, t) === 'done').length;
     const th = D.store.get('thesis', null); const tp = D.store.get('therapy', []) || [];
-    const hrs = tp.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const hrs = tp.filter((x) => D.tpCounts(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
     let thesis = 'not set';
     if (th && th.stage !== undefined) { thesis = D.THESIS_STAGES[th.stage]; if (th.rec && +th.rec.target) thesis += ', ' + (th.rec.log || []).reduce((a, x) => a + (+x.n || 0), 0) + ' of ' + th.rec.target + ' recruited'; }
     const lines = ['Residency snapshot, ' + D.fmt(t), (P.name ? P.name + (P.university ? ', ' + P.university : '') : (P.university || '')),

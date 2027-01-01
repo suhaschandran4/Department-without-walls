@@ -18,9 +18,10 @@
     const t = $('lTitle').value.trim(), d = $('lDate').value;
     if (!t || !D.parseD(d)) { D.toast('Add a date and a title'); return; }
     ACT.push({ id: 'a' + Date.now().toString(36), d: d, ty: $('lType').value, t: t, n: $('lNote').value.trim() });
-    D.store.set('activities', ACT); $('lTitle').value = ''; $('lNote').value = ''; lRender(); sRender(); D.toast('Added to your record');
+    if (!D.kept50('activities', ACT, { near: $('lAdd'), retry: () => $('lAdd').click(), text: () => [D.fmt(D.parseD(d)), $('lType').value, t, $('lNote').value.trim()].filter(Boolean).join('\n') })) { ACT.pop(); return; }
+    $('lTitle').value = ''; $('lNote').value = ''; lRender(); sRender(); D.toast(D.device() === 'own' ? 'Added to your record' : 'Added in this tab until it closes');
   });
-  $('lList').addEventListener('click', (e) => { const b = e.target.closest('[data-ldel]'); if (!b) return; ACT = ACT.filter((a) => a.id !== b.dataset.ldel); D.store.set('activities', ACT); lRender(); sRender(); });
+  $('lList').addEventListener('click', (e) => { const b = e.target.closest('[data-ldel]'); if (!b) return; const was50 = ACT; ACT = ACT.filter((a) => a.id !== b.dataset.ldel); if (!D.kept50('activities', ACT, { near: $('lAdd'), change: true })) ACT = was50; lRender(); sRender(); });
 
   /* ====================== summary ====================== */
   function period() {
@@ -37,10 +38,10 @@
     const sylIn = Object.keys(syl).filter((id) => inP(syl[id].last || syl[id].d));
     const tp = get('therapy', []).filter((x) => inP(x.d));
     const isDel = (x) => !x.act || x.act === 'Delivered therapy';
-    const supH = tp.filter((x) => x.sup && isDel(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
-    const tAll = get('therapy', []); const supAll = tAll.filter((x) => x.sup && isDel(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const supH = tp.filter((x) => D.tpCounts(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const tAll = get('therapy', []); const supAll = tAll.filter((x) => D.tpCounts(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
     const tCases = new Set(tAll.filter(isDel).map((x) => (x.kase || '').trim().toLowerCase()).filter(Boolean)).size;
-    const tForm = get('therapyCases', []).length;
+    const tForm = get('therapyCases', []).filter((w) => (w.form || '').trim()).length;   /* 0.50: a file with no formulation in it is not counted */
     const cs = (get('cases', { list: [] }).list || []).filter((c) => !c.example && /^c[0-9a-z]+$/.test(c.id) && inP(D.iso(new Date(parseInt(c.id.slice(1), 36)))));
     const mocks = get('mocks', []).filter((m) => inP(m.d));
     const wr = get('writing', []).filter((w) => inP(w.d));
@@ -197,14 +198,14 @@
   function pfData() {
     const seen = get('seen', []), byT = {}; seen.forEach((x) => { byT[x.t] = (byT[x.t] || 0) + 1; });
     const qa = get('debrief', []).filter((x) => x.q && x.st === 'done' && x.ans);
-    const tc = get('therapyCases', []), th = get('thesis', null), pres = get('presentations', []).filter((p) => D.parseD(p.d) && D.parseD(p.d) <= t0).sort((a, b) => (a.d < b.d ? -1 : 1));
+    const tc = get('therapyCases', []).filter((w) => (w.form || '').trim()), th = get('thesis', null), pres = get('presentations', []).filter((p) => D.parseD(p.d) && D.parseD(p.d) <= t0).sort((a, b) => (a.d < b.d ? -1 : 1));
     return { seen: seen, byT: byT, qa: qa, tc: tc, th: th && !th.example ? th : null, pres: pres, act: ACT.slice().sort((a, b) => (a.d < b.d ? -1 : 1)) };
   }
   function pfBlocks() {
     ['pfInt', 'pfPlan', 'pfNext', 'pfTeach'].forEach((id, i) => { PF[['int', 'plan', 'next', 'teach'][i]] = $(id).value.trim(); }); D.store.set('portfolio', PF);
     const d = pfData(), prev = $('sPeriod').value; $('sPeriod').value = 'all'; const rec = blocks(); $('sPeriod').value = prev;
     const out = [{ h: 1, t: 'Residency portfolio' }, { p: head() }];
-    if (P) { out.push({ kv: ['Course', P.course === 'dnb' ? 'DNB Psychiatry' : 'MD Psychiatry'] }); if (P.university) out.push({ kv: ['University', P.university] }); if (P.join) out.push({ kv: ['Joined', D.fmt(D.parseD(P.join))] }); }
+    if (P) { out.push({ kv: ['Course', (D.COURSES && D.COURSES[P.course] ? D.COURSES[P.course].n : 'MD Psychiatry')] }); if (P.university) out.push({ kv: ['University', P.university] }); if (P.join) out.push({ kv: ['Joined', D.fmt(D.parseD(P.join))] }); }
     out.push({ p: 'Compiled on ' + D.fmt(t0) + ' with the Department Without Walls toolkit. Self-reported unless signed below. It contains no patient details.' });
     [['My clinical and academic interests', PF.int], ['Where I want to be in five years', PF.plan], ['What I still need to learn', PF.next], ['Teaching and contributions', PF.teach]].forEach(([h, v]) => { if (v) { out.push({ h: 2, t: h }); v.split('\n').filter(Boolean).forEach((l) => out.push({ p: l })); } });
     out.push({ h: 1, t: 'Record of training' });

@@ -301,7 +301,7 @@
   function jobs() {
     const q = $('jq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const hits = JOBS.filter((j) => q.every((w) => (D.searchAlts ? D.searchAlts(w) : [w]).some((t) => (j[0] + ' ' + j[2]).toLowerCase().indexOf(t) >= 0)));   /* 0.31: the same other words as the search at the top */
-    $('jobList').innerHTML = hits.length ? hits.map((j) => '<li><a href="' + j[1] + '">' + esc(j[0]) + '</a></li>').join('') : '<li class="muted">Nothing here by that name. Try the magnifying glass at the top, which searches the whole toolkit.</li>';
+    $('jobList').innerHTML = hits.length ? hits.map((j) => '<li><a href="' + j[1] + '">' + esc(j[0]) + '</a></li>').join('') : '<li class="muted">Nothing here by that name. <button type="button" class="link" data-all50="jq">Search the whole toolkit for these words</button></li>';
   }
   $('jq').addEventListener('input', jobs);
 
@@ -309,7 +309,9 @@
   const jump = (id) => { const el = $(id); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
   D.tabs($('tabs'), (h) => {
     const a = D.hashArg();
-    if (h === 'notes') { if (a && NOTES.some((x) => x.k === a)) nk = a; ntRender(); }
+    if (h === 'notes') { const dl50 = !!(a && NOTES.some((x) => x.k === a)); if (dl50) nk = a; ntRender();
+      /* 0.50: a link to one note template opens with that note on the screen, not a screen and a half above it */
+      if (dl50) setTimeout(() => { const o = $('ntOut'); if (o) window.scrollTo({ top: Math.max(0, o.getBoundingClientRect().top + window.scrollY - 96), behavior: 'auto' }); }, 150); }
     else if (h === 'words') { if (a === 'check') jump('lcBox'); }
     else if (h === 'calls') { callShow(); refShow(); if (a === 'refer') jump('refForm'); }
     else if (h === 'timeline') tlRender();

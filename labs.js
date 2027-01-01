@@ -148,7 +148,7 @@
           q: ['What is your immediate plan, and whom do you involve?', 'What will you tell him and his family about warning signs?', 'How would you stop this happening again?'] }
       ],
       debrief: ['Some painkillers (non-steroidal anti-inflammatory drugs), thiazide diuretics and some blood pressure medicines such as ACE inhibitors can raise lithium levels, as can dehydration, diarrhoea, vomiting and reduced kidney function.',
-        'Diarrhoea, vomiting, a coarse tremor, unsteadiness and slowed thinking in someone taking lithium suggest toxicity. This needs medical assessment the same day: follow your hospital protocol and involve the medical team.',
+        'Diarrhoea, vomiting, a coarse tremor, unsteadiness and slowed thinking in someone taking lithium suggest toxicity. This needs medical assessment now, not at the next routine review: the next dose is withheld, and an urgent level, kidney function and electrolytes are asked for. Follow your hospital protocol and involve the medical team.',
         'Routine monitoring includes regular lithium levels, kidney and thyroid function, and calcium. Your guideline gives the intervals.',
         'Give patients and families a written list of warning signs, and ask them to tell every doctor who prescribes for them that they take lithium.'],
       senior: 'Whether to restart, reduce or stop lithium, and the medical plan for possible toxicity. Until a senior has reviewed the patient, the next dose is not given.' },
@@ -349,7 +349,7 @@
 
   function skill(c) {
     const s = S[c.id] || {}, pick = s.pick, picked = pick !== undefined;
-    return sum(c.id, c.t, picked ? '<span class="badge ok">Done</span>' : '') +
+    return sum(c.id, c.t, picked ? '<span class="badge">Attempted</span>' : '') +
       '<p style="margin-top:0">' + esc(c.what) + '</p><div class="casebox"><p>' + esc(c.snip) + '</p></div>' +
       '<p style="margin:0"><b>What would you say or do?</b> <span class="small muted">Say your own line aloud first, then choose. The choices come in a new order each time.</span></p><ul class="opts">' + ord33(c).map((i) => [c.opts[i], i]).map(([o, i]) => '<li' + (picked && i === c.best ? ' class="best"' : '') + '><label><input type="radio" name="ms_' + c.id + '" value="' + i + '" data-pick="' + c.id + '"' + (pick === i ? ' checked' : '') + '><span>' + esc(o) +
         (picked ? '<span class="why">' + (i === c.best ? '<b>Most helpful. </b>' : '') + esc(c.why[i]) + '</span>' : '') + '</span></label></li>').join('') + '</ul>' +
@@ -368,7 +368,7 @@
   /* ====================== a ward morning ====================== */
   const WB = ['Now', 'Before the 11 o\'clock round', 'Later today, at a time you give', 'Later this week', 'Delegate, then check', 'Ask a senior now'];
   const WT = [
-    ['Bed 4: the nurse says Mr L\'s lithium level has come back high, and he has vomited twice this morning.', 0, 'Possible lithium toxicity. Assess him now, and hold the next dose of lithium until a senior has reviewed him. Send an urgent lithium level with kidney function and electrolytes, arrange same-day medical review by your hospital protocol, and tell your consultant.'],
+    ['Bed 4: the nurse says Mr L\'s lithium level has come back high, and he has vomited twice this morning.', 0, 'Possible lithium toxicity. Assess him now, and hold the next dose of lithium until a senior has reviewed him. Send an urgent lithium level with kidney function and electrolytes, arrange an urgent medical review now by your hospital protocol, and tell your consultant.'],
     ['Bed 9: Ms F refused breakfast and is pacing near the door, saying she must leave.', 0, 'Risk of leaving and of harm. See her now, and ask the nurse to keep her in sight until you arrive.'],
     ['The medical ward has sent a referral: patient agitated, please see.', 0, 'Agitation on a medical ward may be delirium or withdrawal. Phone the team for the key facts now and go as soon as beds 4 and 9 are safe; if you cannot, see the last item.'],
     ['Seven inpatients to review before the consultant\'s round at 11.', 1, 'Needed for the round. Start with the sickest, and keep each review short and focused.'],
@@ -384,7 +384,7 @@
     const w = S.ward = S.ward || {}, p = w.p || {}, shown = !!w.shown;
     out.innerHTML = '<div class="casebox"><p>It is nine o\'clock. You are the only resident on the ward this morning; your senior is in the OPD and can be phoned. This is what lands on you.</p></div>' +
       '<ol class="wtasks">' + WT.map(([t, b, why], i) => '<li><span>' + esc(t) + '</span><select data-wd="' + i + '" aria-label="When: ' + esc(t) + '"><option value="">Choose</option>' + WB.map((x, k) => '<option value="' + k + '"' + (String(p[i]) === String(k) ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' +
-        (shown ? '<span class="sg"><b>Suggested: ' + esc(WB[b]) + '.</b> ' + esc(why) + '</span>' : '') + '</li>').join('') + '</ol>' +
+        (shown ? '<span class="sg">' + (() => { const m = p[i] === undefined || p[i] === '' ? -1 : +p[i], late = b === 0 && m >= 1 && m <= 3; return '<span class="mine50' + (late ? ' late50' : '') + '">' + (m < 0 ? 'You made no choice here.' : 'You chose: ' + esc(WB[m]) + '.') + (late ? ' <b>The suggestion is now: this one does not wait.</b>' : '') + '</span> '; })() + '<b>Suggested: ' + esc(WB[b]) + '.</b> ' + esc(why) + '</span>' : '') + '</li>').join('') + '</ol>' +
       (shown ? '<div class="debrief"><h4>The eleventh decision</h4>' + DRAFT + '<p>Three items need you now: bed 4, bed 9 and the referral. One person cannot do all three at once, and that is the moment to call your senior. For example: I have a possible lithium toxicity in bed 4, a patient trying to leave in bed 9 and an agitated referral on the medical ward. Which do you want me to take first, and can someone help?</p>' +
         ul(['Sort by risk first, then by time.', 'Tell people when you will see them; do not leave them waiting without information.', 'Delegate with a closing check: ask to be told, and make sure you were.', 'Asking for help when two urgent tasks collide is a safe decision, not a weakness.', 'Learning time belongs later in the week, not in place of safety this morning.']) +
         '<p style="margin:10px 0 0"><button type="button" class="small" data-act="wreset" data-id="ward">Start again</button></p></div>'

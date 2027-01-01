@@ -150,7 +150,9 @@
     const o = document.createElement('option'); o.value = val; o.textContent = 'My paper: ' + [pp.ln ? pp.ln + ' long (' + pp.lm + ' marks)' : '', pp.sn ? pp.sn + ' short (' + pp.sm + ' marks)' : ''].filter(Boolean).join(' and ');
     $('mPattern').insertBefore(o, $('mPattern').firstChild); $('mPattern').value = val;
   }
-  const COURSE = PRF.course === 'dnb' ? 'DNB Psychiatry' : 'MD Psychiatry';
+  const COURSE = (D.COURSES && D.COURSES[PRF.course] ? D.COURSES[PRF.course].n : 'MD Psychiatry');   /* 0.50: DPM and DNB after a diploma are no longer printed as MD Psychiatry */
+  /* 0.50: the headings built in are those of the NMC guideline for the MD in Psychiatry. The regulations of 2023 name Paper IV as recent advances and list three papers for a diploma (read on 1 January 2027), so the sheet says whose scheme decides. */
+  const note50 = (p) => 'A practice paper made by this toolkit, not the paper of any university or board. The paper headings are those of the NMC guideline for the MD in Psychiatry' + (p === 'IV' ? '; the Post-Graduate Medical Education Regulations 2023 name Paper IV as recent advances' : '') + (PRF.course === 'dpm' ? '; for a diploma those regulations list three theory papers' : '') + '. The scheme of your own university or board decides what you sit.';
   $('mMake').addEventListener('click', makePaper);
   function makePaper() {
     const p = $('mPaper').value, u = $('mUni').value, pat = $('mPattern').value, w = $('mWeight').value;
@@ -179,12 +181,12 @@
     });
     const total = out.reduce((a, q) => a + q.mk, 0);
     const title = X.papers[p];
-    $('mOut').innerHTML = '<div class="paper" id="paperSheet"><h3>' + COURSE + ': mock examination</h3><div class="sub">' + D.esc(title) + '<br>Time: 3 hours. Maximum marks: ' + total + '. Answer all questions.</div><ol>' + out.map((q) => '<li>' + D.esc(q.t) + ' <button type="button" class="small noprint" style="min-height:30px;padding:2px 8px;font-size:13px" data-wq="' + D.esc(q.t) + '" data-mk="' + q.mk + '">Practise</button> <b style="float:right;padding-left:10px">(' + q.mk + ')</b></li>').join('') + '</ol></div>' +
+    $('mOut').innerHTML = '<div class="paper" id="paperSheet"><h3>' + COURSE + ': mock examination</h3><div class="sub">' + D.esc(title) + '<br>Time: 3 hours. Maximum marks: ' + total + '. Answer all questions.<br>' + D.esc(note50(p)) + '</div><ol>' + out.map((q) => '<li>' + D.esc(q.t) + ' <button type="button" class="small noprint" style="min-height:30px;padding:2px 8px;font-size:13px" data-wq="' + D.esc(q.t) + '" data-mk="' + q.mk + '">Practise</button> <b style="float:right;padding-left:10px">(' + q.mk + ')</b></li>').join('') + '</ol></div>' +
       '<div class="row noprint" style="margin-top:10px"><button type="button" class="primary small" id="pCopy">Copy</button><button type="button" class="small" id="pWord">Download Word file</button><button type="button" class="small" id="pAgain">Make another</button></div>' +
       '<details style="margin-top:12px"><summary>Where each question came from</summary><div><ol>' + out.map((q) => '<li class="small">' + D.esc(q.src) + '</li>').join('') + '</ol></div></details>';
-    const text = [COURSE + ': mock examination', title, 'Time: 3 hours. Maximum marks: ' + total + '. Answer all questions.', ''].concat(out.map((q, i) => (i + 1) + '. ' + q.t + ' (' + q.mk + ')')).join('\n');
+    const text = [COURSE + ': mock examination', title, 'Time: 3 hours. Maximum marks: ' + total + '. Answer all questions.', note50(p), ''].concat(out.map((q, i) => (i + 1) + '. ' + q.t + ' (' + q.mk + ')')).join('\n');
     $('pCopy').addEventListener('click', () => D.copy(text));
-    $('pWord').addEventListener('click', () => D.saveFile('Mock paper ' + p + '.docx', D.docx([{ h: 1, t: COURSE + ': mock examination' }, { p: title }, { p: 'Time: 3 hours. Maximum marks: ' + total + '. Answer all questions.' }].concat(out.map((q, i) => ({ p: (i + 1) + '. ' + q.t + ' (' + q.mk + ' marks)' }))))));
+    $('pWord').addEventListener('click', () => D.saveFile('Mock paper ' + p + '.docx', D.docx([{ h: 1, t: COURSE + ': mock examination' }, { p: title }, { p: 'Time: 3 hours. Maximum marks: ' + total + '. Answer all questions.' }, { p: note50(p) }].concat(out.map((q, i) => ({ p: (i + 1) + '. ' + q.t + ' (' + q.mk + ' marks)' }))))));
     $('pAgain').addEventListener('click', makePaper);
   }
 

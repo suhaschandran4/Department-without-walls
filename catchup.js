@@ -102,7 +102,7 @@
     if (th && th.rec && +th.rec.target) { target = +th.rec.target; got = (th.rec.log || []).reduce((a, x) => a + (+x.n || 0), 0); }
     const tp = D.store.get('therapy', null) || [];
     const isDel = (x) => !x.act || x.act === 'Delivered therapy';
-    const hrs = tp.filter((x) => x.sup && isDel(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const hrs = tp.filter((x) => D.tpCounts(x)).reduce((a, x) => a + (+x.min || 0), 0) / 60;
     const cases = new Set(tp.filter(isDel).map((x) => (x.kase || '').trim().toLowerCase()).filter(Boolean)).size;
     const bank = D.store.get('atlas', null) || [];
     return { done: done, th: th, stage: stage, inferred: inferred, got: got, target: target, hrs: hrs, cases: cases, bank: bank, gaps: D.store.get('gaps', null) || {} };

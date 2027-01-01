@@ -1,7 +1,7 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.49',
+  version: '0.50',
   updated: '2027-01-01',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
@@ -16,7 +16,7 @@ window.DWW_CONFIG = {
   clinic: { next: '', time: '', link: '', contact: '' },
 
   /* Hold back what has not been reviewed.
-     false: the 62 answer cards show their key points with a "Draft" label (use this while reviewers are reading them).
+     false: the 69 answer cards show their key points with a "Draft" label (use this while reviewers are reading them).
      true:  the key points stay hidden until 'cards' below has a reviewer. Set this to true before a public release
             if the cards have not been reviewed by then. */
   withhold: false,
@@ -33,7 +33,7 @@ window.DWW_CONFIG = {
      Before your first (first), the Skills Lab (lab.cj1 to lab.cj4, lab.yr1, lab.rx1 to lab.rx4, lab.tk1 to lab.tk8, lab.ms1 to lab.ms10,
      lab.ri1 to lab.ri8, lab.ward, lab.research, lab.culture), Teaching as a resident (teach), When the training is the hard part (hard),
      Things nobody tells you (unwritten), After residency (after), the competency passport (passport), or a page (page.thesis.html ...).
-     cards: the 62 answer cards. Once 'cards' has a reviewer, the "Draft key points" label under every card goes.
+     cards: the 69 answer cards. Once 'cards' has a reviewer, the "Draft key points" label under every card goes.
      Example:
      's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",

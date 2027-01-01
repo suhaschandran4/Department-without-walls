@@ -54,6 +54,7 @@
     const byId = (id) => C.ENC.find((e) => e.id === id), out = [];
     const add = (e) => { if (e && out.indexOf(e) < 0) out.push(e); };
     if (raw.length === 1) ((C.ABBR || {})[raw[0]] || []).forEach((id) => add(byId(id)));
+    { const nq50 = raw.join(' '); C.ENC.forEach((e) => { if (e.t.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim() === nq50) add(e); }); }   /* 0.50: the exact name first */
     C.ENC.forEach((e) => { if (tk.every((w) => starts(e.t.toLowerCase(), w))) add(e); });
     C.ENC.forEach((e) => { const hay = (e.t + ' ' + ((C.SYN || {})[e.id] || []).join(' ') + ' ' + e.kits.map((k) => (sem(k) || {}).t).join(' ')).toLowerCase(); if (tk.every((w) => starts(hay, w))) add(e); });
     return out;
@@ -81,10 +82,13 @@
     $('dueBox').innerHTML = due.length ? '<div class="due"><b>Back today' + (due.length > 1 ? ' (' + due.length + ')' : '') + '.</b> You saw these a while ago. Two minutes each: answer the questions before you look.<div class="chips" style="margin-top:8px">' + due.map((id) => { const e = encOf(id); return '<button type="button" data-test="' + esc(id) + '">' + esc(e.t) + '</button>'; }).join('') + '</div></div>' : '';
   }
   $('deskQ').addEventListener('input', renderPick);
-  $('deskQ').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); const b = $('pick').querySelector('[data-e]') || $('sqOwn'); if (b) b.click(); });
+  $('deskQ').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (D.searchHelp && D.searchHelp($('deskQ').value)) return;   /* 0.50: words that bring the note to a person never open a topic */
+    const b = $('pick').querySelector('[data-e]'); if (b) { b.click(); return; }
+    /* 0.50: with no ready topic, Enter no longer makes one from what was typed. It moves to the first thing offered, and a topic of your own is made by its button. */
+    const alt50 = $('sqNone').querySelector('#sqRest a[href]') || $('sqOwn'); if (alt50) { try { alt50.focus(); } catch (x) {} } });
   $('pickBox').addEventListener('click', (e) => {
     const b = e.target.closest('[data-e]'); if (b) { openLoop(encOf(b.dataset.e)); return; }
-    if (e.target.id === 'sqOwn') { const t = $('deskQ').value.trim(); if (!t) return; const id = ownId(t); OWN[id] = t.charAt(0).toUpperCase() + t.slice(1); openLoop(encOf(id)); }
+    if (e.target.id === 'sqOwn') { const t = $('deskQ').value.trim(); if (!t) return; if (D.searchHelp && D.searchHelp(t)) return; const id = ownId(t); OWN[id] = t.charAt(0).toUpperCase() + t.slice(1); openLoop(encOf(id)); }
   });
   $('dueBox').addEventListener('click', (e) => { const b = e.target.closest('[data-test]'); if (b) openLoop(encOf(b.dataset.test), true); });
 
@@ -132,7 +136,7 @@
     else if (KW ? objs.length : kits.length) one = '<h4>1. Check that you can</h4><ul class="tell">' + (KW ? objs : kits[0].o).slice(0, 2).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     else one = '<h4>1. Name it</h4><p style="margin:0">Say in one sentence what you saw and what you were unsure about. That sentence is your question for step 3.</p>';
     let two = '<h4>2. Answer aloud, then check</h4>';
-    if (cards.length) two += cards.slice(0, 3).map((v) => '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>').join('') + (kitV.length ? '<p class="small muted" style="margin:8px 0 0">Then, from the kit: ' + esc(kitV[n % kitV.length]) + '</p>' : '');
+    if (cards.length) two += cards.slice(0, 4).map((v) => '<details class="vq"><summary>' + esc(v[1]) + '</summary>' + D.kp(v[2], true) + '</details>').join('') + (kitV.length ? '<p class="small muted" style="margin:8px 0 0">Then, from the kit: ' + esc(kitV[n % kitV.length]) + '</p>' : '');
     else if (kitV.length) two += '<ol class="tell">' + kitV.slice(0, 3).map((q) => '<li>' + esc(q) + '</li>').join('') + '</ol><p class="small muted" style="margin:6px 0 0">There are no answer cards for this topic yet. Check yourself against the reading.</p>';
     else two += '<p class="muted" style="margin:0">There are no questions for this topic yet, so this step is a reading task: open the kit under "Read next", read its outcomes, and write the one question you would want answered in step 3.</p>';
     const ask = asks.length ? asks[n % asks.length] : '';
@@ -164,11 +168,12 @@
       (exam || (cs && cs.x) ? '<div class="panel"><h3 style="margin-top:0">For the exam</h3>' + (exam ? '<ul>' + exam + '</ul><p class="small muted">Practice questions in university style, not taken from a past paper.</p>' : '') + (cs && cs.x ? '<p style="margin-bottom:0"><b>Examiners look for:</b> ' + esc(cs.x) + '</p>' : '') + '</div>' : '') +
       '</div></div>' + D.stamp('enc', 'Seen today: ' + e.t);
     $('pickBox').hidden = true; $('dueBox').hidden = true; $('loop').hidden = false;
-    const hash36 = '#today' + (D.learn.askedName && D.learn.askedName() ? ':' + D.learn.askedName() : '');   /* 0.36: the view asked for stays in the address, so a reload keeps it */
-    if (location.hash && location.hash !== hash36) { try { history.replaceState(null, '', hash36); } catch (er) { location.hash = hash36; } const sh = $('today'); if (sh && sh.hidden) { ['today', 'debrief', 'log', 'restart', 'first'].forEach((n) => { $(n).hidden = n !== 'today'; }); document.querySelectorAll('#tabs a').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#today'))); } }
+    const std50 = !!(window.DWW_CLIN && window.DWW_CLIN.ENC.some((x) => x.id === e.id)) && /^[a-z0-9_-]{1,40}$/i.test(String(e.id));   /* 0.50: a topic from the toolkit's own list stays in the address, so a reload or a saved place opens it again. A topic you typed never goes there. */
+    const hash36 = '#today' + (std50 ? ':' + e.id : '') + (D.learn.askedName && D.learn.askedName() ? ':' + D.learn.askedName() : '');   /* 0.36: the view asked for stays in the address, so a reload keeps it */
+    if ((location.hash || std50) && location.hash !== hash36) { try { history.replaceState(null, '', hash36); } catch (er) { location.hash = hash36; } const sh = $('today'); if (sh && sh.hidden) { ['today', 'debrief', 'log', 'restart', 'first'].forEach((n) => { $(n).hidden = n !== 'today'; }); document.querySelectorAll('#tabs a').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#today'))); } }
     if (!keep) window.scrollTo({ top: Math.max(0, $('loop').getBoundingClientRect().top + window.scrollY - 90), behavior: 'auto' });
   }
-  function closeLoop() { cur = null; $('loop').hidden = true; $('loop').innerHTML = ''; $('pickBox').hidden = false; $('dueBox').hidden = false; $('deskQ').value = ''; renderPick(); renderDue(); }
+  function closeLoop() { cur = null; try { if (/^#today:/.test(location.hash)) history.replaceState(null, '', '#today' + (D.learn.askedName && D.learn.askedName() ? ':' + D.learn.askedName() : '')); } catch (x50) {} $('loop').hidden = true; $('loop').innerHTML = ''; $('pickBox').hidden = false; $('dueBox').hidden = false; $('deskQ').value = ''; renderPick(); renderDue(); }
   function logSeen(e, set, role, when) {
     /* 0.34: nothing is put right in silence. A date still to come, or no setting, stops the entry and says why; the date typed stays in its box. */
     const say = (m, id) => { const p = $('lpMsg'); if (p) p.textContent = m; ['lpDate', 'lpSet'].forEach((k) => { const el = $(k); if (el) { if (k === id) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); } }); if (m) D.toast(m); };
@@ -236,18 +241,21 @@
     const q = $('dbQ').value.trim(), a = $('dbA').value.trim();
     if (!q && !a) { $('dbMsg').textContent = 'Write at least one of the two.'; $('dbQ').focus(); return; }
     DB.push({ id: 'q' + Date.now().toString(36), d: iso0, q: q, act: a, st: 'open' });
-    D.store.set('debrief', DB); $('dbQ').value = ''; $('dbA').value = ''; $('dbMsg').textContent = 'Saved.' + (q ? ' Your question is on the list below, with places to look.' : '') + (a ? (D.device() === 'own' ? ' Tomorrow this page will ask how it went.' : ' This device is not set to keep your work, so this will be gone when you close the tab: say it to a colleague or write it on paper if you want to come back to it.') : '');
-    dbRender(); D.toast('Saved');
+    if (!D.kept50('debrief', DB, { near: $('dbMsg'), retry: () => $('dbForm').querySelector('[type=submit]').click(), text: () => [q, a].filter(Boolean).join('\n') })) { DB.pop(); $('dbMsg').textContent = ''; return; }
+    $('dbQ').value = ''; $('dbA').value = ''; $('dbMsg').textContent = D.saved50() + (q ? ' Your question is on the list below, with places to look.' : '') + (a ? (D.device() === 'own' ? ' Tomorrow this page will ask how it went.' : ' This device is not set to keep your work, so this will be gone when you close the tab: say it to a colleague or write it on paper if you want to come back to it.') : '');
+    dbRender(); D.toast(D.saved50());
   });
+  /* 0.50: a change that the device refuses leaves the screen as it is (an answer being typed stays), says so, and the list in memory goes back to the saved one */
+  const dbKeep = () => { if (D.kept50('debrief', DB, { near: $('dbMsg'), change: true })) return true; DB = get('debrief', []); return false; };
   $('debrief').addEventListener('click', (e) => {
     const t = e.target, find = (id) => DB.find((x) => x.id === id);
     if (t.closest('[data-dbsearch]')) { D.openSearch(); return; }
-    const act = t.closest('[data-act]'); if (act) { const x = find(act.dataset.act); if (x) { x.actDone = act.dataset.v === '1'; D.store.set('debrief', DB); dbRender(); D.toast(x.actDone ? 'Good' : 'Noted. Try again tomorrow.'); } return; }
+    const act = t.closest('[data-act]'); if (act) { const x = find(act.dataset.act); if (x) { x.actDone = act.dataset.v === '1'; if (!dbKeep()) return; dbRender(); D.toast(x.actDone ? 'Good' : 'Noted. Try again tomorrow.'); } return; }
     const an = t.closest('[data-ans]'); if (an) { const box = document.querySelector('[data-ansbox="' + an.dataset.ans + '"]'); box.innerHTML = '<div class="field" style="margin:10px 0 8px"><label for="ansT">The answer, in a line or two<span class="hint">In your own words. Add where you found it.</span></label><textarea id="ansT" style="min-height:70px"></textarea></div><button type="button" class="small primary" data-anssave="' + an.dataset.ans + '">Save and close the question</button>'; $('ansT').focus(); return; }
-    const sv = t.closest('[data-anssave]'); if (sv) { const x = find(sv.dataset.anssave); if (x) { x.ans = $('ansT').value.trim(); x.st = 'done'; x.ad = iso0; D.store.set('debrief', DB); dbRender(); D.toast('Closed. It is in your questions and answers file.'); } return; }
-    const ta = t.closest('[data-toask]'); if (ta) { const x = find(ta.dataset.toask); if (x) { x.ask = !x.ask; D.store.set('debrief', DB); dbRender(); } return; }
-    const ro = t.closest('[data-reopen]'); if (ro) { const x = find(ro.dataset.reopen); if (x) { x.st = 'open'; D.store.set('debrief', DB); dbRender(); } return; }
-    const del = t.closest('[data-qdel]'); if (del) { DB = DB.filter((x) => x.id !== del.dataset.qdel); D.store.set('debrief', DB); dbRender(); return; }
+    const sv = t.closest('[data-anssave]'); if (sv) { const x = find(sv.dataset.anssave); if (x) { x.ans = $('ansT').value.trim(); x.st = 'done'; x.ad = iso0; if (!dbKeep()) return; dbRender(); D.toast('Closed. It is in your questions and answers file.'); } return; }
+    const ta = t.closest('[data-toask]'); if (ta) { const x = find(ta.dataset.toask); if (x) { x.ask = !x.ask; if (!dbKeep()) return; dbRender(); } return; }
+    const ro = t.closest('[data-reopen]'); if (ro) { const x = find(ro.dataset.reopen); if (x) { x.st = 'open'; if (!dbKeep()) return; dbRender(); } return; }
+    const del = t.closest('[data-qdel]'); if (del) { DB = DB.filter((x) => x.id !== del.dataset.qdel); if (!dbKeep()) return; dbRender(); return; }
     if (t.id === 'dbCopy') { const open = DB.filter((x) => x.q && x.st !== 'done'); if (!open.length) { D.toast('No open questions'); return; } const ask = open.filter((x) => x.ask); D.copy(['Questions to ask', ''].concat((ask.length ? ask : open).map((x, i) => (i + 1) + '. ' + x.q)).join('\n')); return; }
     if (t.id === 'dbWord') {
       const qs = DB.filter((x) => x.q); if (!qs.length) { D.toast('Nothing saved yet'); return; }
@@ -372,7 +380,7 @@
   ];
   const areaOf = (k) => AREAS.find((a) => a[0] === k) || AREAS[0];
   let FB = get('feedback', []);    // { id, d, txt, area, from, obj, rd, st, cd, n, ask }
-  const fbSave = () => D.store.set('feedback', FB);
+  const fbSave = () => { if (D.kept50('feedback', FB, { near: $('fbMsg'), change: true })) return true; FB = get('feedback', []); return false; };   /* 0.50: see dbKeep */
   $('fbA').innerHTML = AREAS.map((a) => '<option value="' + a[0] + '">' + esc(a[1]) + '</option>').join('');
   function fbItem(x) {
     const a = areaOf(x.area), due = !!x.rd && D.parseD(x.rd) <= t0;
@@ -398,22 +406,24 @@
     const card = D.teacherCard ? D.teacherCard(txt) : null;   /* a teacher's two-minute card from the Faculty Edition: its next step and the day to look again come with it (0.27) */
     FB.push(card ? { id: 'f' + Date.now().toString(36), d: card.d || iso0, txt: card.txt || txt, area: $('fbA').value, from: $('fbW').value, obj: card.next || '', rd: card.next ? D.iso(D.addDays(t0, card.days)) : undefined, st: 'open', n: 0 }
       : { id: 'f' + Date.now().toString(36), d: iso0, txt: txt, area: $('fbA').value, from: $('fbW').value, obj: '', st: 'open', n: 0 });
-    fbSave(); $('fbT').value = ''; $('fbMsg').textContent = card && card.next ? 'Saved, with your teacher\u2019s next step and a day to look again.' : 'Saved. Now give it one next step, in the list below.'; fbRender(); D.toast('Saved');
+    if (!D.kept50('feedback', FB, { near: $('fbMsg'), retry: () => $('fbForm').querySelector('[type=submit]').click(), text: () => txt })) { FB.pop(); $('fbMsg').textContent = ''; return; }
+    $('fbT').value = ''; $('fbMsg').textContent = card && card.next ? (card.again ? 'Saved, with your teacher\u2019s next step and the day to look again.' : 'Saved, with your teacher\u2019s next step. The card names no day to look again. This page will ask you about the step in two weeks, as it does for any next step: that date is this page\u2019s, not your teacher\u2019s.') : D.saved50() + ' Now give it one next step, in the list below.'; fbRender(); D.toast(D.saved50());
     const first = $('fbOpen').querySelector('input'); if (first) first.focus();
   });
   $('feedback').addEventListener('click', (e) => {
     const t = e.target, find = (id) => FB.find((x) => x.id === id);
     const ob = t.closest('[data-fbobj]');
-    if (ob) { const x = find(ob.dataset.fbobj), v = $('ob_' + ob.dataset.fbobj).value.trim(); if (!x) return; if (!v) { $('ob_' + ob.dataset.fbobj).focus(); return; } x.obj = v; if (!x.rd) x.rd = D.iso(D.addDays(t0, 14)); fbSave(); fbRender(); D.toast('Saved. This page will ask again in two weeks.'); return; }
+    if (ob) { const x = find(ob.dataset.fbobj), v = $('ob_' + ob.dataset.fbobj).value.trim(); if (!x) return; if (!v) { $('ob_' + ob.dataset.fbobj).focus(); return; } x.obj = v; if (!x.rd) x.rd = D.iso(D.addDays(t0, 14)); if (!fbSave()) return; fbRender(); D.toast('Saved. This page will ask again in two weeks.'); return; }
     const ed = t.closest('[data-fbedit]'); if (ed) { const x = find(ed.dataset.fbedit); if (x) { const old = x.obj; x.obj = ''; fbRender(); const inp = $('ob_' + x.id); if (inp) { inp.value = old; inp.focus(); } x.obj = old; } return; }
     const rs = t.closest('[data-fbres]');
     if (rs) { const x = find(rs.dataset.id); if (!x) return;
-      if (rs.dataset.fbres === 'better') { x.st = 'done'; x.cd = iso0; x.ask = false; D.toast('Closed. Feedback, a step and a second look: that is the whole loop.'); }
-      else { x.n = (x.n || 0) + 1; x.rd = D.iso(D.addDays(t0, 14)); x.ask = true; D.toast('Two more weeks. Make the step smaller, or ask someone to watch you once.'); }
-      fbSave(); fbRender(); return; }
-    const ak = t.closest('[data-fbask]'); if (ak) { const x = find(ak.dataset.fbask); if (x) { x.ask = !x.ask; fbSave(); fbRender(); } return; }
-    const re = t.closest('[data-fbre]'); if (re) { const x = find(re.dataset.fbre); if (x) { x.st = 'open'; x.rd = D.iso(D.addDays(t0, 14)); fbSave(); fbRender(); } return; }
-    const del = t.closest('[data-fbdel]'); if (del) { FB = FB.filter((x) => x.id !== del.dataset.fbdel); fbSave(); fbRender(); return; }
+      let say50;
+      if (rs.dataset.fbres === 'better') { x.st = 'done'; x.cd = iso0; x.ask = false; say50 = 'Closed. Feedback, a step and a second look: that is the whole loop.'; }
+      else { x.n = (x.n || 0) + 1; x.rd = D.iso(D.addDays(t0, 14)); x.ask = true; say50 = 'Two more weeks. Make the step smaller, or ask someone to watch you once.'; }
+      if (!fbSave()) return; fbRender(); D.toast(say50); return; }
+    const ak = t.closest('[data-fbask]'); if (ak) { const x = find(ak.dataset.fbask); if (x) { x.ask = !x.ask; if (!fbSave()) return; fbRender(); } return; }
+    const re = t.closest('[data-fbre]'); if (re) { const x = find(re.dataset.fbre); if (x) { x.st = 'open'; x.rd = D.iso(D.addDays(t0, 14)); if (!fbSave()) return; fbRender(); } return; }
+    const del = t.closest('[data-fbdel]'); if (del) { FB = FB.filter((x) => x.id !== del.dataset.fbdel); if (!fbSave()) return; fbRender(); return; }
     if (t.id === 'fbWord') {
       if (!FB.length) { D.toast('Nothing saved yet'); return; }
       const b = [{ h: 1, t: 'Feedback, and what I did about it' }, { p: (P && P.name ? P.name + '. ' : '') + 'A private record kept with the Department Without Walls toolkit. Self-reported. Saved on ' + D.fmt(t0) + '.' }];
@@ -424,12 +434,12 @@
     if (t.id === 'mtCopy') { mtKeep(); D.copy(mtLines().join('\n')); return; }
     if (t.id === 'mtShow') { mtKeep(); const o = $('mtOut'); o.hidden = !o.hidden; t.setAttribute('aria-expanded', !o.hidden); t.textContent = o.hidden ? 'Show it' : 'Hide it'; if (!o.hidden) o.textContent = mtLines().join('\n'); return; }
     if (t.id === 'mtWord') { mtKeep(); const ls = mtLines(); D.saveFile('Meeting sheet.docx', D.docx(ls.filter((l) => l.trim()).map((l, i) => (i === 0 ? { h: 1, t: l } : (/:$/.test(l) ? { h: 2, t: l.slice(0, -1) } : (/^\d\.$/.test(l) ? { p: l + ' ________________________________________' } : (/^(- |\d\. )/.test(l) ? { li: l.replace(/^(- |\d\. )/, '') } : { p: l })))))), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); return; }
-    if (t.id === 'mtSave') { const v = $('mtAg').value.trim(); if (!v) { $('mtAg').focus(); return; } MT.log = (MT.log || []).concat([{ d: iso0, t: v }]); D.store.set('meeting', MT); $('mtAg').value = ''; mtFill(); D.toast('Saved'); return; }
-    const md = t.closest('[data-mtdel]'); if (md) { MT.log.splice(+md.dataset.mtdel, 1); D.store.set('meeting', MT); mtFill(); }
+    if (t.id === 'mtSave') { const v = $('mtAg').value.trim(); if (!v) { $('mtAg').focus(); return; } const was50 = MT.log; MT.log = (MT.log || []).concat([{ d: iso0, t: v }]); if (!D.kept50('meeting', MT, { near: $('mtSave'), retry: () => $('mtSave').click(), text: () => v })) { MT.log = was50; return; } $('mtAg').value = ''; mtFill(); D.toast(D.saved50()); return; }
+    const md = t.closest('[data-mtdel]'); if (md) { const was50 = MT.log.slice(); MT.log.splice(+md.dataset.mtdel, 1); if (!D.kept50('meeting', MT, { near: $('mtSave'), change: true })) MT.log = was50; mtFill(); }
   });
   let MT = get('meeting', { want: ['', '', ''], log: [] });
   [1, 2, 3].forEach((i) => { $('mt' + i).value = (MT.want || [])[i - 1] || ''; $('mt' + i).addEventListener('change', () => mtKeep()); });
-  function mtKeep() { MT.want = [1, 2, 3].map((i) => $('mt' + i).value.trim()); D.store.set('meeting', MT); if (!$('mtOut').hidden) $('mtOut').textContent = mtLines().join('\n'); }
+  function mtKeep() { MT.want = [1, 2, 3].map((i) => $('mt' + i).value.trim()); D.kept50('meeting', MT, { near: $('mt3'), change: true }); if (!$('mtOut').hidden) $('mtOut').textContent = mtLines().join('\n'); }
   function mtFill() {
     const lg = MT.log || [];
     $('mtLog').innerHTML = lg.length ? '<h4 style="margin:14px 0 4px">Agreed at earlier meetings</h4><ul class="qa">' + lg.map((x, i) => [x, i]).slice(-3).reverse().map(([x, i]) => '<li><div class="qd">' + esc(D.fmt(D.parseD(x.d))) + '</div><div style="white-space:pre-wrap">' + esc(x.t) + '</div><div class="row" style="margin-top:6px"><button type="button" class="small" data-mtdel="' + i + '">Remove</button></div></li>').join('') + '</ul>' : '';
@@ -466,8 +476,12 @@
   D.tabs($('tabs'), (h) => { if (h === 'debrief') { dbRender(); if (D.hashArg() === 'basic') jump('basic'); } else if (h === 'log') lgRender(); else if (h === 'feedback') { fbRender(); if (D.hashArg() === 'meet') jump('meet'); } else if (h === 'restart') rsRender(); else if (h === 'first') fsRender(D.hashArg()); else if (!cur) { renderPick(); renderDue(); } });
   function route() {
     if ((location.hash || '').slice(1).split(':')[0] !== 'today') return;
-    const a = D.hashArg(); if (!a) return;
-    if (a.slice(0, 2) === 't=') { const t = a.slice(2).trim(); if (cur) closeLoop(); $('deskQ').value = t; renderPick(); const hits = matches(t); if (hits.length === 1) openLoop(hits[0]); return; }
+    const a = D.hashArg();
+    /* 0.50: words typed on the home page arrive inside this tab and are removed as they are read. An older link that carried them after "t=" is read once and its address cleaned at once. */
+    let t50 = ''; try { t50 = sessionStorage.getItem('dwwdesk50') || ''; sessionStorage.removeItem('dwwdesk50'); } catch (x) {}
+    if (a.slice(0, 2) === 't=') { t50 = a.slice(2).trim(); try { history.replaceState(null, '', '#today'); } catch (x) {} }
+    if (t50) { if (cur) closeLoop(); $('deskQ').value = t50; renderPick(); const hits = matches(t50); if (hits.length === 1) openLoop(hits[0]); return; }
+    if (!a) return;
     const parts = a.split(':'); const e = encOf(parts[0]); if (e) openLoop(e, parts[1] === 'test');
   }
   window.addEventListener('hashchange', route); route();

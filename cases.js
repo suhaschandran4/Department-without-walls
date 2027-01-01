@@ -232,17 +232,19 @@
   }
   function showCard() {
     if (!vq.length && daily) { daily = false; vcur = null; $('vCard').innerHTML = '<div class="q">Done for today.</div><p class="muted">Each card comes back when it is due: sooner if you asked for it again, later if you knew it.</p>'; vDailyNote(); return; }
-    if (!vq.length) buildQ(); vcur = vq.shift(); shown = false; vcf = '';
+    if (!vq.length) buildQ(); vcur = vq.shift(); shown = false; vcf = ''; seen50 = false;
     $('vCard').innerHTML = '<div class="small muted">' + D.esc(vcur.c) + '</div><div class="q">' + D.esc(vcur.q) + '</div><div class="conf" id="vConf"><span class="small muted" id="vConfL">Before you look, how sure are you? (optional)</span><div class="chips" role="group" aria-labelledby="vConfL">' + Object.keys(CF).map((k) => '<button type="button" data-cf="' + k + '" aria-pressed="false">' + CF[k] + '</button>').join('') + '</div></div>' +
       '<div id="vKp" hidden>' + D.kp(vcur.k, true, '<div class="small muted" style="margin-top:6px">Check the detail in a standard textbook.</div>') + '</div>';
     $('vShow').textContent = 'Show key points';
     const c = $('vCat').value; const pool = VIVA.filter((v) => c === 'All topics' || v.c === c);
-    $('vScore').textContent = 'You know ' + pool.filter((v) => VS.known.indexOf(v.id) >= 0).length + ' of ' + pool.length + ' here. ' + pool.filter((v) => VS.again.indexOf(v.id) >= 0).length + ' marked to ask again.' + calLine();
+    $('vScore').textContent = 'Marked as known by you: ' + pool.filter((v) => VS.known.indexOf(v.id) >= 0).length + ' of ' + pool.length + ' here. ' + pool.filter((v) => VS.again.indexOf(v.id) >= 0).length + ' marked to ask again.' + calLine();
   }
-  $('vCard').addEventListener('click', (e) => { const b = e.target.closest('button[data-cf]'); if (!b) return; vcf = vcf === b.dataset.cf ? '' : b.dataset.cf; $('vCard').querySelectorAll('button[data-cf]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.cf === vcf ? 'true' : 'false')); });
-  $('vShow').addEventListener('click', () => { if (!vcur || !$('vKp')) return; shown = !shown; $('vKp').hidden = !shown; $('vShow').textContent = shown ? 'Hide key points' : 'Show key points'; });
+  var seen50 = false;   /* 0.50: whether the key points of the card on the screen have been shown */
+  $('vCard').addEventListener('click', (e) => { const b = e.target.closest('button[data-cf]'); if (!b) return; if (seen50) return; vcf = vcf === b.dataset.cf ? '' : b.dataset.cf; $('vCard').querySelectorAll('button[data-cf]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.cf === vcf ? 'true' : 'false')); });
+  $('vShow').addEventListener('click', () => { if (!vcur || !$('vKp')) return; shown = !shown; if (shown) seen50 = true; $('vKp').hidden = !shown; $('vShow').textContent = shown ? 'Hide key points' : 'Show key points'; });
   function mark(list) {
     if (!vcur) { showCard(); return; } const was = vcur;
+    if (list === 'known' && !seen50 && $('vKp')) { shown = true; seen50 = true; $('vKp').hidden = false; $('vShow').textContent = 'Hide key points'; $('vWhy').innerHTML = '<p class="note" id="vFirst50" style="margin-top:10px">Compare your answer with the key points first. If it holds, press \u201cI knew it\u201d again.</p>'; return; }
     if (vcf) { VS.cal = VS.cal || {}; const c = VS.cal[vcf] = VS.cal[vcf] || [0, 0]; c[0]++; if (list === 'known') c[1]++; }
     ['known', 'again'].forEach((l) => { VS[l] = VS[l].filter((x) => x !== vcur.id); }); VS[list].push(vcur.id); D.store.set('viva', VS); D.vsr.rate(vcur.id, list === 'known'); vDailyNote(); showCard();
     let why = '';
@@ -263,7 +265,7 @@
     $('vWhy').querySelectorAll('button[data-miss]').forEach((x) => { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); x.disabled = true; });
     const o = $('vMissOut'); if (o) o.innerHTML = '<b>Next step:</b> ' + D.esc(MISS[k][1]) + (MISS[k][2] ? ' <a href="' + MISS[k][2] + '">Go there</a>' : '');
   });
-  function vDailyNote() { const due = VIVA.filter((v) => D.vsr.isDue(v.id)).length, n = D.vsr.doneToday(); $('vDailyNote').textContent = (n ? n + ' card' + (n === 1 ? '' : 's') + ' done today. ' : '') + due + ' due.'; }
+  function vDailyNote() { const due = VIVA.filter((v) => D.vsr.isDue(v.id)).length, n = D.vsr.doneToday(); $('vDailyNote').textContent = (n ? n + ' answer' + (n === 1 ? '' : 's') + ' marked today. ' : '') + due + ' due.'; }
   $('vDaily').addEventListener('click', () => { const due = VIVA.filter((v) => D.vsr.isDue(v.id)).map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 5); if (!due.length) { D.toast('Nothing is due today'); return; } $('vCat').value = 'All topics'; vq = due; daily = true; showCard(); });
   $('vGot').addEventListener('click', () => mark('known'));
   $('vAgain').addEventListener('click', () => mark('again'));
@@ -298,7 +300,11 @@
     const s = mScores(), n = s.filter(Boolean).length, tot = s.reduce((a, b) => a + b, 0), pct = n ? Math.round(tot / (n * 5) * 100) : 0;
     if (!n) { $('mOut').innerHTML = '<p class="verdict">Score the areas to see the total.</p><p class="muted small">1 not yet, 2 developing, 3 adequate, 4 good, 5 excellent.</p>'; return; }
     const b = band(pct); const weak = AREAS.map((a, i) => [a[0], s[i]]).filter((x) => x[1] && x[1] <= 2).map((x) => x[0]);
-    $('mOut').innerHTML = '<div class="big" style="font-family:\'Barlow Condensed\',\'Arial Narrow\',sans-serif;font-weight:700;font-size:56px;line-height:1">' + tot + ' <small style="font-size:.4em;color:var(--muted)">of ' + n * 5 + (n < AREAS.length ? ', ' + (AREAS.length - n) + ' not scored' : '') + '</small></div><div class="meter" style="margin:10px 0"><i style="width:' + pct + '%"></i></div><p class="verdict ' + b[0] + '">' + pct + '%: ' + b[1] + '</p>' + (weak.length ? '<p><b>Work on:</b> ' + D.esc(weak.join(', ')) + '.</p>' : '<p>No area scored 2 or below.</p>');
+    /* 0.50: one area scored 5 once gave "100%: Strong", and two areas scored 1 still gave "82%: Strong". A band needs every area, and is not given over an area scored 1 or 2. */
+    const v50 = n < AREAS.length ? '<p class="verdict a" id="mBand">' + n + ' of ' + AREAS.length + ' areas scored: no overall band</p><p class="small">A band is given only when every area has been scored. What was scored is below.</p>'
+      : (weak.length ? '<p class="verdict a" id="mBand">' + pct + '%: no overall band</p><p class="small">' + weak.length + (weak.length === 1 ? ' area is' : ' areas are') + ' scored 1 or 2, and a total does not make up for that. Work on ' + (weak.length === 1 ? 'it' : 'them') + ', and repeat the case with a teacher watching.</p>'
+      : '<p class="verdict ' + b[0] + '" id="mBand">' + pct + '%: ' + b[1] + '</p>');
+    $('mOut').innerHTML = '<div class="big" style="font-family:\'Barlow Condensed\',\'Arial Narrow\',sans-serif;font-weight:700;font-size:56px;line-height:1">' + tot + ' <small style="font-size:.4em;color:var(--muted)">of ' + n * 5 + (n < AREAS.length ? ', ' + (AREAS.length - n) + ' not scored' : '') + '</small></div><div class="meter" style="margin:10px 0"><i style="width:' + pct + '%"></i></div>' + v50 + (weak.length ? '<p><b>Work on:</b> ' + D.esc(weak.join(', ')) + '.</p>' : '<p>No area scored 2 or below.</p>');
   }
   $('mRows').addEventListener('change', mOut);
   function mText() {
@@ -340,12 +346,14 @@
   function tpSave() { if (tpEx) { if (!tpWarned) { D.toast('These are examples. Start your own log to keep entries.'); tpWarned = true; } return; } D.store.set('therapy', TP); }
   function tpRender() {
     $('tpEx').hidden = !tpEx;
-    const isDel = (x) => !x.act || x.act === 'Delivered therapy';
-    const del = TP.filter(isDel), sup = del.filter((x) => x.sup), supH = sup.reduce((a, x) => a + (+x.min || 0), 0) / 60, allH = del.reduce((a, x) => a + (+x.min || 0), 0) / 60;
-    const other = {}; TP.filter((x) => !isDel(x)).forEach((x) => { other[x.act] = (other[x.act] || 0) + (+x.min || 0) / 60; });
+    /* 0.50: what is counted is defined once (D.tpValid, D.tpCounts). An entry dated in the future, an entry of more than D.TPMAX minutes and a supervisor that is not a name are left out and marked. */
+    const isDel0 = (x) => !x.act || x.act === 'Delivered therapy', isDel = (x) => isDel0(x) && D.tpValid(x);
+    const bad50 = TP.filter((x) => !D.tpValid(x)).length, noSup50 = TP.filter((x) => isDel(x) && x.sup && !D.tpNamed(x.sup)).length; let drafts50 = 0;
+    const del = TP.filter(isDel), sup = del.filter((x) => D.tpCounts(x)), supH = sup.reduce((a, x) => a + (+x.min || 0), 0) / 60, allH = del.reduce((a, x) => a + (+x.min || 0), 0) / 60;
+    const other = {}; TP.filter((x) => !isDel0(x) && D.tpValid(x)).forEach((x) => { other[x.act] = (other[x.act] || 0) + (+x.min || 0) / 60; });
     const cases = {}; del.forEach((x) => { const k = (x.kase || '').trim().toLowerCase(); if (!k) return; cases[k] = cases[k] || false; if (x.fx) cases[k] = true; });
-    TP.filter((x) => !isDel(x) && x.fx).forEach((x) => { const k = (x.kase || '').trim().toLowerCase(); if (k in cases) cases[k] = true; });
-    (D.store.get('therapyCases', null) || []).forEach((w) => { const k = (w.label || '').trim().toLowerCase(); if (k) cases[k] = true; });
+    TP.filter((x) => !isDel0(x) && D.tpValid(x) && x.fx).forEach((x) => { const k = (x.kase || '').trim().toLowerCase(); if (k in cases) cases[k] = true; });
+    (D.store.get('therapyCases', null) || []).forEach((w) => { const k = (w.label || '').trim().toLowerCase(); if (!k) return; if ((w.form || '').trim()) cases[k] = true; else drafts50++; });   /* a case file with no formulation written in it is a draft, not a case and not a formulation */
     const nCases = Object.keys(cases).length, nForm = Object.values(cases).filter(Boolean).length;
     tpStats = { supH: supH, nCases: nCases, nForm: nForm, other: other };
     const byMod = {}; sup.forEach((x) => { byMod[x.mod] = (byMod[x.mod] || 0) + (+x.min || 0) / 60; });
@@ -353,14 +361,18 @@
     const grp = sup.filter((x) => x.fmt !== 'Individual').reduce((a, x) => a + (+x.min || 0), 0) / 60;
     $('tpSum').innerHTML = '<div style="font-family:\'Barlow Condensed\',\'Arial Narrow\',sans-serif;font-weight:700;font-size:56px;line-height:1">' + supH.toFixed(1) + ' <small style="font-size:.4em;color:var(--muted)">of 100 supervised hours</small></div><div class="meter coral" style="margin:10px 0"><i style="width:' + Math.min(100, supH) + '%"></i></div>' +
       '<p class="small muted">' + del.length + ' therapy session' + (del.length === 1 ? '' : 's') + ', ' + allH.toFixed(1) + ' hours delivered in all; ' + grp.toFixed(1) + ' supervised hours in group or family format.' + (Object.keys(other).length ? ' Logged separately, and not counted in the hours above: ' + Object.keys(other).map((k) => k.toLowerCase() + ' ' + other[k].toFixed(1) + ' h').join(', ') + '.' : '') + '</p>' +
-      '<div style="font-family:\'Barlow Condensed\',\'Arial Narrow\',sans-serif;font-weight:700;font-size:34px;line-height:1;margin-top:14px">' + nCases + ' <small style="font-size:.5em;color:var(--muted)">case' + (nCases === 1 ? '' : 's') + ' taken up, ' + nForm + ' with a written formulation</small></div><div class="meter" style="margin:8px 0"><i style="width:' + Math.min(100, nForm / 6 * 100) + '%"></i></div><p class="small muted">The IPS and IToP consensus asks for 6 to 10 cases, each with a formulation the external examiners can see.</p>' +
+      '<div style="font-family:\'Barlow Condensed\',\'Arial Narrow\',sans-serif;font-weight:700;font-size:34px;line-height:1;margin-top:14px">' + nCases + ' <small style="font-size:.5em;color:var(--muted)">case' + (nCases === 1 ? '' : 's') + ' taken up, ' + nForm + ' with a written formulation</small></div><div class="meter" style="margin:8px 0"><i style="width:' + Math.min(100, nForm / 6 * 100) + '%"></i></div><p class="small muted">The IPS and IToP consensus asks for 6 to 10 cases, each with a formulation the external examiners can see. These totals are your own record: nothing here is confirmed by a supervisor, and your official log book is the one that counts.</p>' +
+      ((bad50 || noSup50 || drafts50) ? '<p class="note" id="tpNot50" style="margin:8px 0"><b>Not counted.</b> ' + [bad50 ? bad50 + (bad50 === 1 ? ' entry' : ' entries') + ' with a date that has not come or more than ' + D.TPMAX + ' minutes (marked in the list)' : '', noSup50 ? noSup50 + (noSup50 === 1 ? ' session' : ' sessions') + ' where the supervisor box holds no name' : '', drafts50 ? drafts50 + (drafts50 === 1 ? ' case file' : ' case files') + ' with no formulation written yet' : ''].filter(Boolean).join('; ') + '.</p>' : '') +
       (Object.keys(byMod).length ? '<h4 style="margin:12px 0 4px">Supervised hours by therapy</h4><div class="bars">' + Object.keys(byMod).sort((a, b) => byMod[b] - byMod[a]).map((m) => '<div class="rowb"><span>' + D.esc(m) + '</span><div class="meter"><i style="width:' + Math.round(byMod[m] / maxM * 100) + '%"></i></div><span class="num" style="text-align:right">' + byMod[m].toFixed(1) + ' h</span></div>').join('') + '</div>' : '');
-    $('tpList').innerHTML = TP.slice().reverse().map((x) => '<tr><td data-l="Date">' + D.esc(D.fmt(D.parseD(x.d))) + '</td><td data-l="Activity">' + D.esc(x.act || 'Delivered therapy') + (x.fx ? ' <span class="badge ok">Formulation</span>' : '') + '</td><td data-l="Therapy">' + D.esc(x.mod) + '</td><td data-l="Format">' + D.esc(x.fmt) + '</td><td data-l="Minutes" class="num">' + (+x.min || 0) + '</td><td data-l="Case">' + D.esc(x.kase) + '</td><td data-l="Supervisor">' + D.esc(x.sup || 'Not supervised') + '</td><td><button type="button" class="small" data-tdel="' + D.esc(x.id) + '">Remove</button></td></tr>').join('') || '<tr><td colspan="8" class="muted">No sessions yet.</td></tr>';
+    $('tpList').innerHTML = TP.slice().reverse().map((x) => '<tr><td data-l="Date">' + D.esc(D.fmt(D.parseD(x.d))) + '</td><td data-l="Activity">' + D.esc(x.act || 'Delivered therapy') + (x.fx ? ' <span class="badge ok">Formulation</span>' : '') + (D.tpWhy(x) ? ' <span class="badge warn">Not counted: ' + D.esc(D.tpWhy(x)) + '</span>' : '') + '</td><td data-l="Therapy">' + D.esc(x.mod) + '</td><td data-l="Format">' + D.esc(x.fmt) + '</td><td data-l="Minutes" class="num">' + (+x.min || 0) + '</td><td data-l="Case">' + D.esc(x.kase) + '</td><td data-l="Supervisor">' + D.esc(x.sup || 'Not supervised') + '</td><td><button type="button" class="small" data-tdel="' + D.esc(x.id) + '">Remove</button></td></tr>').join('') || '<tr><td colspan="8" class="muted">No sessions yet.</td></tr>';
   }
   $('tpDate').value = D.iso(D.today());
   $('tpAdd').addEventListener('click', () => {
     const d = $('tpDate').value, min = parseInt($('tpMin').value, 10);
     if (!d || !(min > 0)) { D.toast('Add a date and the minutes'); return; }
+    if (d > D.iso(D.today())) { D.toast('That date has not come. Only sessions already delivered are logged.'); return; }
+    if (min > D.TPMAX) { D.toast('One entry is one session, of ' + D.TPMAX + ' minutes at most. Enter each session on its own date.'); return; }
+    if ($('tpSup').value.trim() && !D.tpNamed($('tpSup').value)) { D.toast('Write the supervisor\'s name or initials, or leave the box empty for a session that was not supervised.'); $('tpSup').focus(); return; }
     const kase = $('tpCase').value.trim(); const hit = IDRX.find(([rx]) => rx.test(kase)); if (hit) { D.toast('Remove identifiers from the case label'); return; }
     TP.push({ id: 't' + Date.now().toString(36), d: d, act: $('tpAct').value, mod: $('tpMod').value, fmt: $('tpFmt').value, min: min, kase: kase, sup: $('tpSup').value.trim(), fx: $('tpFx').checked, note: $('tpNote').value.trim() });
     TP.sort((a, b) => (a.d < b.d ? -1 : 1)); tpSave(); $('tpNote').value = ''; $('tpFx').checked = false; tpRender(); D.toast('Session added');
@@ -369,8 +381,8 @@
   $('tpStart').addEventListener('click', async () => { if (!(await D.confirmBox('Start your own log?', 'This clears the example entries.', 'Start'))) return; TP = []; tpEx = false; D.store.set('therapy', TP); tpRender(); });
   $('tpCsv').addEventListener('click', () => D.saveFile('Psychotherapy log.csv', D.toCSV([['Date', 'Activity', 'Therapy', 'Format', 'Minutes', 'Case', 'Supervisor', 'Formulation written', 'Reflection']].concat(TP.map((x) => [x.d, x.act || 'Delivered therapy', x.mod, x.fmt, x.min, x.kase, x.sup, x.fx ? 'Yes' : '', x.note]))), 'text/csv'));
   $('tpCopy').addEventListener('click', () => {
-    const sup = TP.filter((x) => x.sup && (!x.act || x.act === 'Delivered therapy')), supH = sup.reduce((a, x) => a + (+x.min || 0), 0) / 60; const byMod = {}; sup.forEach((x) => { byMod[x.mod] = (byMod[x.mod] || 0) + (+x.min || 0) / 60; });
-    D.copy(['Psychotherapy log summary, ' + D.fmt(D.today()), 'Supervised hours of therapy delivered: ' + supH.toFixed(1) + ' of 100 (NMC minimum)', 'Cases taken up: ' + tpStats.nCases + ', with a written formulation: ' + tpStats.nForm + ' (IPS and IToP consensus: 6 to 10)', 'Entries logged: ' + TP.length].concat(Object.keys(tpStats.other).map((k) => k + ': ' + tpStats.other[k].toFixed(1) + ' h, not counted in the supervised hours'), [''], Object.keys(byMod).map((m) => '- ' + m + ': ' + byMod[m].toFixed(1) + ' h')).join('\n'));
+    const sup = TP.filter((x) => D.tpCounts(x)), supH = sup.reduce((a, x) => a + (+x.min || 0), 0) / 60; const byMod = {}; sup.forEach((x) => { byMod[x.mod] = (byMod[x.mod] || 0) + (+x.min || 0) / 60; });
+    D.copy(['Psychotherapy log summary, ' + D.fmt(D.today()), 'Self-reported by the resident. Not confirmed by a supervisor.', 'Supervised hours of therapy delivered: ' + supH.toFixed(1) + ' of 100 (NMC minimum)', 'Cases taken up: ' + tpStats.nCases + ', with a written formulation: ' + tpStats.nForm + ' (IPS and IToP consensus: 6 to 10)', 'Entries logged: ' + TP.length].concat(Object.keys(tpStats.other).map((k) => k + ': ' + tpStats.other[k].toFixed(1) + ' h, not counted in the supervised hours'), [''], Object.keys(byMod).map((m) => '- ' + m + ': ' + byMod[m].toFixed(1) + ' h')).join('\n'));
   });
 
   /* ======================= start ======================= */

@@ -92,6 +92,12 @@
     h += '<h3 style="margin-top:26px">3. The story in one paragraph</h3><div class="field"><label for="chSum">Write what you would say to the consultant. Aim for under 120 words.</label><textarea id="chSum" rows="7"></textarea><span class="hint" id="chCount">0 words</span></div><div class="row"><button type="button" id="chSumGo">Show a draft synthesis</button><span class="small muted" id="chSumMsg" role="status"></span></div><div id="chSumOut"></div>';
     box.innerHTML = h;
   }
+  /* 0.50: an answer changed after checking loses its old feedback, and the total says so */
+  box.addEventListener('change', function (e) {
+    var t = e.target; if (!t || !/^chp\d+$/.test(t.id || '')) return;
+    var f = document.getElementById('chf' + t.id.slice(3)), sc = document.getElementById('chScore');
+    if (f && f.textContent) { f.textContent = ''; f.className = 'small chfb'; if (sc) sc.textContent = 'Answers changed. Check again.'; }
+  });
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-chc')) { cur = CASES.filter(function (x) { return x.id === b.getAttribute('data-chc'); })[0] || cur; draw(); return; }
