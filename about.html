@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.47">
+<link rel="stylesheet" href="styles.css?v=0.49">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -53,10 +53,31 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>IToP is a national forum where psychiatry teachers share experience and resources to improve undergraduate and postgraduate training. It grew out of a symposium at the 2013 national conference of the Indian Psychiatric Society in Bengaluru, and the forum was inaugurated at St. John's Medical College in 2016. <a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">Visit the IToP website</a>.</p>
 <p>Concept and content: Dr Suhas Chandran, Associate Professor and Head, Child and Adolescent Psychiatry Unit, Department of Psychiatry, St. John's Medical College, Bengaluru.</p>
 <p>The tools were drafted with AI assistance (Claude, by Anthropic) under the author's direction. Content was drafted from the sources listed below. Which facts have been checked against their source, and when, is shown under <a href="#facts">Facts that go out of date</a>.</p>
-<p id="status"><b>Version 0.47.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
+<p id="status"><b>Version 0.49.</b> Review by teachers is under way and is not finished, so use it for learning and planning, not for decisions about a patient. Every kit, case and guide shows who drafted it and whether a teacher has reviewed it; none is shown as reviewed until a reviewer is recorded for that part. To correct something, use "Report an error", at the foot of every page and under every kit. Corrections to facts are listed under <a href="#corrections">Corrections</a> below.</p>
 <p id="riskclass"><b>Risk classes.</b> Each section's stamp also gives its risk class. <b>Higher</b>: it bears on safety in real care or on the law: emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, and what to do after a serious event. <b>Moderate</b>: other clinical facts, rules and deadlines. <b>Lower</b>: structure, prompts and planning. Reviewers check the higher class first. If the toolkit is published before review is finished, setting <code>withhold: true</code> in <code>config.js</code> holds back the higher class, section by section, until a reviewer is recorded for each, as well as the parts already marked to be held. Parts that point a person in difficulty to help are never held back.</p>
 <p id="reviewers"><b>Reviewers so far.</b> Reviews have come from Dr Sharanya Mohan, Senior Resident, Dr Priya Sreedaran, Professor, and Dr Bhuvaneshwari Sethuraman, Associate Professor, all of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet. <a href="review.html">Reviewing the toolkit? Use the reviewer's route</a>.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.47</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.49</summary><div><ul>
+<li>A printed form now holds the entry on the screen and nothing else. Before this, printing one entry could also print the list of entries saved earlier on that form. This was so on every form that keeps a list (four in this edition), and it came from one piece of code that both editions carry. The sheet now has the form's title, the edition, the version and the date.</li>
+<li>The page says Saved only after the entry has been written and read back. If the device refuses the write, it says that the entry was not saved and asks you to keep the page open. On a device you have not marked as your own, it says the entry stays in this tab until it closes. An empty form is no longer saved as an entry.</li>
+<li>Two tabs open on the same form no longer write over each other: the list is read again before every write. A save over an entry that was changed or deleted in another tab asks what you mean first.</li>
+<li>Nothing typed goes into an address. The request to be observed used to copy a link with your words in it. The words now travel in the message, and the link names the card only. A link made by an earlier version still fills the card, and the words then leave the address. The last place and the saved places keep a page, a tab and the short name of a tool, and nothing else.</li>
+<li>Save this place keeps the tool or template that was open, and names it, where before it kept only the room.</li>
+<li>Recruitment tracker (Thesis), five corrections. The target is a whole number of people: 0.5 once gave Target reached, and no longer does. A change of what is counted, with weeks already logged, changes nothing until you choose between cancelling, starting a new series and correcting the label; a target changed after weeks were logged is noted, and the forecast waits until you say which stands. A date within seven days of two logged weeks no longer offers to move a week there, because it would overlap the other: the page asks which of the two weeks the people belong to. Removing a week can be undone, and each Undo sits beside the message for the change it undoes. Four weeks are used for the pace only when four weeks exist, a week with no entry is left out and not counted as zero, and a log whose last entry is four weeks old gives no finish date and says when it stopped.</li>
+<li>Search. More wordings of something happening now bring the way to a person first: "resident unconscious", "unconscious patient", "child unconscious", "I cannot carry on". The single word "unconscious" asks which is meant. The search panel keeps a line to urgent help whatever is typed, because a list of words can never be complete. The exact name of each of the thirteen note templates is its own first result; "OPD note" offers the first visit and the return visit and does not guess. A typed word that only sits inside a longer word comes last.</li>
+<li>Links. On a first visit, a link to What do you need, the programme or the shelf on the front page now opens that part. A link to Your details in My 36 Months opens from any tab of the page.</li>
+<li>What do you need help with. The suggestion comes straight after the situations and is one Tab away (the arrow keys move along the situations). On the front page it no longer suggests the front page. Under More needs, the tool recommended for the time you chose is not offered again below it.</li>
+<li>Print on a note template gives that note on its own sheet, where before it printed the whole page.</li>
+<li>For a teacher and a lawyer to read. On Admission day: the papers, the sentence that described who comes in as an independent patient is gone: the page now says that the conditions are in the Act (section 86) and are for your consultant to apply, and it keeps the one point taken from that section. The page gives one account of how far the Act was read. Under After the examination, the line about going over papers with batchmates no longer speaks for everyone. No clinical recommendation was changed.</li>
+<li>Every finding of the outside audit of versions 0.47 and 0.39 was tried on 0.48 first and is now a permanent check (qa/v49.py). Not tested: a phone in the hand, a screen reader, a real printer. The new parts the same audit suggested wait until these corrections have been used.</li>
+</ul></div></details>
+<details style="margin-top:10px"><summary>What changed in version 0.48</summary><div><ul>
+<li>What the papers say, on this page, now lists 73 papers. Every one of the twenty DOIs resolved at Crossref to the paper named beside it, and none carries a retraction or a correction there. Of the twenty papers named in the notes of 31 December, twelve were open to read in PubMed Central. Eight were added: seven after being read in full, and one long review read in its methods, overview and conclusions, which carries the mark. One, an editorial on the competency-based curriculum, was already in the list and is now marked as read. Three were left out: a protocol that has no results yet, a review of assessment for undergraduates, and a study of undergraduates whose own figures do not agree with each other. The other eight could not be opened beyond the abstract, so nothing was added from them and nothing rests on them; two of those eight were already in the list, marked as not read in full, and stay so.</li>
+<li>Two notes in the rooms gained a sentence each from the new papers: under Feedback and meetings (Seen today), on what makes written feedback useful, and under Open Clinic (Seminar in a Box), on teaching at a distance.</li>
+<li>The list now says when each part of it was put together, and that two of the new papers are older than 2022.</li>
+<li>Nothing else changed. No teacher has yet checked the notes against the papers.</li>
+</ul></div></details>
+<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (45)</summary><div style="padding-left:6px">
+<details style="margin-top:10px"><summary>What changed in version 0.47</summary><div><ul>
 <li>From twenty notes and three longer ones sent on the evening of 31 December 2026. Much of what they asked for was already here under other names. Six parts are new, each inside a part that existed. Nothing was removed.</li>
 <li>Exam room, under Mock paper: Thirty days before the examination. Five stretches of the last month, three shapes of day, three things to ask a senior who sat last year, and what to do in the hall when your mind goes blank. It states no university's rule.</li>
 <li>My 36 Months, under After residency: After the examination. The first three days, the weeks of waiting, the first three months after passing, and The next attempt for a result that went the other way, with the same lines for urgent help that the toolkit already carried.</li>
@@ -72,7 +93,6 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>A dedication, under Who made this.</li>
 <li>Nothing else changed. "Not here yet" no longer says that the terms of reuse have not been set.</li>
 </ul></div></details>
-<details id="earlier39" style="margin-top:10px"><summary>Earlier versions (43)</summary><div style="padding-left:6px">
 <details style="margin-top:10px"><summary>What changed in version 0.45</summary><div><ul>
 <li>From an outside audit of version 0.44 written on 31 December 2026 (twelve pages and two sets of notes for the builder), and eighteen longer notes sent with it. Each finding of the audit was tried on this edition before anything was changed. What was reproduced is corrected. Eight parts are new, each inside a part that existed. Nothing was removed.</li>
 <li>Sent the same afternoon by an outside reviewer, as a working prototype with a seven-page guide: The department is the case, five short rounds for a resident and a teacher together (With your teachers, under Good supervision). Both give a view before the next piece of evidence is opened, and each round ends with a change the department owes. It is set here from the reviewer's own text, lightly edited. The sums in the third and fourth rounds were worked again and agree. From the same note, reworded: Before a patient leaves your hands, four lines to say at a handover and a way to keep the reasoning apart from how things went (Seen today, under Two-question debrief). No teacher, resident or person with lived experience has yet tried either.</li>
@@ -565,6 +585,8 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 
 
+
+
 <details id="corrections" style="margin-top:10px"><summary>Corrections</summary><div>
 <p class="small muted" style="margin-top:0">Facts the toolkit stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. Report anything else with "Report an error".</p>
 <ul>
@@ -661,14 +683,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>The subspecialties have less depth than general adult psychiatry. An outside review on 31 December 2026 found the seminars on perinatal, old-age, forensic and child psychiatry too broad to be checked in a minute at the end of a session.</li>
 <li>No pilot has been run, so nothing here is known to change what a resident does.</li>
 <li>The plan for the last thirty days before the examination, and the part on what comes after it, state no university's rule and have not been read by an examiner or by a resident who has sat the examination.</li>
-<li>Twenty papers on assessment, feedback and learning from peers were named in notes sent on 31 December 2026. None is in the evidence list, because none has yet been read here.</li>
+<li>Twenty papers on assessment, feedback and supervision were named in notes sent on 31 December 2026. Twelve were open to read in full text: eight of those were added to the evidence list, one was already in it, and three were left out (a protocol with no results, and two about undergraduates). The other eight could not be opened beyond the abstract, and nothing here rests on them.</li>
 </ul>
 <h3 id="kept" style="margin-top:26px">How this toolkit is kept</h3>
 <ul style="max-width:80ch">
 <li><b>Who decides what goes in.</b> Dr Suhas Chandran, for the Department of Psychiatry, St. John's Medical College, and the Indian Teachers of Psychiatry. No editorial group has been set up yet.</li>
 <li><b>Where the rules are.</b> On this page, and in the file README.md that travels with the site's files.</li>
 <li><b>What is checked by a script before a version goes out.</b> That no page loads anything from another website. That every link between the two editions opens. That the words a ranking, a streak, a badge or a certificate of competence would need appear only where the toolkit says it does not have them. That the boxes which could take a hospital number refuse one. The script checks words and links. It cannot check whether the teaching is right: that needs a teacher.</li>
-<li><b>How old a copy is.</b> The version is at the foot of every page, and a printed sheet carries the edition, the version and the day it was printed. This is version 0.47. An old photocopy says how old it is.</li>
+<li><b>How old a copy is.</b> The version is at the foot of every page, and a printed sheet carries the edition, the version and the day it was printed. This is version 0.49. An old photocopy says how old it is.</li>
 <li><b>If you find something wrong or missing.</b> Use "Report an error" under any part. For a moment at work that the toolkit did not help with, copy the three lines below and send them to the same address. Leave out every name, every hospital and every detail of a patient.</li>
 </ul>
 <div class="panel" style="max-width:640px"><div id="tpl45" style="white-space:pre-line;font-size:.95em">Where it happened: outpatient clinic / ward / night duty / teaching session / examination / other
@@ -771,7 +793,7 @@ What would have helped in that moment:</div>
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.47. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
+<p>Chandran S. Department Without Walls: PG Edition [Internet]. Version 0.49. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-without-walls/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -824,7 +846,7 @@ What would have helped in that moment:</div>
 <h3 id="teachuse" style="margin-top:22px">Teaching: a permission added by the holders</h3>
 <p style="max-width:76ch">So that no college has to wonder whether its teaching counts as commercial, the three holders give this permission beside the licence: any medical college, hospital or training programme, public or private, may use this toolkit, and versions adapted from it, to teach and train its own residents, students and staff, and may print and photocopy it for them. This holds whether or not the institution charges fees for its courses, provided that no charge is made for the toolkit itself beyond the cost of copying. The other conditions of the licence still apply.</p>
 <h3 style="margin-top:22px">How to credit</h3>
-<div class="panel" style="max-width:760px"><div id="cred46" style="font-size:.95em">Department Without Walls, PG Edition, version 0.47. Dr Suhas Chandran; Department of Psychiatry, St. John's Medical College, Bengaluru; Indian Teachers of Psychiatry (IToP). https://suhaschandran4.github.io/Department-without-walls/ Licensed under CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/</div>
+<div class="panel" style="max-width:760px"><div id="cred46" style="font-size:.95em">Department Without Walls, PG Edition, version 0.49. Dr Suhas Chandran; Department of Psychiatry, St. John's Medical College, Bengaluru; Indian Teachers of Psychiatry (IToP). https://suhaschandran4.github.io/Department-without-walls/ Licensed under CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/</div>
 <div class="row" style="margin-top:10px"><button type="button" class="small" data-copy45="cred46">Copy this line</button></div></div>
 <p class="small" style="max-width:76ch">On a changed copy, write "Adapted from" before the line, and say in a sentence what was changed. If one of the holders asks, their name comes off a changed copy.</p>
 <h3 style="margin-top:22px">What the licence does not cover</h3>
@@ -837,7 +859,7 @@ What would have helped in that moment:</div>
 <h3 style="margin-top:22px">Anything else</h3>
 <p style="max-width:76ch">For a use that the licence does not allow, write to <a href="mailto:suhas.c@stjohns.in">suhas.c@stjohns.in</a>. That permission is for the three holders to give.</p>
 <p style="max-width:76ch">The licence offers the toolkit as it is, with no warranty. What the toolkit is for, and what it is not for, is said under <a href="#never">What this toolkit will never do</a>.</p>
-<p class="small muted">The licence was added in version 0.47, on 31 December 2026. Earlier copies stated none. The summary above was written by the builder of the site and has not been read by a lawyer.</p>
+<p class="small muted">The licence was added in version 0.49, on 31 December 2026. Earlier copies stated none. The summary above was written by the builder of the site and has not been read by a lawyer.</p>
 </div>
 </section>
 <!-- /x46:licence -->
@@ -991,15 +1013,15 @@ What would have helped in that moment:</div>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.47. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.49. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html">Home</a><br><a href="index.html#rules">Ground rules</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.47"></script>
-<script src="core.js?v=0.47"></script>
-<script src="shell.js?v=0.47"></script>
-<script src="learn.js?v=0.47"></script>
+<script src="config.js?v=0.49"></script>
+<script src="core.js?v=0.49"></script>
+<script src="shell.js?v=0.49"></script>
+<script src="learn.js?v=0.49"></script>
 <script>
 {
   const D = window.DWW;

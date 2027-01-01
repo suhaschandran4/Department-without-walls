@@ -31,7 +31,7 @@
   /* ---------------------------------------------------------------- 1. the papers on the day of admission
      0.40: the unit's ten lines stood as one list, and a reader could take all ten for what the Act asks at every admission. They are now grouped by the kind of
      admission, the page and the sheet open with the question of which kind this is, and the line about identity papers is left out until the legal cell has read it. */
-  var ROUTE = 'First settle, with your senior, which kind of admission this is. An adult who asks to be admitted and can decide for themselves comes in as an independent patient, and the Act says the hospital shall not require the consent or the presence of a nominated representative, a relative or a care-giver (section 86). A minor, and an adult who cannot decide, are admitted under other sections, each with its own papers.';
+  var ROUTE = 'First settle, with your senior, which kind of admission this is. This page does not say who qualifies for which kind: the conditions are in the Act (for an independent admission, section 86), they are more than whether the person can decide, and your consultant applies them. One point from that section is used here: at an independent admission the hospital shall not require the consent or the presence of a nominated representative, a relative or a care-giver. A minor, and an adult admitted with support, come in under other sections, each with its own papers.';
   var PAPERS = [['In this unit, at its admissions', ['Capacity assessment form', 'Signatures of the psychiatrists', 'Progress notes', 'Order sheet', 'Investigations written on the blue sheet']],
     ['Only at a supported admission (section 89)', ['Signature of the nominated representative', 'Form for the Mental Health Review Board (section 89)', 'Review Board form handed to the secretary']],
     ['Only if it applies', ['Consent form for ECT']]];
@@ -45,7 +45,7 @@
   }
   (function () {
     var box = boxOf('adBox38'); if (!box) return;
-    box.innerHTML = card('Before any list: which admission is this?', '<p>' + esc(ROUTE) + '</p><p class="small muted">Read from the Act on 29 December 2026 (sections 86, 87, 89 and 90). Not checked by a lawyer. State rules, your Review Board\'s forms and your hospital\'s procedure add to it.</p>', true) +
+    box.innerHTML = card('Before any list: which admission is this?', '<p>' + esc(ROUTE) + '</p><p class="small muted">Read on 29 December 2026 in a summary of sections 86, 87, 89 and 90 of the Act, made by a tool that reads a page and reports back. Not checked by a lawyer. State rules, your Review Board\'s forms and your hospital\'s procedure add to it.</p>', true) +
       card('One unit\'s papers, by kind of admission', PAPERS.map(function (g) { return '<p style="margin:8px 0 2px"><b>' + esc(g[0]) + '</b></p><ul class="l38">' + g[1].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }).join('') +
         '<p class="small muted">On the unit\'s sheet each line has a date of checking and a signature: the consultant signs on Tuesdays and Fridays, the senior resident on Mondays and Thursdays. ' + esc(IDLINE) + '</p>') +
       card('Before you use it', '<p>Ask three things on your first day: which of these your own unit asks for, who signs each, and where the Review Board form goes. A list from another unit is a start. It is not your hospital\'s procedure, and it is not the law.</p>') +
@@ -75,7 +75,7 @@
       '<li><b>The nominated representative.</b> What was discussed with them about the plan, medical and psychosocial.</li>' +
       '<li><b>The body.</b> Pulse, blood pressure, respiratory rate, intake and output, and oxygen saturation, every day.</li>' +
       '<li><b>The way out.</b> The aftercare and discharge plan, written from the first days.</li></ul>') +
-      card('The sections it names', '<p>Going by the Act\'s table of contents, section 86 is about independent admission, section 89 about supported admission for up to thirty days, and section 90 about supported admission beyond thirty days. Only the table of contents was read for this, on 28 December 2026. For what each section requires, read the Act and ask your consultant.</p>') +
+      card('The sections it names', '<p>Going by the Act\'s table of contents, section 86 is about independent admission, section 89 about supported admission for up to thirty days, and section 90 about supported admission beyond thirty days. That table of contents was read on 28 December 2026. For the admission list above, sections 86, 87, 89 and 90 were read on 29 December 2026 in a summary made by a tool that reads a page and reports back, not in the pages of the Act. No lawyer has read this page. For what each section requires, read the Act and ask your consultant.</p>') +
       row(btn('print', 0, 'Print the note', 'small')) + '<div id="pnSheet38" hidden></div>';
     wire(box, function (a) { if (a === 'print') { var s = $('pnSheet38'); s.innerHTML = pnSheet(); printOnly(s); } });
   })();

@@ -94,7 +94,8 @@
   $('ntOut').addEventListener('click', (e) => {
     const n = note();
     if (e.target.id === 'ntCopy') D.copy(blank(n));
-    if (e.target.id === 'ntPrint') D.printPage();
+    /* 0.49: Print gives the note that is on the screen (one sheet), not the whole page with its exercises */
+    if (e.target.id === 'ntPrint') { if (D.printBlocks49) D.printBlocks49([{ h: 1, t: n.n }, { p: n.why }].concat(n.fresh ? [{ p: 'New. Not yet checked by a teacher.' }] : [], [{ h: 2, t: 'Put in' }], n.put.map((p) => ({ kv: [p[0], p[1]] })), n.out.length ? [{ h: 2, t: 'Leave out' }].concat(n.out.map((s) => ({ li: s }))) : [], [{ h: 2, t: 'Before you sign' }], n.sign.map((s) => ({ li: s })), [{ p: 'A framework to learn from. Where your hospital has its own form, use that. Write real notes only in your hospital\'s record.' }]), $('ntOut'), 'note template'); else D.printPage(); }
     if (e.target.id === 'ntWord') D.saveFile(n.n + ' template.docx', D.docx([{ h: 1, t: n.n }, { p: n.why }].concat(n.put.map((p) => ({ kv: [p[0], '(' + p[1] + ')'] })), [{ h: 2, t: 'Before I sign' }], n.sign.map((s) => ({ li: s })), [{ p: 'A blank framework from the Department Without Walls toolkit, for learning. Adapt it to your hospital\'s format.' }])), DOCX);
   });
 

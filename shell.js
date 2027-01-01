@@ -244,7 +244,7 @@
     ['Mistake notebook: why answers go wrong, and the next step', 'atlas.html#mistakes', 'Tool', 'mistake library error notebook wrong answer why missed pattern slip same mistake'],
     ['A case that changes: one case, one fact changed at a time', 'cases.html#change', 'Tool', 'case mutation variation contrast differential what changes reasoning open diagnosis'],
     ['Say what you need, and how much time you have', 'index.html#needs', 'Tool', 'what do i need help route front door time minutes where to start'],
-    ['What the papers say: the 65 papers behind the notes in the rooms', 'about.html#evidence', 'Tool', 'evidence papers references research literature studies citation journal what the papers say'],
+    ['What the papers say: the 73 papers behind the notes in the rooms', 'about.html#evidence', 'Tool', 'evidence papers references research literature studies citation journal what the papers say'],
     ["Find the fault: twelve chatbot answers, each with one error", "common.html?at=dr-fault#online", "Tool", "ai chatbot fabricated invented reference statistics p value confidentiality exercise find the fault"],
     ["Five sources, not three, and a note copied forward", "practice.html?at=dr-sources#words", "Tool", "documentation collateral relative copy forward not assessed notes exercise sources"],
     ["The interrupted hour: not losing a task", "labs.html?at=dr-hour#ward", "Tool", "interrupt interruption handover task list unfinished loop ward exercise"],
@@ -731,7 +731,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked audio aware baked bashed basis beard beast become beside bfound biased binding bitter black bland blink bloody blush booth boring bread brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract contracts convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing donor drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication foster fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel lifts liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsed parsons party passer patent patil peace pearson plainer plane planes plant plants plates plots plugs poison polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm refute relaxed relief remote render rending repent replay replied resort resorting resorts reusing reword rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming selfw semen sensor settling shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skips skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports spout squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock storing storm stranger stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unable unavoidable undid unfit unite users vague valve valves verses vital voter waist wanting warms warns warps wasting whale whole withheld woken woods wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt aiims along amuse angels apple assent assets attacked audio aware baked bashed basis beard beast become beside bfound biased binding bitter black bland blink bloody blush booth boring bread brien brush built butter cabled cabling caches cakes caller calmed calming carter casing caste castes casts cater causal cease ceases celebration cells chain chaining chains chance chances charged charges chari charm charmed chars chase chases chatted cheat cheek chess choir chuck clarification clash clashes clause clauses clearing clocks clues coarse coast codes coding coincidence colon committed compilation completing compliant computing concert consolation contend contest contract contracts convert convictions coped copes costa counted county cramp crass crises crisps crops curing curry curse dalys dares decade decode delicious depth derail destination deter devise dined directors distract distraction dived doing donor drags drama drawn dried drift drops drums dubey dusty eighth eighty employed employee eraser evens exclamation exist expert experts exploration exploratory faces factory farther fatness feeds feels fender fform fight filmv fines finger fining firms fiver flame flames flaws fleet flood flour forgot formication foster fraud friction froom funder funding garbling genre giant gives goody gopal grace grady grave grind handy hanging hangover hangs hardy heard heating herring hindu homer hopelessness hunts ileal imagine impatient imran inane inattention indeed indent injections integration intend intersection intersections intervening invention inverted invested invitations isaac kings lager laser latter layer leading leaned learnt least lesions lessens libel lifts liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch magic maino maker marking master masters mayor meant median mediation meditation merry messed messing metal mined misled mists moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes norman noting novice oneline paces packet packs paint palace panel pants papen papez parks parse parsed parsons party passer patent patil peace pearson plainer plane planes plant plants plates plots plugs poison polite porter porters posing posted powder prespective preventing pride prime prince printer prite prize processor projection prone proposition prosecution prospective qualify quantitative rabid racing radio ranging ranting raped raping rater raving readh realm recuse refute relaxed relief remote render rending repent replay replied resort resorting resorts reusing reword rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scoping scream seats sects seeming selfw semen sensor settling sevenq shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shirt shoes shook shopped shopping shops shore shots shown simply sings sites sixes skips skull slave slices slots smart smell snaps sneak sneaks snris spare spell spelt spent spill spite spits spitting sports spout squire stack stair stakes stale stall stare stared stares staring stark starred starring stars startled startling starved starving stating stayed stays steam steep stepped stepping stick stimulated stock stopw storing storm stranger stray streak string struck suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales talking tanks tapes tasting taxes teased telles testes thanking theme thick thinks thirsty thorough threat threw ticks tiger tiring trade trail trailing trails transaction traut tread treaty trendy triad tribal trick tried truck tying unable unavoidable undid unfit unite users vague valve valves verses vital voter waist wanting warms warns warps wasting whale whole withheld woken woods wording world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -825,7 +825,12 @@
     var h = (location.hash || '').slice(1), id = h.split(':')[0], tab = null;
     [].forEach.call(document.querySelectorAll('#tabs a[href^="#"]'), function (a) { if (!tab && id && a.getAttribute('href') === '#' + id) tab = a; });
     var room = ((document.querySelector('h1') || {}).textContent || document.title || '').trim();
-    return { u: file + (full ? (h ? '#' + h : '') : (tab ? '#' + id : '')), t: (room + (tab ? ': ' + tab.textContent.trim() : '')).slice(0, 120) };
+    /* 0.49: what follows the colon is kept only when it is the short name of a tool or a template (letters, digits, - and _), never words that were typed.
+       It is kept in a saved place too, so that the shelf opens the form or the note that was on the screen and not only its room. */
+    var sub49 = h.indexOf(':') >= 0 ? h.slice(h.indexOf(':') + 1) : '', ok49 = /^[A-Za-z0-9_-]{1,40}$/.test(sub49), nm49 = '';
+    if (ok49) { try { var on49 = document.querySelector('#ntChips [data-nt="' + sub49 + '"]') || document.querySelector('a.tcard[href="#' + id + ':' + sub49 + '"] b'); nm49 = on49 ? on49.textContent.trim() : ''; } catch (e49) { nm49 = ''; } }
+    var h49 = id && /^[\w.\-]{1,60}$/.test(id) && (full || tab || ok49) ? '#' + id + (ok49 ? ':' + sub49 : '') : '';
+    return { u: file + h49, t: (room + (tab ? ': ' + tab.textContent.trim() : '') + (nm49 ? ': ' + nm49 : '')).slice(0, 120) };
   }
   var PRIVATE = ['seen.html#hard', 'common.html#after', 'safe.html#distress', 'safe.html#after', 'safe.html#repair', 'commons.html#concern'];   /* 0.31: a visit to a support page is not kept among recent places. 0.33: one list for both editions, used for recent places, the last place, and the marks of what has been read */
   D.privatePlace = function (u) { u = String(u || ''); return PRIVATE.indexOf(u) >= 0 || PRIVATE.indexOf(u.split(':')[0]) >= 0; };
@@ -1206,7 +1211,7 @@
   }
 })();
 
-/* ---- EVIDENCE: what the papers say. Shared by both editions. Made by build/mk_evidence.py from the list checked on 14 December 2026; edit that file, not this one. ---- */
+/* ---- EVIDENCE: what the papers say. Shared by both editions. Made by build/mk_evidence.py from the list checked on 14 December 2026, with eight papers added on 31 December 2026; edit that file, not this one. ---- */
 (function () {
   'use strict';
   var D = window.DWW || {};
@@ -1214,7 +1219,7 @@
   var G = ["Postgraduate psychiatry training in India", "Teachers of psychiatry in India", "Psychiatry training elsewhere", "Residency training in general", "Developing teachers"];
   /* n, authors, title, journal, year and place, doi, read in full (1) or abstract only (0), group */
   var R = [
-    [1, "Singh OP", "Postgraduate psychiatry training in India: National Medical Commission competency-based PG curriculum", "Indian Journal of Psychiatry", "2022;64(4):329-330", "10.4103/indianjpsychiatry.indianjpsychiatry_426_22", 0, 0],
+    [1, "Singh OP", "Postgraduate psychiatry training in India: National Medical Commission competency-based PG curriculum", "Indian Journal of Psychiatry", "2022;64(4):329-330", "10.4103/indianjpsychiatry.indianjpsychiatry_426_22", 1, 0],
     [2, "Seervi A, et al", "Transforming Psychiatry Residency Training in India: From Expansion to Competency-based Medical Education", "Annals of Indian Psychiatry", "2026", "10.4103/aip.aip_269_25", 0, 0],
     [3, "Kar SK", "Competency-based medical education in India: Barriers in implementation in psychiatry", "Odisha Journal of Psychiatry", "2022;18(2):65-66", "10.4103/ojp.ojp_5_23", 0, 0],
     [4, "Kumar A, et al", "An appraisal of psychotherapy training during psychiatry residency program in India: A national survey", "Indian Journal of Psychiatry", "2024;66(4):373-380", "10.4103/indianjpsychiatry.indianjpsychiatry_24_23", 1, 0],
@@ -1278,11 +1283,19 @@
     [62, "Walsh AL, et al", "Stronger Together: A Longitudinal Follow-Up Study of Psychiatric Educators Participating in an International Faculty Development Program", "MedEdPublish", "2026;16:131", "10.12688/mep.21878.1", 0, 4],
     [63, "Brode EC, et al", "Faculty Development for the People: Workplace-Based Solutions for Busy Clinicians", "The Clinical Teacher", "2025;22(3):e70073", "10.1111/tct.70073", 0, 4],
     [64, "Bunin JL, et al", "Meeting the needs of clinician-educators: An innovative faculty development community of practice", "The Clinical Teacher", "2022;19(5):e13517", "10.1111/tct.13517", 0, 4],
-    [65, "Chadha N, et al", "How do we teach generative artificial intelligence to medical educators? Pilot of a faculty development workshop using ChatGPT", "Medical Teacher", "2025;47(1):160-162", "10.1080/0142159x.2024.2341806", 0, 4]
+    [65, "Chadha N, et al", "How do we teach generative artificial intelligence to medical educators? Pilot of a faculty development workshop using ChatGPT", "Medical Teacher", "2025;47(1):160-162", "10.1080/0142159x.2024.2341806", 0, 4],
+    [66, "Arah OA, et al", "New tools for systematic evaluation of teaching qualities of medical faculty: results of an ongoing multi-center survey", "PLoS ONE", "2011;6(10):e25983", "10.1371/journal.pone.0025983", 1, 4],
+    [67, "Walsh DP, et al", "Assessing interrater reliability of a faculty-provided feedback rating instrument", "Journal of Medical Education and Curricular Development", "2022;9:23821205221093205", "10.1177/23821205221093205", 1, 4],
+    [68, "VanderStoep A, et al", "Best practices in formative feedback in resident evaluations: a narrative review", "Journal of Surgical Education", "2025;82(3):103417", "10.1016/j.jsurg.2024.103417", 1, 3],
+    [69, "Bradley WJ, Becker KD", "Clinical supervision of mental health services: a systematic review of supervision characteristics and practices associated with formative and restorative outcomes", "The Clinical Supervisor", "2021;40(1):88-111", "10.1080/07325223.2021.1904312", 1, 2],
+    [70, "Elnasseh A, et al", "Perspectives on competency-based feedback for training non-specialists to deliver psychological interventions: multi-site qualitative study of the EQUIP competency-based approach", "BJPsych Open", "2024;10(4):e125", "10.1192/bjo.2024.37", 1, 2],
+    [71, "Deschamps P, et al", "Experiences in child and adolescent psychiatry training: an international qualitative study", "Child and Adolescent Psychiatry and Mental Health", "2025;19(1):42", "10.1186/s13034-025-00871-y", 1, 2],
+    [72, "Kawentel LM, et al", "An evaluation of virtual supervision effectiveness within Department of Veterans Affairs (VA) health professionals training programs", "BMC Medical Education", "2025;25(1):1490", "10.1186/s12909-025-08062-1", 1, 3],
+    [73, "Mohd Kassim MA, et al", "Online-based and technology-assisted psychiatric education for trainees: scoping review", "JMIR Medical Education", "2025;11:e64773", "10.2196/64773", 0, 2]
   ];
   /* page#tab -> [what the papers say, reference numbers] */
   var N = {
-    "seen.html#feedback": ["In a survey of 262 Indian psychiatry residents from 84 institutions, 94.7% said a feedback system is necessary, and most wanted feedback in person, from faculty and senior residents. One short practice session improved the feedback that supervisors gave, and the gain lasted six months.", [6, 50, 49, 29, 30]],
+    "seen.html#feedback": ["In a survey of 262 Indian psychiatry residents from 84 institutions, 94.7% said a feedback system is necessary, and most wanted feedback in person, from faculty and senior residents. One short practice session improved the feedback that supervisors gave, and the gain lasted six months. A narrative review of written feedback to residents, by one reviewer and from surgery, found the same qualities named again and again: specific, something you can act on, constructive in tone and given in time.", [6, 50, 49, 29, 30, 68]],
     "common.html#observe": ["Being watched at work is the basis of useful feedback, and a recording lets you watch yourself afterwards.", [29, 30]],
     "common.html#super": ["In a trial that randomised 184 trainees, four guided meetings with a trained coach from another department lowered burnout more than mentoring alone. It was one centre, and the group analysed was small.", [53, 26, 48]],
     "record.html#passport": ["An Indian group has listed 167 entrustable activities for psychiatry and rated just over half of them vital. The list came from one centre and has not been tested in use. Trainees elsewhere say such lists help only when supervisors value them.", [7, 8, 27, 28]],
@@ -1296,13 +1309,13 @@
     "labs.html#research": ["Indian postgraduates report a need for structured research training and mentorship. One residency teaches research methods through resident-led discussion of papers written by its own teachers.", [11, 38, 37, 22]],
     "academics.html#teach": ["A review of 32 studies found that residents carry large teaching loads with no preparation, and that longer programmes outlast single workshops. In an Indian survey, 12.8% of senior residents had any formal training in teaching.", [47, 18, 20]],
     "academics.html#formats": ["One residency teaches research methods through resident-led discussion of papers written by its own teachers. A Canadian review found no tested model of research training to copy.", [38, 37, 11]],
-    "academics.html#openclinic": ["Teaching shared between centres has Indian precedents: a national platform led by trainees, and a zonal teaching programme held online. Remote supervision is argued to widen the pool of supervisors.", [12, 16, 40]],
+    "academics.html#openclinic": ["Teaching shared between centres has Indian precedents: a national platform led by trainees, and a zonal teaching programme held online. Remote supervision is argued to widen the pool of supervisors. A scoping review of 82 studies of online and technology-assisted teaching for psychiatry trainees found videoconference the most used; the studies were small and measured different things.", [12, 16, 40, 73]],
     "common.html#online": ["In one Indian department, three chatbots outscored 25 first-year residents on both theory papers, matched them on one OSCE and varied on the other. The authors conclude that training should stress the skills only a clinician has.", [15, 45, 44]],
     "practice.html#phrases": ["A programme to teach residents the language of their patients has been described from an Indian centre.", [14]],
     "planner.html#nmc": ["Commentaries on the competency-based curriculum warn that a logbook can be filled and signed without the competency behind it, and ask for better training before more seats.", [1, 2, 3, 25]],
     "seen.html#unwritten": ["What nobody tells you has a name, the hidden curriculum: the unwritten norms and role models that shape how a psychiatrist turns out.", [10]],
     "seen.html#hard": ["When training is hard, the cause is often the training. In a survey of 1,419 residents, distress went with long hours, psychological abuse, poor supervision and poor teaching. Among 93 psychiatry residents, burnout went with a poorer view of the place they trained in.", [41, 42]],
-    "assessment.html#feedback": ["In a controlled study of 107 supervisors, one short session of practising feedback in a simulated setting raised the quality of their feedback, and the gain was still there at six months. In India, 94.7% of 262 psychiatry residents said a feedback system is necessary.", [50, 6, 49, 29, 30]],
+    "assessment.html#feedback": ["In a controlled study of 107 supervisors, one short session of practising feedback in a simulated setting raised the quality of their feedback, and the gain was still there at six months. In India, 94.7% of 262 psychiatry residents said a feedback system is necessary. A narrative review, by one reviewer and from surgery, found that useful written feedback is specific, actionable, constructive in tone and timely. A seven-item instrument for rating such comments reached at least moderate agreement after three workshops, with three raters at one hospital.", [50, 6, 49, 29, 30, 68, 67]],
     "assessment.html#methods": ["Programmatic assessment has been studied mostly through what people think of it, not through whether residents become more competent. An OSCE for psychiatry postgraduates has been described from Manipal, and rubrics made entrustment grading more transparent in another Indian report.", [51, 13, 8, 5]],
     "supervision.html#matrix": ["An Indian list of 167 entrustable activities for psychiatry exists, from one centre and not yet tested in use. Trainees elsewhere say such activities help learning only when supervisors value them.", [7, 8, 27, 28]],
     "therapy.html#start": ["Of 367 Indian psychiatrists, more than half had no separate psychotherapy posting, logbook, evaluation or guideline during training. Worldwide, supervision is uneven and limited by the supply and cost of supervisors.", [4, 31, 32]],
@@ -1320,10 +1333,15 @@
     "academy.html#nmc": ["Commentaries on the competency-based curriculum warn that a logbook can be filled and signed without the competency behind it. A worldwide overview puts competency-based assessment, structured feedback and mentorship at the centre of psychiatry education.", [1, 2, 3, 25]],
     "learning.html#weeks": ["A review of 119 faculty development programmes found that workshops were the commonest format and that results were mostly reported as learning gains. Reviews recommend programmes that run over time, are hands-on, and come with protected time and mentoring.", [57, 60, 61, 58, 59]],
     "commons.html#circle": ["Communities of practice and workplace-based programmes take faculty development to clinicians who cannot leave the ward for a course.", [64, 63, 62]],
-    "exchange.html#network": ["Teaching shared between centres has Indian precedents: a national platform led by trainees, a zonal teaching programme held online, and the IToP forum for teachers of one subject.", [12, 16, 20, 40]],
+    "exchange.html#network": ["Teaching shared between centres has Indian precedents: a national platform led by trainees, a zonal teaching programme held online, and the IToP forum for teachers of one subject. A scoping review of 82 studies of online and technology-assisted teaching for psychiatry trainees found videoconference the most used, in small studies that measured different things.", [12, 16, 20, 40, 73]],
     "edresearch.html#measure": ["In one regional review, 23 of 54 studies of faculty development stopped at what participants thought of the course, and 4 reached results. Research on the teaching of psychiatry in India has begun to be funded.", [61, 57, 48, 22]],
     "research.html#first": ["Indian postgraduates report a need for structured research training and mentorship. One residency teaches research methods through resident-led discussion of papers written by its own teachers.", [11, 38, 37]],
-    "exams.html#osce": ["An OSCE for training and assessing psychiatry postgraduates has been described from Manipal.", [13]]
+    "exams.html#osce": ["An OSCE for training and assessing psychiatry postgraduates has been described from Manipal.", [13]],
+    "supervision.html#district": ["In a survey at 17 sites of one health system in the United States (181 trainees and 167 supervisors from several professions, 19 of the trainees in psychiatry), trainees who had used some supervision by telephone or video rated their own competence higher in five of six areas than those who had met only in person. The ratings were their own, nobody was assigned to a group, and response rates could not be worked out. Supervisors added that a trainee is harder to judge at a distance, and many still preferred to meet in person. It does not show that supervision at a distance is as good.", [72]],
+    "academy.html#feedback": ["In a Dutch survey across 29 training programmes outside surgery, 403 residents completed 3,575 evaluations of 570 teachers on five qualities, among them the learning climate and feedback. Teachers tended to rate themselves higher than their residents did. Between four and seven evaluations from residents gave a reliable picture of one teacher, depending on how reliable it had to be.", [66]],
+    "therapy.html#supervisors": ["A systematic review of 22 studies of supervision in mental health services looked at the 11 that tied what supervisors do to how well staff learned or delivered a treatment. In the groups that improved, corrective feedback was present in 64%, discussion of the intervention in 55% and role play in 36%. Thirteen of the 22 studies were correlational and five were randomised trials, so these are mostly associations.", [69]],
+    "teaching.html#mdt": ["In interviews and focus groups with 41 trainers, supervisors and trainees at sites in five countries, feedback tied to named competencies and structured role plays was described as personal, aimed at a goal and easier to give and to hear. Most trainees found the words more useful than the scores. These were non-specialists learning psychological interventions. The study reports what people thought, and did not measure what trainees could then do.", [70]],
+    "fellows.html#supervise": ["In written accounts from 36 trainees and 54 trainers in child and adolescent psychiatry in 27 countries, both groups stressed a safe and structured framework for training. Almost all the trainees called regular, in-depth supervision essential, and trainers asked for training and a community for supervisors themselves. It was a convenience sample, and not every country with a programme took part.", [71]]
   };
   /* page#tab -> a block added at the end of that tab */
   var A = {
@@ -1411,7 +1429,7 @@
     var inner = sec.querySelector('.wrap') || sec;
     var nread = R.filter(function (r) { return r[6]; }).length;
     var h = '<h2>What the papers say</h2>' +
-      '<p style="max-width:80ch">' + R.length + ' papers on postgraduate psychiatry training and on developing teachers, published from 2022 to 2026. They stand behind the notes headed <b>What the papers say</b> in the rooms. The list was put together on 14 December 2026 from Consensus, PubMed and Crossref, and every DOI was checked that day.</p>' +
+      '<p style="max-width:80ch">' + R.length + ' papers on postgraduate psychiatry training and on developing teachers. They stand behind the notes headed <b>What the papers say</b> in the rooms. The first 65, published from 2022 to 2026, were put together on 14 December 2026 from Consensus, PubMed and Crossref, and every DOI was checked that day. Eight more (66 to 73) were added on 31 December 2026 from their full text in PubMed Central, after each DOI was checked at Crossref. Seven were read in full. The eighth, a long review (73), was read in its methods, its overview and its conclusions, and carries the mark. Two of the eight are older, from 2011 and 2021.</p>' +
       '<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed summary.</b> ' + nread + ' of these papers were read in full. The others were read as abstracts and are marked <span class="evtag">not read in full</span>. Check a figure against the paper before you quote it. No teacher has yet checked the notes against the papers.</p></div>';
     G.forEach(function (g, gi) {
       var rs = R.filter(function (r) { return r[7] === gi; }); if (!rs.length) return;
@@ -2703,8 +2721,8 @@
       var w = $('obWhat').value.trim();
       if (!w) { $('obMsg').textContent = 'Say what you would like your teacher to watch.'; $('obWhat').focus(); return; }
       if (D.idCheck && D.idCheck(w)) { $('obMsg').textContent = 'That looks like a hospital number or ID. Take it out: no patient identifiers.'; return; }
-      var link = FA_URL + 'assessment.html#observe:w=' + encodeURIComponent(w);
-      copy('Could you watch me ' + w + ' this week, and give me two minutes of feedback afterwards? The two-minute card opens here, with this already filled in: ' + link);
+      var link = FA_URL + 'assessment.html#observe';   /* 0.49: the address names the card. What was typed travels in the message, never in the address. */
+      copy('Could you watch me ' + w + ' this week, and give me two minutes of feedback afterwards? The two-minute card opens here: ' + link);
       $('obMsg').textContent = 'Copied. Send it to your teacher. When the card comes back, paste it into Seen today, under Feedback I was given.';
     });
   }
@@ -2713,7 +2731,7 @@
       var h = location.hash || '', m = /^#observe:w=(.*)$/.exec(h); if (!m || !$('omSkill')) return;
       var w = ''; try { w = decodeURIComponent(m[1]).slice(0, 200); } catch (e) { w = ''; }
       if (!w || (D.idCheck && D.idCheck(w))) return;
-      $('omSkill').value = w; if ($('omMsg')) $('omMsg').textContent = 'A resident asked you to watch: ' + w + '. Fill in the rest after you have watched.';
+      $('omSkill').value = w; if ($('omMsg')) $('omMsg').textContent = 'A resident asked you to watch: ' + w + '. Fill in the rest after you have watched.'; try { history.replaceState(null, '', '#observe'); } catch (e49) {}   /* 0.49: a link from an earlier version is read once, and the words leave the address */
     };
     later(obFill); window.addEventListener('hashchange', obFill);
   }
@@ -4114,7 +4132,7 @@
     opd: ['teaching.html#opd', 'Teaching in a crowded OPD', 'A plan for before, during and after the clinic', 5, 'x'],
     after: ['teaching.html#afterclinic', 'After the clinic: a three-minute debrief', 'One question the resident will ask differently, and one teaching point of your own', 3, 'p'],
     filter: ['teaching.html#filter', 'What did my instruction filter out?', 'A better way to ask for a case summary', 2, 'p'],
-    observe: ['assessment.html#observe', 'Observe', 'A record of what you saw, with one thing to change', 10, 'm'],
+    observe: ['assessment.html#observe', 'Observe: the two-minute card', 'A record of what you saw, with one thing to change', 2, 'm'],   /* 0.49: the card on that page takes two minutes; the full form is beside it */
     fb: ['assessment.html#feedback', 'Feedback', 'A sentence of feedback checked for what it names and asks', 5, 'p'],
     ending: ['assessment.html#ending', 'Before you knew the ending', 'A test of whether the outcome is doing your marking', 8, 'p'],
     audit: ['development.html#oppaudit', 'The teaching opportunity audit', 'What to arrange before any plan about the resident', 3, 'm'],
@@ -4249,6 +4267,9 @@
   /* The order of a situation's tools is the editors' order. A time or a kind of help moves the ones that fit to the front; nothing is hidden for a person-first matter. */
   function pick(s, time, kind) {
     var ks = s[2].slice();
+    /* 0.49: on the front page, the front page is not offered as the place to start; and one destination is offered once */
+    if (here === 'index.html') { var off49 = ks.filter(function (k) { return T[k] && T[k][0].split('#')[0] !== 'index.html'; }); if (off49.length) ks = off49; }
+    var seen49 = {}; ks = ks.filter(function (k) { var u = T[k] && T[k][0]; if (!u || seen49[u]) return false; seen49[u] = 1; return true; });
     if (s[3]) return { ks: ks.slice(0, 3), note: '' };
     var fit = function (k) { var t = T[k]; return (!time || t[3] <= time) && (!kind || t[4] === kind); };
     var a = ks.filter(fit), b = ks.filter(function (k) { return !fit(k); });
@@ -4270,14 +4291,23 @@
       var h = '<div class="chips fsit" role="group" aria-label="Situations">' + S.map(function (s) { return '<button type="button" data-fs="' + s[0] + '" aria-pressed="' + (st.s === s[0]) + '">' + esc(s[1]) + '</button>'; }).join('') + '</div>';
       var s = null; S.forEach(function (x) { if (x[0] === st.s) s = x; });
       if (s) {
-        if (!s[3]) h += '<p class="small" style="margin:10px 0 4px">How much time do you have? <span class="muted">(optional)</span></p><div class="chips" role="group" aria-label="Time">' + TIMES.map(function (t) { return '<button type="button" data-ft="' + t[0] + '" aria-pressed="' + (st.time === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
+        var f49 = ''; if (!s[3]) f49 = '<p class="small" style="margin:14px 0 4px">How much time do you have? <span class="muted">(optional: it changes the suggestion above)</span></p><div class="chips" role="group" aria-label="Time">' + TIMES.map(function (t) { return '<button type="button" data-ft="' + t[0] + '" aria-pressed="' + (st.time === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
           '<p class="small" style="margin:10px 0 4px">What would help most? <span class="muted">(optional)</span></p><div class="chips" role="group" aria-label="Kind of help">' + KINDS.map(function (k) { return '<button type="button" data-fk="' + k[0] + '" aria-pressed="' + (st.kind === k[0]) + '">' + esc(k[1]) + '</button>'; }).join('') + '</div>';
         var p = pick(s, st.time, st.kind);
         h += '<div class="fres" id="fdrRes">' + (s[3] ? '<p class="small" style="margin:10px 0 6px">A person helps more than a page here. The first link says who, and what to do first.</p>' : '') + (p.note ? '<p class="small muted" style="margin:10px 0 6px">' + esc(p.note) + '</p>' : '') +
-          '<p class="small muted" style="margin:10px 0 4px">Start here</p>' + card(p.ks[0], 1) + (p.ks.length > 1 ? '<p class="small muted" style="margin:10px 0 4px">Or</p>' + p.ks.slice(1).map(function (k) { return card(k, 0); }).join('') : '') + '</div>';
-      } else h += '<p class="small muted" style="margin:10px 0 0">Choose the line nearest to where you are. Or use Search for a topic or a form.</p>';
+          '<p class="small muted" style="margin:10px 0 4px">Start here</p>' + card(p.ks[0], 1) + (p.ks.length > 1 ? '<p class="small muted" style="margin:10px 0 4px">Or</p>' + p.ks.slice(1).map(function (k) { return card(k, 0); }).join('') : '') + '</div>' + f49;   /* 0.49: the suggestion comes straight after the situations, and the two optional questions after it */
+      } else h += '<p class="small muted" style="margin:10px 0 0">Choose the line nearest to where you are. With a keyboard, the arrow keys move along the list. Or use Search for a topic or a form.</p>';
       out.innerHTML = h;
+      /* 0.49: the situations are one stop for the Tab key (the arrow keys move within them), so the next Tab reaches the suggestion */
+      var fs49 = [].slice.call(out.querySelectorAll('[data-fs]')), cur49 = fs49.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || fs49[0];
+      fs49.forEach(function (b) { b.tabIndex = b === cur49 ? 0 : -1; });
     }
+    box.addEventListener('keydown', function (e) {   /* 0.49 */
+      var t = e.target; if (!t || !t.dataset || !t.dataset.fs) return;
+      var L = [].slice.call(box.querySelectorAll('[data-fs]')), i = L.indexOf(t), n = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % L.length; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + L.length) % L.length; else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = L.length - 1;
+      if (n < 0) return; e.preventDefault(); L.forEach(function (b, k) { b.tabIndex = k === n ? 0 : -1; }); L[n].focus();
+    });
     box.addEventListener('click', function (e) {
       var t = e.target.closest('button, a'); if (!t) return;
       /* 0.35: the list is drawn again after each choice, so the keyboard is put back on the button that was pressed */
@@ -5297,3 +5327,151 @@
   window.addEventListener('hashchange', function () { setTimeout(open47, 30); }); setTimeout(open47, 120);
 })();
 /* ---- TAIL47 end ---- */
+
+/* ---- TAIL49 begin: PG 0.49, Faculty 0.41, 31 December 2026 (late night). From an outside audit of PG 0.47 and Faculty 0.39, each finding tried here first (qa/v49.py).
+   1. One entry on paper. A form prints the entry on the screen and nothing else: not the list of saved entries, not the notices about the device.
+   2. A write that the device refuses is never announced as saved.
+   3. Links, the last place and saved places hold the name of a tool or a template, never words that were typed.
+   4. Search. Words for something happening now are recognised in more orders and spellings, and a line to urgent help stays in the search panel whatever is typed.
+      The exact name of a tool or a note comes first, and a word that only sits inside a longer word (media in remediate) comes last.
+   Nothing typed is kept, sent or scored by any of this. A list of words can never be complete, and the notes say that the hospital's own route comes first. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- 1. one entry on paper ---------- */
+  D.printBlocks49 = function (blocks, from, what) {
+    var h = $('printHost'); if (!h) { h = document.createElement('div'); h.id = 'printHost'; document.body.appendChild(h); }
+    var ver = (D.CFG && D.CFG.version) || '', day = D.fmt && D.today ? D.fmt(D.today()) : '', st = '';
+    try { var s = ((from && from.closest && (from.closest('section') || from.closest('#toolView'))) || document).querySelector('.stamp'); if (s) st = [].slice.call(s.querySelectorAll('span'), 0, 2).map(function (x) { return x.textContent.trim(); }).filter(Boolean).join('. '); } catch (e) { st = ''; }
+    var body = (blocks || []).map(function (b) {
+      if (b.h === 1) return '<h4>' + esc(b.t) + '</h4>';
+      if (b.h) return '<h5>' + esc(b.t) + '</h5>';
+      if (b.kv) return '<p class="kv49"><b>' + esc(b.kv[0]) + (b.kv[1] === '' ? '' : ':') + '</b> ' + esc(b.kv[1]) + '</p>';
+      if (b.li !== undefined) return '<p class="li49">' + esc(b.li) + '</p>';
+      return '<p class="p49">' + esc(b.p) + '</p>';
+    }).join('');
+    h.innerHTML = '<div class="sheet45 rec49">' + body + '<p class="s45foot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' Edition' + (ver ? ' ' + esc(ver) : '') + (day ? '. Printed on ' + esc(day) : '') +
+      '. This sheet holds only the ' + esc(what || 'entry') + ' that was on the screen.' + (st ? ' Status of this part: ' + esc(st) + '.' : '') + '</p></div>';
+    document.documentElement.classList.add('printhost');
+    var done = function () { document.documentElement.classList.remove('printhost'); h.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    if (D.inClaude) { done(); if (D.printPage) D.printPage(); return; }
+    try { window.print(); } catch (x) { done(); }
+    setTimeout(done, 60000);
+  };
+
+  /* ---------- 2. a refused write is not called saved ---------- */
+  var failed = {};   /* the keys whose last write was refused, and when. A later write of the same key that works clears it. */
+  if (D.store && typeof D.store.set === 'function') {
+    var set0 = D.store.set;
+    D.store.set = function (k, v) { var ok = set0.call(D.store, k, v); if (ok === false) failed[k] = Date.now(); else delete failed[k]; return ok; };
+  }
+  D.writeFailed49 = function () { var now = Date.now(), hit = false; Object.keys(failed).forEach(function (k) { if (now - failed[k] < 600) hit = true; else delete failed[k]; }); return hit; };
+  if (typeof D.toast === 'function') {
+    var toast0 = D.toast;
+    D.toast = function (m) {
+      var a = [].slice.call(arguments);
+      if (/^(saved|kept|added|logged|log changed)\b/i.test(String(m || '')) && D.writeFailed49()) a[0] = 'Not saved: this device refused the write. Keep the page open and try again.';
+      return toast0.apply(this, a);
+    };
+  }
+
+  /* ---------- 3. no typed words in an address or a saved place ---------- */
+  var OKSUB = /^[A-Za-z0-9_-]{1,40}$/;
+  D.cleanPlace49 = function (u) {
+    u = String(u || ''); var i = u.indexOf('#'); if (i < 0) return u;
+    var h = u.slice(i + 1), c = h.indexOf(':'); if (c < 0) return u;
+    var sub = h.slice(c + 1);
+    return OKSUB.test(sub) ? u : u.slice(0, i + 1 + c);
+  };
+  try {
+    var UI = D.ui || (D.store ? D.store.get('ui', null) : null) || {}, ch = false;
+    var fix = function (x) { if (x && typeof x.u === 'string') { var n = D.cleanPlace49(x.u); if (n !== x.u) { x.u = n; ch = true; } } };
+    fix(UI.last); ['recent', 'favs', 'rem', 'reminders'].forEach(function (k) { if (Array.isArray(UI[k])) UI[k].forEach(fix); });
+    if (ch && D.store) D.store.set('ui', UI);
+  } catch (e) {}
+  /* an older request link carried the words after "w=": they are read once by the card, and then taken out of the address */
+  var tidy = function () { try { if (/^#[\w-]+:[\w-]+=/.test(location.hash || '')) history.replaceState(null, '', (location.hash || '').split(':')[0]); } catch (e) {} };
+  setTimeout(tidy, 2500); window.addEventListener('hashchange', function () { setTimeout(tidy, 1200); });
+
+  /* ---------- 4. search ---------- */
+  var help0 = D.searchHelp, ev0 = D.searchEvent44;
+  var PERSON = /\b(patients?|pt|residents?|pgs?|students?|child(ren)?|kid|baby|boy|girl|man|woman|he|she|they|someone|somebody|person|mother|father|relative|attender|attendant|colleague|nurse|trainee|junior|senior|is|was|found|lying|became|fell|gone|now)\b/i;
+  var UNC = /\bunconscious\b|\bpassed out\b|\bno pulse\b/i;
+  var UNC_STUDY = /\b(the|dynamic|collective|freud\w*|jung\w*|psychoanaly\w*|psychodynamic\w*)\s+unconscious\b|\bunconscious\s+(mind|conflicts?|process\w*|motiv\w*|bias\w*|defen[cs]e\w*|fantas\w*|phantas\w*|wish\w*|drives?|material|meaning|guilt|determin\w*|communication)\b|\b(seminar|kit|lecture|class|reading|topic|chapter|mcqs?|exam|viva|journal|theory|essay)\b/i;
+  var CARRY = /\b(can.?t|cannot|can not|cant) (carry on|go on|cope any ?more|do this any ?more|take (it|this) any ?more)\b|\bno point (in )?(living|going on|carrying on)\b/i;
+  var CARRY_STUDY = /\b(carry|go) on (with|doing)\b[^.]{0,30}\b(thesis|project|study|research|posting|rotation|course|recruit\w*|data|protocol|seminar)\b/i;
+  function kind49(q) {
+    q = String(q || '');
+    if (typeof ev0 === 'function' && ev0(q)) return '';
+    if (UNC.test(q) && !UNC_STUDY.test(q) && PERSON.test(q)) return 'down';
+    if (CARRY.test(q) && !CARRY_STUDY.test(q)) return 'self';
+    return '';
+  }
+  D.searchEvent44 = function (q) { return (typeof ev0 === 'function' ? ev0(q) : '') || kind49(q); };
+  if (typeof help0 === 'function') {
+    D.searchHelp = function (q) {
+      q = String(q || ''); var k = kind49(q);
+      if (k === 'down') return help0('patient collapsed');
+      if (k === 'self') return help0('i cannot go on');
+      var h = help0(q);
+      if (!h && UNC.test(q) && !UNC_STUDY.test(q)) {
+        var d = help0('patient collapsed');
+        return { title: 'Is someone unconscious now?', text: 'If so, use your hospital\u2019s emergency route now. This toolkit does not provide care or a helpline. If you are looking for the unconscious as an idea in psychotherapy, the results are below.', links: d ? d.links : [], amb: 1 };
+      }
+      return h;
+    };
+  }
+  /* a line to urgent help that does not depend on any word being recognised */
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || t.id !== 'sq') return;
+    var res = $('sres'); if (!res || res.parentNode.querySelector('.srnow49')) return;
+    var d = typeof help0 === 'function' ? help0('patient collapsed') : null, l = d && d.links && d.links[0];
+    if (!l) return;
+    var p = document.createElement('p'); p.className = 'small srnow49';
+    p.innerHTML = 'Is someone in danger now? A search cannot tell. <a href="' + esc(l[0]) + '">' + esc(l[1]) + '</a>';
+    res.parentNode.appendChild(p);
+  });
+
+  /* the exact name of a tool first; a fragment inside a longer word last */
+  var EXACT = {"daily ward progress note":["Daily ward progress note","practice.html#notes:prog"],"discharge summary":["Discharge summary","practice.html#notes:disc"],"emergency assessment note":["Emergency assessment note","practice.html#notes:emer"],"family meeting note":["Family meeting note","practice.html#notes:fam"],"first opd assessment":["First OPD assessment","practice.html#notes:opd1"],"handover note":["Handover note","practice.html#notes:hand"],"opd follow up note":["OPD follow-up note","practice.html#notes:opdf"],"prescription":["Prescription","practice.html#notes:rx"],"psychotherapy session note":["Psychotherapy session note","practice.html#notes:psy"],"reply to a referral":["Reply to a referral","practice.html#notes:cl"],"transfer summary":["Transfer summary","practice.html#notes:trans"],"ward admission note":["Ward admission note","practice.html#notes:adm"],"ward round note":["Ward round note","practice.html#notes:round"]};
+  var LEAD = [["^\\s*(an? |the )?opd notes?\\s*$","",[["First visit? First OPD assessment","practice.html#notes:opd1"],["Return visit? OPD follow-up note","practice.html#notes:opdf"]]]];
+  var norm = function (s) { return String(s || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+  var STOPW = { a: 1, an: 1, the: 1, of: 1, to: 1, for: 1, in: 1, on: 1, and: 1, or: 1, my: 1, i: 1, is: 1, are: 1, with: 1, by: 1, at: 1, it: 1, be: 1, am: 1, have: 1, has: 1, this: 1, that: 1, how: 1, what: 1, do: 1, me: 1, from: 1, as: 1 };
+  /* a typed word counts when a word of the entry begins with it ("teach" in "teaching"); it is a fragment when it only sits inside one ("media" in "remediation") */
+  function hasWord(text, w) {
+    var ws = norm(text).split(' ');
+    for (var i = 0; i < ws.length; i++) if (ws[i].indexOf(w) === 0) return true;
+    return false;
+  }
+  function inside(text, w) { return norm(text).indexOf(w) >= 0; }
+  D.rank49 = function (q, r) {
+    r = (r || []).slice(); var n = norm(q); if (!n) return r;
+    if (D.searchEvent44 && D.searchEvent44(q)) return r;
+    var ws = n.split(' ').filter(function (w) { return w && !STOPW[w] && w.length > 1; });
+    /* a result that matches only because a typed word sits inside a longer word goes to the end */
+    if (ws.length) {
+      var keep = [], last = [], led = {};
+      try { (D.searchLead45 ? D.searchLead45(q) : []).forEach(function (e) { led[e[1]] = 1; }); } catch (x) {}
+      r.forEach(function (e) {
+        if (led[e[1]]) { keep.push(e); return; }
+        var text = e[0] + ' ' + (e[3] || ''), whole = ws.some(function (w) { return hasWord(text, w); }), frag = ws.some(function (w) { return inside(text, w); });
+        (!whole && frag ? last : keep).push(e);
+      });
+      r = keep.concat(last);
+    }
+    var front = [];
+    var ex = EXACT[n]; if (ex) front.push([ex[0], ex[1], 'Tool', '']);
+    LEAD.forEach(function (L) { try { if (new RegExp(L[0], 'i').test(q) && !(L[1] && new RegExp(L[1], 'i').test(q))) L[2].forEach(function (x) { front.push([x[0], x[1], 'Tool', '']); }); } catch (e) {} });
+    if (!front.length) return r;
+    var seen = {}; front = front.filter(function (e) { if (seen[e[1]]) return false; seen[e[1]] = 1; return true; });
+    return front.concat(r.filter(function (e) { return !seen[e[1]]; })).slice(0, 14);
+  };
+  if (typeof D.withLead45 === 'function') { var lead0 = D.withLead45; D.withLead45 = function (q, r) { return D.rank49(q, lead0(q, r)); }; }
+  else if (typeof D.runSearch === 'function') { var run0 = D.runSearch; D.runSearch = function (q) { return D.rank49(q, run0(q) || []); }; }
+})();
+/* ---- TAIL49 end ---- */
