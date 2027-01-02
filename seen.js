@@ -378,18 +378,33 @@
     ['thesis', 'Thesis and research', [['thesis.html#stuck', 'Thesis troubleshooting'], ['thesis.html#protocol', 'The six reviewers\' questions']]],
     ['team', 'Working with the team', [['cases.html#present', 'SBAR and handover cards'], ['academics.html#openclinic', 'Open Clinic']]]
   ];
-  const areaOf = (k) => AREAS.find((a) => a[0] === k) || AREAS[0];
+  const NOAREA = ['', 'Area not stated', [['#today', 'A loop on the topic'], ['cases.html#viva', 'Viva cards']]];   /* 0.52: an area nobody named is not filed under History taking */
+  const areaOf = (k) => AREAS.find((a) => a[0] === k) || NOAREA;
+  const SEEN52 = { seen: 'Direct observation', part: 'Only part of it was seen', told: 'From a discussion, not seen', sim: 'A simulation', none: 'Not enough was seen to comment' };
+  const BY52 = { suggest: 'Your teacher suggests:', agreed: 'Agreed with your teacher:', took: 'Suggested by your teacher, and you took it on:', card: 'Next step on the card:' };
   let FB = get('feedback', []);    // { id, d, txt, area, from, obj, rd, st, cd, n, ask }
   const fbSave = () => { if (D.kept50('feedback', FB, { near: $('fbMsg'), change: true })) return true; FB = get('feedback', []); return false; };   /* 0.50: see dbKeep */
-  $('fbA').innerHTML = AREAS.map((a) => '<option value="' + a[0] + '">' + esc(a[1]) + '</option>').join('');
+  $('fbA').innerHTML = [['', 'Not stated']].concat(AREAS).map((a) => '<option value="' + a[0] + '">' + esc(a[1]) + '</option>').join('');
+  /* 0.52: a pasted card is read, shown beside itself, and corrected by the reader before anything is kept */
+  let card52 = null;
+  const read52 = () => {
+    card52 = D.teacherCard ? D.teacherCard($('fbT').value) : null; $('fbRead').hidden = !card52; if (!card52) return;
+    $('fbSeen').value = card52.seen; $('fbBy').value = card52.by; $('fbNext').value = card52.next; $('fbWhen').value = card52.when; $('fbDay').value = card52.rd || ''; $('fbDayF').hidden = card52.when !== 'day';
+  };
+  $('fbT').addEventListener('input', read52);
+  $('fbWhen').addEventListener('change', () => { $('fbDayF').hidden = $('fbWhen').value !== 'day'; });
   function fbItem(x) {
     const a = areaOf(x.area), due = !!x.rd && D.parseD(x.rd) <= t0;
-    const head = '<div class="qd">' + esc(D.fmt(D.parseD(x.d))) + (x.from ? ' · ' + esc(x.from) : '') + ' · <span class="badge rule">' + esc(a[1]) + '</span>' + (x.ask && x.st !== 'done' ? ' <span class="badge uni">Ask to be watched again</span>' : '') + '</div><div class="qq">' + esc(x.txt) + '</div>';
+    const head = '<div class="qd">' + esc(D.fmt(D.parseD(x.d))) + (x.from ? ' · ' + esc(x.from) : '') + ' · <span class="badge rule">' + esc(a[1]) + '</span>' + (x.seen && SEEN52[x.seen] ? ' <span class="badge">' + SEEN52[x.seen] + '</span>' : '') + (x.ask && x.st !== 'done' ? ' <span class="badge uni">Ask to be watched again</span>' : '') + '</div><div class="qq">' + esc(x.txt) + '</div>' + (x.seen === 'none' ? '<p class="small" style="margin:0 0 8px">This says nothing about how you did. Ask to be watched, and say what you would like them to listen for.</p>' : '') + (x.orig && x.orig !== x.txt ? '<details class="small"><summary>The card, word for word</summary><div style="white-space:pre-wrap">' + esc(x.orig) + '</div></details>' : '');
     if (x.st === 'done') return '<li class="done">' + head + (x.obj ? '<div class="obj"><b>What I did:</b> ' + esc(x.obj) + '</div>' : '') + '<div class="qd" style="margin-bottom:8px">Closed on ' + esc(D.fmt(D.parseD(x.cd))) + (x.n ? ', after ' + (x.n + 1) + ' looks' : '') + '</div><div class="row"><button type="button" class="small" data-fbre="' + x.id + '">Reopen</button><button type="button" class="small" data-fbdel="' + x.id + '">Remove</button></div></li>';
     const practise = '<p class="small" style="margin:0 0 8px"><b>Practise with:</b> ' + a[2].map(([h, l]) => '<a href="' + h + '">' + esc(l) + '</a>').join(' · ') + '</p>';
     if (!x.obj) return '<li>' + head + practise + '<div class="objrow"><div class="field"><label for="ob_' + x.id + '">One thing I will do, from the next patient<span class="hint">To change something, or to repeat what worked. Small enough for this week, and plain enough for someone to see.</span></label><input id="ob_' + x.id + '" placeholder="For example: draw the timeline before I present"></div><button type="button" class="small primary" data-fbobj="' + x.id + '">Save</button></div><div class="row"><button type="button" class="small" data-fbdel="' + x.id + '">Remove</button></div></li>';
-    return '<li>' + head + practise + '<div class="obj"><b>My next step:</b> ' + esc(x.obj) + '</div>' +
-      '<p class="small' + (due ? '' : ' muted') + '" style="margin:0 0 8px">' + (due ? '<b>Time to look again.</b> Has it changed?' : 'Look again on ' + esc(D.fmt(D.parseD(x.rd))) + (x.n ? ' (look ' + (x.n + 1) + ')' : '') + '. Has it changed already?') + '</p>' +
+    const whose = BY52[x.by] || 'My next step:', open52 = x.by === 'suggest', day52 = x.rd ? esc(D.fmt(D.parseD(x.rd))) : '';
+    const when52 = x.rd ? (due ? '<b>Time to look again.</b> ' + (x.when === 'day' ? 'Your teacher\u2019s card gave this day. ' : x.mine ? 'This is your own reminder. ' : '') + 'Has it changed?' : (x.when === 'day' ? 'Look again on ' + day52 + ', the day on your teacher\u2019s card' : (x.mine ? 'Your own reminder: look again on ' : 'Look again on ') + day52) + (x.n ? ' (look ' + (x.n + 1) + ')' : '') + '. Has it changed already?')
+      : (x.when === 'next' ? 'Your teacher wrote that they will look again at the next opportunity. No day is set.' : 'No day is set to look again.');
+    return '<li>' + head + practise + '<div class="obj"><b>' + whose + '</b> ' + esc(x.obj) + '</div>' +
+      (open52 ? '<p class="small" style="margin:0 0 8px">You have not answered this yet: it is a suggestion, and nothing is agreed. <button type="button" class="small" data-fbtake="' + x.id + '">I will do this</button></p>' : '') +
+      '<p class="small' + (due ? '' : ' muted') + '" style="margin:0 0 8px">' + when52 + (x.rd ? '' : ' <button type="button" class="small" data-fbrem="' + x.id + '">Remind me in two weeks</button>') + '</p>' +
       '<div class="row"><button type="button" class="small' + (due ? ' primary' : '') + '" data-fbres="better" data-id="' + x.id + '">It is better</button><button type="button" class="small" data-fbres="same" data-id="' + x.id + '">About the same</button><button type="button" class="small" data-fbask="' + x.id + '" aria-pressed="' + (!!x.ask) + '">' + (x.ask ? 'Marked: ask to be watched' : 'Ask to be watched again') + '</button><button type="button" class="small" data-fbedit="' + x.id + '">Change the step</button><button type="button" class="small" data-fbdel="' + x.id + '">Remove</button></div></li>';
   }
   function fbRender() {
@@ -403,31 +418,35 @@
     e.preventDefault();
     const txt = $('fbT').value.trim();
     if (!txt) { $('fbMsg').textContent = 'Write what was said first.'; $('fbT').focus(); return; }
-    const card = D.teacherCard ? D.teacherCard(txt) : null;   /* a teacher's two-minute card from the Faculty Edition: its next step and the day to look again come with it (0.27) */
-    FB.push(card ? { id: 'f' + Date.now().toString(36), d: card.d || iso0, txt: card.txt || txt, area: $('fbA').value, from: $('fbW').value, obj: card.next || '', rd: card.next ? D.iso(D.addDays(t0, card.days)) : undefined, st: 'open', n: 0 }
+    const card = D.teacherCard ? D.teacherCard(txt) : null;   /* a teacher's two-minute card from the Faculty Edition (0.27). 0.52: what is kept is what the reader has just been shown, and the card word for word */
+    if (card && $('fbRead').hidden) { read52(); $('fbMsg').textContent = 'Check what this page reads in the card, then save.'; $('fbSeen').focus(); return; }
+    const nx = card ? $('fbNext').value.trim() : '', wh = card ? $('fbWhen').value : '', dy = wh === 'day' ? $('fbDay').value : '';
+    FB.push(card ? { id: 'f' + Date.now().toString(36), d: card.d || iso0, txt: card.txt || txt, orig: txt, area: $('fbA').value, from: $('fbW').value, seen: $('fbSeen').value, obj: nx, by: nx ? ($('fbBy').value === 'me' ? '' : $('fbBy').value || 'card') : '', when: wh, rd: dy || undefined, st: 'open', n: 0 }
       : { id: 'f' + Date.now().toString(36), d: iso0, txt: txt, area: $('fbA').value, from: $('fbW').value, obj: '', st: 'open', n: 0 });
     if (!D.kept50('feedback', FB, { near: $('fbMsg'), retry: () => $('fbForm').querySelector('[type=submit]').click(), text: () => txt })) { FB.pop(); $('fbMsg').textContent = ''; return; }
-    $('fbT').value = ''; $('fbMsg').textContent = card && card.next ? (card.again ? 'Saved, with your teacher\u2019s next step and the day to look again.' : 'Saved, with your teacher\u2019s next step. The card names no day to look again. This page will ask you about the step in two weeks, as it does for any next step: that date is this page\u2019s, not your teacher\u2019s.') : D.saved50() + ' Now give it one next step, in the list below.'; fbRender(); D.toast(D.saved50());
+    $('fbT').value = ''; $('fbRead').hidden = true; card52 = null; $('fbMsg').textContent = nx ? 'Saved, with the step on the card. ' + (dy ? 'The day to look again is the one on the card.' : 'The card sets no day, so none is set here. You can ask for a reminder of your own, in the list below.') : D.saved50() + ' Now give it one next step, in the list below.'; fbRender(); D.toast(D.saved50());
     const first = $('fbOpen').querySelector('input'); if (first) first.focus();
   });
   $('feedback').addEventListener('click', (e) => {
     const t = e.target, find = (id) => FB.find((x) => x.id === id);
     const ob = t.closest('[data-fbobj]');
-    if (ob) { const x = find(ob.dataset.fbobj), v = $('ob_' + ob.dataset.fbobj).value.trim(); if (!x) return; if (!v) { $('ob_' + ob.dataset.fbobj).focus(); return; } x.obj = v; if (!x.rd) x.rd = D.iso(D.addDays(t0, 14)); if (!fbSave()) return; fbRender(); D.toast('Saved. This page will ask again in two weeks.'); return; }
+    if (ob) { const x = find(ob.dataset.fbobj), v = $('ob_' + ob.dataset.fbobj).value.trim(); if (!x) return; if (!v) { $('ob_' + ob.dataset.fbobj).focus(); return; } x.obj = v; x.by = ''; if (!x.rd && !x.when) { x.rd = D.iso(D.addDays(t0, 14)); x.mine = 1; } if (!fbSave()) return; fbRender(); D.toast(x.mine ? 'Saved. Your own reminder is set for two weeks from today.' : 'Saved.'); return; }
+    const tk = t.closest('[data-fbtake]'); if (tk) { const x = find(tk.dataset.fbtake); if (x) { x.by = 'took'; if (!fbSave()) return; fbRender(); D.toast('Marked as your own. Your teacher is not told: say so when you next meet.'); } return; }
+    const rm = t.closest('[data-fbrem]'); if (rm) { const x = find(rm.dataset.fbrem); if (x) { x.rd = D.iso(D.addDays(t0, 14)); x.mine = 1; if (!fbSave()) return; fbRender(); D.toast('Your own reminder is set for two weeks from today. It is not an appointment.'); } return; }
     const ed = t.closest('[data-fbedit]'); if (ed) { const x = find(ed.dataset.fbedit); if (x) { const old = x.obj; x.obj = ''; fbRender(); const inp = $('ob_' + x.id); if (inp) { inp.value = old; inp.focus(); } x.obj = old; } return; }
     const rs = t.closest('[data-fbres]');
     if (rs) { const x = find(rs.dataset.id); if (!x) return;
       let say50;
       if (rs.dataset.fbres === 'better') { x.st = 'done'; x.cd = iso0; x.ask = false; say50 = 'Closed. Feedback, a step and a second look: that is the whole loop.'; }
-      else { x.n = (x.n || 0) + 1; x.rd = D.iso(D.addDays(t0, 14)); x.ask = true; say50 = 'Two more weeks. Make the step smaller, or ask someone to watch you once.'; }
+      else { x.n = (x.n || 0) + 1; x.rd = D.iso(D.addDays(t0, 14)); x.mine = 1; x.when = ''; x.ask = true; say50 = 'Two more weeks. Make the step smaller, or ask someone to watch you once.'; }
       if (!fbSave()) return; fbRender(); D.toast(say50); return; }
     const ak = t.closest('[data-fbask]'); if (ak) { const x = find(ak.dataset.fbask); if (x) { x.ask = !x.ask; if (!fbSave()) return; fbRender(); } return; }
-    const re = t.closest('[data-fbre]'); if (re) { const x = find(re.dataset.fbre); if (x) { x.st = 'open'; x.rd = D.iso(D.addDays(t0, 14)); if (!fbSave()) return; fbRender(); } return; }
+    const re = t.closest('[data-fbre]'); if (re) { const x = find(re.dataset.fbre); if (x) { x.st = 'open'; x.rd = D.iso(D.addDays(t0, 14)); x.mine = 1; x.when = ''; if (!fbSave()) return; fbRender(); } return; }
     const del = t.closest('[data-fbdel]'); if (del) { FB = FB.filter((x) => x.id !== del.dataset.fbdel); if (!fbSave()) return; fbRender(); return; }
     if (t.id === 'fbWord') {
       if (!FB.length) { D.toast('Nothing saved yet'); return; }
       const b = [{ h: 1, t: 'Feedback, and what I did about it' }, { p: (P && P.name ? P.name + '. ' : '') + 'A private record kept with the Department Without Walls toolkit. Self-reported. Saved on ' + D.fmt(t0) + '.' }];
-      const put = (title, list) => { if (!list.length) return; b.push({ h: 2, t: title }); list.forEach((x) => { b.push({ p: D.fmt(D.parseD(x.d)) + ', ' + areaOf(x.area)[1].toLowerCase() + (x.from ? ', from ' + x.from.toLowerCase() : '') + ': ' + x.txt }); if (x.obj) b.push({ li: 'Next step: ' + x.obj }); if (x.st === 'done') b.push({ li: 'Looked again and closed on ' + D.fmt(D.parseD(x.cd)) + '.' }); else if (x.rd) b.push({ li: 'To look again on ' + D.fmt(D.parseD(x.rd)) + '.' }); }); };
+      const put = (title, list) => { if (!list.length) return; b.push({ h: 2, t: title }); list.forEach((x) => { b.push({ p: D.fmt(D.parseD(x.d)) + ', ' + areaOf(x.area)[1].toLowerCase() + (x.from ? ', from ' + x.from.toLowerCase() : '') + ': ' + x.txt }); if (x.seen && SEEN52[x.seen]) b.push({ li: 'How it was seen: ' + SEEN52[x.seen].toLowerCase() + '.' }); if (x.obj) b.push({ li: (BY52[x.by] ? BY52[x.by].replace(/\byour\b/g, 'my').replace(/\bYour\b/g, 'My').replace('you took', 'I took') : 'My next step:') + ' ' + x.obj }); if (x.st === 'done') b.push({ li: 'Looked again and closed on ' + D.fmt(D.parseD(x.cd)) + '.' }); else if (x.rd) b.push({ li: (x.mine ? 'My own reminder to look again: ' : 'To look again on ') + D.fmt(D.parseD(x.rd)) + '.' }); else if (x.when === 'next') b.push({ li: 'To be looked at again at the next opportunity. No day was set.' }); }); };
       put('Working on', FB.filter((x) => x.st !== 'done')); put('Closed', FB.filter((x) => x.st === 'done'));
       D.saveFile('Feedback and what I did.docx', D.docx(b), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'); return;
     }

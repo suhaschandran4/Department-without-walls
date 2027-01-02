@@ -13,7 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.50">
+<link rel="stylesheet" href="styles.css?v=0.52">
+<noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
+<script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
 (function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
 addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
@@ -34,6 +36,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div></header>
 
 <main class="wrap">
+<div class="bare51note" role="note"><p><b>The tools on this page have not loaded.</b> Its text can still be read, every part one after another. Urgent? Call now. If there is no answer, use your unit's next contact or its emergency route. Nothing on this site has to be read or filled in first.</p></div>
 <div class="pagehead">
 <div class="doorplate"><i></i>Front desk</div>
 <h1>Seen today</h1>
@@ -56,7 +59,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="loop" hidden></div>
 </section>
 
-<section id="debrief" hidden data-h="810e72a185">
+<section id="debrief" hidden data-h="20f1c497ae">
 <!-- x34:afterclinic -->
 <div class="ad" id="afterclinic">
 <h3 style="margin-top:14px">After the clinic: what will I do next time? <span class="clock">20 seconds to 3 minutes</span></h3>
@@ -135,7 +138,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="panel">
 <h3>Why two questions</h3>
 <p>A question you could not answer on rounds is the best thing to read about tonight, because you already care about the answer. Saved here, it is matched to a kit, stays on your list until you close it, and goes into a file of your own questions and answers that you keep after residency.</p>
-<p class="small muted" style="margin-bottom:0">This is private reflection for learning. It stays on this device. A patient safety incident still goes to your consultant and your hospital's reporting system.</p>
+<p class="small muted" style="margin-bottom:0">This is private reflection for learning. It is kept only in this browser. A patient safety incident still goes to your consultant and your hospital's reporting system.</p>
 </div>
 </div>
 <h2 style="margin-top:26px">Open questions <small class="muted" id="dbCount" style="font-weight:500;font-size:.6em"></small></h2>
@@ -224,16 +227,27 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <!-- /x34:whatnext -->
 </section>
 
-<section id="feedback" hidden data-h="aee428e1e3">
+<section id="feedback" hidden data-h="9d0833f392">
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="fbForm" novalidate>
 <h3>Feedback I was given <span class="clock">about 2 min</span></h3>
-<p class="small muted" style="margin:2px 0 0">Feedback is gone by the next morning unless it becomes one thing to do. Write what was said and what it was about. This page gives you places to practise, and a date to look again.</p>
+<p class="small muted" style="margin:2px 0 0">Feedback is gone by the next morning unless it becomes one thing to do. Write what was said and what it was about. This page gives you places to practise, and a reminder of your own if you want one.</p>
 <div class="field" style="margin-top:12px"><label for="fbT">What was said<span class="hint">In your words or theirs. You can paste a teacher's note. No patient details.</span></label><textarea id="fbT" style="min-height:84px" placeholder="For example: the history had no timeline, and I did not ask about substance use"></textarea></div>
 <div class="fields">
 <div class="field"><label for="fbA">It was about</label><select id="fbA"></select></div>
-<div class="field"><label for="fbW">From</label><select id="fbW"><option>A consultant</option><option>A senior resident</option><option>An examiner</option><option>A colleague</option><option>A nurse or another team member</option><option>A patient or a family</option><option>My own review</option></select></div>
+<div class="field"><label for="fbW">From</label><select id="fbW"><option value="">Not stated</option><option>A consultant</option><option>A senior resident</option><option>An examiner</option><option>A colleague</option><option>A nurse or another team member</option><option>A patient or a family</option><option>My own review</option></select></div>
 </div>
+<fieldset class="fb52" id="fbRead" hidden><legend>What this page reads in the card</legend>
+<p class="small" style="margin:0 0 8px">Correct anything that is wrong, or leave it as not stated. Nothing here is guessed, and the card above is kept as it is.</p>
+<div class="fields">
+<div class="field"><label for="fbSeen">How it was seen</label><select id="fbSeen"><option value="">Not stated</option><option value="seen">Direct observation</option><option value="part">Only part of it was seen</option><option value="told">A case discussion, or my own account</option><option value="sim">A simulation</option><option value="none">Not enough was seen to comment</option></select></div>
+<div class="field"><label for="fbBy">Who decided the next step?</label><select id="fbBy"><option value="">Not stated</option><option value="suggest">My teacher suggests it</option><option value="agreed">We agreed it together</option><option value="me">I decided it</option></select></div>
+</div>
+<div class="field"><label for="fbNext">The next step, as the card has it</label><input id="fbNext"></div>
+<div class="fields">
+<div class="field"><label for="fbWhen">When it will be looked at again</label><select id="fbWhen"><option value="">Not stated</option><option value="next">At the next opportunity: no day</option><option value="day">On a day</option></select></div>
+<div class="field" id="fbDayF" hidden><label for="fbDay">The day</label><input type="date" id="fbDay"></div>
+</div></fieldset>
 <p class="small muted" id="fbMsg" role="status" style="margin:0 0 8px">Praise counts too. Write down what worked, so that you do it again.</p>
 <button class="primary" type="submit">Save and plan the next step</button>
 </form>
@@ -270,7 +284,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <!-- /x34:changedplan -->
 </section>
 
-<section id="log" hidden data-h="6990073523">
+<section id="log" hidden data-h="f235a1af12">
 <div class="tiles" id="lgTiles" style="margin-top:14px"></div>
 <h2 style="margin-top:22px">What I have seen</h2>
 <p class="gapnote">Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.</p>
@@ -280,7 +294,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:70ch">Common presentations you have not logged here. This is a prompt, not a score: you may have seen them before you began logging. If one has never come your way, ask for it in the right posting, or work through its loop from a kit and a reasoning case.</p>
 <div class="pick" id="lgGaps"></div>
 <h3 style="margin-top:26px" id="kinds">Beyond counting: kinds of experience</h3>
-<p class="muted" style="max-width:76ch">A hundred patients with the same diagnosis can still leave gaps. For any topic you have logged, tick the kinds of experience it has given you. The ticks stay on this device and go to nobody unless you send them yourself.</p>
+<p class="muted" style="max-width:76ch">A hundred patients with the same diagnosis can still leave gaps. For any topic you have logged, tick the kinds of experience it has given you. The ticks are kept only in this browser and go to nobody unless you send them yourself.</p>
 <div id="kdBox"></div>
 
 </section>
@@ -426,7 +440,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <!-- /x34:offplan -->
 </section>
 
-<section id="hard" hidden data-h="dde131fa2c">
+<section id="hard" hidden data-h="70d675b940">
 <h2 style="margin-top:14px">When the training is the hard part</h2>
 <p class="muted" style="max-width:74ch">Some problems are not solved by studying harder: too much work, too little supervision, how people treat you, your own health. Here are first steps and who can help with each.</p>
 <div id="hardOut"></div>
@@ -460,23 +474,24 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.50. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.50"></script>
-<script src="core.js?v=0.50"></script>
-<script src="shell.js?v=0.50"></script>
-<script src="library.js?v=0.50"></script>
-<script src="learn.js?v=0.50"></script>
-<script src="curriculum.js?v=0.50"></script>
-<script src="clinical.js?v=0.50"></script>
-<script src="seen.js?v=0.50"></script>
-<script src="extras.js?v=0.50"></script>
-<script src="guides.js?v=0.50"></script>
-<script src="debrief.js?v=0.50"></script>
-<script src="sims35.js?v=0.50"></script>
-<script src="sims36.js?v=0.50"></script>
+<script src="config.js?v=0.52"></script>
+<script src="core.js?v=0.52"></script>
+<script src="shell.js?v=0.52"></script>
+<script src="library.js?v=0.52"></script>
+<script src="learn.js?v=0.52"></script>
+<script src="curriculum.js?v=0.52"></script>
+<script src="clinical.js?v=0.52"></script>
+<script src="seen.js?v=0.52"></script>
+<script src="extras.js?v=0.52"></script>
+<script src="guides.js?v=0.52"></script>
+<script src="debrief.js?v=0.52"></script>
+<script src="sims35.js?v=0.52"></script>
+<script src="sims36.js?v=0.52"></script>
+<script src="notebook.js?v=0.52"></script>
 </body>
 </html>

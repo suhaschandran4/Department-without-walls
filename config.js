@@ -1,8 +1,8 @@
 /* Department Without Walls: the one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.50',
-  updated: '2027-01-01',
+  version: '0.52',
+  updated: '2027-01-02',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* Where error reports and suggestions go.
@@ -21,6 +21,12 @@ window.DWW_CONFIG = {
             if the cards have not been reviewed by then. */
   withhold: false,
 
+  /* Hold back single parts, or a piece of a part, whatever else is set. Write the address as the site does: 'labs.html#rx' (a part), 'labs.html#leftlist'
+     (one exercise in it), 'cases.html#districtexample' (one example). What is held is not
+     shown, not printed and not offered by the search, and its place says so. On a day when something has to go at once, put the address into "hold" in
+     corrections.json instead: that file is asked for on every visit with a connection, so it also reaches a device that has an older copy. */
+  hold: [],
+
   /* The line at the top of every page that called the toolkit a draft for review. Off since version 0.32, 20 December 2026, on the
      author's decision, while review continues: each section's stamp still says whether a teacher has checked it.
      true brings the line back. */
@@ -35,10 +41,12 @@ window.DWW_CONFIG = {
      Things nobody tells you (unwritten), After residency (after), the competency passport (passport), or a page (page.thesis.html ...).
      cards: the 69 answer cards. Once 'cards' has a reviewer, the "Draft key points" label under every card goes.
      Example:
-     's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
+     's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15', h: '1a2b3c4d5e' }
+     h is the fingerprint of the words that were read: copy it from the review register. If the part is reworded afterwards, the check
+     comes off by itself, and the part says that an earlier wording was read, by whom and when. Without h the check stands whatever is changed later. */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'Five faults from an outside review are fixed: paperwork has its own steps, and what a page says about saving now follows this device. New: Rehearse a call, Will the plan work here? and The medicine that left the list.',
+  news: 'Teaching sheets are new: one invented exchange to read aloud, one comment, one second try. A note can now belong to one card. Two tabs on one entry no longer write over each other.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Planning office: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},

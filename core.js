@@ -13,47 +13,107 @@ window.DWW = (function () {
   var DEV = PREFIX + 'device';
   function keysOf(s) { var ks = []; try { for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(PREFIX) === 0 && k !== DEV) ks.push(k); } } catch (e) {} return ks; }
   var ASKED = PREFIX.slice(0, -1) + '_asked';   /* set once the question has been answered on this device. It is not work: it is never moved, erased or backed up. (0.33) */
+  /* ---------- 0.51 / 0.43 / 0.21: whose device, tab by tab ----------
+     What was said in a tab stands for that tab. A tab set as shared, or one that holds work typed before anyone answered, is not switched to
+     keeping its work by an answer given in another tab: its work is kept only by an answer given in the tab that holds it.
+     When work typed in a tab joins work already kept, both stay: entries of both lists, and the kept entry where two share an id. */
+  var NOTWORK51 = {}; ['ui', 'meta', 'entered'].forEach(function (k) { NOTWORK51[PREFIX + k] = 1; });
+  var busy51 = [];   /* other holders of unsaved words in this page (the notebook) */
+  /* Whether this tab holds work that was typed before it was keeping work. The tab's storage also holds small flags of the pages
+     (a notice already shown, and the like), so the names in it are not the test: a mark is set when the toolkit itself writes work there. */
+  var TEMP51 = PREFIX.slice(0, -1) + '_temp', tempMem51 = false;
+  function mark51() { tempMem51 = true; try { if (SS) SS.setItem(TEMP51, '1'); } catch (e) {} }
+  function unmark51() { tempMem51 = false; try { if (SS) SS.removeItem(TEMP51); } catch (e) {} }
+  function temp51() { try { if (SS && SS.getItem(TEMP51) === '1') return true; } catch (e) {} return tempMem51 || busy51.some(function (f) { try { return !!f(); } catch (e) { return false; } }); }
+  function join51(m, c) {
+    var isO = function (x) { return !!x && typeof x === 'object' && !Array.isArray(x); };
+    if (Array.isArray(m) && Array.isArray(c)) {
+      var rec = function (a) { return a.every(function (x) { return x !== null && typeof x === 'object'; }); };
+      if (!(rec(m) && rec(c))) return m;
+      var key = function (x) { return isO(x) && (typeof x.id === 'string' || typeof x.id === 'number') ? 'i:' + x.id : 'j:' + JSON.stringify(x); }, have = {}, out = c.slice();
+      c.forEach(function (x) { have[key(x)] = 1; }); m.forEach(function (x) { if (!have[key(x)]) out.push(x); });
+      return out;
+    }
+    if (isO(m) && isO(c)) { var r = {}; Object.keys(c).forEach(function (k) { r[k] = c[k]; }); Object.keys(m).forEach(function (k) { r[k] = (k in c) ? join51(m[k], c[k]) : m[k]; }); return r; }
+    return m;
+  }
   function findMode() {
     try {
-      if (LS && LS.getItem(DEV) === 'own') return 'own';
-      if (LS && !LS.getItem(ASKED) && keysOf(LS).length) { LS.setItem(DEV, 'own'); LS.setItem(ASKED, '1'); return 'own'; }   // work kept here by a version from before the question was asked. Once the question has been answered, old work alone never switches saving back on.
       if (SS && SS.getItem(DEV) === 'shared') return 'shared';
+      if (LS && LS.getItem(DEV) === 'own') return (SS && SS.getItem(TEMP51) === '1') ? '' : 'own';
+      if (LS && !LS.getItem(ASKED) && keysOf(LS).length) { LS.setItem(DEV, 'own'); LS.setItem(ASKED, '1'); return 'own'; }   // work kept here by a version from before the question was asked. Once the question has been answered, old work alone never switches saving back on.
     } catch (e) {}
     return '';
   }
-  var mode = findMode(), devFns = [];
-  /* The answer in storage wins over the one this page remembers. It is read again before every read and write, so a tab left open
-     cannot go on keeping work on a device that another tab has since set as shared, and cannot switch saving back on. (0.33) */
+  var mode = findMode(), devFns = [], endFns51 = [], born51 = Date.now();
+  /* The answer in storage is read again before every read and write, so a tab left open cannot go on keeping work on a device
+     that another tab has since set as shared (0.33). The other way round nothing moves by itself (0.51). */
   function sync() {
     var was = mode;
     try {
       if (!LS) return;
-      var d = LS.getItem(DEV);
+      var d = LS.getItem(DEV), temp = SS || memBox;
       if (mode === 'own' && d !== 'own') { mode = 'shared'; if (SS) SS.setItem(DEV, 'shared'); }
-      else if (mode !== 'own' && d === 'own') {
-        var temp = SS || memBox;
-        keysOf(temp).forEach(function (k) { if (LS.getItem(k) === null) LS.setItem(k, temp.getItem(k)); temp.removeItem(k); });   // what the other tab already keeps is left as it is
-        if (SS) SS.removeItem(DEV); mode = 'own';
+      else if (mode === '' && d === 'own' && !temp51()) {
+        keysOf(temp).forEach(function (k) { if (LS.getItem(k) === null) LS.setItem(k, temp.getItem(k)); temp.removeItem(k); });   // display settings only: nothing that was typed is here
+        mode = 'own';
       }
     } catch (e) {}
     if (mode !== was) setTimeout(function () { devFns.forEach(function (f) { try { f(mode, was); } catch (e) {} }); }, 0);
   }
   function back() { sync(); return mode === 'own' && LS ? LS : (SS || memBox); }
+  function other51() { try { return !!LS && mode !== 'own' && LS.getItem(DEV) === 'own'; } catch (e) { return false; } }
   try { window.addEventListener('storage', function (e) { if (e.key === DEV || e.key === null) sync(); }); } catch (e) {}
   function setDevice(m) {
     try {
-      var temp = SS || memBox;
+      var temp = SS || memBox, was = mode;
       if (m === 'own') {
         if (!LS) return false;
-        keysOf(temp).forEach(function (k) { LS.setItem(k, temp.getItem(k)); temp.removeItem(k); });
-        LS.setItem(DEV, 'own'); LS.setItem(ASKED, '1'); if (SS) SS.removeItem(DEV); mode = 'own';
+        keysOf(temp).forEach(function (k) {
+          var t = temp.getItem(k), cur = LS.getItem(k);
+          if (cur !== null && cur !== t) { if (NOTWORK51[k]) t = cur; else { try { t = JSON.stringify(join51(JSON.parse(t), JSON.parse(cur))); } catch (x) {} } }
+          LS.setItem(k, t); temp.removeItem(k);
+        });
+        LS.setItem(DEV, 'own'); LS.setItem(ASKED, '1'); if (SS) SS.removeItem(DEV); mode = 'own'; unmark51();
+      } else if (LS && mode !== 'own' && LS.getItem(DEV) === 'own') {
+        if (SS) SS.setItem(DEV, 'shared'); mode = 'shared';   // another tab keeps work on this device: "shared", said here, is for this tab, and takes nothing out of what that tab keeps
       } else {
         if (LS) { LS.setItem(ASKED, '1'); LS.removeItem(DEV); keysOf(LS).forEach(function (k) { temp.setItem(k, LS.getItem(k)); LS.removeItem(k); }); }   // the answer goes first, so that no other tab writes here while the work moves out. It goes when this tab closes.
         if (SS) SS.setItem(DEV, 'shared'); mode = 'shared';
       }
+      if (mode !== was) setTimeout(function () { devFns.forEach(function (f) { try { f(mode, was, true); } catch (e) {} }); }, 0);
       return true;
     } catch (e) { return false; }
   }
+  /* End session: for a tab that is not keeping work. Everything this edition holds in the tab goes now, the boxes on the page are emptied,
+     and a page brought back by Back is loaded afresh. Nothing kept on a device set as someone's own is touched. */
+  var ENDED51 = PREFIX.slice(0, -1) + '_ended';
+  function endSession() {
+    sync(); if (mode === 'own') return false;
+    try { var temp = SS || memBox; keysOf(temp).forEach(function (k) { temp.removeItem(k); }); MEM = {}; } catch (e) {}
+    unmark51();
+    try { if (SS) SS.setItem(ENDED51, String(Date.now())); } catch (e) {}
+    endFns51.forEach(function (f) { try { f(); } catch (e) {} });
+    try {
+      [].forEach.call(document.querySelectorAll('textarea, input, select'), function (el) {
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;
+        else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+        else if (el.type !== 'hidden' && el.type !== 'button' && el.type !== 'submit' && el.type !== 'file') el.value = '';
+      });
+    } catch (e) {}
+    return true;
+  }
+  try {
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      try { var t = SS && +SS.getItem(ENDED51); if (t && t > born51) location.reload(); } catch (x) {}
+    });
+    /* In a tab that is not keeping work the browser is asked not to remember what was typed into a box, so that Back does not bring it back. */
+    document.addEventListener('focusin', function (e) {
+      var el = e.target; if (mode === 'own' || !el || !el.matches) return;
+      try { if (el.matches('textarea, input, select') && el.getAttribute('autocomplete') !== 'off') el.setAttribute('autocomplete', 'off'); } catch (x) {}
+    }, true);
+  } catch (e) {}
   /* ---------- what looks like a hospital or ID number is never kept (0.33) ----------
      While a box on the page holds such text, nothing typed on that page is written to this device, and whatever was written since the
      reader went into that box is taken back, so that a number typed one digit at a time leaves no part of itself behind.
@@ -147,37 +207,56 @@ window.DWW = (function () {
     });
     return out;
   }
-  /* ---------- 0.50 / 0.42: a second tab never overwrites the first ----------
-     seen50[k] is the text of key k as this page last read or wrote it. At a write, if the saved text differs from it, another tab has written:
-     the page's own change (base -> mine) is applied to the saved copy (cur). Lists of entries are matched by id, or by the entry itself where it has none.
-     A list of plain values is merged place by place when all three have the same length; otherwise the page's list is written, as before.
-     An entry the page removed is not removed if the other tab changed it, and an entry the other tab removed is not put back unless the page changed it. */
-  var seen50 = {};
+  /* ---------- 0.52 / 0.44 / 0.22: two tabs, one record. The same routine in the three editions ----------
+     base52[k] is key k as this page knows it: what it first read, or last wrote. An entry that another tab adds is learnt when the page reads the key again; an entry that the
+     other tab CHANGED is not, because a form on this page may still show the older words. At a write, if the saved text is not what the page knows, another tab has written:
+     - what only this page changed is written, what only the other tab changed stays, entry by entry and field by field (as since 0.50);
+     - where both changed the same words, the words that are already saved stay, and this page's entry is HELD beside them until the reader chooses. Nothing is overwritten in silence;
+     - an entry that was deleted in one tab while it was being changed in the other is not put back in silence either: it is held, and the reader chooses.
+     Numbers, ticks and the lists the toolkit keeps for itself (QUIET52) are settled without a question: the last one wins. */
+  var base52 = {}, found52 = [], HELD52 = 'held52';
+  var QUIET52 = /^(held52|readh|vivaSR|vivaDay|seenSR|timer|level|signals|heavy|offlineTold|home37|brought37|last|path|five|again|nums|gcLast|lip36)$/;
   function eq50(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function obj50(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function empty50(x) { return x === '' || x === null || x === undefined || (Array.isArray(x) && !x.length) || (obj50(x) && !Object.keys(x).length); }
-  function keys50(list) { var n = {}; return list.map(function (x) { var k = obj50(x) && (typeof x.id === 'string' || typeof x.id === 'number') ? 'i:' + x.id : 'j:' + JSON.stringify(x); n[k] = (n[k] || 0) + 1; return k + '#' + n[k]; }); }
-  function merge50(base, mine, cur) {
-    if (eq50(mine, base)) return cur;
+  function recs52(a) { return Array.isArray(a) && a.every(function (x) { return x !== null && typeof x === 'object'; }); }
+  function key52(x) { return obj50(x) && (typeof x.id === 'string' || typeof x.id === 'number') ? 'i:' + x.id : 'j:' + JSON.stringify(x); }
+  function keys50(list) { var n = {}; return list.map(function (x) { var k = key52(x); n[k] = (n[k] || 0) + 1; return k + '#' + n[k]; }); }
+  /* what the page may be taken to know after it has read v: new entries and new names are learnt, changed ones are not */
+  function learn52(b, v) {
+    if (b === undefined) return v;
+    if (recs52(b) && recs52(v)) { var kb = keys50(b), out = b.slice(); keys50(v).forEach(function (k, i) { if (kb.indexOf(k) < 0) out.push(v[i]); }); return out; }
+    if (obj50(b) && obj50(v)) { var o = {}; Object.keys(b).forEach(function (k) { o[k] = k in v ? learn52(b[k], v[k]) : b[k]; }); Object.keys(v).forEach(function (k) { if (!(k in o)) o[k] = v[k]; }); return o; }
+    return b;
+  }
+  function text52(x) { return typeof x === 'string' && x !== ''; }
+  /* found: a list to which the clashes of this one entry are added, or null where the last one simply wins */
+  function merge50(base, mine, cur, found, where) {
+    if (eq50(mine, cur) || eq50(mine, base)) return cur;
     if (eq50(cur, base)) return mine;
     if (Array.isArray(mine) && Array.isArray(cur)) {
       if (!Array.isArray(base)) base = [];
-      var recs = function (a) { return a.every(function (x) { return x !== null && typeof x === 'object'; }); };
-      if (!(recs(base) && recs(mine) && recs(cur))) {
-        if (base.length === mine.length && mine.length === cur.length) return mine.map(function (x, i) { return merge50(base[i], x, cur[i]); });
+      if (!(recs52(base) && recs52(mine) && recs52(cur))) {
+        if (base.length === mine.length && mine.length === cur.length) return mine.map(function (x, i) { return merge50(base[i], x, cur[i], found, where); });
+        if (found) { found.push({ m: mine, c: cur }); return cur; }
         return mine;
       }
       var kb = keys50(base), km = keys50(mine), kc = keys50(cur), B = {}, M = {}, out = [], ko = [];
       kb.forEach(function (k, i) { B[k] = base[i]; }); km.forEach(function (k, i) { M[k] = mine[i]; });
       cur.forEach(function (x, i) {
-        var k = kc[i];
-        if (k in M) { out.push(k in B && !eq50(M[k], B[k]) ? merge50(B[k], M[k], x) : x); ko.push(k); }
-        else if (k in B) { if (!eq50(x, B[k])) { out.push(x); ko.push(k); } }   /* the page removed it; the other tab had changed it, so it stays */
+        var k = kc[i], f;
+        if (k in M) {
+          f = where && !where.length ? [] : found;   /* the list of entries itself: each entry has its own clash */
+          out.push(k in B && !eq50(M[k], B[k]) ? merge50(B[k], M[k], x, f, where && !where.length ? [k] : where) : x); ko.push(k);
+          if (f && f !== found && f.length) found52.push({ how: 'both', id: k, mine: M[k], theirs: x });
+        }
+        else if (k in B) { if (!eq50(x, B[k])) { out.push(x); ko.push(k); if (where && !where.length) found52.push({ how: 'kept', id: k, theirs: x }); } }   /* this page removed it; the other tab had changed it, so it stays, and the page says so */
         else { out.push(x); ko.push(k); }                                        /* the other tab added it */
       });
       mine.forEach(function (x, i) {
         var k = km[i]; if (ko.indexOf(k) >= 0) return;
         if (k in B && eq50(x, B[k])) return;                                      /* the other tab removed an entry this page did not touch */
+        if (k in B && where && !where.length && /^i:/.test(k)) { found52.push({ how: 'gone', id: k, mine: x }); return; }   /* deleted there, changed here: held, not put back */
         var at = -1, j;
         for (j = i - 1; j >= 0 && at < 0; j--) { var p = ko.indexOf(km[j]); if (p >= 0) at = p + 1; }
         if (at < 0) { for (j = i + 1; j < mine.length && at < 0; j++) { var q = ko.indexOf(km[j]); if (q >= 0) at = q; } }
@@ -188,23 +267,65 @@ window.DWW = (function () {
     }
     if (obj50(mine) && obj50(cur)) {
       if (!obj50(base)) base = {};
-      var res = {}, all = {};
+      var res = {}, all = {}, top = where && !where.length;
       [base, mine, cur].forEach(function (o) { Object.keys(o).forEach(function (k) { all[k] = 1; }); });
       Object.keys(all).forEach(function (k) {
-        var b = base[k], m = mine[k], c = cur[k], v;
-        if (eq50(m, b)) v = c;                                                   /* the page did not change it */
+        var b = base[k], m = mine[k], c = cur[k], v, f;
+        if (eq50(m, c)) v = c;
+        else if (eq50(m, b)) v = c;                                              /* the page did not change it */
         else if (eq50(c, b)) v = m;                                              /* only the page changed it */
         else if (b === undefined && empty50(m)) v = c;                           /* the page's empty starting value does not replace what another tab saved */
         else if (m === undefined) v = c;                                         /* removed here, changed there: it stays */
-        else v = merge50(b, m, c);
+        else if (c === undefined && top && typeof m === 'object') { found52.push({ how: 'gone', id: 'k:' + k, mine: m }); v = undefined; }
+        else { f = top ? [] : found; v = merge50(b, m, c, f, top ? [k] : where); if (top && f.length) found52.push({ how: 'both', id: 'k:' + k, mine: m, theirs: c }); }
         if (v !== undefined) res[k] = v;
       });
       return res;
     }
+    if (found && (text52(mine) || text52(cur))) { found.push({ m: mine, c: cur }); return cur; }
     return mine;
   }
+  function settle52(k, v, curRaw) {   /* the text to write for key k */
+    var cur = JSON.parse(curRaw); found52 = [];
+    if (QUIET52.test(k)) return JSON.stringify(merge50(base52[k], v, cur, null, null));
+    var found = [], out = merge50(base52[k], v, cur, found, []);
+    if (found.length) found52.push({ how: 'both', id: '', mine: v, theirs: cur });   /* a single text, or a plain list, kept under a key of its own */
+    return JSON.stringify(out);
+  }
+  function hold52(k) {   /* this page's version of each entry that clashed, kept on the device beside the saved one until the reader chooses */
+    var L = found52; found52 = []; if (!L.length) return;
+    try {
+      var s = back(), old = s.getItem(PREFIX + HELD52), H = old ? JSON.parse(old) : []; if (!Array.isArray(H)) H = [];
+      L.forEach(function (x) { H = H.filter(function (h) { return !(h.k === k && h.id === x.id && h.tab === TAB52); }); H.push({ k: k, id: x.id, how: x.how, mine: x.mine, at: new Date().toISOString(), tab: TAB52, page: location.pathname.split('/').pop() || 'index.html' }); });
+      s.setItem(PREFIX + HELD52, JSON.stringify(H));
+    } catch (e) {}
+    store.clashes52 = (store.clashes52 || 0) + L.length;
+    clash52.forEach(function (f) { try { f(k, L); } catch (e) {} });
+  }
+  var clash52 = [], TAB52 = Math.random().toString(36).slice(2, 10);
+  /* 0.52: the browser refused to keep something (it is full, or set to refuse). Whatever the tool then writes beside its button, the page says that it was not kept */
+  var told52 = 0;
+  function refused52(k, v) {
+    if (FREEKEYS.indexOf(k) >= 0) return false;
+    var NOT = 'Not kept: this browser refused to save. Copy what you wrote before you leave the page.';
+    var say = function () { [].forEach.call(document.querySelectorAll('[role=status], [aria-live]'), function (e) { if (!(e.closest && e.closest('.modal, .nb51')) && !e.children.length && /^(Saved|Kept|Added|Recorded)\b/.test((e.textContent || '').trim())) e.textContent = NOT; }); };
+    setTimeout(say, 0); setTimeout(say, 90); setTimeout(say, 400);
+    /* and a tool that empties its boxes after saving does not empty them here: the words it was trying to keep go back where they were typed */
+    var txt = ''; try { txt = JSON.stringify(v) || ''; } catch (e) {}
+    var was = [].map.call(document.querySelectorAll('input[id], textarea[id]'), function (e) { return /^(checkbox|radio|file|hidden|button|submit|date|month|number)$/.test(e.type) || !(e.value || '').trim() || (e.closest && e.closest('.nb51')) || txt.indexOf(JSON.stringify(e.value.trim()).slice(1, -1)) < 0 ? null : [e.id, e.value]; }).filter(Boolean);
+    var back52 = function () { was.forEach(function (x) { var e = document.getElementById(x[0]); if (e && !e.value) e.value = x[1]; }); };
+    setTimeout(back52, 0); setTimeout(back52, 120);
+    if (Date.now() - told52 > 60000) { told52 = Date.now(); setTimeout(function () { try { toast(NOT); } catch (e) {} }, 0); }
+    return false;
+  }
   var store = {
-    get: function (k, d) { try { var v = back().getItem(PREFIX + k); if (FREEKEYS.indexOf(k) < 0) seen50[k] = v; return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    get: function (k, d) {
+      try {
+        var v = back().getItem(PREFIX + k), o = v === null ? undefined : JSON.parse(v);
+        if (FREEKEYS.indexOf(k) < 0) base52[k] = k in base52 && !/^f\./.test(k) ? (o === undefined ? base52[k] : learn52(base52[k], JSON.parse(v))) : (v === null ? undefined : JSON.parse(v));   /* the forms (f.) read again before every write and ask for themselves */
+        return v === null ? d : o;
+      } catch (e) { return d; }
+    },
     set: function (k, v) {
       try {
         var s = back(), key = PREFIX + k;
@@ -212,20 +333,48 @@ window.DWW = (function () {
           if (holding()) { skipped(); return true; }   // not a failure of the browser: the page says why, beside the box
           if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(key);
         }
-        var out50 = JSON.stringify(v);
-        if (FREEKEYS.indexOf(k) < 0 && (k in seen50)) {
-          var cur50 = s.getItem(key);
-          if (cur50 !== null && cur50 !== seen50[k]) { try { out50 = JSON.stringify(merge50(seen50[k] === null ? undefined : JSON.parse(seen50[k]), v, JSON.parse(cur50))); store.merged50 = (store.merged50 || 0) + 1; } catch (x) { out50 = JSON.stringify(v); } }
+        var out50 = JSON.stringify(v), cur50, clash = false;
+        if (FREEKEYS.indexOf(k) < 0 && (k in base52)) {
+          cur50 = s.getItem(key);
+          if (cur50 === null && !empty50(base52[k]) && typeof base52[k] === 'object' && !QUIET52.test(k)) cur50 = Array.isArray(base52[k]) ? '[]' : '{}';   /* cleared in another tab: what this page did not touch is not brought back */
+          if (cur50 !== null && cur50 !== JSON.stringify(base52[k]) && cur50 !== out50) { try { out50 = settle52(k, v, cur50); clash = found52.length > 0; store.merged50 = (store.merged50 || 0) + 1; } catch (x) { out50 = JSON.stringify(v); found52 = []; } }
         }
-        s.setItem(key, out50); if (s.getItem(key) !== out50) return false;   /* read back: a write that was not kept is not reported as kept */
-        if (FREEKEYS.indexOf(k) < 0) seen50[k] = JSON.stringify(v);
+        s.setItem(key, out50); if (s.getItem(key) !== out50) return refused52(k, v);   /* read back: a write that was not kept is not reported as kept */
+        if (FREEKEYS.indexOf(k) < 0) base52[k] = JSON.parse(JSON.stringify(v));
+        if (clash) hold52(k);
+        return true;
+      } catch (e) { return refused52(k, v); }
+    },
+    del: function (k) { delete base52[k]; try { var s = back(); if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(PREFIX + k); s.removeItem(PREFIX + k); } catch (e) {} },
+    all: function () { var o = {}, s = back(); try { keysOf(s).forEach(function (k) { o[k.slice(PREFIX.length)] = JSON.parse(s.getItem(k)); }); } catch (e) {} return o; },
+    clear: function () { base52 = {}; var s = back(); try { keysOf(s).forEach(function (k) { s.removeItem(k); }); } catch (e) {} },
+    has50: function (k) { return k in base52; },
+    onClash: function (f) { clash52.push(f); },
+    forget52: function () { base52 = {}; },   /* whose device this is has changed: what the page knew belongs to the other place */
+    /* the reader's choice. pick: 'mine', 'theirs' or 'both'. Reads and writes the saved copy itself, not what this page remembers */
+    settle: function (h, pick) {
+      try {
+        var s = back(), key = PREFIX + h.k, raw = s.getItem(key), cur = raw === null ? (Array.isArray(h.mine) ? [] : undefined) : JSON.parse(raw), H = JSON.parse(s.getItem(PREFIX + HELD52) || '[]'), i;
+        if (pick === 'mine0') { /* nothing to write */ }
+        else if (pick !== 'theirs') {
+          if (!h.id) cur = h.mine;
+          else if (/^k:/.test(h.id)) { cur = obj50(cur) ? cur : {}; if (pick === 'mine') cur[h.id.slice(2)] = h.mine; else return false; }
+          else {
+            cur = Array.isArray(cur) ? cur : []; i = keys50(cur).indexOf(h.id);
+            if (pick === 'mine') { if (i >= 0) cur[i] = h.mine; else cur.push(h.mine); }
+            else { var two = JSON.parse(JSON.stringify(h.mine)); if (typeof two.id === 'number') two.id = Date.now(); else two.id = String(two.id) + '-2' + Math.random().toString(36).slice(2, 5); cur.splice(i >= 0 ? i + 1 : cur.length, 0, two); }
+          }
+          var out = JSON.stringify(cur); s.setItem(key, out); if (s.getItem(key) !== out) return false;
+        } else if (h.how === 'kept') {   /* the entry this page had deleted: delete it after all */
+          i = keys50(Array.isArray(cur) ? cur : []).indexOf(h.id); if (i >= 0) { cur.splice(i, 1); s.setItem(key, JSON.stringify(cur)); }
+        }
+        H = H.filter(function (x) { return !(x.k === h.k && x.id === h.id && x.at === h.at); });
+        if (H.length) s.setItem(PREFIX + HELD52, JSON.stringify(H)); else s.removeItem(PREFIX + HELD52);
         return true;
       } catch (e) { return false; }
     },
-    del: function (k) { delete seen50[k]; try { var s = back(); if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(PREFIX + k); s.removeItem(PREFIX + k); } catch (e) {} },
-    all: function () { var o = {}, s = back(); try { keysOf(s).forEach(function (k) { o[k.slice(PREFIX.length)] = JSON.parse(s.getItem(k)); }); } catch (e) {} return o; },
-    clear: function () { seen50 = {}; var s = back(); try { keysOf(s).forEach(function (k) { s.removeItem(k); }); } catch (e) {} },
-    has50: function (k) { return k in seen50; },
+    heldNow: function () { try { var H = JSON.parse(back().getItem(PREFIX + HELD52) || '[]'); return Array.isArray(H) ? H : []; } catch (e) { return []; } },
+    savedOf: function (h) { try { var raw = back().getItem(PREFIX + h.k), cur = raw === null ? undefined : JSON.parse(raw); if (!h.id) return cur; if (/^k:/.test(h.id)) return cur ? cur[h.id.slice(2)] : undefined; var i = keys50(Array.isArray(cur) ? cur : []).indexOf(h.id); return i < 0 ? undefined : cur[i]; } catch (e) { return undefined; } },
     ok: function () { return !!(LS || SS); }
   };
 
@@ -334,7 +483,7 @@ window.DWW = (function () {
     toastEl.textContent = msg; toastEl.classList.add('show');
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
-  devFns.push(function (m) { toast(m === 'own' ? 'This device was set as your own in another tab. Your work is kept here now.' : 'This device was set as shared in another tab. What you type here now lasts only until this tab closes.'); });
+  devFns.push(function (m, was, here) { if (here) return; toast(m === 'own' ? 'This device was set as your own in another tab. Your work is kept here now.' : 'This device was set as shared in another tab. What you type here now lasts only until this tab closes.'); });
   function modal(title, bodyHtml, actions) {
     if (!modalEl) {
       modalEl = document.createElement('div'); modalEl.className = 'modal'; modalEl.setAttribute('role', 'dialog'); modalEl.setAttribute('aria-modal', 'true'); modalEl.setAttribute('aria-labelledby', 'mTitle');
@@ -384,7 +533,7 @@ window.DWW = (function () {
     };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(function () { toast('Copied'); return true; }, fail50);
+        return navigator.clipboard.writeText(text).then(function () { toast('Copied. This page cannot take a copy back.'); return true; }, fail50);
       }
     } catch (e) {}
     return Promise.resolve(fail50());
@@ -409,7 +558,7 @@ window.DWW = (function () {
       var url = URL.createObjectURL(blob); var a = document.createElement('a');
       a.href = url; a.download = name; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 2000);
-      toast('Downloading ' + name); return Promise.resolve(true);
+      toast('Downloading ' + name + '. The file stays in your downloads until you delete it.'); return Promise.resolve(true);
     } catch (e) { fallback(); return Promise.resolve(false); }
     function fallback() {
       if (typeof data === 'string') showText(name, data, 'This viewer cannot save this kind of file. Copy the text below, or open the website version of the toolkit to download it.');
@@ -518,6 +667,7 @@ window.DWW = (function () {
   function backupText() { return JSON.stringify({ app: 'Department Without Walls', version: 1, saved: new Date().toString(), data: store.all() }, null, 1); }
   function restoreText(t) {
     var o = JSON.parse(t); if (!o || !o.data || typeof o.data !== 'object') throw new Error('Not a toolkit backup');
+    if (o.app && o.app !== 'Department Without Walls') throw new Error('Not a backup from the PG Edition');   /* 0.51: a backup of the Faculty or the CAP Edition is refused here too, not only by the page that asks */
     /* Write every part, read each one back, and if any part was not kept put all of them back as they were. (0.33)
        The error says whether what was here before is intact, so that the page never reports a restore that did not happen. */
     var keys = Object.keys(o.data), s = back(), prior = {}, tried = [];
@@ -688,8 +838,261 @@ window.DWW = (function () {
     profileDefaults: profileDefaults, exampleProfile: exampleProfile, getProfile: getProfile, monthOf: monthOf, monthStart: monthStart, monthEnd: monthEnd, postingAt: postingAt,
     toast: toast, modal: modal, closeModal: closeModal, confirmBox: confirmBox, showText: showText, copy: copy, saveFile: saveFile, printPage: printPage, inClaude: inClaude,
     ics: ics, gcal: gcal, docx: docx, toCSV: toCSV, parseCSV: parseCSV, backupText: backupText, restoreText: restoreText, hashArg: hashArg, readFile: readFile, tabs: tabs,
-    device: function () { sync(); return mode; }, setDevice: setDevice, canKeep: function () { return !!LS; },
+    device: function () { sync(); return mode; }, setDevice: setDevice, devOther: other51, endSession: endSession, onEnd: function (f) { endFns51.push(f); }, onTemp: function (f) { busy51.push(f); }, tempMark: mark51, prefix: PREFIX, canKeep: function () { return !!LS; },
     onDevice: function (f) { devFns.push(f); }, idCheck: function (t) { return IDRE.test(String(t || '')); }, holding: holding, idScan: idScan, idStop: idStop,
     mix: function (A) { var a = A.slice(), i, j, t; for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }   /* a new order each time: answer options are never shown in the order they were written */
   };
 })();
+/* ---- CORE51 begin: End session, and the question about the device when another tab has answered it (PG 0.51, Faculty 0.43, CAP 0.21) ---- */
+(function () {
+  var D = window.DWW; if (!D || !D.endSession || !D.prefix) return;
+  var NOTE = D.prefix.slice(0, -1) + '_endnote';
+  /* Work that the toolkit writes into a tab which is not keeping work is marked as such, so that an answer given in another tab does not move it. */
+  try {
+    var set51 = D.store.set;
+    D.store.set = function (k) { var r = set51.apply(D.store, arguments); if (r !== false && k !== 'ui' && k !== 'meta' && D.device() !== 'own' && D.tempMark) D.tempMark(); return r; };
+  } catch (e) {}
+  function foot() {
+    var col = document.querySelector('.foot .wrap > div:last-child'); if (!col) return;
+    var old = document.getElementById('end51'), m = D.device();
+    if (m === 'own') { if (old) old.parentNode.removeChild(old); return; }
+    if (old) return;
+    var s = document.createElement('span'); s.id = 'end51'; s.className = 'noprint';
+    s.innerHTML = '<button type="button" class="link" data-end51>End session</button>: removes what was typed in this tab now.<br>';
+    var br = col.querySelector('br'); col.insertBefore(s, br ? br.nextSibling : col.firstChild);
+  }
+  function bar() {
+    var p = document.querySelector('.devbar p'); if (!p || !D.devOther || !D.devOther() || p.getAttribute('data-other51')) return;
+    p.setAttribute('data-other51', '1');
+    p.innerHTML = '<b>Keep what was typed in this tab?</b> This device was set as your own in another tab. What was typed in this tab before that is not kept until you answer here.';
+    var y = document.querySelector('.devbar [data-dev="own"]'), n = document.querySelector('.devbar [data-dev="shared"]');
+    if (y) y.textContent = 'Yes, keep it on this device'; if (n) n.textContent = 'No, leave this tab out';
+  }
+  function paint() { try { foot(); bar(); } catch (e) {} }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-end51]'); if (!b) return;
+    Promise.resolve(D.confirmBox('End this session?', 'What was typed in this tab since it was opened is removed from the tab now, and the boxes on this page are emptied. Nothing is removed from a device that was set as someone\'s own. Text that was copied, files that were saved and pages that were printed are not removed: this site cannot reach them.', 'End session')).then(function (ok) {
+      if (!ok || !D.endSession()) return;
+      try { sessionStorage.setItem(NOTE, '1'); } catch (x) {}
+      location.replace('index.html');
+    });
+  });
+  if (D.onDevice) D.onDevice(paint);
+  try { window.addEventListener('storage', function () { setTimeout(paint, 30); }); window.addEventListener('pageshow', paint); } catch (e) {}
+  function start() {
+    paint();
+    try { new MutationObserver(function () { bar(); }).observe(document.body, { childList: true }); } catch (e) {}
+    try { if (sessionStorage.getItem(NOTE)) { sessionStorage.removeItem(NOTE); D.toast('Session ended. This tab holds nothing that was typed before.'); } } catch (e) {}
+  }
+  /* A print that a button on the page asked for is told apart from the browser's own Print. In the browser's own, what was typed into the
+     boxes of a page is left out: a tool's Print button is the way to print a filled sheet. */
+  try {
+    var native = window.print;
+    window.print = function () {
+      var H = document.documentElement, off = function () { H.classList.remove('asked51'); window.removeEventListener('afterprint', off); };
+      H.classList.add('asked51'); window.addEventListener('afterprint', off);
+      setTimeout(function () { if (!(window.matchMedia && matchMedia('print').matches)) off(); }, 1500);
+      return native.apply(window, arguments);
+    };
+  } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+})();
+/* ---- CORE51 end ---- */
+/* ---- CORE52 begin: two versions of one entry, and the choice between them (the same in the three editions) ---- */
+(function () {
+  var D = window.DWW; if (!D || !D.store || !D.store.onClash) return;
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  if (D.onDevice) D.onDevice(function () { D.store.forget52(); paint(); });
+  /* the words of an entry, in the order it holds them. Names of fields are the toolkit's own, so they are not shown */
+  function leaves(x, path, out) {
+    if (x === null || x === undefined) return out; if (typeof x === 'string') { if (x.trim()) out.push([path, x]); return out; }
+    if (typeof x === 'object') Object.keys(x).forEach(function (k) { if (k !== 'id') leaves(x[k], path + '/' + k, out); }); return out;
+  }
+  function two(mine, theirs) {   /* the words that differ come first in each version */
+    var M = leaves(mine, '', []), T = leaves(theirs, '', []), tm = {}, mm = {}; T.forEach(function (x) { tm[x[0]] = x[1]; }); M.forEach(function (x) { mm[x[0]] = x[1]; });
+    var show = function (L, other) { var a = [], b = []; L.forEach(function (x) { (other[x[0]] !== x[1] ? a : b).push(x[1]); }); var t = a.concat(b.length ? ['(the same in both) ' + b.join(' \u00b7 ')] : []).join('\n'); return t.length > 3000 ? t.slice(0, 3000) + '\u2026' : t; };
+    return [show(M, tm), show(T, mm)];
+  }
+  function ask(h) {
+    var now = D.store.savedOf(h), t = two(h.mine, now), gone = h.how === 'gone' || (h.how === 'both' && now === undefined), list = h.id && !/^k:/.test(h.id);
+    var head = h.how === 'kept' ? 'You deleted this entry, and it was changed in another tab' : gone ? 'This entry was deleted in another tab while it was being changed here' : 'Two versions of one entry';
+    var body = '<p>' + (h.how === 'kept' ? 'It is still there, with the change. Nothing has been lost.' : gone ? 'It has not been put back. Your version is kept here until you choose.' : 'It was changed in another tab after it was opened here. Both versions are kept on this device until you choose.') + '</p><div class="two52">' +
+      (h.how === 'kept' ? '' : '<div><h3>Yours, from this page</h3><pre data-mine52>' + (esc(t[0]) || '(empty)') + '</pre></div>') + (gone ? '' : '<div><h3>Saved by the other tab</h3><pre data-theirs52>' + (esc(t[1]) || '(empty)') + '</pre></div>') + '</div>';
+    var done = function (pick, say) { return function () { var ok = D.store.settle(h, pick); if (!ok) { D.toast('Not done: the browser did not allow it. Both versions are still here.'); paint(); return; } paint(say); }; };
+    var B = [{ label: 'Decide later' }];
+    if (h.how === 'kept') B = B.concat([{ label: 'Keep it', fn: done('mine0', 'Kept, with the change made in the other tab.') }, { label: 'Delete it', fn: done('theirs', 'Deleted.') }]);
+    else if (gone) B = B.concat([{ label: 'Leave it deleted', fn: done('theirs', 'Left deleted.') }, { label: 'Put mine back', primary: true, fn: done('mine', 'Your version is back.') }]);
+    else { B.push({ label: 'Keep the other', fn: done('theirs', 'The other tab\u2019s version is kept.') }); if (list) B.push({ label: 'Keep both', fn: done('both', 'Both are kept, as two entries.') }); B.push({ label: 'Keep mine', primary: true, fn: done('mine', 'Your version is kept.') }); }
+    D.modal(head, body, B);
+  }
+  var bar = null;
+  function paint(said) {
+    var H = D.store.heldNow();
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null;
+    if (!H.length && !said) return;
+    bar = document.createElement('div'); bar.className = 'held52 noprint'; bar.id = 'held52'; bar.setAttribute('role', 'alert');
+    bar.innerHTML = H.length ? (said ? esc(said) + ' ' : '') + (H.length === 1 ? '<b>One entry has two versions.</b> It was changed in two tabs. Nothing has been written over.' : '<b>' + H.length + ' entries have two versions.</b> They were changed in two tabs. Nothing has been written over.') + '<br><button type="button" class="primary" data-h52="ask">See both, and choose</button><button type="button" data-h52="hide">Later</button>'
+      : esc(said) + ' Reload this page to see what is saved now. Copy first anything you have typed and not yet saved.<br><button type="button" class="primary" data-h52="load">Reload</button><button type="button" data-h52="hide">Hide</button>';
+    document.body.appendChild(bar);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-h52]') : null; if (!b) return; var a = b.getAttribute('data-h52');
+    if (a === 'ask') { var H = D.store.heldNow(); if (H.length) ask(H[0]); else paint(); } else if (a === 'load') location.reload(); else if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); bar = null; }
+  });
+  D.store.onClash(function () { paint(); });
+  function start() { if (D.store.heldNow().length) paint(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  D.held52 = ask;
+})();
+/* ---- CORE52 end ---- */
+/* ---- CORE52B begin: what is saved for use without a connection, and a part that has been corrected (the same in the three editions) ---- */
+(function () {
+  var D = window.DWW; if (!D) return; var CFG = window.DWW_CONFIG || D.CFG || {}, V = String(CFG.version || ''), FILE = location.pathname.split('/').pop() || 'index.html';
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* ---------- a review belongs to the wording that was read. config.js may give the fingerprint of that wording (h) beside the reviewer's name. Where the part has
+     been changed since, the review is taken off, the part is "not yet checked" again wherever its state is shown, and the part says whose reading is owed again ---------- */
+  D.H52 = {"ac.conf":"8ee674cd52","after":"a78033906a","awards":"3dc1fe8f06","cards":"de6c24334c","cm.after":"208856f432","cm.audit":"4f8e98dcb0","cm.first30":"da7e261af0","cm.goal":"30a8e7e6c6","cm.group":"98653b7dfb","cm.handbook":"082d3b860d","cm.observe":"fd2be2bf21","cm.online":"634824fb23","cm.phones":"66c75ca3ec","cm.review":"acf85fcf8c","cm.shelf":"4e2324a84d","cm.super":"5884644594","cm.voice":"74ed76a606","cm.well":"089cc23994","enc":"0931cc2d93","first":"519b1144b0","hard":"70d675b940","lab.cj1":"1d01276cbb","lab.cj2":"1d01276cbb","lab.cj3":"1d01276cbb","lab.cj4":"1d01276cbb","lab.culture":"9a81625d84","lab.ethics":"245e7c7be3","lab.exam":"a282342272","lab.jcstats":"1014286fde","lab.ms1":"b2e4cbff73","lab.ms10":"b2e4cbff73","lab.ms2":"b2e4cbff73","lab.ms3":"b2e4cbff73","lab.ms4":"b2e4cbff73","lab.ms5":"b2e4cbff73","lab.ms6":"b2e4cbff73","lab.ms7":"b2e4cbff73","lab.ms8":"b2e4cbff73","lab.ms9":"b2e4cbff73","lab.phrases":"b95da6aa2e","lab.research":"0517647616","lab.ri1":"0517647616","lab.ri2":"0517647616","lab.ri3":"0517647616","lab.ri4":"0517647616","lab.ri5":"0517647616","lab.ri6":"0517647616","lab.ri7":"0517647616","lab.ri8":"0517647616","lab.rx1":"c79a821554","lab.rx2":"c79a821554","lab.rx3":"c79a821554","lab.rx4":"c79a821554","lab.sensitive":"a88164566e","lab.tk1":"170a822fdd","lab.tk2":"170a822fdd","lab.tk3":"170a822fdd","lab.tk4":"170a822fdd","lab.tk5":"170a822fdd","lab.tk6":"170a822fdd","lab.tk7":"170a822fdd","lab.tk8":"170a822fdd","lab.ward":"e9cf3c24e2","lab.yr1":"7e2032c327","mistakes":"a2576c55ec","nmc":"2fa86e17e3","page.academics.html":"f727ba7cd0","page.atlas.html":"0b43a3f79b","page.cases.html":"1a9ca97504","page.labs.html":"2bf5207707","page.planner.html":"76f2b5a6b1","page.practice.html":"d4ff219e83","page.record.html":"5bb337e4c3","page.seen.html":"31e8067adb","page.sheets.html":"58b35a3c68","page.thesis.html":"2b83ba9984","passport":"67a8ff6875","ph":"f2fceb7027","pins":"4f39e84678","pl.apply":"94c08fdfb8","pl.two":"11f4f1d7b5","post.elect":"24be997701","pr.oneline":"6f651b42b6","rc.change":"f901dd187f","rc.chart":"18bf1ee19c","rc.genogram":"9428de9b25","rc.lifechart":"e2af3a052b","rc.play":"86dbab959e","restart":"26a77f966f","rules":"a856dd17f9","s50":"1a84392b57","scales":"3e955f5bcf","sheet.C1A":"8c5dbafbcb","sheet.C1B":"a3bdf9fe06","sheet.C1C":"47ded5afff","sheet.D1":"c077588442","sheet.D2":"cef94679d8","sheet.F1":"3beafd8bbd","sheet.F2":"2a9d2773a5","sheet.F3":"60512dbe0b","sheet.R0":"ccec27bbc1","sheet.R1A":"65ce9a6cc3","sheet.R1B":"dd4f13b98d","sheet.R2A":"41dbdfe537","sheet.R2B":"b74af3138d","sheet.S0":"ab40726a65","sheet.S2":"e84500d66e","sheet.S3":"7aea46afa2","sheet.S5":"7d6e6c7042","sheet.T1":"7fa87307ff","sheet.T2":"441a22727f","sheet.T5":"2634071557","teach":"120e94233e","teach.ug":"120e94233e","th.viva":"c35ecc18ad","thesis.journal":"bfadcf5a7c","thesis.small":"8f63da3bf7","unwritten":"98d9dbf6fd"};/*H52*/
+  var OWED = [];
+  (function () {
+    var C = CFG.credits || {}, R = CFG.reviewed || {}, H = D.H52;
+    Object.keys(C).forEach(function (id) { var c = C[id]; if (c && c.r && c.h && H[id] && H[id] !== c.h) { OWED.push([id, c.r, c.d || '']); c.was = c.r; c.r = ''; c.d = ''; } });
+    Object.keys(R).forEach(function (id) { var c = R[id]; if (c && c.by && c.h && H[id] && H[id] !== c.h) { OWED.push([id, c.by, c.on || '']); delete R[id]; } });
+    if (!OWED.length) return; D.owed52 = OWED;
+    function say() {
+      OWED.forEach(function (o) {
+        var e = document.querySelector('.stamp[data-sid="' + o[0] + '"], [data-stamp="' + o[0] + '"], [data-label="' + o[0] + '"], [data-sub="' + o[0] + '"]'); if (!e || (e.nextElementSibling && e.nextElementSibling.classList.contains('owed52'))) return;
+        var p = document.createElement('p'); p.className = 'small owed52'; p.textContent = 'An earlier wording of this part was read by ' + o[1] + (o[2] ? ' (' + o[2] + ')' : '') + '. It has changed since, and has to be read again.'; e.parentNode.insertBefore(p, e.nextSibling);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(say, 400); }); else setTimeout(say, 400);
+  })();
+  /* ---------- the offline copy, counted from the copy itself ---------- */
+  function count() {
+    var box = document.getElementById('offset52'); if (!box) return;
+    var never = '<p class="small"><b>Never saved here:</b> the films, the papers, Acts and forms on other websites, and the files you have downloaded (they are in your own downloads folder). The other two editions each keep a copy of their own, when you have opened them.</p>';
+    if (!window.caches || !('serviceWorker' in navigator)) { box.innerHTML = '<p>This browser does not keep pages for use without a connection, or the page was not opened from its own address.</p>' + never; return; }
+    var pre = { 'dww.': 'dww-v', 'dwwf.': 'dwwf-v', 'dwwc.': 'dwwc-v' }[D.prefix] || 'dww-v';
+    caches.keys().then(function (ks) {
+      ks = ks.filter(function (k) { return k.indexOf(pre) === 0; }); var k = ks.indexOf(pre + V) >= 0 ? pre + V : ks.sort().pop();
+      if (!k) { box.innerHTML = '<p>Nothing is saved yet. The first copy is made while you are reading: open this page again in a minute.</p>' + never; return; }
+      return caches.open(k).then(function (c) {
+        return Promise.all([c.match('offline-set.json').then(function (r) { return r ? r.json() : null; }), c.match('offline-missing.json').then(function (r) { return r ? r.json() : []; })]).then(function (x) {
+          var set = x[0], miss = x[1] || []; if (!set) { box.innerHTML = '<p>A copy made by an earlier version is saved. It is replaced, whole, the next time this page is opened with a connection.</p>' + never; return; }
+          var pg = set.must.filter(function (f) { return /\.html$/.test(f); }), co = set.must.filter(function (f) { return f !== './' && !/\.html$/.test(f); }), out = function (L) { return L.filter(function (f) { return miss.indexOf(f) < 0; }).length; }, gone = miss.filter(function (f) { return set.must.indexOf(f) >= 0; });
+          box.innerHTML = '<p><b>Saved on this device, from version ' + esc(set.v) + ':</b> ' + out(pg) + ' of ' + pg.length + ' pages, ' + out(co) + ' of ' + co.length + ' scripts and word lists, ' + out(set.may) + ' of ' + set.may.length + ' typefaces and pictures.' + (set.v !== V ? ' You are reading version ' + esc(V) + ' from the network. The saved copy is replaced when the whole of the new one has arrived.' : '') + '</p>' +
+            (gone.length ? '<p><b>Not saved, so not there without a connection:</b> ' + gone.map(esc).join(', ') + '.</p>' : '') + never;
+        });
+      });
+    }).catch(function () { box.innerHTML = '<p>This browser does not let the page look at its saved copy.</p>' + never; });
+  }
+  /* ---------- a part, a piece of a part, or one question, held back by its address. The list is hold in config.js, and hold in corrections.json, which is asked for on every visit
+     with a connection: so a hold put there also reaches a device that opens an older copy, and stays on that device when there is no connection ---------- */
+  D.AT52 = {"about.html#dedication":"about.html#trust","about.html#facts":"about.html#trust","about.html#free":"about.html#trust","about.html#phone":"about.html#trust","about.html#presenting":"about.html#trust","about.html#teachers":"about.html#faq","academics.html#firstjunior":"academics.html#teach","academics.html#posterpaper":"academics.html#conf","academics.html#smalltasks":"academics.html#prepare","academics.html#sourcelocked":"academics.html#prepare","academics.html#toteacher":"academics.html#teach","academics.html#whatif":"academics.html#circles","atlas.html#thirty":"atlas.html#mock","cases.html#abc":"cases.html#present","cases.html#changemind":"cases.html#formulation","cases.html#comesback":"cases.html#present","cases.html#districtexample":"cases.html#rsheet","cases.html#ending":"cases.html#reasoning","cases.html#goodending":"cases.html#therapy","cases.html#interpreter":"cases.html#mock","cases.html#origin":"cases.html#chart","cases.html#personcorrects":"cases.html#formulation","cases.html#sameday":"cases.html#formulation","cases.html#secondtry":"cases.html#chart","cases.html#stopme":"cases.html#present","cases.html#twointerviews":"cases.html#reasoning","cases.html#vivaturn":"cases.html#viva","cases.html#whosupplied":"cases.html#chart","common.html#deptcase":"common.html#super","common.html#ourclinic":"common.html#audit","common.html#reverseviva":"common.html#super","common.html#slips":"common.html#observe","common.html#teacheruses":"common.html#super","common.html#twosides":"common.html#super","labs.html#betterinwhat":"labs.html#year","labs.html#improved":"labs.html#judgment","labs.html#inherited":"labs.html#rx","labs.html#leftlist":"labs.html#rx","labs.html#myreaction":"labs.html#skills","labs.html#nightduty":"labs.html#ward","labs.html#notpsych":"labs.html#exam","labs.html#ordinary":"labs.html#judgment","labs.html#planwork":"labs.html#judgment","labs.html#reconsider":"labs.html#contra","labs.html#relative":"labs.html#talk","labs.html#threechairs":"labs.html#judgment","labs.html#twoguides":"labs.html#claims","labs.html#whatelse":"labs.html#exam","labs.html#wrongquestion":"labs.html#judgment","planner.html#afterexam":"planner.html#after","planner.html#last100":"planner.html#after","planner.html#longround":"planner.html#after","planner.html#nextattempt":"planner.html#after","practice.html#admitday":"practice.html#notes","practice.html#callnow":"practice.html#calls","practice.html#dependants":"practice.html#notes","practice.html#rehearsecall":"practice.html#calls","practice.html#travelled":"practice.html#words","practice.html#unitnote":"practice.html#notes","practice.html#unitsheet":"practice.html#calls","record.html#inprogress":"record.html#pins","record.html#twobooks":"record.html#portfolio","seen.html#afraidtoask":"seen.html#unwritten","seen.html#afterclinic":"seen.html#debrief","seen.html#changedplan":"seen.html#feedback","seen.html#comingback":"seen.html#hard","seen.html#familymsg":"seen.html#unwritten","seen.html#firstbatch":"seen.html#debrief","seen.html#fivestates":"seen.html#debrief","seen.html#leftover":"seen.html#debrief","seen.html#offplan":"seen.html#unwritten","seen.html#psychiatry":"seen.html#unwritten","seen.html#sevrel":"seen.html#unwritten","seen.html#switchchairs":"seen.html#unwritten","seen.html#whatnext":"seen.html#debrief","thesis.html#denominators":"thesis.html#recruitment","thesis.html#goeswrong":"thesis.html#stuck","thesis.html#guidecancelled":"thesis.html#stuck","thesis.html#movingon":"thesis.html#paper","thesis.html#preflight":"thesis.html#protocol","thesis.html#statmeet":"thesis.html#tests","thesis.html#whonever":"thesis.html#recruitment"};/*AT52*/
+  var HKEY = 'dww-held.v1.' + D.prefix.replace('.', ''), HELD52 = D.prefix === 'dwwc.' ? [] : (CFG.hold || []).slice();   /* the CAP Edition reads the hold list of its config.js itself, by the names of its parts */
+  function bare(u) { return String(u || '').replace(/^[^#?]*\//, '').replace(/\?[^#]*/, '').split(':')[0]; }
+  try { (JSON.parse(localStorage.getItem(HKEY) || '[]') || []).forEach(function (n) { if (HELD52.indexOf(n) < 0) HELD52.push(n); }); } catch (e) {}
+  D.heldName = function (u) { if (!HELD52.length) return false; var n = bare(u); return HELD52.indexOf(n) >= 0 || (!!D.AT52[n] && HELD52.indexOf(D.AT52[n]) >= 0); };
+  function hide52() {
+    HELD52.forEach(function (n) {
+      var p = String(n).split('#'), t = p[0] === FILE && p[1] ? document.getElementById(p[1]) : null; if (!t || t.hasAttribute('data-hold52')) return;
+      t.setAttribute('data-hold52', ''); var o = document.createElement('div'), x; o.className = 'hold52n note warn'; o.innerHTML = '<p><b>Held back.</b> This is not to be used until a teacher has checked it. If you have an older copy of it, saved or printed, do not use it.</p>';
+      if (t.tagName === 'SECTION') { t.classList.add('hold52'); x = t.querySelector('h1, h2'); if (x && x.parentNode === t) t.insertBefore(o, x.nextSibling); else t.insertBefore(o, t.firstChild); }
+      else if (/^H[2-6]$/.test(t.tagName)) { for (x = t.nextElementSibling; x && !(/^H[1-6]$/.test(x.tagName) && +x.tagName.charAt(1) <= +t.tagName.charAt(1)) && !(x.matches && x.matches('.nb51, .secnav')); x = x.nextElementSibling) x.classList.add('hold52x'); t.parentNode.insertBefore(o, t.nextSibling); }
+      else { t.classList.add('hold52x'); t.parentNode.insertBefore(o, t); }
+    });
+  }
+  /* ---------- a part corrected since this page was made: the correction is read before the older text ---------- */
+  function older(a, b) { a = String(a).split('.').map(Number); b = String(b).split('.').map(Number); for (var i = 0; i < 3; i++) { var x = a[i] || 0, y = b[i] || 0; if (x !== y) return x < y; } return false; }
+  function look() {
+    if (navigator.onLine === false || !/^https?:$/.test(location.protocol) || D.inClaude || !window.fetch) return;
+    fetch('corrections.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (c && Array.isArray(c.hold)) {
+        var H52L = c.hold.map(bare).filter(Boolean); try { if (H52L.length) localStorage.setItem(HKEY, JSON.stringify(H52L)); else localStorage.removeItem(HKEY); } catch (e) {}
+        H52L.forEach(function (n) { if (HELD52.indexOf(n) < 0) HELD52.push(n); }); hide52();
+      }
+      (c && c.items || []).forEach(function (x) {
+        var id = String(x.id || '').split('#'); if (id[0] !== FILE || !older(V, x.fixed)) return;
+        var sec = document.getElementById(id[1] || ''); if (!sec || sec.querySelector('.fixed52')) return;
+        var old = document.createElement('details'), n = document.createElement('div'); old.className = 'old52'; old.innerHTML = '<summary>The older text of this part. It has been corrected: do not use it</summary>';
+        while (sec.firstChild) old.appendChild(sec.firstChild);
+        n.className = 'fixed52 note warn'; n.setAttribute('role', 'alert'); n.innerHTML = '<p><b>This part has been corrected' + (x.on ? ', on ' + esc(x.on) : '') + '. The page in front of you is older.</b></p><p>' + esc(x.say) + '</p><p><button type="button" class="primary" data-fix52>Load the corrected part</button></p>';
+        n.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-fix52]')) location.reload(); });
+        sec.appendChild(n); sec.appendChild(old);
+      });
+    }).catch(function () {});
+  }
+  function start() { hide52(); count(); look(); window.addEventListener('online', look); if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function () { setTimeout(count, 4500); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 0); }); else setTimeout(start, 0);
+  /* ---- 0.52: the same word on several buttons (Copy, Print, Clear, Remove, Show): each also carries the name of its card,
+     for somebody who hears the page and does not see where the button stands. What is written on the button does not change. ---- */
+  (function () {
+    var busy = 0;
+    function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
+    function place(b, sec) {
+      for (var x = b.parentElement; x; x = x.parentElement) {
+        var g = (x.getAttribute('role') === 'group' || x.tagName === 'FIELDSET') && x.getAttribute('aria-label'); if (g) return g;
+        var L = x.querySelectorAll('h2, h3, h4, h5, summary, legend, caption, .tag36, th[scope=row]'), last = '';
+        for (var i = 0; i < L.length; i++) if (!L[i].contains(b) && (L[i].compareDocumentPosition(b) & 4)) { var t = txt(L[i]); if (t) last = t; }
+        if (last) return last;
+        if (x === sec) break;
+      }
+      return '';
+    }
+    function run() {
+      busy = 0;
+      var S = document.querySelectorAll('main section'), A = S.length ? [].slice.call(S).filter(function (s) { return !s.hidden && !(s.parentElement && s.parentElement.closest('section')); }) : [document.querySelector('main')];
+      A.forEach(function (sec) {
+        if (!sec) return; var m = {};
+        [].forEach.call(sec.querySelectorAll('button'), function (b) {
+          if (b.closest('.nb51') || (b.hasAttribute('aria-label') && !b.hasAttribute('data-nm52')) || b.hasAttribute('aria-labelledby')) return;
+          var k = txt(b); if (k) (m[k] = m[k] || []).push(b);
+        });
+        Object.keys(m).forEach(function (k) {
+          var L = m[k];
+          if (L.length < 2) { if (L[0].hasAttribute('data-nm52')) { L[0].removeAttribute('data-nm52'); L[0].removeAttribute('aria-label'); } return; }
+          var P = L.map(function (b) { return place(b, sec).slice(0, 90); }), n = {}, at = {};
+          P.forEach(function (p) { n[p] = (n[p] || 0) + 1; });
+          L.forEach(function (b, i) {
+            var p = P[i]; at[p] = (at[p] || 0) + 1;
+            var name = k + (p ? ': ' + p : '') + (n[p] > 1 ? ', ' + at[p] + ' of ' + n[p] : '');
+            if (b.getAttribute('aria-label') !== name) { b.setAttribute('aria-label', name); b.setAttribute('data-nm52', ''); }
+          });
+        });
+      });
+    }
+    function soon() { if (!busy) busy = setTimeout(run, 180); }
+    function start() {
+      var main = document.querySelector('main'); if (!main) return; soon();
+      try { new MutationObserver(soon).observe(main, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+  /* ---------- 0.52, on paper: which part this is, in which edition and version, whether anyone has checked it, and what it is not.
+     Once at the end of what is printed and, where the browser can write in the margin, at the foot of every page, so that one page taken out still says it ---------- */
+  (function () {
+    var CAP = D.prefix === 'dwwc.', NM = CAP ? 'Child and Adolescent Psychiatry Edition' : D.prefix === 'dwwf.' ? 'Faculty Edition' : 'PG Edition';
+    function part() { var cur = document.querySelector('nav.tabs a[aria-current="true"]'), on = cur && document.getElementById((cur.getAttribute('href') || '').split('#')[1] || ''); if (on && !on.hidden) return on; var S = [].filter.call(document.querySelectorAll('main section[id]'), function (x) { return !x.hidden && x.getClientRects().length && !(x.parentElement && x.parentElement.closest('section[id]')); }); return S.length === 1 ? S[0] : null; }
+    function checked(box) {
+      var t = ((box && (box.querySelector('.stamp .rv, .stamp .aw') || box.querySelector('[data-label]'))) || {}).textContent || ''; t = t.replace(/\s+/g, ' ');
+      var m = /(Reviewed|Checked) by .{2,110}/.exec(t) || /Not yet checked by [^.]*/.exec(t) || /Awaiting faculty review/.exec(t); return m ? m[0].trim().replace(/\.?$/, '. ') : 'Not yet checked by a teacher. ';
+    }
+    function line() { var sec = part(); return 'Department Without Walls, ' + NM + ' ' + V + '. Part: ' + FILE + (sec ? '#' + sec.id : '') + '. ' + checked(sec || document.querySelector('main')) + 'For learning and teaching, not for decisions about a ' + (CAP ? 'child.' : 'patient.'); }
+    function put() {
+      var main = document.querySelector('main'); if (!main || document.body.classList.contains('up52')) return; var t = line(), p = document.getElementById('pcode52'), st = document.getElementById('paper52');
+      if (!p) { p = document.createElement('p'); p.id = 'pcode52'; p.className = 'printonly pfoot'; } p.textContent = t; main.appendChild(p);
+      if (!st) { st = document.createElement('style'); st.id = 'paper52'; document.head.appendChild(st); }
+      st.textContent = '@page{@bottom-left{content:"' + t.replace(/[\\"<>]/g, '') + '";width:100%;font:7.5pt/1.25 Arial,Helvetica,sans-serif;color:#000;text-align:left;vertical-align:top;padding-top:1.5mm}}';
+    }
+    function off() { ['pcode52', 'paper52'].forEach(function (i) { var e = document.getElementById(i); if (e) e.parentNode.removeChild(e); }); }
+    window.addEventListener('beforeprint', put); window.addEventListener('afterprint', off);
+    /* a text of the toolkit's own that is copied out says where it came from and whether it has been checked. What the reader wrote, a letter and a table of data stay as they are */
+    var OWN52 = '#ebCopy,#wardCopy,#pgCopy,#ntCopy,#qCopy,#qAns,#qYest,#tgCopy,#osCopy,#mpCopy,#tmCopy', last = null, copy0 = D.copy;
+    document.addEventListener('click', function (e) { last = e.target && e.target.closest ? e.target.closest('button') : null; }, true);
+    if (copy0) D.copy = function (t) {
+      var a = [].slice.call(arguments), b = last, sec = part();
+      if (b && b.isConnected && b.matches(OWN52) && String(t).indexOf('Department Without Walls') < 0) a[0] = String(t).replace(/\s+$/, '') + '\n\nFrom Department Without Walls, ' + NM + ' ' + V + ', ' + FILE + (sec ? '#' + sec.id : '') + '. ' + checked(sec || document.querySelector('main')).trim();
+      return copy0.apply(this, a);
+    };
+  })();
+})();
+/* ---- CORE52B end ---- */

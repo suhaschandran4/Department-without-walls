@@ -305,8 +305,9 @@
     const q = $('wQ').value.trim(); if (!q) { D.toast('Add the question first'); $('wQ').focus(); return; }
     const errs = Array.from(document.querySelectorAll('[name=wE]:checked')).map((x) => x.value);
     const n = Object.keys(wScores).length;
-    WN.push({ id: 'w' + Date.now().toString(36), d: D.iso(D.today()), q: q, mk: +$('wMk').value, cmd: (detect(q)[0] || ''), sc: n ? Object.values(wScores).reduce((a, b) => a + b, 0) : null, of: n * 2, err: errs, note: $('wNote').value.trim() });
-    D.store.set('writing', WN); wClear(); wBook(); D.toast('Saved to your error notebook');
+    WN.push({ id: 'w' + Date.now().toString(36), d: D.iso(D.today()), q: q, mk: +$('wMk').value, cmd: (detect(q)[0] || ''), sc: n ? Object.values(wScores).reduce((a, b) => a + b, 0) : null, of: n * 2, err: errs, note: $('wNote').value.trim(), plan: $('wPlan').value.trim() });
+    if (D.store.set('writing', WN) === false) { WN.pop(); return; }   /* 0.52: refused by the browser: the boxes keep what was written */
+    wClear(); wBook(); D.toast('Saved to your error notebook');
   });
   function wBook() {
     if (!WN.length) { $('wNotebook').innerHTML = '<h3 style="margin-top:0">Your answer notebook</h3><p class="muted">Mark and save an answer, and your patterns show up here.</p>'; return; }
@@ -317,7 +318,7 @@
     $('wNotebook').innerHTML = '<h3 style="margin-top:0">Your answer notebook</h3><p>' + WN.length + ' answer' + (WN.length === 1 ? '' : 's') + ' practised' + (avg !== null ? '; average ' + Math.round(avg * 100) + '% on the checklist' : '') + '.</p>' +
       (top.length ? '<h4 style="margin:10px 0 4px">Fix these first</h4>' + top.slice(0, 2).map(([k, l, fix]) => '<p style="margin:.3em 0"><b>' + D.esc(l) + '.</b> ' + D.esc(fix) + '</p>').join('') +
         '<div class="bars" style="margin-top:10px">' + top.map(([k, l]) => '<div class="rowb"><span>' + D.esc(l) + '</span><div class="meter"><i style="width:' + Math.round(cnt[k] / max * 100) + '%"></i></div><span class="num" style="text-align:right">' + cnt[k] + '</span></div>').join('') + '</div>' : '') +
-      '<details style="margin-top:10px"><summary>All answers</summary><ul class="small">' + WN.slice().reverse().map((a) => '<li>' + D.esc(D.fmt(D.parseD(a.d))) + ': ' + D.esc(a.q.length > 90 ? a.q.slice(0, 90) + '...' : a.q) + ' (' + a.mk + ' marks' + (a.of ? ', ' + a.sc + ' of ' + a.of : '') + ')' + (a.note ? '. Next time: ' + D.esc(a.note) : '') + ' <button type="button" class="small" data-wdel="' + a.id + '">Remove</button></li>').join('') + '</ul></details>' +
+      '<details style="margin-top:10px"><summary>All answers</summary><ul class="small">' + WN.slice().reverse().map((a) => '<li>' + D.esc(D.fmt(D.parseD(a.d))) + ': ' + D.esc(a.q.length > 90 ? a.q.slice(0, 90) + '...' : a.q) + ' (' + a.mk + ' marks' + (a.of ? ', ' + a.sc + ' of ' + a.of : '') + ')' + (a.note ? '. Next time: ' + D.esc(a.note) : '') + (a.plan ? '. Your headings: ' + D.esc(a.plan.replace(/\s*\n\s*/g, '; ')) : '') + ' <button type="button" class="small" data-wdel="' + a.id + '">Remove</button></li>').join('') + '</ul></details>' +
       '<div class="row" style="margin-top:10px"><button type="button" class="small" id="wCopy">Copy notebook</button></div>';
     $('wCopy').addEventListener('click', () => D.copy(['Answer notebook', ''].concat(top.map(([k, l, fix]) => l + ' (' + cnt[k] + '): ' + fix), [''], WN.map((a) => a.d + ' | ' + a.mk + ' marks | ' + (a.of ? a.sc + '/' + a.of + ' | ' : '') + a.q + (a.note ? ' | Next time: ' + a.note : ''))).join('\n')));
   }

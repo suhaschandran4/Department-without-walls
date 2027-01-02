@@ -13,7 +13,7 @@
     D.saveFile0 = sf; D.docx0 = dx;   /* for tools on this page that have no example of their own */
     const EXNOTE = 'EXAMPLE. Made from the built-in example in Department Without Walls, not from a real plan.';
     D.saveFile = (n, d, m) => sf(isExample ? String(n).replace(/(\.[A-Za-z0-9]+)$/, ' EXAMPLE$1') : n, d, m);
-    D.copy = (t) => cp(isExample && !/^Department Without Walls, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);
+    D.copy = (t) => cp(isExample && !/^Department Without Walls(: PG Edition)?, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);
     D.docx = (b) => dx(isExample ? [{ p: EXNOTE }].concat(b) : b);
     if (ic) D.ics = (ev, name) => ic(isExample ? ev.map((e) => Object.assign({}, e, { title: 'EXAMPLE: ' + e.title })) : ev, isExample ? (name || 'Residency') + ' (example)' : name);
   }
@@ -131,7 +131,7 @@
       '<h3>' + (k === now ? 'This month' : 'Month ' + k) + ': ' + D.esc(D.fmt(s)) + ' to ' + D.esc(D.fmt(e)) + '</h3>' +
       '<dl class="kv"><dt>Focus</dt><dd>' + D.esc(focusFor(k)) + '</dd><dt>Posting</dt><dd>' + (post ? D.esc(post.n) + '. <a href="postings.html#' + ({ other: 'gen' }[post.k] || post.k) + '">Guide</a>' : 'Not set') + '</dd>' + (k % 3 === 0 ? '<dt>Appraisal</dt><dd>A quarterly appraisal is due about now. <a href="record.html">Take your summary</a></dd>' : '') + '<dt>Thesis</dt><dd>' + thesis + '</dd><dt>Psychotherapy</dt><dd>' + hrs.toFixed(1) + (D.courseOf(P) === 'md' ? ' of 100 supervised hours. ' : ' supervised hours (the NMC asks MD residents for 100). ') + '<a href="cases.html#therapy">Log</a></dd></dl>' +
       '<h4 style="margin:12px 0 4px">Deadlines in this month</h4>' + (ms.length ? '<ul class="dates">' + ms.map((m) => item(m)).join('') + '</ul>' : '<p class="muted">None.</p>') +
-      (topics.length ? '<h4 style="margin:12px 0 4px">Seminars this month</h4><ul>' + topics.map((x) => '<li><a href="academics.html#' + D.esc(x.id) + '">' + D.esc(x.t) + '</a></li>').join('') + '</ul>' : '') +
+      (topics.length ? '<h4 style="margin:12px 0 4px">Seminars this month</h4><p class="small muted" style="margin:0 0 4px">This toolkit\'s suggested order. It is not your department\'s calendar, and not a requirement of your university.</p><ul>' + topics.map((x) => '<li><a href="academics.html#' + D.esc(x.id) + '">' + D.esc(x.t) + '</a></li>').join('') + '</ul>' : '') +
       (selK && selK !== now ? '<button type="button" class="small" id="backNow">Back to this month</button>' : '');
     const b = $('backNow'); if (b) b.addEventListener('click', () => { selK = null; renderRibbon(); renderMonth(); });
   }
@@ -292,7 +292,7 @@
   /* ---------- postings ---------- */
   function renderRota() {
     const opts = D.POSTING_KINDS.map((k) => '<option value="' + k[0] + '">' + D.esc(k[1]) + '</option>').join('');
-    const rows = (P.rota || []).map((r, i) => '<tr data-i="' + i + '"><td><input aria-label="Posting name" data-f="n" value="' + D.esc(r.n) + '"></td><td><select aria-label="Type" data-f="k">' + opts.replace('value="' + r.k + '"', 'value="' + r.k + '" selected') + '</select></td><td class="num n"><input aria-label="From month" data-f="s" type="number" min="1" max="36" value="' + (+r.s) + '"></td><td class="num n"><input aria-label="Months" data-f="d" type="number" min="1" max="36" value="' + (+r.d) + '"></td><td><button type="button" class="small" data-del="' + i + '" aria-label="Remove ' + D.esc(r.n) + '">Remove</button></td></tr>').join('');
+    const rows = (P.rota || []).map((r, i) => '<tr data-i="' + i + '"><td><input aria-label="Posting name" data-f="n" value="' + D.esc(r.n) + '"></td><td><select aria-label="Type" data-f="k">' + opts.replace('value="' + r.k + '"', 'value="' + r.k + '" selected') + '</select></td><td class="num n"><input aria-label="From month" data-f="s" type="number" min="1" max="36" value="' + (+r.s) + '"></td><td class="num n"><input aria-label="Months" data-f="d" type="number" min="1" max="36" value="' + (+r.d) + '"></td><td><button type="button" class="small" data-del="' + i + '" aria-label="Remove ' + D.esc(r.n) + ', posting ' + (i + 1) + '">Remove</button></td></tr>').join('');
     document.querySelector('#rota tbody').innerHTML = rows;
     checkRota();
   }
@@ -374,7 +374,7 @@
     const ev = D.milestones(P).filter((m) => D.msStatus(m, P, t) !== 'done').map((m) => ({ uid: m.id, date: m.d, title: m.t, desc: (m.n ? m.n + '\n' : '') + 'From My ' + D.courseMonths(P) + ' Months, Department Without Walls', alarm: 7 }));
     if ($('incTopics').checked && DATA) {
       const seen = {};
-      DATA.seminars.filter((s) => s.m <= D.courseMonths(P)).forEach((s) => { const i = seen[s.m] = (seen[s.m] === undefined ? 0 : seen[s.m] + 1); ev.push({ uid: 'sem' + s.id, date: D.addDays(D.monthStart(P, s.m), i * 7), title: 'Seminar: ' + s.t, desc: 'Kit in Seminar in a Box' }); });
+      DATA.seminars.filter((s) => s.m <= D.courseMonths(P)).forEach((s) => { const i = seen[s.m] = (seen[s.m] === undefined ? 0 : seen[s.m] + 1); ev.push({ uid: 'sem' + s.id, date: D.addDays(D.monthStart(P, s.m), i * 7), title: 'Seminar topic (suggested): ' + s.t, desc: 'Suggested by this toolkit, not set by your department or your university. Kit in Seminar in a Box' }); });
     }
     const nm = 'My ' + D.courseMonths(P) + ' Months'; D.saveFile(nm + '.ics', D.ics(ev, nm), 'text/calendar');   /* 0.31 */
     if ($('incTopics').checked && DATA && D.courseMonths(P) === 24) D.toast('The 72 seminars of your 24 months are in the file. The other 24 kits are in the Library, without dates.');
