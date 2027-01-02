@@ -42,7 +42,7 @@
       ],
       synth: 'A 29-year-old woman, admitted three days ago with two weeks of a manic syndrome: little sleep, pressured speech, overspending, irritability and a grandiose belief. It followed about three weeks of low mood, and came four to six weeks after she stopped her medication. This is not her first illness. Three years ago she was admitted elsewhere for a psychotic episode that began twelve days after childbirth, and her mother describes several months of low mood at 22. Taken together this is an episodic illness with at least two, and possibly three, episodes of different polarity, and the earlier diagnosis needs to be reviewed with the consultant.',
       unknown: ['Whether she is pregnant. The test has not been done.', 'What she was taking, and at what dose. Nobody has seen the prescription.', 'Thyroid function. The result is awaited.', 'Her own account of the illness at 22.'],
-      next: ['The pregnancy test result, before any change of medicine.', 'The old prescription and the other hospital\'s file.', 'That her mother has asked for part of the history to be kept from her husband\'s family, and that the patient has not yet been asked.'] },
+      next: ['Pregnancy is not known. The test is to be done now. Which decisions wait for the result, and which cannot wait and need a senior\'s decision while it is pending, is settled with the senior today.', 'The old prescription and the other hospital\'s file.', 'That her mother has asked for part of the history to be kept from her husband\'s family, and that the patient has not yet been asked.'] },
     { id: 'old', t: 'A man of 71, brought at night by his son',
       intro: 'You are called to the emergency room at 2 am, and you review him again on the ward the next day. By then the file holds six notes.',
       notes: [
@@ -116,14 +116,14 @@
     if (b.id === 'chDiscGo') {
       if (document.getElementById('chDisc').value.trim().length < 15) { document.getElementById('chDiscMsg').textContent = 'Write your own list first. Two lines are enough.'; return; }
       document.getElementById('chDiscMsg').textContent = '';
-      document.getElementById('chDiscOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>Not yet checked by a teacher.</b> Compare it with your list. If you found something that is not here, you may be right.</p></div><ol class="chdisc">' +
+      document.getElementById('chDiscOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0">Compare it with your list. If you found something that is not here, you may be right.</p></div><ol class="chdisc">' +
         cur.disc.map(function (d) { return '<li><b>' + esc(d[0]) + '</b><br><span>To settle it: ' + esc(d[1]) + '</span></li>'; }).join('') + '</ol>';
       return;
     }
     if (b.id === 'chSumGo') {
       if (document.getElementById('chSum').value.trim().split(/\s+/).filter(Boolean).length < 20) { document.getElementById('chSumMsg').textContent = 'Write your own paragraph first: at least twenty words.'; return; }
       document.getElementById('chSumMsg').textContent = '';
-      document.getElementById('chSumOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>Not yet checked by a teacher, and one way to say it.</b> A good summary gives the time course, says what has changed in the understanding of the case, and separates what is known from what is not.</p></div>' +
+      document.getElementById('chSumOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0"><b>One way to say it.</b> A good summary gives the time course, says what has changed in the understanding of the case, and separates what is known from what is not.</p></div>' +
         '<div class="panel"><p>' + esc(cur.synth) + '</p><h4>Not yet known</h4><ul>' + cur.unknown.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul><h4>What the next doctor needs from you</h4><ul>' + cur.next.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>' +
         '<p class="small muted">Now read your own paragraph again. Did it say what is not known? Did it repeat a label that the file itself contradicts?</p>';
       return;
@@ -134,3 +134,4 @@
   });
   draw();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['chart.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

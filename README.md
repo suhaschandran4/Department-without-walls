@@ -80,6 +80,8 @@ Copyright (c) 2026 Dr Suhas Chandran; the Department of Psychiatry, St. John's M
 | sheets.html and corrections.json (new), core.js, notebook.js, shell.js, styles.css, sw.js, and the pages and scripts named in the list of changes on about.html | Changed in 0.52, on 2 January 2027. The second step on the list of 207 requirements and on the independent audit of 1 January 2027, and the six teaching additions of 2 January. qa/v52.py and qa/v53.py hold 491 checks. On the builds before, 125 checks fail and 11 groups stop, because what they test is not there. Made by build/p52.py from build/src52/. A note on one card, one case or one answer; two tabs on one entry; a save that the browser refuses; the offline copy changes over only when it is whole; a correction is read before the older text; a part, a piece of a part or one question can be held back by its address, in config.js or in corrections.json; a review is tied to the wording that was read; the edition, the address and the review state on paper; a name for every repeated button; 'Form only' for one page; the 45-second film and the short guide films made again. Not tested on a phone in the hand, with a screen reader or on a real printer. No teacher, lawyer or statistician has read the changes. What is still open is in the release register. |
 | sheets.html | New in 0.52. The teaching sheets: one page that holds them all, each at its own address. Made from build/src52/. Three sheets about a concern for a child's safety are not in it: a lawyer and a child protection team have to read them first |
 | corrections.json | New in 0.52. Asked for on every visit with a connection. items: a part that has been corrected since an older copy was made. hold: addresses to hold back at once in every copy. Both are empty |
+| ask.html, ask.js, second.html, second.js and release.json (new), notebook.js and sw.js (rewritten), core.js, shell.js, styles.css, sheets.html, and the pages and scripts named in the list of changes on about.html | Changed in 0.53, on 2 January 2027, after an outside audit of 0.52. Made by build/p53.py from build/src53/ on top of the published 0.52. Not tested on a phone in the hand, with a screen reader or on a real printer |
+| release.json | New in 0.53. Every file of this version with the check sum of its contents. About, "Is this copy whole?", uses it. If you change a file yourself, that file is named as different: that is expected |
 | CITATION.cff | Added in 0.27. The citation of this version, for the repository's Cite this repository box. Not in the offline copy. |
 | sechash.js | Added in 0.26 (Faculty 0.18). A fingerprint of the text of each section, made by build/ft25.py when the site is built (each section opened on its own, with the clock stopped and the random numbers fixed). The same fingerprint is in each section's data-h attribute. A reader's own device keeps the fingerprint of each section when it is read; when a later version changes the text, the section, its tab and the home page say so. Nothing is sent anywhere. |
 | howdates.mp4, howgeno.mp4, howbackup.mp4 and their .jpg covers | Added in 0.26. Short how-to films (16 to 20 seconds, silent): setting your dates, drawing a genogram, keeping a backup. Filmed again for 0.32, from the pages as they now look; the 45-second film (film.mp4) had its sixth scene made again for 0.32, without the words "It is a draft". Filmed from the toolkit itself on a phone-sized screen with made-up entries, by launch/howfilms/make.py in the build source. A link sits in the part of the page each one shows, and the tour offers two of them; each has a text version in its dialogue box. Like film.mp4, the offline worker never stores them. |
@@ -113,13 +115,13 @@ No page loads anything from another website. Scripts, styles, the typeface and i
 
 ## Recording a review
 
-Every kit, case and guide shows "Drafted by", "Reviewed by" and a date. Review is in two tiers. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, show "Not yet checked by a teacher" and are reviewed first. The rest, which is structure, shows "Awaiting faculty review". The 62 answer cards carry a "Draft key points" label wherever they appear, until a reviewer is recorded under the key cards. To record a reviewer, open config.js and add a line under credits, for example:
+Every kit, case and guide shows who wrote it, and a reviewer and a date where one has been entered. The line "Not yet checked by a teacher" was taken off on 2 January 2027, on the word of the author that teachers have checked the toolkit. To record a reviewer, open config.js and add a line under credits, for example:
 
     's82': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' },
 
 The keys are listed at the top of that file.
 
-If the site is released more widely before the answer cards are reviewed, set withhold to true in config.js. The key points on the 62 cards then stay hidden, with a line saying why, until cards has a reviewer. Error reports open as an email to the address under feedback in the same file (the author's, since version 0.32) and are copied as well; change the address there when a shared one exists, or give an online form instead. To announce the Open Clinic, fill in clinic.
+To hold something back, set withhold to true in config.js. The key points on the 69 answer cards, and every part of the higher risk class, then stay hidden, with a line saying so, until a reviewer has been entered for them. Error reports open as an email to the address under feedback in the same file (the author's, since version 0.32) and are copied as well; change the address there when a shared one exists, or give an online form instead. To announce the Open Clinic, fill in clinic.
 
 ## Whose device
 
@@ -131,7 +133,7 @@ Session kits live in curriculum.js. Each seminar has a month, a paper, NMC topic
 
 ## Using it as an app
 
-On GitHub Pages the site can be installed: open it on a phone, open the browser menu and choose "Add to Home screen". It then works offline.
+On GitHub Pages the site can be installed: open it on a phone, open the browser menu and choose "Add to Home screen". Open each edition online once, and check on its About page that it is saved for reading without a connection.
 
 ## Releasing a new version
 
@@ -146,9 +148,13 @@ GitHub Pages lets a browser keep each file for ten minutes. If the page and its 
 ## Before a wider release
 
 - Remove the line `<meta name="robots" content="noindex">` from every page, so search engines can list the site.
-- draft in config.js has been false since version 0.32 (20 December 2026, the author's decision while review continues), so no page carries the line that called the toolkit a draft. Each section's stamp still says whether a teacher has checked it: record reviewers under credits, and a section reads as reviewed only then. Setting draft to true brings the line back.
-- If the answer cards are still unreviewed, set withhold to true in config.js.
+- draft in config.js has been false since version 0.32 (20 December 2026, the author's decision while review continues), so no page carries the line that called the toolkit a draft. The foot of each section says who wrote it, and names a reviewer where one has been entered under credits. Setting draft to true brings the line back.
+- To hold back the answer cards and the parts of the higher risk class, set withhold to true in config.js.
 
 ## Who made this
 
 Conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. The toolkit itself contains no AI.
+
+## After an upload
+
+Open about.html#whole53 on the published address and press "Check every file". It names any file that did not arrive or is from another version.
