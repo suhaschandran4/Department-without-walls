@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="new">
+<html data-v53="0.53" lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.52">
+<link rel="stylesheet" href="styles.css?v=0.53">
 <noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
 <script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
@@ -93,8 +93,8 @@
 .patrow input{width:5.2em}
 </style>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
-(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
-addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;var n=t.src.split('/').pop().split('?')[0];if(n!=='notebook.js')M.push(n);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){if(b.hasAttribute('data-whole53')&&window.DWW)return;b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -145,7 +145,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="two">
 <section class="panel" id="monthPanel" aria-live="polite"></section>
 <section class="panel">
-<h3>Next deadlines</h3>
+<h3 data-cid="f101da8c">Next deadlines</h3>
 <ul class="dates" id="nextList"></ul>
 <p class="small muted" style="margin:10px 0 0">Badges: <span class="badge rule">Rule</span> national regulation, <span class="badge uni">Your university</span> set by your university, <span class="badge con">IPS-IToP</span> a consensus of the Indian Psychiatric Society and IToP, <span class="badge sug">Suggested</span> a pace we recommend.</p>
 <p class="small muted" id="plChecked" style="margin:6px 0 0">Each date says who sets it, and whether the toolkit has checked it against its source. Watch your university's notices too.</p>
@@ -197,13 +197,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row"><button class="primary" type="submit">Save my details</button><button type="button" id="resetDates">Reset dates to defaults</button></div>
 </form>
 
-<h3 style="margin-top:26px">Postings</h3>
+<h3 data-cid="2c28e720" style="margin-top:26px">Postings</h3>
 <p class="muted small" style="max-width:70ch">The example follows the NMC posting durations: 18 months of ward and OPD, three months each of consultation-liaison, addiction and child psychiatry, two of neurology, two of community psychiatry, two elective, and a month each of emergency or internal medicine, psychiatric hospital and forensic psychiatry, and clinical psychology. It takes the district residency months from general psychiatry. Replace it with your college rota.</p>
 <div class="scroll"><table class="rota" id="rota"><thead><tr><th>Posting</th><th>Type</th><th class="num">From month</th><th class="num">Months</th><th></th></tr></thead><tbody></tbody></table></div>
 <p class="small" id="rotaMsg" role="status"></p>
 <div class="row"><button type="button" id="addRow">Add a posting</button><button type="button" id="exampleRota">Use the example rota</button></div>
 
-<h3 style="margin-top:26px">My own deadlines</h3>
+<h3 data-cid="4e80f1d8" style="margin-top:26px">My own deadlines</h3>
 <div class="panel">
 <div class="fields"><div class="field"><label for="cTitle">What</label><input id="cTitle" placeholder="For example, Internal assessment"></div><div class="field"><label for="cDate">Date</label><input id="cDate" type="date"></div></div>
 <button type="button" id="addCustom">Add</button>
@@ -215,19 +215,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2>Share and export</h2>
 <div class="grid3">
 <div class="panel stack">
-<h3>Put it on your phone</h3>
+<h3 data-cid="a3b1f6d8">Put it on your phone</h3>
 <p>Download a calendar file with every open deadline and a reminder a week before each. On Android, import it at calendar.google.com, or use the Google links beside each deadline.</p>
 <label class="check"><input type="checkbox" id="incTopics"><span>Also add the weekly seminar topics this toolkit suggests</span></label>
 <button class="primary" type="button" id="bIcs">Download calendar file</button>
 </div>
 <div class="panel stack">
-<h3>Send your mentor a snapshot</h3>
+<h3 data-cid="b8deca40">Send your mentor a snapshot</h3>
 <p>A short summary for your guide or Batch Circle mentor: where you are, which dates have passed, what is next and how the thesis is going.</p>
 <button type="button" id="bSnap">Copy snapshot</button>
 <p class="small" style="margin:0">Meeting them soon? Build a <a href="seen.html#feedback:meet">meeting sheet</a> with your questions and feedback.</p>
 </div>
 <div class="panel stack">
-<h3>Keep a copy</h3>
+<h3 data-cid="5743b238">Keep a copy</h3>
 <p>Print a one-page plan, or save a backup of everything in the toolkit.</p>
 <div class="row"><button type="button" id="bPrint">Print plan</button><a class="btn" href="about.html#data">Backup</a></div>
 </div>
@@ -315,7 +315,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <p class="small" id="p24Src" role="status" style="margin:6px 0 0"></p>
 <div id="p24Out" aria-live="polite" style="margin-top:10px"></div>
-<h4>My own dates</h4>
+<h4 data-cid="8da6ad75">My own dates</h4>
 <form id="p24Add" class="fields" autocomplete="off">
 <div class="field"><label for="p24T">What</label><input id="p24T" type="text" maxlength="140" placeholder="For example: final theory examination"></div>
 <div class="field"><label for="p24D">Date</label><input id="p24D" type="date"></div>
@@ -333,20 +333,20 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2>Applications</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">A senior resident post, a fellowship, an award, a first job, a practice of your own. Nobody teaches how to apply, and most first applications fail on a missing letter. Five sheets to plan with.</p>
 <div class="grid2" style="align-items:start">
-<div class="panel"><h3 style="margin-top:0">Before you apply for anything</h3><ul style="margin-bottom:0"><li>Read the call itself, twice. Rules passed on by a friend are last year's rules.</li><li>Ask whether it moves you towards the work you want to be doing in three years.</li><li>Ask your referees first, and give them three weeks.</li>
+<div class="panel"><h3 data-cid="1f1e02f4" style="margin-top:0">Before you apply for anything</h3><ul style="margin-bottom:0"><li>Read the call itself, twice. Rules passed on by a friend are last year's rules.</li><li>Ask whether it moves you towards the work you want to be doing in three years.</li><li>Ask your referees first, and give them three weeks.</li>
 <li>Write nothing you cannot show a certificate for.</li><li>One strong application is worth more than five hurried ones.</li></ul></div>
-<div class="panel"><h3 style="margin-top:0">A statement that is read to the end</h3><ul style="margin-bottom:0"><li>Begin with what you have done, not with a childhood wish to heal.</li><li>One example of your work, with a detail only you would know.</li><li>What you want to learn, and why at this place.</li>
+<div class="panel"><h3 data-cid="7dc5fcac" style="margin-top:0">A statement that is read to the end</h3><ul style="margin-bottom:0"><li>Begin with what you have done, not with a childhood wish to heal.</li><li>One example of your work, with a detail only you would know.</li><li>What you want to learn, and why at this place.</li>
 <li>What you will do with it afterwards, and for whom.</li><li>If an AI tool helped with the wording, say so where the call asks, and make sure every fact in it is yours.</li></ul></div>
 </div>
-<h3 style="margin-top:26px">Is this opportunity for me?</h3>
+<h3 data-cid="492e1608" style="margin-top:26px">Is this opportunity for me?</h3>
 <div data-form="oppfit"></div>
-<h3 style="margin-top:28px">One application: the plan</h3>
+<h3 data-cid="2f02a61a" style="margin-top:28px">One application: the plan</h3>
 <div data-form="applplan"></div>
-<h3 style="margin-top:28px">An academic CV</h3>
+<h3 data-cid="70a8a15c" style="margin-top:28px">An academic CV</h3>
 <div data-form="cvcheck"></div>
-<h3 style="margin-top:28px">An interview</h3>
+<h3 data-cid="a1ac9634" style="margin-top:28px">An interview</h3>
 <div data-form="intprep"></div>
-<h3 style="margin-top:28px">Starting in practice</h3>
+<h3 data-cid="db9f20f4" style="margin-top:28px">Starting in practice</h3>
 <p class="muted" style="max-width:76ch">Setting up in practice is seldom taught during residency. This sheet is a list of questions to answer, with a senior who practises where you will. It does not state the rules, which differ between states and change.</p>
 <div data-form="startprac"></div>
 <p class="small muted">The awards of the Indian Psychiatric Society are in <a href="#awards">IPS awards</a>, with the day they were read. No other fellowship or award is listed here, because such a list is out of date within a year. Your teacher's side of this is in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#apply">Grants, fellowships and awards</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/mentoring.html#letter">Reference letters</a>. See also <a href="#after">After residency</a>.</p>
@@ -356,7 +356,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="awards" hidden data-h="3dc1fe8f06">
 <h2>Awards of the Indian Psychiatric Society</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">What a resident can enter at the national conference, what waits for the first years after the course, and what your zone offers. Each with a link to the Society's own page.</p>
-<div class="note warn" style="max-width:84ch"><p style="margin:0"><b>An unreviewed list, first in the review queue.</b> Read from the Society's own pages on 13 December 2026 and put into plain words. The Society's page is the rule, and this page is not. Rules, age limits and dates change: read the current call before you write a word, and ask the Awards Committee where a line is unclear. Nothing here was checked with the Society.</p></div>
+<div class="note warn" style="max-width:84ch"><p style="margin:0">Read from the Society's own pages on 13 December 2026 and put into plain words. The Society's page is the rule, and this page is not. Rules, age limits and dates change: read the current call before you write a word, and ask the Awards Committee where a line is unclear. Nothing here was checked with the Society.</p></div>
 <div data-held="awards"><div id="ipsBox" data-view="pg" data-other="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#ips"></div></div>
 <p class="small" style="max-width:86ch;margin-top:18px"><b>Sources:</b> Indian Psychiatric Society: <a href="https://indianpsychiatricsociety.org/awards/" target="_blank" rel="noopener">Awards</a>, <a href="https://indianpsychiatricsociety.org/japanese-society-of-psychiatry-and-neurology-fellowship-award-2/" target="_blank" rel="noopener">the notice of the Japanese fellowship for 2027</a>, <a href="https://indianpsychiatricsociety.org/organization/" target="_blank" rel="noopener">zones and branches</a> and <a href="https://indianpsychiatricsociety.org/wp-content/uploads/2026/06/Unified-Membership-Form-IPS-2026.pdf" target="_blank" rel="noopener">the membership form for 2026</a>. <a href="https://ancips2027.com/abstracts.php" target="_blank" rel="noopener">ANCIPS 2027, call for abstracts</a>. The awards pages of the zonal branches: <a href="https://ipsszb.org/awards/" target="_blank" rel="noopener">South</a>, <a href="https://ipsnz.org/awards-fellowship/" target="_blank" rel="noopener">North</a>, <a href="https://cpscentralzone.org/awards/" target="_blank" rel="noopener">Central</a>, <a href="https://ipseastzone.org/awards.php?award_id=1" target="_blank" rel="noopener">East</a> and <a href="https://ipswzb.in/testimonials/awards-papers/" target="_blank" rel="noopener">West</a>. All read on 13 December 2026.</p>
 <p class="small muted">Planning an entry? Use the sheets in <a href="#apply">Applications</a>, and the counter for an abstract in <a href="academics.html#conf">Conferences</a>.</p>
@@ -368,38 +368,35 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:72ch">Questions to settle in the last months of residency, and a plan for the first hundred days after the result. Tick what you have done; it is kept only in this browser.</p>
 <div id="afterOut"></div>
 <!-- x34:longround -->
-<h3 style="margin-top:26px" id="longround">The Long Round, and the last grand round</h3>
+<h3 data-cid="d3e868bc" style="margin-top:26px" id="longround">The Long Round, and the last grand round</h3>
 <p class="muted" style="max-width:76ch">A story of three minutes about how far one question travels, from a patient to a resident to the teacher that resident becomes. And five questions for the last day.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div id="lrBox40"></div>
 <!-- /x34:longround -->
 <!-- x34:last100 -->
-<h3 style="margin-top:26px" id="last100">The last 100 days</h3>
+<h3 data-cid="0a594628" style="margin-top:26px" id="last100">The last 100 days</h3>
 <p class="muted" style="max-width:76ch">What is easy while you are still inside the department, and hard anywhere else. Tick what you have done.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div id="lastBox41"></div>
 <!-- /x34:last100 -->
 <!-- x34:afterexam -->
-<h3 style="margin-top:26px" id="afterexam">After the examination <span class="clock">5 min</span></h3>
+<h3 data-cid="65229ea0" style="margin-top:26px" id="afterexam">After the examination <span class="clock">5 min</span></h3>
 <p class="muted" style="max-width:76ch">The three days after, the weeks of waiting, and the two ways a result can go.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new45 class="x45">
-<h4>The first three days</h4>
+<h4 data-cid="49119ef8">The first three days</h4>
 <ul>
 <li>Sleep.</li>
 <li>Going through your papers again with batchmates often turns into a count of mistakes, and nothing in them can be changed now. If comparing answers settles you, keep it short. If it does not, it is fine to say you would rather not.</li>
 <li>If your department asks what the examination wanted from you that you had never practised, tell them. It helps the batch after you.</li>
 </ul>
-<h4 style="margin-top:16px">While you wait</h4>
+<h4 data-cid="b632691c" style="margin-top:16px">While you wait</h4>
 <p>Some things are easy now and hard later: <a href="thesis.html#paper">the thesis as a paper</a>, <a href="record.html#portfolio">your portfolio</a>, <a href="#last100">the last 100 days</a> and <a href="#apply">applications</a>. Ask the PG office which certificates and documents you will need, and start collecting them.</p>
-<h4 style="margin-top:16px">If you passed</h4>
+<h4 data-cid="f70cadf0" style="margin-top:16px">If you passed</h4>
 <ul>
 <li><b>Month one.</b> Find the person you can telephone when you are unsure, and tell them you will.</li>
 <li><b>Month two.</b> Discuss one case every week with someone senior, without waiting to be asked.</li>
 <li><b>Month three.</b> Name one thing you now do differently from how you were taught, and why.</li>
 </ul>
 <p class="small">See also Starting in practice, under <a href="#apply">Applications</a>.</p>
-<h4 style="margin-top:16px" id="nextattempt">The next attempt</h4>
+<h4 data-cid="7cc3c1cc" style="margin-top:16px" id="nextattempt">The next attempt</h4>
 <p>A result describes what happened on those days. It does not say what kind of psychiatrist you will be.</p>
 <ul>
 <li><b>This week, tell one person.</b> Then meet one teacher of your own choosing.</li>
@@ -409,7 +406,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </ul>
 <p>If you are having thoughts of suicide, tell someone today: a consultant you trust, or Tele MANAS on <a href="tel:14416">14416</a>, free at any hour. If you feel you might act on them, call <a href="tel:112">112</a> or go to the nearest emergency department now.</p>
 <p class="small">More on who can help, and with what: <a href="seen.html#hard">When the training is the hard part</a>.</p>
-<h4 style="margin-top:16px">Three lines to yourself</h4>
+<h4 data-cid="425a65b2" style="margin-top:16px">Three lines to yourself</h4>
 <p>On paper, to the psychiatrist you will be in five years: what you promise your patients, what you will not become, and whom you will thank. Keep it in a book you will not lose. There is nowhere to type it here.</p>
 <p class="small muted">From notes sent on the evening of 31 December 2026, reworded. No rule of any university is stated here: your PG office and your university say what applies to you.</p>
 </div>
@@ -418,26 +415,26 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.53. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.52"></script>
-<script src="core.js?v=0.52"></script>
-<script src="shell.js?v=0.52"></script>
-<script src="learn.js?v=0.52"></script>
-<script src="curriculum.js?v=0.52"></script>
-<script src="planner.js?v=0.52"></script>
-<script src="extras.js?v=0.52"></script>
-<script src="pdata.js?v=0.52"></script>
-<script src="forms.js?v=0.52"></script>
-<script src="more19.js?v=0.52"></script>
-<script src="ipsawards.js?v=0.52"></script>
-<script src="guides.js?v=0.52"></script>
-<script src="catchup.js?v=0.52"></script>
-<script src="more40.js?v=0.52"></script>
-<script src="more41.js?v=0.52"></script>
-<script src="notebook.js?v=0.52"></script>
+<script src="config.js?v=0.53"></script>
+<script src="core.js?v=0.53"></script>
+<script src="shell.js?v=0.53"></script>
+<script src="learn.js?v=0.53"></script>
+<script src="curriculum.js?v=0.53"></script>
+<script src="planner.js?v=0.53"></script>
+<script src="extras.js?v=0.53"></script>
+<script src="pdata.js?v=0.53"></script>
+<script src="forms.js?v=0.53"></script>
+<script src="more19.js?v=0.53"></script>
+<script src="ipsawards.js?v=0.53"></script>
+<script src="guides.js?v=0.53"></script>
+<script src="catchup.js?v=0.53"></script>
+<script src="more40.js?v=0.53"></script>
+<script src="more41.js?v=0.53"></script>
+<script src="notebook.js?v=0.53"></script>
 </body>
 </html>

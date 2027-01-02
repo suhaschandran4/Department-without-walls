@@ -398,9 +398,8 @@ html[data-first] #needs,html[data-first] #planWrap,html[data-first] .desknote,ht
 .f3 #qsMsg{color:var(--heroMuted);margin:0}
 #first3 .row .btn,#first3 .row button{background:transparent;color:#fff;border-color:#ffffff73}
 #first3 .row .btn:hover,#first3 .row button:hover{background:#ffffff17}
-.kp::after{content:"Draft key points: not yet checked by a teacher.";display:block;font-size:12.5px;font-weight:600;color:var(--warn);margin-top:6px}
 html[data-kp=ok] .kp::after{display:none}
-@media print{.devbar{display:none}.kp::after{color:#000}}
+@media print{.devbar{display:none}}
 
 /* version 0.9 */
 .kp.held{font-style:normal;color:var(--muted)}
@@ -1636,3 +1635,272 @@ html.one52 .strip52 h3{font-size:13pt}
 .none52 button{min-height:44px}
 .me52{display:inline-block;margin-left:6px}
 /* ---- CSS52 end ---- */
+/* ---- CSS53 begin: nothing floats over the text. The bars stand at the foot of the screen, and the words stop above them ---- */
+.homefab{display:none!important}
+.nb51btn{position:static;box-shadow:none;background:transparent;min-height:40px;display:inline-flex;align-items:center;gap:7px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font-size:14px}
+.nb51btn svg{flex:none}
+.top .wrap .nb51btn{margin-left:10px}
+.nb53foot{display:none}
+.nb51 [data-cshut]{margin:6px 0 0}
+.nb51 [data-else]{margin:6px 0 0;color:var(--muted)}
+.nb51lost{display:block;font-size:14px;color:var(--muted);margin:2px 0 6px}
+.nb51list li[data-off53]{border-left:3px solid var(--warn,var(--gold));padding-left:10px}
+.nb51drawer [data-lostwrap]{border:1px solid var(--bad,#a33);border-radius:10px;padding:2px 12px 8px;margin:12px 0}
+.nb51drawer [data-lostwrap] h3{margin:8px 0 2px}
+#nb53chg:empty{display:none}
+#nb53chg{border:1px solid var(--warn,var(--gold));border-radius:8px;padding:8px 10px;color:var(--ink)}
+.nb51chk{display:inline-flex;gap:8px;align-items:flex-start}
+.nb51chk input{margin-top:4px}
+.mix53{position:relative;z-index:31;background:var(--panel);border-bottom:2px solid var(--warn,var(--gold));color:var(--ink)}
+.mix53 p{margin:0;padding:9px 0;max-width:86ch;font-size:15px}
+.whole53 li{margin:3px 0}
+@media screen and (max-width:760px){
+.top .wrap .nb51btn,.nb51btn.inflow53{display:none}
+.botbar.has53{grid-template-columns:repeat(5,minmax(0,1fr))}
+.botbar.has5.has53{grid-template-columns:repeat(6,minmax(0,1fr))}
+.botbar .nb53foot{display:flex}
+.botbar.has53 a,.botbar.has53 button{padding:4px 1px;min-width:0}
+.botbar.has53 a span,.botbar.has53 button span{font-size:11px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.nb53foot[aria-expanded=true]{color:var(--ink);text-decoration:underline}
+}
+@media screen and (max-width:360px){.botbar.has5.has53 a span,.botbar.has5.has53 button span{font-size:10.5px;letter-spacing:-.01em}}
+@media screen and (min-width:761px){.top .wrap .srch{margin-left:auto}.top .wrap .nb51btn{order:2}.nb51drawer{top:0}}
+@media screen and (min-width:761px) and (max-width:1279px){.top .wrap .nb51btn{order:2;margin-left:8px}}
+@media screen and (min-width:1280px){.top .wrap .nb51btn{margin-left:4px}html.nav2 .top .wrap .nb51btn{margin-left:8px}}
+/* CAP: one strip at the foot, at every width: Home, what to do for a child in danger, the notebook */
+@media screen{
+nav.nowfab.bar53{display:flex;gap:8px;align-items:stretch;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:75;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--line)}
+nav.nowfab.bar53 button,nav.nowfab.bar53 a{min-height:44px;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;font-size:14px;font-weight:650;line-height:1.2;padding:4px 12px;width:auto;box-sizing:border-box}
+nav.nowfab.bar53 a.hm53,nav.nowfab.bar53 .nb53foot{border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+nav.nowfab.bar53 [data-opennow]{flex:0 1 auto}
+nav.nowfab.bar53 .nb53foot[aria-expanded=true]{text-decoration:underline}
+body:has(nav.nowfab.bar53){padding-bottom:70px}
+body:has(nav.nowfab.bar53) .devbar{bottom:calc(57px + env(safe-area-inset-bottom,0px));padding-right:max(5vw,16px)}
+body.hasdev:has(nav.nowfab.bar53){padding-bottom:200px}
+}
+@media screen and (max-width:560px){
+nav.nowfab.bar53{gap:6px}
+nav.nowfab.bar53 [data-opennow]{flex:1 1 auto;padding:4px 8px}
+nav.nowfab.bar53 a.hm53,nav.nowfab.bar53 .nb53foot{flex-direction:column;gap:1px;padding:3px 6px;font-size:11.5px;min-width:54px}
+}
+/* what was asked about the device: one line of buttons, and a smaller strip, on a phone */
+@media screen and (max-width:760px){
+.devbar{gap:6px 8px;padding-top:8px}
+.devbar .row{flex-wrap:nowrap}
+.devbar .row button{white-space:nowrap}
+}
+/* with the largest letters on a very small phone the name of the edition ran off the edge: it takes a line of its own */
+@media screen and (max-width:420px){html[data-size] .top .brand{flex-wrap:wrap;row-gap:4px;max-width:100%}html[data-size] .top .edition{margin-left:0}}
+@media print{.nb53foot,.mix53{display:none!important}}
+/* ---- CSS53 end ---- */
+/* ---- CSS53B begin: the sheets "Before you send", and The Second Question ---- */
+.send53 .row52>div>p{max-width:68ch;margin:0 0 7px}
+.send53 .row52>div>p:last-child{margin:0}
+.pause53{border-top:2px solid var(--ink)!important}
+.pause53 p{font-size:1.06em}
+.open53{border-top:1px solid var(--line)}
+.open53>summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 0;box-sizing:border-box}
+.open53 .row52:first-of-type{border-top:0}
+.say53{margin:12px 0 0;padding-left:26px}
+.say53 li{border-top:1px solid var(--line);padding:9px 0 9px 4px}
+.say53 li p{margin:2px 0 0;max-width:72ch}
+.say53 li a{font-size:14px}
+.read53 .new53{display:none!important}
+.sqdoor{margin:22px 0 0;max-width:820px}
+.sqdoor a{display:block;border:1px solid var(--line);border-left:5px solid var(--plan2,var(--accent));border-radius:0 10px 10px 0;background:var(--panel);color:var(--ink);padding:11px 14px;text-decoration:none}
+.sqdoor a b{display:block;text-decoration:underline;text-underline-offset:3px}
+.sqdoor a span{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+.sqtools{display:grid;gap:10px;margin:14px 0 12px}
+.sqrooms{display:flex;flex-wrap:wrap;gap:8px}
+.sqrooms [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sqpick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sqpick label{font-weight:650}
+.sqpick select{font-size:16px;min-height:44px;min-width:0;flex:0 1 340px;max-width:100%}
+.sqpick button{min-height:44px}
+.sqbox{max-width:980px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.sqbox>p,.sqbox>details,.sqbox>.sq2{grid-column:1/-1;margin:0;padding:10px 20px}
+.sqstage{padding:18px 20px 20px;border-right:1px solid var(--line);border-top:6px solid var(--plan2,var(--accent))}
+.sqdesk{padding:18px 20px 20px;border-top:6px solid transparent}
+.sqbox>.sqdesk:first-child{grid-column:1/-1}
+.sqstage p{margin:0 0 10px;max-width:60ch}
+.sqmeta{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;font-size:14px;color:var(--muted)}
+.sqmeta b{color:var(--ink)}
+.sqwho{font-weight:650;margin:12px 0 2px!important}
+.sqbox blockquote{margin:0 0 10px;padding:0 0 0 14px;border-left:4px solid var(--ink);font-size:1.3em;line-height:1.35;font-weight:600;max-width:34ch}
+.sqbox blockquote:focus,.sqh:focus{outline:none}
+.sqbox blockquote:focus-visible,.sqh:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:2px}
+.sqstep{margin:0;font-size:14px;font-weight:650;color:var(--muted)}
+.sqh{margin:2px 0 4px;font-size:1.22em;font-weight:700;line-height:1.3}
+.sqsub{margin:0 0 12px;max-width:52ch}
+.sqdesk .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sqdesk button,.sqafter button{min-height:44px}
+.sqways{display:grid;gap:8px;margin:0 0 12px}
+.sqways button{text-align:left;justify-content:flex-start;white-space:normal;padding:11px 14px;line-height:1.35}
+.sqhelp{border-top:1px solid var(--line)}
+.sqhelp summary{cursor:pointer;font-weight:650;min-height:44px;padding:10px 0;box-sizing:border-box}
+.sqhelp p{margin:0 0 8px;max-width:56ch}
+.sqreply{margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-width:64ch}
+.sqafter{grid-column:1/-1;border-top:1px solid var(--line);padding:16px 20px 18px}
+.sqafter p{max-width:76ch}
+.sqduo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px;margin:0 0 10px}
+.sqduo p{margin:0}
+.sqpaper{display:none}
+.lines53{margin:10px 0 0;max-width:820px}
+.lines53>div{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:2px 20px;border-top:1px solid var(--line);padding:9px 0}
+.lines53 dt{font-weight:650}
+.lines53 dd{margin:0}
+.lh53{margin:18px 0 0;font-size:1.05em}
+.modal .lines53>div{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.sqbox{grid-template-columns:minmax(0,1fr)}.sqstage{border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}.sqdesk{border-top:0;padding:14px 16px}.sqafter{padding:14px 16px}.sqbox blockquote{font-size:1.18em}.lines53>div{grid-template-columns:minmax(0,1fr)}.sqrooms button{flex:1 1 42%}}
+@media print{
+.sqdoor,.sqtools{display:none!important}
+html.one52 .sqpaper.sh52keep{display:block!important}
+html.one52 .sheet52.send53{font-size:11.2pt;line-height:1.38}
+html.one52 .sheet52.send53 .open52{font-size:11.6pt;margin:0 0 4pt}
+html.one52 .sheet52.send53 .head52 b{font-size:17pt}
+html.one52 .sheet52.send53 .row52{padding:4.6pt 0}
+html.one52 .sheet52.send53 .row52 h3{font-size:11.2pt}
+html.one52 .sheet52.send53 .row52>div>p{margin:0 0 3pt}
+html.one52 .sheet52.send53 .edge52{padding:6pt 0 0}
+html.one52 .sheet52.send53 .rows52{margin:6pt 0 0}
+html.one52 .send53 .open53{border:0}
+html.one52 .send53 .open53>summary{display:none}
+html.one52 .send53 .pause53{border-top:1.5pt solid #000!important;border-bottom:1.5pt solid #000;padding:9pt 0!important}
+html.one52 .say53 li{padding:2.6pt 0;break-inside:avoid;border-color:#777}
+html.one52 #b9Sheet{font-size:10.5pt;line-height:1.3}
+html.one52 #b9Sheet .say53{margin:6pt 0 0;columns:2;column-gap:9mm}
+html.one52 #b9Sheet .say53 li p{margin:0;max-width:none}
+html.one52 .lines53>div{border-color:#777;padding:5pt 0;grid-template-columns:52mm minmax(0,1fr)}
+html.one52 .sq53p{break-after:page;page-break-after:always}
+html.one52 .sq53p:last-child{break-after:auto;page-break-after:auto}
+html.one52 .sqbig{font-size:15pt;line-height:1.3;border-left:3pt solid #000;padding:0 0 0 9pt;margin:2pt 0 8pt!important}
+html.one52 .sqlab{font-weight:700;margin:8pt 0 2pt!important}
+html.one52 .sqfold{border-top:1pt dashed #000;text-align:center;margin:12pt 0 4pt!important}
+html.one52 .sqfold span{position:relative;top:-7pt;background:#fff;padding:0 6pt;font-size:9pt}
+html.one52 .sq53p .sqduo{grid-template-columns:1fr 1fr;border-top:.75pt solid #777;padding:6pt 0 0;margin:8pt 0 0}
+}
+/* tables on a phone: a word is never cut in the middle. "anywhere" let a column shrink to the width of one letter; "break-word" keeps it as wide as its longest word, and a table that is then too wide slides in its own box */
+@media screen and (max-width:600px){
+td,th,:root[data-look=new] td,:root[data-look=new] th,.x36 td,.x36 th{overflow-wrap:break-word}
+#recruitment table:not([class]) td{overflow-wrap:anywhere}
+.stack td::before{flex:0 0 36%;min-width:0;overflow-wrap:break-word;hyphens:manual}
+.stack:has(tbody td>:is(a,b,i,em,strong,span,small,br,ul,ol,p,button,code)) td{display:block;text-align:left}
+.stack:has(tbody td>:is(a,b,i,em,strong,span,small,br,ul,ol,p,button,code)) td[data-l]:not([data-l=""])::before{content:attr(data-l) ":";margin-right:.45em}
+}
+/* ---- CSS53B end ---- */
+/* ---- CSS53 ask begin: "Ask the department" ---- */
+.ask53 .asknow{border:2px solid var(--bad);border-left-width:8px;border-radius:0 10px 10px 0;background:var(--panel);color:var(--ink);padding:10px 14px;margin:0 0 16px;max-width:820px}
+.ask53 .asknow p{margin:0}
+.ask53 .asknow p+p{margin-top:4px}
+.ask53 .favrow{display:none}   /* this page is a way in, not a place to save or to show to a class */
+#askForm{max-width:820px}
+#askForm h2{margin:0 0 8px}
+.askline{display:flex;gap:10px;align-items:stretch}
+.askline input[type=search]{flex:1 1 auto;min-width:0;min-height:54px;font-size:19px;border-width:2px;border-color:var(--ink);-webkit-appearance:none;appearance:none}
+.askline button{min-height:54px;padding:10px 22px;font-size:17px;flex:none}
+#askUnread{border-radius:12px;margin:10px 0 0}
+#askForm>p{margin:8px 0 0;max-width:76ch}
+.askset{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0 0}
+.askeds,.askrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.askset>span{font-size:14.5px;color:var(--muted)}
+.ask53 [aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+.asklang{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted)}
+.asklang select{width:auto;min-height:40px;padding:6px 10px}
+.askeg{display:none}
+#askOut{margin:22px 0 0}
+#askOut h3{margin:0 0 6px}
+#askOut [tabindex="-1"]:focus,#askOut [tabindex="-1"]:focus-visible{outline:none}   /* the title of an answer is read out, and the next Tab goes to its first link. It is not a control */
+.askbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.askhome{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px 40px}
+.askopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0 0}
+.askopts button{justify-content:flex-start;text-align:left;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;border-color:var(--line);background:var(--panel)}
+.askopts button:hover{border-color:var(--ink)}
+.asktry{display:grid;gap:0;margin:6px 0 0}
+.askex{justify-content:flex-start;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;font-weight:500;min-height:46px;width:100%}
+.askex span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.asktry .link{justify-self:start;min-height:40px}
+.askcard{border:1px solid var(--line);border-top:6px solid var(--plan2);border-radius:12px;background:var(--panel);padding:18px 20px 16px;max-width:820px}
+.askcard h3{font-size:clamp(23px,3.2vw,29px);line-height:1.2}
+.askcard>p{max-width:68ch;margin:0 0 10px}
+.askk{font-size:13.5px;font-weight:650;color:var(--muted);margin:0 0 4px!important}
+.asklinks{list-style:none;margin:6px 0 14px;padding:0}
+.asklinks li{margin:0}
+.askgo{display:block;background:var(--accent);color:var(--accentInk);border:1.5px solid var(--accent);border-radius:12px;padding:14px 18px;text-decoration:none}
+.askgo b{display:block;font-size:20px;line-height:1.3;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.askgo small{display:block;font-size:14px;color:inherit;margin:0 0 2px}
+.askgo:hover{filter:brightness(1.06)}
+.askli{display:block;border-top:1px solid var(--line);padding:10px 2px;color:var(--ink);text-decoration:none}
+.askli small{display:block;font-size:13.5px;color:var(--muted)}
+.askli b{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.asktime{border-top:1px solid var(--line);padding:12px 0 4px;margin:4px 0 0}
+.asktime h4{margin:0 0 8px;font-size:16px}
+.asktime ol{margin:12px 0 0;padding-left:22px}
+.asktime li{margin:0 0 5px;max-width:62ch}
+.askwhy{margin:10px 0 0}
+.askwhy summary{cursor:pointer;min-height:32px;padding:5px 0;font-size:15px;font-weight:600}
+.askwhy p{margin:4px 0 0;max-width:68ch;font-size:15px}
+.askfoot{border-top:1px solid var(--line);padding:12px 0 0;margin:12px 0 0!important}
+.askcare{border:2px solid var(--bad);border-radius:12px;background:var(--panel);color:var(--ink);padding:16px 18px;max-width:820px;margin:0 0 14px}
+.askcare p{margin:0 0 8px;max-width:70ch}
+.askcare ul{margin:0;padding-left:20px}
+.askcare li{margin:0 0 6px}
+.askcare .nowp{border:0;padding:0;margin:0;background:none}
+.asken{font-weight:400;color:var(--muted);font-size:.86em}
+button .asken{display:block}
+.ask53 button [lang=hi],.ask53 button [lang=kn]{line-height:1.35}
+.ask53 h3 .asken{display:block;font-size:.6em;margin-top:3px}
+/* the letters of Hindi and Kannada stand taller than Latin ones, with signs above and below: the fonts that phones and computers have for them, a little more size, and more room between the lines */
+/* on every page where a word of the two languages stands, such as the home page: without a name of its own the browser fetched one more typeface for them, and did not find the letters in it */
+[lang=hi]{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI","Mangal",system-ui,sans-serif}
+[lang=kn]{font-family:"Noto Sans Kannada","Kannada Sangam MN","Nirmala UI","Tunga",system-ui,sans-serif}
+.ask53 [lang=hi]{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI","Mangal",system-ui,sans-serif;line-height:1.6;letter-spacing:0;font-size:1.04em}
+.ask53 [lang=kn]{font-family:"Noto Sans Kannada","Kannada Sangam MN","Nirmala UI","Tunga",system-ui,sans-serif;line-height:1.7;letter-spacing:0;font-size:1.02em}
+.askroom{border-top:1px solid var(--line);max-width:820px}
+.askroom summary{cursor:pointer;padding:12px 2px;min-height:44px;font-weight:600}
+.askroom ul{margin:0 0 12px 18px}
+#askAll{margin:14px 0 0}
+#askFlt{max-width:420px}
+.askpaper{display:none}
+/* once something has been asked, the top of the page makes room for the answer */
+.askon .pagehead{padding-top:12px;padding-bottom:12px}
+.askon .pagehead .lead,.askon .pagehead .doorplate,.askon .pagehead button.minimap{display:none!important}
+.askon .pagehead h1{font-size:24px;margin:0}
+.askon #askForm h2{font-size:19px}
+@media screen and (prefers-reduced-motion:no-preference){.askcard{animation:askin53 .18s ease-out}@keyframes askin53{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}}   /* never on the box about danger */
+@media(max-width:760px){.askhome{grid-template-columns:minmax(0,1fr);gap:22px}.askeg{display:block}.askeg .askex{display:inline;width:auto;border:0;padding:6px 0;min-height:32px}.askopts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.askcard{padding:14px 14px 12px}.askgo{padding:12px 14px}.askline button{padding:10px 16px}.askon .asknow,.ask53 .asknow{padding:8px 12px;font-size:15px}}
+@media(max-width:420px){.askopts{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.askgo{border:2px solid LinkText}.ask53 [aria-pressed=true]{outline:2px solid Highlight}}
+@media print{
+#askForm,#askOut,.asknow,#askUnread{display:none!important}
+html.one52 .askpaper.sh52keep{display:block!important}
+html.one52 .askpaper h3{font-size:13pt;margin:14pt 0 4pt}
+html.one52 .askbox{list-style:none;margin:0;padding:0}
+html.one52 .askbox li{padding:5pt 0 5pt 9mm;position:relative;border-top:.5pt solid #777}
+html.one52 .askbox li::before{content:"";position:absolute;left:0;top:6pt;width:4.4mm;height:4.4mm;border:1pt solid #000}
+html.one52 .askad{list-style:none;margin:0;padding:0}
+html.one52 .askad li{padding:5pt 0;border-top:.5pt solid #777;break-inside:avoid}
+html.one52 .askad span{display:block;font-size:10pt;overflow-wrap:anywhere}
+html.one52 .asklines p{margin:0;padding:0 0 15mm;border-bottom:.75pt solid #000;font-size:10.5pt}
+html.one52 .asklines p+p{padding-top:4pt}
+}
+/* ---- CSS53 ask end ---- */
+/* ---- CSS53 ask, in the search box ---- */
+.vh53{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ask53read{border:1px solid var(--line);border-left:5px solid var(--plan2);border-radius:0 10px 10px 0;background:var(--panel);padding:10px 14px!important;margin:0 0 10px!important;list-style:none}
+.ask53read p{margin:0 0 4px}
+.ask53read ul{list-style:none;margin:0;padding:0}
+/* ---- PG and Faculty, 2 January 2027, 15:45: every page looked at on a phone ---- */
+.fict{border-radius:16px}   /* more than one line in a shape that is round at both ends: the corners ran through the words */
+div.status{border:0;border-radius:0;padding:0;font-size:inherit;font-weight:400;letter-spacing:0}   /* My 36 Months: a small label of the same name had changed the box with the month in it */
+.tabs{align-items:center}.tabs>.tag37{flex:none;white-space:nowrap}   /* Seminar in a Box: a note among the tabs made every tab as tall as a plate */
+.top .edition{white-space:nowrap;flex-shrink:0}
+.start51{padding-inline:clamp(16px,4vw,32px)}   /* the front door: the cards stood against the edges of the screen */
+.doors51>div{display:flex;flex-direction:column}.doors51 .door{flex:1 1 auto}   /* three doors of one height */
+.f3 a.btn,.f3 a.btn:visited{color:#fff;border-color:#ffffffa6;background:#ffffff14}.f3 a.btn:hover{background:#ffffff26}   /* PG home page, first visit, light look: "This week's sessions" was dark blue on dark blue */
+/* PG, Thesis: the tick of a finished stage was white on the light lilac of the dark look (2.1 to 1) */
+html .stn.past .c{color:var(--bg)}
+html .stn[aria-pressed=true] .lbl{line-height:1.5}   /* the line under the name of the chosen stage ran through its second row */
+/* Faculty, Tools desk: the eighteen tasks had taken the frame of the PG search box with its name. On a wide screen their heading stood in a narrow column and ran into the table */
+section.desk{display:block;max-width:none;border:0;padding:0;margin:26px 0 0;background:none}
+@media screen and (min-width:1280px){.top .wrap .nb51btn{margin-left:8px}}
+:root{--v53:"0.53"}

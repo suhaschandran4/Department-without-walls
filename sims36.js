@@ -12,7 +12,7 @@
   var stopId = function (what) { return !!(D.idStop && D.idStop(what)); };
   function boxOf(id) {
     var b = $(id); if (!b) return null;
-    if (HELD) { b.innerHTML = '<p class="note">This exercise is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; return null; }
+    if (HELD) { b.innerHTML = '<p class="note">This copy of the toolkit holds this exercise back.</p>'; return null; }
     b.classList.add('x36'); return b;
   }
   function focusHead(box) { var h = box.querySelector('h4'); if (!h) return; h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} if (box.scrollIntoView) { var r = box.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) box.scrollIntoView({ block: 'start' }); } }
@@ -23,7 +23,7 @@
     try { window.print(); } catch (e) { done(); } setTimeout(done, 60000);
   }
   /* written blocks that are new: with withhold on they are replaced by a note, like the exercises this script draws */
-  if (HELD) [].forEach.call(document.querySelectorAll('[data-held36]'), function (el) { el.removeAttribute('class'); el.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; });
+  if (HELD) [].forEach.call(document.querySelectorAll('[data-held36]'), function (el) { el.removeAttribute('class'); el.innerHTML = '<p class="note">This copy of the toolkit holds this part back.</p>'; });
   var det = function (t, b) { return '<details class="rxd"><summary>' + t + '</summary><div style="padding:6px 0 10px">' + b + '</div></details>'; };
   var tag = function (t) { return '<p class="tag36">' + t + '</p>'; };
   var card = function (title, body, strong) { return '<div class="card36' + (strong ? ' b36' : '') + '">' + (title ? tag(title) : '') + body + '</div>'; };
@@ -179,7 +179,7 @@
       var k = TI[i], pair = function (j) { return '<p style="margin:8px 0 2px"><b>' + esc(k.q[j][0]) + '</b></p><p style="margin:0 0 6px">' + qq(k.q[j][1]) + '</p>'; };
       var slip = function (g, f) { return '<div style="' + (g === 'B' ? 'border-top:1px dashed #000;margin-top:22px;padding-top:16px' : '') + '"><p class="small" style="margin:0">Department Without Walls. Fictional teaching case ' + (i + 1) + '. Slip ' + g + '</p><h3 style="margin:2px 0 4px">' + esc(k.title) + '</h3><p>' + esc(k.lead) + '</p>' + pair(f) + pair(f + 1) +
         '<p style="margin-top:10px"><b>Prepare one sentence for the team. What remains unknown?</b></p><p class="small">Use your own language. Be ready to point to the words that support your account. This is an interview fragment for practice. Real clinical and safety assessments take priority.</p></div>'; };
-      return '<div style="page-break-after:always">' + slip('A', 0) + slip('B', 2) + '</div><div' + (last ? '' : ' style="page-break-after:always"') + '><p class="small" style="margin:0">Department Without Walls. Case ' + (i + 1) + '. For the teacher only. Not yet checked by a teacher.</p><h3 style="margin:2px 0 4px">' + esc(k.title) + ': two interviews</h3>' +
+      return '<div style="page-break-after:always">' + slip('A', 0) + slip('B', 2) + '</div><div' + (last ? '' : ' style="page-break-after:always"') + '><p class="small" style="margin:0">Department Without Walls. Case ' + (i + 1) + '. For the teacher only.</p><h3 style="margin:2px 0 4px">' + esc(k.title) + ': two interviews</h3>' +
         '<p class="small">Cut the previous page in half. Split the room in two. With one learner, the teacher takes B. With a single shared sheet, read the interviews in turn and revise after B.</p>' + rundown() + '<p><b>' + esc(k.fac) + '</b></p>' + pair(4) + pair(5) +
         '<p style="margin-top:8px"><b>The person\'s correction.</b> ' + qq(k.repair) + '</p><p><b>Too strong.</b> ' + esc(k.claims[k.bad][0]) + ' ' + esc(k.claims[k.bad][1]) + '</p><p><b>One defensible revision.</b> ' + esc(k.model) + '</p><p><b>Still open.</b> ' + esc(k.unknown) + '</p>' +
         '<p><b>Take into supervision.</b> ' + qq(k.observe) + '</p><p class="small">With appropriate permission, agree who will observe and when. If that is not possible, arrange another opportunity. Rehearsal alone cannot establish competence.</p></div>';
@@ -521,3 +521,4 @@
     draw();
   })();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['sims36.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

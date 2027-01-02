@@ -14,7 +14,7 @@
   var FAC = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
   function boxOf(id) {
     var b = $(id); if (!b) return null;
-    if (HELD) { b.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; return null; }
+    if (HELD) { b.innerHTML = '<p class="note">This copy of the toolkit holds this part back.</p>'; return null; }
     ['x36', 'x37', 'x38', 'x40', 'x41'].forEach(function (c) { b.classList.add(c); }); return b;
   }
   function printOnly(el) {
@@ -230,7 +230,7 @@
     function sheet() {
       return '<div class="sheet38"><h2>My own clinical practice</h2><p class="s38top">Ten questions for yourself. Private: nothing is handed in, and no patient\'s or colleague\'s name goes on this paper.</p>' +
         '<table class="t38"><tbody>' + Q.map(function (q, i) { return '<tr><td style="width:6%">' + (i + 1) + '</td><td>' + esc(q) + '<br>&nbsp;<br>&nbsp;</td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="s38top"><b>One thing I will ask a colleague to watch:</b></p><p class="s38foot">From Department Without Walls, Faculty Edition: The Learning Faculty. Not yet checked by a teacher.</p></div>';
+        '<p class="s38top"><b>One thing I will ask a colleague to watch:</b></p><p class="s38foot">From Department Without Walls, Faculty Edition: The Learning Faculty.</p></div>';
     }
     box.innerHTML = card('', '<p>The rest of this room is about what you know and how you teach. This part is about your own clinic. With seniority there may be fewer people who will correct you, and working quickly can be mistaken for still improving. That is a prompt to look, not a finding about you or about any department.</p><p class="small muted" style="margin-bottom:0">Nothing is typed here and nothing is kept. The sheet prints blank.</p>', true) +
       card('Ten questions, for yourself', ol(Q.map(esc)) + '<p class="small muted">The last question matters most. If the answer is nobody, the card below is one way to change it.</p>' + row(btn('print', 0, 'Print the ten questions', 'small primary')) + '<div id="ownSheet41" hidden></div>') +
@@ -518,7 +518,7 @@
         '<p class="s38top">Everyone writes alone for five minutes before anyone speaks. No resident, teacher or patient is named.</p>' +
         '<table class="t38"><thead><tr>' + COLS.map(function (c) { return '<th scope="col" style="width:25%">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody><tr>' + COLS.map(function () { return '<td>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;</td>'; }).join('') + '</tr></tbody></table>' +
         '<p class="s38top"><b>What would change our minds?</b></p><p class="s38top">&nbsp;</p><p class="s38top"><b>One question we still have, and one action:</b></p><p class="s38top">&nbsp;</p>' +
-        '<p class="s38top">' + esc(RULE) + '</p><p class="s38foot">From Department Without Walls. ' + esc(SENT) + ' Not yet checked by a teacher.</p></div>';
+        '<p class="s38top">' + esc(RULE) + '</p><p class="s38foot">From Department Without Walls. ' + esc(SENT) + '</p></div>';
     }
     function draw() {
       box.innerHTML = card('', (FAC ? '<p>Thirty-four thought experiments for a meeting of teachers. Twenty-four are about the department, and ten are about patients and fit a case conference. Each changes the question from what should we add to what are we unable, or unwilling, to see.</p>' :
@@ -578,7 +578,7 @@
     function sheet() {
       return '<div class="sheet38"><h2>Four cards, from a concern to a test</h2><p class="s38top">Write for a session, a rota or a process. No resident, teacher or patient is named on these cards.</p>' +
         CARDS.map(function (c, k) { return '<h3 style="margin:14px 0 6px">' + (k + 1) + '. ' + esc(c[0]) + '</h3><table class="t38"><tbody>' + c[1].map(function (q) { return '<tr><td style="width:42%">' + esc(q) + '</td><td>&nbsp;<br>&nbsp;</td></tr>'; }).join('') + '</tbody></table>'; }).join('') +
-        '<p class="s38foot">From Department Without Walls, Faculty Edition: Small improvements. ' + esc(SENT) + ' Not yet checked by a teacher.</p></div>';
+        '<p class="s38foot">From Department Without Walls, Faculty Edition: Small improvements. ' + esc(SENT) + '</p></div>';
     }
     function text() { return CARDS.map(function (c, k) { return (k + 1) + '. ' + c[0].toUpperCase() + '\n' + c[1].map(function (q) { return '- ' + q + '\n  '; }).join('\n'); }).join('\n\n') + '\n\nNo resident, teacher or patient is named on these cards.'; }
     box.innerHTML = card('', '<p>The steps above begin with naming the problem. This part is for the stage before that, when a department is about to add something. It offers ways to look at a concern until it is clear what the problem is, and whether the answer is a tool at all. Many concerns end with a change in who decides or how work flows, and with nothing new to fill in.</p>' +
@@ -598,3 +598,4 @@
     });
   })();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['more41.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

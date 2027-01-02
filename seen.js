@@ -145,7 +145,7 @@
     const three = '<h4>' + (nowT ? '3. To discuss once the person is safe' : '3. Ask tomorrow') + '</h4>' + (ask ? '<p style="margin:0 0 8px">' + esc(ask) + '</p><button type="button" class="small" id="lpAsk" data-q="' + esc(ask) + '">Add to my questions</button>' : '<p class="muted" style="margin:0 0 8px">What is the one thing you would ask your consultant about this patient?</p><a class="btn small" href="#debrief">Write it in the debrief</a>');
     const lv = D.learn.level(e.id);
     const lo = { t: e.t, kits: kitsF, cards: cards, pairs: phs, clinical: true, g: e.g };
-    const rvTop = D.rvLine ? D.rvLine('enc', 'The questions and key points on this page are a draft. Check anything you will act on with your consultant.') : '';
+    const rvTop = D.rvLine ? D.rvLine('enc', 'Check anything you will act on with your consultant.') : '';
     const body = nowBox + rvTop + (lv === 's' ? D.learn.support(lo) : (lv === 'x' ? D.learn.challenge(lo) : one + two + three));
     const whyBox = whyNext ? D.learn.whyHTML({ t: e.t, kit: e.kits[0] || '', ph: e.ph.length ? e.ph[0] : '', rc: e.rc, src: 'seen' }) : ''; whyNext = false;
     const testBar = testMode ? '<div class="due" style="margin-top:0"><b>You logged this ' + (n ? 'on ' + esc(D.fmt(D.parseD(SEEN.filter((x) => x.e === e.id).slice(-1)[0].d))) : 'earlier') + '.</b> Answer the questions in step 2 aloud before you open them.<div class="row" style="margin-top:8px"><button type="button" class="primary small" id="lpKnew">I could answer them</button><button type="button" class="small" id="lpNot">Not yet</button></div></div>' : '';
@@ -505,3 +505,4 @@
   }
   window.addEventListener('hashchange', route); route();
 }
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['seen.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

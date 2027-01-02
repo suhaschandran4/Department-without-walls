@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="new">
+<html data-v53="0.53" lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.52">
+<link rel="stylesheet" href="styles.css?v=0.53">
 <noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
 <script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
@@ -57,8 +57,8 @@
 @media(max-width:700px){.wr{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
-(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
-addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;var n=t.src.split('/').pop().split('?')[0];if(n!=='notebook.js')M.push(n);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){if(b.hasAttribute('data-whole53')&&window.DWW)return;b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -155,14 +155,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <div class="note" style="margin-top:18px"><p><span class="status prop">Proposed: not running</span> <b>A common formative paper.</b> In the United States, psychiatry residents sit the same in-training paper every year, for feedback by topic. IToP has not set one up. If two or three departments agree to sit the same mock paper in the same week, each resident can see their own profile by topic. Nobody is ranked, and it counts for nothing. Teachers will find the outline in the Faculty Edition: <a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/exchange.html#paper" target="_blank" rel="noopener">A common formative paper</a>.</p></div>
 <!-- x34:thirty -->
-<h3 style="margin-top:26px" id="thirty">Thirty days before the examination <span class="clock">a plan for the month</span></h3>
+<h3 data-cid="37bfe922" style="margin-top:26px" id="thirty">Thirty days before the examination <span class="clock">a plan for the month</span></h3>
 <p class="muted" style="max-width:76ch">A plan for the last month, built from what is already in this room. Your university's scheme and dates decide everything, so read them first and ask the PG office what you are unsure of.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new45 class="x45">
 <div class="wrap36"><table class="t36"><thead><tr><th scope="col">When</th><th scope="col">What the days are for</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Days 30 to 22: map</td><td>One page listing every paper and every part of the practical your university sets. Mark each topic: can explain aloud, would recognise, cannot. No new books.</td><td><a href="#atlas">Past paper atlas</a>; <a href="record.html#syllabus">Syllabus map</a></td></tr><tr><td>Days 21 to 15: fill</td><td>Only the "cannot" column. One timed answer every day.</td><td><a href="#writing">Answer writing</a></td></tr><tr><td>Days 14 to 8: say it aloud</td><td>A long case against the clock. Viva cards with a partner. One full mock paper.</td><td><a href="cases.html#timer">Long-case timer</a>; <a href="cases.html#viva">Viva practice</a>; <a href="#mock">Mock paper</a></td></tr><tr><td>Days 7 to 2: narrow</td><td>Only your mistake notebook and your own cards. Fix the hour you sleep. Papers, travel and what you must carry: follow your university's instructions.</td><td><a href="#mistakes">Mistake notebook</a>; <a href="#cards">Question cards</a></td></tr><tr><td>The day before</td><td>Nothing new. Pack, eat, sleep.</td><td></td></tr></tbody></table></div>
 <p><b>Three shapes of day,</b> the same three as in <a href="academics.html#reading">How to study psychiatry</a>. On a heavy duty day, ten minutes: five viva cards, aloud. On an ordinary day, thirty minutes: one timed answer, checked against the guide. With protected time, sixty to ninety minutes: one long case aloud with the timer, or one section of a paper.</p>
 <p><b>Ask a senior who sat last year three things.</b> What was put in front of you that you had never practised? What took longer than you expected? What would you not spend time on again?</p>
-<h4 style="margin-top:18px">In the hall, when your mind goes blank</h4>
+<h4 data-cid="cebd2a99" style="margin-top:18px">In the hall, when your mind goes blank</h4>
 <ul>
 <li>"May I take a moment?" is a fair thing to say.</li>
 <li>Say what you do know, and where your knowledge stops.</li>
@@ -192,16 +191,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="field"><label for="wPlan">Your two-minute plan: the headings</label><textarea id="wPlan" style="min-height:80px"></textarea></div>
 <div class="row"><button type="button" class="primary" id="wGo">Start the clock</button><span class="wclock" id="wClock" role="timer" aria-live="off"></span></div>
 <p class="small muted">Write on paper, as you will in the exam. Then mark it here.</p>
-<h3>Mark your answer</h3>
+<h3 data-cid="e4bc4ce6">Mark your answer</h3>
 <div id="wRub"></div>
 <p id="wScore" class="small" aria-live="polite"></p>
-<h4 style="margin:14px 0 4px">Why did I lose marks?</h4>
+<h4 data-cid="bbcdad50" style="margin:14px 0 4px">Why did I lose marks?</h4>
 <div id="wErr" class="checks"></div>
 <div class="field" style="margin-top:10px"><label for="wNote">One thing to do differently next time</label><input id="wNote"></div>
 <div class="row"><button type="button" class="primary" id="wSave">Save to my answer notebook</button><button type="button" id="wReset">Clear</button></div>
 </div>
 <div class="stack">
-<div class="panel"><h3 style="margin-top:0">What examiners look for</h3><ul>
+<div class="panel"><h3 data-cid="1b8b288a" style="margin-top:0">What examiners look for</h3><ul>
 <li>Answer only what is asked, with depth in proportion to the marks.</li>
 <li>Give each question time by its marks, and leave none unanswered.</li>
 <li>Plan before an essay answer; use headings, bullet points, tables and flowcharts.</li>
@@ -209,8 +208,8 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Bring in recent literature and current Indian practice.</li>
 </ul><p class="small muted" style="margin:0">Paraphrased from Subramanyam and Kamath, chapter 10, in <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2021/04/Prespective_of_psychiatry_trainning.pdf" target="_blank" rel="noopener">Perspectives in Psychiatry Training</a>.</p></div>
 <div class="panel" id="wNotebook"></div>
-<details class="panel"><summary><b>Every command word, with a skeleton</b></summary><div id="wCmds"></div></details>
-<details class="frames" style="margin-top:10px"><summary><b>Every kind of topic, with what a complete answer covers</b></summary><div><p class="muted" style="max-width:76ch">The command word decides the shape of an answer; the kind of topic decides what it must contain. Use these as a check after you plan, not as a script: cut what the marks do not call for. They are headings, not answers.</p><div class="framegrid"><div class="frame"><h4>A disorder</h4><ol><li>Definition, and where it sits in ICD-11 and DSM-5-TR</li><li>How common it is, with Indian figures where they exist</li><li>Causes: biological, psychological and social</li><li>Clinical features and course</li><li>Assessment, and the differential diagnosis</li><li>Management: acute and long term; biological, psychological and social</li><li>Prognosis</li><li>Special groups: children, older people, pregnancy</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> Indian figures, the differential diagnosis and the prognosis.</p></div><div class="frame"><h4>A medicine</h4><ol><li>Class and mechanism</li><li>The pharmacokinetics that matter in practice</li><li>Uses: approved, and the evidence for others</li><li>Starting and monitoring it (take doses from a current formulary, not from memory)</li><li>Adverse effects, common and serious</li><li>Interactions</li><li>Special groups: pregnancy, older people, liver and kidney disease</li><li>Availability and cost in India</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> monitoring, special groups and cost.</p></div><div class="frame"><h4>A symptom or a sign</h4><ol><li>What it is, in a precise description</li><li>Its forms</li><li>Where it occurs: psychiatric and medical causes</li><li>How to elicit it, and what to ask</li><li>How to tell it from what it resembles</li><li>What it means for diagnosis and management</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> the medical causes and how to elicit it.</p></div><div class="frame"><h4>A law or an ethical question</h4><ol><li>The law and the sections that apply, by number</li><li>Whom it applies to</li><li>What it asks of the psychiatrist, step by step, with any forms and time limits</li><li>The patient's rights</li><li>Problems in practice, and criticisms</li><li>A short example</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> section numbers, time limits and the patient's rights. Check the current text of the law.</p></div><div class="frame"><h4>A rating scale or an investigation</h4><ol><li>What it measures, and in whom</li><li>Who gives it and how long it takes</li><li>Scoring and cut-offs, with their source</li><li>Reliability and validity, and any validation in India</li><li>Uses and limits</li><li>Whether it needs a licence</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> Indian validation, the limits and the licence.</p></div><div class="frame"><h4>A psychotherapy</h4><ol><li>The theory behind it</li><li>Whom it suits, and whom it does not</li><li>Its structure: sessions and phases</li><li>Its core techniques</li><li>The evidence</li><li>Adapting it in India</li><li>The training and supervision it needs</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> whom it does not suit, and adaptation in India.</p></div><div class="frame"><h4>A research or statistics idea</h4><ol><li>Definition</li><li>When it is used</li><li>How it is calculated or read, with a small worked example</li><li>Its assumptions</li><li>Common misreadings</li><li>An example from a psychiatry paper</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> the worked example and the misreadings.</p></div><div class="frame"><h4>A service or a programme</h4><ol><li>The problem it addresses, with figures</li><li>Its history and the policy behind it</li><li>Its parts, and how it works on the ground</li><li>What it has achieved, by the evidence</li><li>Gaps and criticisms</li><li>What a psychiatrist can do in it</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> the gaps, and the psychiatrist's part.</p></div></div><h4 style="margin-top:14px">Before you hand it in</h4><ul class="pcticks"><li>Does every heading earn marks for this question?</li><li>Is there one Indian fact, figure or law where it belongs?</li><li>Have I left out what I am unsure of, rather than guessed?</li><li>Would the examiner know what I would do with the patient?</li></ul></div></details>
+<details class="panel"><summary data-cid="90530040"><b>Every command word, with a skeleton</b></summary><div id="wCmds"></div></details>
+<details class="frames" style="margin-top:10px"><summary data-cid="30b2026c"><b>Every kind of topic, with what a complete answer covers</b></summary><div><p class="muted" style="max-width:76ch">The command word decides the shape of an answer; the kind of topic decides what it must contain. Use these as a check after you plan, not as a script: cut what the marks do not call for. They are headings, not answers.</p><div class="framegrid"><div class="frame"><h4 data-cid="3deaa320">A disorder</h4><ol><li>Definition, and where it sits in ICD-11 and DSM-5-TR</li><li>How common it is, with Indian figures where they exist</li><li>Causes: biological, psychological and social</li><li>Clinical features and course</li><li>Assessment, and the differential diagnosis</li><li>Management: acute and long term; biological, psychological and social</li><li>Prognosis</li><li>Special groups: children, older people, pregnancy</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> Indian figures, the differential diagnosis and the prognosis.</p></div><div class="frame"><h4 data-cid="8ae32a98">A medicine</h4><ol><li>Class and mechanism</li><li>The pharmacokinetics that matter in practice</li><li>Uses: approved, and the evidence for others</li><li>Starting and monitoring it (take doses from a current formulary, not from memory)</li><li>Adverse effects, common and serious</li><li>Interactions</li><li>Special groups: pregnancy, older people, liver and kidney disease</li><li>Availability and cost in India</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> monitoring, special groups and cost.</p></div><div class="frame"><h4 data-cid="36aab799">A symptom or a sign</h4><ol><li>What it is, in a precise description</li><li>Its forms</li><li>Where it occurs: psychiatric and medical causes</li><li>How to elicit it, and what to ask</li><li>How to tell it from what it resembles</li><li>What it means for diagnosis and management</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> the medical causes and how to elicit it.</p></div><div class="frame"><h4 data-cid="528d5572">A law or an ethical question</h4><ol><li>The law and the sections that apply, by number</li><li>Whom it applies to</li><li>What it asks of the psychiatrist, step by step, with any forms and time limits</li><li>The patient's rights</li><li>Problems in practice, and criticisms</li><li>A short example</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> section numbers, time limits and the patient's rights. Check the current text of the law.</p></div><div class="frame"><h4 data-cid="8c43b118">A rating scale or an investigation</h4><ol><li>What it measures, and in whom</li><li>Who gives it and how long it takes</li><li>Scoring and cut-offs, with their source</li><li>Reliability and validity, and any validation in India</li><li>Uses and limits</li><li>Whether it needs a licence</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> Indian validation, the limits and the licence.</p></div><div class="frame"><h4 data-cid="96ec3b70">A psychotherapy</h4><ol><li>The theory behind it</li><li>Whom it suits, and whom it does not</li><li>Its structure: sessions and phases</li><li>Its core techniques</li><li>The evidence</li><li>Adapting it in India</li><li>The training and supervision it needs</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> whom it does not suit, and adaptation in India.</p></div><div class="frame"><h4 data-cid="0284bb94">A research or statistics idea</h4><ol><li>Definition</li><li>When it is used</li><li>How it is calculated or read, with a small worked example</li><li>Its assumptions</li><li>Common misreadings</li><li>An example from a psychiatry paper</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> the worked example and the misreadings.</p></div><div class="frame"><h4 data-cid="744ffbcc">A service or a programme</h4><ol><li>The problem it addresses, with figures</li><li>Its history and the policy behind it</li><li>Its parts, and how it works on the ground</li><li>What it has achieved, by the evidence</li><li>Gaps and criticisms</li><li>What a psychiatrist can do in it</li></ol><p class="small muted" style="margin:6px 0 0"><b>Often left out:</b> the gaps, and the psychiatrist's part.</p></div></div><h4 data-cid="d7e13882" style="margin-top:14px">Before you hand it in</h4><ul class="pcticks"><li>Does every heading earn marks for this question?</li><li>Is there one Indian fact, figure or law where it belongs?</li><li>Have I left out what I am unsure of, rather than guessed?</li><li>Would the examiner know what I would do with the patient?</li></ul></div></details>
 </div>
 </div>
 <p class="small muted" style="margin-top:14px">Lost marks for the same reason twice? Note it in your <a href="#mistakes">mistake notebook</a>.</p>
@@ -223,7 +222,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="grid2" style="align-items:start">
 <div class="panel" id="cdRev" aria-live="polite"></div>
 <form class="panel" id="cdAdd" novalidate>
-<h3 style="margin-top:0" id="cdAddH">Add a card</h3>
+<h3 data-cid="bd8a5b42" style="margin-top:0" id="cdAddH">Add a card</h3>
 <div class="field"><label for="cdQ">Question</label><textarea id="cdQ" style="min-height:70px"></textarea></div>
 <div class="field"><label for="cdA">Answer<span class="hint">Your own words. Check it against a textbook as you write it.</span></label><textarea id="cdA" style="min-height:90px"></textarea></div>
 <div class="field" style="max-width:220px"><label for="cdTag">For</label><select id="cdTag"><option>Paper I</option><option>Paper II</option><option>Paper III</option><option>Paper IV</option><option>Clinical and viva</option><option>Other</option></select></div>
@@ -231,7 +230,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row"><button type="submit" class="primary" id="cdSave">Add the card</button><button type="button" id="cdCancel" hidden>Cancel</button></div>
 </form>
 </div>
-<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">All my cards</h3><div id="cdAll"></div>
+<div class="panel" style="margin-top:16px"><h3 data-cid="3edf15b0" style="margin-top:0">All my cards</h3><div id="cdAll"></div>
 <div class="row" style="margin-top:12px"><button type="button" class="small" id="cdOut">Save my cards as a file</button><button type="button" class="small" id="cdIn">Add cards from a file</button><input type="file" id="cdFile" accept=".json,application/json" hidden aria-label="Add cards from a file"></div>
 <p class="small muted" style="margin-bottom:0">Cards are kept only in this browser. A batchmate's file adds their cards to yours, starting from the first box. The answers are the writer's own: check them. No patient details on a card.</p></div>
 <p class="small muted">Why this works, and how to space your study: <a href="academics.html#reading">How to study</a>.</p>
@@ -244,7 +243,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="note" style="max-width:80ch"><p style="margin:0">When you miss a viva card, a loop question or one of your own cards, the toolkit asks why. Those answers are kept here, and you can add notes by hand. A note is about one answer on one day. It says nothing about your ability, and nobody else sees it. The count covers the last 30 days. This notebook is for learning: an error that affected a patient goes to your senior, not here.</p></div>
 <div class="grid2" style="align-items:start;margin-top:16px">
 <form class="panel" id="msAdd" novalidate>
-<h3 style="margin-top:0">Add a note</h3>
+<h3 data-cid="52a23634" style="margin-top:0">Add a note</h3>
 <div class="field"><label for="msSrc">Where it happened</label><select id="msSrc"><option>A question card</option><option>A written answer</option><option>A viva or case presentation</option><option>A seminar or journal club</option><option>A mock examination</option><option>Something else</option></select></div>
 <fieldset style="border:0;padding:0;margin:0 0 12px"><legend style="font-weight:600;padding:0;margin-bottom:4px">Why did it go wrong?</legend><div id="msKinds"></div></fieldset>
 <div class="field"><label for="msTopic">Topic<span class="hint">Optional. A few words. Never a patient's name or number.</span></label><input id="msTopic" type="text" maxlength="80"></div>
@@ -253,7 +252,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </form>
 <div class="panel" id="msOut" aria-live="polite"></div>
 </div>
-<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">My notes</h3><div id="msAll"></div></div>
+<div class="panel" style="margin-top:16px"><h3 data-cid="867de071" style="margin-top:0">My notes</h3><div id="msAll"></div></div>
 <div data-stamp></div>
 </section>
 
@@ -261,14 +260,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2 style="margin-top:12px">Share and import</h2>
 <div class="grid2" style="align-items:start">
 <div class="panel kit">
-<h3>How IToP builds the national atlas</h3>
+<h3 data-cid="b4d41958">How IToP builds the national atlas</h3>
 <ol>
 <li>Members add their university's papers here, or in the spreadsheet template.</li>
 <li>Each member exports a spreadsheet and sends it to the IToP coordinator.</li>
 <li>The coordinator merges them into one master file and checks the tags.</li>
 <li>Residents load the master file here. Nothing is uploaded from this page.</li>
 </ol>
-<h3>Rules</h3>
+<h3 data-cid="6e98582c">Rules</h3>
 <ul>
 <li>Share only papers that your university gave to candidates or published.</li>
 <li>Copy the question exactly, without examiners' names or seal numbers.</li>
@@ -277,10 +276,10 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row"><button type="button" id="cTemplate">Download the spreadsheet template</button></div>
 </div>
 <div class="panel stack">
-<h3 style="margin:0">Export your questions</h3>
+<h3 data-cid="34a42a88" style="margin:0">Export your questions</h3>
 <p style="margin:0" id="cCount"></p>
 <div class="row"><button type="button" class="primary" id="cExport">Download as spreadsheet (CSV)</button><button type="button" id="cCopy">Copy as text</button></div>
-<h3 style="margin:10px 0 0">Import a file</h3>
+<h3 data-cid="db136e4c" style="margin:10px 0 0">Import a file</h3>
 <p class="small muted" style="margin:0">A CSV in the template's columns, or the IToP master file. Duplicates are skipped.</p>
 <input type="file" id="cFile" accept=".csv,text/csv" aria-label="Choose a spreadsheet of questions to load">
 <p class="small" id="cMsg" role="status"></p>
@@ -291,19 +290,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.53. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.52"></script>
-<script src="core.js?v=0.52"></script>
-<script src="shell.js?v=0.52"></script>
-<script src="learn.js?v=0.52"></script>
-<script src="curriculum.js?v=0.52"></script>
-<script src="atlas.js?v=0.52"></script>
-<script src="mistakes.js?v=0.52"></script>
-<script src="cards.js?v=0.52"></script>
-<script src="notebook.js?v=0.52"></script>
+<script src="config.js?v=0.53"></script>
+<script src="core.js?v=0.53"></script>
+<script src="shell.js?v=0.53"></script>
+<script src="learn.js?v=0.53"></script>
+<script src="curriculum.js?v=0.53"></script>
+<script src="atlas.js?v=0.53"></script>
+<script src="mistakes.js?v=0.53"></script>
+<script src="cards.js?v=0.53"></script>
+<script src="notebook.js?v=0.53"></script>
 </body>
 </html>

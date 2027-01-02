@@ -11,7 +11,7 @@
   var HELD = !!(D.CFG && D.CFG.withhold);
   function boxOf(id) {
     var b = $(id); if (!b) return null;
-    if (HELD) { b.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; return null; }
+    if (HELD) { b.innerHTML = '<p class="note">This copy of the toolkit holds this part back.</p>'; return null; }
     b.classList.add('x36'); b.classList.add('x37'); b.classList.add('x38'); b.classList.add('x40'); return b;
   }
   function printOnly(el) {
@@ -49,7 +49,7 @@
       return '<div class="sheet38"><h2>Poster check, before you print</h2><p class="s38top">Tick each line with someone who has not seen the poster. A line you cannot tick is the next thing to change.</p>' +
         '<table class="t38"><thead><tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col">Yes</th></tr></thead><tbody>' + CHECK.map(function (t, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(t) + '</td><td></td></tr>'; }).join('') + '</tbody></table>' +
         '<p class="s38top"><b>For an e-poster as well:</b> the shape and file type the organisers asked for; nothing that moves; the file under their size limit; opened full screen on a laptop before it was sent.</p>' +
-        '<p class="s38foot">From Department Without Walls, PG Edition: A poster and an oral paper. Not yet checked by a second teacher. The conference\'s own instructions come first.</p></div>';
+        '<p class="s38foot">From Department Without Walls, PG Edition: A poster and an oral paper. The conference\'s own instructions come first.</p></div>';
     }
     var BODY = [
       function () {
@@ -171,7 +171,7 @@
       var name = KIND.filter(function (k) { return k[0] === kind; })[0][1];
       return '<div class="sheet38"><h2>' + esc(name) + ': the plan, worked back from the day</h2><p class="s38top">A starting list. Your institution\'s procedures, your society\'s rules and your state council\'s requirements come first.</p>' +
         '<table class="t38"><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Done</th></tr></thead><tbody>' + plan().map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2].replace(/<a [^>]*>|<\/a>/g, '') + '</td><td></td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="s38foot">From Department Without Walls, Faculty Edition: Organising a CME or a conference. Not yet checked by a second teacher.</p></div>';
+        '<p class="s38foot">From Department Without Walls, Faculty Edition: Organising a CME or a conference.</p></div>';
     }
     function runSheet() {
       var r = ''; for (var i = 0; i < 14; i++) r += '<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>';
@@ -260,7 +260,7 @@
       return '<div class="sheet38"><h2>Six questions about one conflict</h2><p class="s38top"><b>An invented conflict.</b> ' + esc(CASE) + '</p><p class="s38top">Keep the six apart. Twenty minutes. Use this invented case: a real dispute between people in the room does not belong on this sheet.</p>' +
         '<table class="t38"><thead><tr><th scope="col">Question</th><th scope="col">Ask</th><th scope="col">What the group said</th></tr></thead><tbody>' + Q.map(function (q) { return '<tr><td><b>' + esc(q[0]) + '</b></td><td>' + esc(q[1]) + '</td><td style="width:38%">&nbsp;<br>&nbsp;</td></tr>'; }).join('') + '</tbody></table>' +
         '<p class="s38top"><b>Then choose a route for each part:</b> ' + ROUTES.map(function (r) { return esc(r[0].charAt(0).toLowerCase() + r[0].slice(1)); }).join('; ') + '. Not every conflict is for mediation.</p><p class="s38top"><b>Last question:</b> where is the patient, or the thesis, in all this?</p>' +
-        '<p class="s38foot">From Department Without Walls, Faculty Edition: Safe Learning, Repair. Fictional. Not yet checked by a teacher.</p></div>';
+        '<p class="s38foot">From Department Without Walls, Faculty Edition: Safe Learning, Repair. Fictional.</p></div>';
     }
     box.innerHTML = card('One teacher, several relationships', '<p>To one resident you may be, at the same time, the clinician who supervises their patients, their teacher, their examiner, the person who approves their leave, their thesis guide and the person who will one day write their reference. A disagreement in any one of these can feel dangerous in all of them.</p><p>So a resident who will not disagree with you about a diagnosis may not be avoiding the diagnosis. They may be protecting an assessment, a thesis or a week of leave. It helps to say which chair you are speaking from, and to say it only when it is true: "I am asking as your teacher. This does not go into your assessment."</p>', true) +
       card('An invented conflict', '<p>' + esc(CASE) + '</p><p class="small fict">Fictional, and written for teaching.</p>') +
@@ -286,7 +286,7 @@
         (who !== 'tea' ? one('For the resident who is leaving', RES) : '') + (who !== 'res' ? one('For the teacher', TEA) : '') +
         '<p class="s38top" style="font-style:italic">' + esc(LINE) + '</p><p class="s38foot">From Department Without Walls. Proposed in a note the author brought on 29 December 2026. No department has run it yet.</p></div>';
     }
-    box.innerHTML = card('The Long Round: a story in three minutes', '<p>' + (FAC ? 'A first-year resident is presenting a follow-up in a crowded OPD in Bengaluru, and you have time for one more question. Then ten years pass.' : 'You are a first-year resident in a crowded OPD in Bengaluru, with time for one more question. Then ten years pass.') + ' It can be read from the resident\'s chair or the teacher\'s, alone or with a colleague, and it has a page for running it in a group. Anyone may pass. Nothing is typed, scored or kept.</p><p><a href="longround.html"><b>Open The Long Round</b></a></p><p class="small muted">A working prototype made with an AI tool and brought by the author on 29 December 2026, placed here as it came, with its own look. Fictional. Not yet checked by a teacher.</p>', true) +
+    box.innerHTML = card('The Long Round: a story in three minutes', '<p>' + (FAC ? 'A first-year resident is presenting a follow-up in a crowded OPD in Bengaluru, and you have time for one more question. Then ten years pass.' : 'You are a first-year resident in a crowded OPD in Bengaluru, with time for one more question. Then ten years pass.') + ' It can be read from the resident\'s chair or the teacher\'s, alone or with a colleague, and it has a page for running it in a group. Anyone may pass. Nothing is typed, scored or kept.</p><p><a href="longround.html"><b>Open The Long Round</b></a></p><p class="small muted">A working prototype made with an AI tool and brought by the author on 29 December 2026, placed here as it came, with its own look. Fictional.</p>', true) +
       '<h4 style="margin:18px 0 8px">The last grand round</h4>' +
       card('', '<p>' + (FAC ? 'On a batch\'s last day, one protected hour. Each graduating resident is invited to answer five questions, and each teacher five of their own.' : 'On your last day in the department, one protected hour and five questions.') + ' Answer in private, or share what you choose. Nothing is handed in, nothing is marked, and nothing goes into a portfolio.</p>' +
         '<p><b>' + (FAC ? 'For the resident who is leaving' : 'Five questions') + '</b></p><ol class="l38">' + RES.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' +
@@ -296,3 +296,4 @@
     wire(box, function (a, n) { if (a === 'print') { var s = $('lgrSheet40'); s.innerHTML = sheet(n === 2 ? 'both' : n === 1 ? 'tea' : 'res'); printOnly(s); } });
   })();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['more40.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

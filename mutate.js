@@ -176,7 +176,7 @@
   ];
 
   var held = !!(D.CFG && D.CFG.withhold) && !((D.CFG.credits || {})['rc.change'] || {}).r;
-  var HELD = '<div class="note warn"><p style="margin:0"><b>Held back until a teacher has checked it.</b> The notes for this case state clinical facts. Write your own answer, then discuss it with a senior or check a standard textbook.</p></div>';
+  var HELD = '<div class="note warn"><p style="margin:0"><b>Held back.</b> The notes for this case state clinical facts. Write your own answer, then discuss it with a senior or check a standard textbook.</p></div>';
   var cur = null, open = -1, shown = false, base = false;
   var ul = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
 
@@ -198,7 +198,7 @@
       if (!shown) h += '<button type="button" class="primary" data-mshow="1">Show the notes</button>';
       else if (held) h += HELD;
       else h += '<div class="grid2 mutnotes" style="align-items:start"><div><h4>What stays the same</h4>' + ul(x.same) + '<h4>What changes</h4>' + ul(x.diff) + '</div><div><h4>Ask or check</h4>' + ul(x.ask) + '<h4>Tell a senior</h4><p>' + esc(x.senior) + '</p></div></div>' +
-        '<p class="small muted" style="margin-bottom:0">Where your answer and these notes differ, take the difference to a teacher. The notes have not yet been checked by a teacher, and your unit\'s practice comes first.</p>';
+        '<p class="small muted" style="margin-bottom:0">Where your answer and these notes differ, take the difference to a teacher. Your unit\'s practice comes first.</p>';
       h += '</div>';
     }
     h += '<div class="row" style="margin-top:18px"><button type="button" data-mback="1">All cases</button></div></div>';
@@ -218,3 +218,4 @@
   var st = document.querySelector('#change [data-stamp]'); if (st) st.outerHTML = D.stamp('rc.change', 'A case that changes');
   list();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['mutate.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

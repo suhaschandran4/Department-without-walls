@@ -9,10 +9,10 @@
   var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
   var HELD = !!(D.CFG && D.CFG.withhold);
   var stopId = function (what) { return !!(D.idStop && D.idStop(what)); };
-  var NOTE = '<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>';
+  var NOTE = '<p class="small fict">Fictional, and written for teaching.</p>';
   function boxOf(id) {
     var b = $(id); if (!b) return null;
-    if (HELD) { b.innerHTML = '<p class="note">This exercise is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; return null; }
+    if (HELD) { b.innerHTML = '<p class="note">This copy of the toolkit holds this exercise back.</p>'; return null; }
     return b;
   }
   function focusHead(box) { var h = box.querySelector('h4'); if (!h) return; h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} if (box.scrollIntoView) { var r = box.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.6) box.scrollIntoView({ block: 'start' }); } }
@@ -41,7 +41,7 @@
     var det = function (t, b) { return '<details class="rxd" style="margin:8px 0"><summary>' + t + '</summary><div style="padding-top:6px">' + b + '</div></details>'; };
     var HOW = '<ol><li>Read the shared brief aloud. Take a first position together. The chair can speak last.</li><li>One person on each chair reads their own card in silence. With two people, the second also takes Chair C. Alone, take all three.</li><li>Each reader chooses one line. The other lines stay private until the end. The team can reopen one card before reaching a provisional conclusion.</li><li>Compare the chosen lines with the full evidence and say a better summary aloud. Anyone may pass or watch. Use a different case next time.</li></ol><p class="small muted">The one-line limit is a teaching device. In real care, share everything relevant through the proper channels and raise a concern at once.</p>';
     function sheet(d, i) {
-      return '<h3 style="margin:0 0 2px">Three Chairs, case ' + (i + 1) + ': ' + esc(d.title) + '</h3><p class="small">' + esc(d.area) + '. A fictional teaching case. Department Without Walls. Not yet checked by a teacher.</p>' +
+      return '<h3 style="margin:0 0 2px">Three Chairs, case ' + (i + 1) + ': ' + esc(d.title) + '</h3><p class="small">' + esc(d.area) + '. A fictional teaching case. Department Without Walls.</p>' +
         '<p><b>Read together.</b> ' + esc(d.brief) + '</p><p><b>Proposed summary.</b> "' + esc(d.draft) + '"</p><p>Keep, revise or withhold judgement? Give each reader one private slip. Each shares one line. Reopen one slip if needed. ' + esc(d.query) + ' Say it aloud before uncovering the last strip.</p>' +
         d.roles.map(function (v, j) { return '<div style="border-top:1px dashed #999;padding-top:8px;margin-top:10px"><h4 style="margin:0 0 4px">Chair ' + L[j] + ': ' + esc(v[0]) + '</h4><ol style="margin:0">' + v.slice(3).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol></div>'; }).join('') +
         '<div style="border-top:2px solid #000;padding-top:8px;margin-top:14px"><h4 style="margin:0 0 4px">For whoever is leading: keep covered until the end</h4><p>Read the three full slips aloud. Discuss lines ' + d.roles.map(function (v, j) { return L[j] + (v[2] + 1); }).join(', ') + '. Which details reached the group? Say the sentence again.</p><p><b>One possible wording.</b> ' + esc(d.example) + '</p><p><b>Change the circumstances.</b> ' + esc(d.challenge) + '</p><p><b>Listen for.</b> ' + esc(d.teacher) + '</p></div>';
@@ -422,7 +422,7 @@
           '<li><b>Your senior.</b> You rang your senior on ' + CALLS.filter(function (c) { return S.c[c.id].f.n; }).length + ' of the 6 calls. Most seniors would want to hear, that night, about the lithium call, the man who cannot consent, and the shouting man before any medicine or holding.' + (CALLS.some(function (c) { return c.senior && !S.c[c.id].f.n; }) ? ' One or more of those was not phoned through.' : '') + '</li>' +
           '<li><b>While they waited.</b> ' + (CALLS.filter(function (c) { return Object.keys(S.c[c.id].dev).length; }).length ? (function (n) { return n === 1 ? 'One call' : n + ' calls'; })(CALLS.filter(function (c) { return Object.keys(S.c[c.id].dev).length; }).length) + ' developed while waiting. A short instruction by phone, with a time, is what holds a call safely until you can come.' : 'No call developed while it waited: each had an instruction or a visit in time.') + '</li>' +
           '<li><b>Written down.</b> Notes for ' + CALLS.filter(function (c) { return S.c[c.id].f.d; }).length + ' of 6. A note written at the time carries the times; a note written at dawn carries what you remember.</li></ul>' +
-          '<p class="small muted">There is no score. Speed is not the point: the same night finished faster with a guessed dose is a worse night. One teacher\'s order may differ from another\'s, and this page has not yet been checked by a teacher: take your night to a senior and ask what they would have done first.</p>' +
+          '<p class="small muted">There is no score. Speed is not the point: the same night finished faster with a guessed dose is a worse night. One teacher\'s order may differ from another\'s: take your night to a senior and ask what they would have done first.</p>' +
           '<div class="row"><button type="button" class="primary" data-nd="reset">Do the night again</button><button type="button" class="small" data-nd="copy">Copy my night to discuss</button></div>';
       }
       box.innerHTML = '<div class="sim35">' + h + '</div>'; if (move) focusHead(box);
@@ -516,7 +516,7 @@
           Object.keys(DIM).map(function (k) { return Z.N[k].length ? '<p style="margin:12px 0 4px"><b>' + DIM[k] + '</b></p><ul>' + Z.N[k].map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : ''; }).join('') +
           '<details class="rxd" style="margin-top:10px"><summary>Your eight choices</summary><ol>' + EV.map(function (e, i) { return '<li>' + esc(e[0]) + ' <b>' + esc(e[2][S.pick[i]][0]) + '.</b></li>'; }).join('') + '</ol></details>' +
           '<p style="margin:12px 0 4px"><b>Three questions to end on</b></p><ol><li>Which of the things put off would reach a resident first?</li><li>Whose extra hours did nobody agree to?</li><li>Which of these eight has happened in your own department, and what was done?</li></ol>' +
-          '<p class="small muted">A different head of department could defend different choices, and every option here has a cost. Not yet checked by a teacher.</p><div class="row"><button type="button" class="primary" data-dp="again">Run it again, choosing differently</button><button type="button" class="small" data-dp="copy">Copy the outcome to discuss</button></div>';
+          '<p class="small muted">A different head of department could defend different choices, and every option here has a cost.</p><div class="row"><button type="button" class="primary" data-dp="again">Run it again, choosing differently</button><button type="button" class="small" data-dp="copy">Copy the outcome to discuss</button></div>';
       }
       box.innerHTML = '<div class="sim35">' + h + '</div>'; if (move) focusHead(box);
     }
@@ -538,3 +538,4 @@
     var stamp = host.querySelector(':scope > [data-stamp]'); if (stamp) host.insertBefore(p, stamp); else host.appendChild(p);
   })();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['sims35.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

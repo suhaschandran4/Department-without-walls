@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="new">
+<html data-v53="0.53" lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -13,12 +13,12 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.52">
+<link rel="stylesheet" href="styles.css?v=0.53">
 <noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
 <script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
-(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
-addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;var n=t.src.split('/').pop().split('?')[0];if(n!=='notebook.js')M.push(n);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){if(b.hasAttribute('data-whole53')&&window.DWW)return;b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -62,7 +62,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="debrief" hidden data-h="20f1c497ae">
 <!-- x34:afterclinic -->
 <div class="ad" id="afterclinic">
-<h3 style="margin-top:14px">After the clinic: what will I do next time? <span class="clock">20 seconds to 3 minutes</span></h3>
+<h3 data-cid="bf299a6b" style="margin-top:14px">After the clinic: what will I do next time? <span class="clock">20 seconds to 3 minutes</span></h3>
 <p class="muted" style="max-width:76ch">Choose one moment from today. An ordinary follow-up visit is enough. Think it through, say it to a colleague in private, or use a fictional example. No writing is needed, and nothing here is a score.</p>
 <div class="note warn adfirst"><b>First, finish the clinical work.</b> If care, safety, a result, a report or a handover is unresolved, stop here. Use the clinical team and your hospital's own system now, and come back to the learning when it is safe.</div>
 <div id="adFollow" aria-live="polite"></div>
@@ -97,7 +97,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </details>
 <div id="adCarry"></div>
 <details class="rxd"><summary>No moment comes to mind? Four fictional visits to practise on</summary>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <p style="max-width:76ch">Read the first line. Decide what you would ask before you open the example. The example is one possible opening, not the answer. Practise it in the language of the interview.</p>
 <div class="exch"><p class="who">General adult psychiatry</p><p class="said">"I sleep much better, but I still cannot go to work."</p><details><summary>One possible opening</summary><p>One symptom has improved. The person's account leaves work, daily functioning and the reasons for the gap open.</p><p class="ask">"What happens on a morning when you plan to go back?"</p></details></div>
 <div class="exch"><p class="who">Child and adolescent psychiatry</p><p class="said">"The teacher says things are better."</p><details><summary>One possible opening</summary><p>Find out what changed at school. Make room for the young person's own account, in a way of communicating and a setting that suit them.</p><p class="ask">"What is easier at school now? What still takes a lot of effort?"</p></details></div>
@@ -105,7 +105,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="exch"><p class="who">Community and district posting</p><p class="said">"Yes, I will come for the follow-up."</p><details><summary>One possible opening</summary><p>An intention and an arrangement that can work are different things. Let the person name any practical difficulty.</p><p class="ask">"What would the journey here involve for you?"</p></details></div>
 </details>
 <details class="rxd"><summary>A week later: a different problem, the same principle</summary>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <p style="max-width:76ch">A caregiver reports that an adult has taken up all the household tasks again. The person says: "It takes everything I have, and I am exhausted afterwards."</p>
 <p style="max-width:76ch">Which part of last week's lesson still applies? What would you ask about now?</p>
 <details><summary>What to listen for</summary><p style="max-width:76ch">Three different things: that a task was completed, the effort it took, and what the person values. A report that someone "is doing everything again" answers only the first.</p></details>
@@ -128,7 +128,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <!-- /x34:afterclinic -->
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="dbForm" novalidate>
-<h3>Two questions before you leave <span class="clock">about 2 min</span></h3>
+<h3 data-cid="67301ad4">Two questions before you leave <span class="clock">about 2 min</span></h3>
 <div id="dbLast"></div>
 <div class="field" style="margin-top:12px"><label for="dbQ">One thing I could not answer, or did not fully understand, today</label><textarea id="dbQ" style="min-height:76px" placeholder="For example: why was lorazepam tried before ECT?"></textarea></div>
 <div class="field"><label for="dbA">One thing I will do differently tomorrow</label><textarea id="dbA" style="min-height:64px" placeholder="For example: ask about substance use before I present"></textarea></div>
@@ -136,7 +136,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <button class="primary" type="submit">Save</button>
 </form>
 <div class="panel">
-<h3>Why two questions</h3>
+<h3 data-cid="d978af00">Why two questions</h3>
 <p>A question you could not answer on rounds is the best thing to read about tonight, because you already care about the answer. Saved here, it is matched to a kit, stays on your list until you close it, and goes into a file of your own questions and answers that you keep after residency.</p>
 <p class="small muted" style="margin-bottom:0">This is private reflection for learning. It is kept only in this browser. A patient safety incident still goes to your consultant and your hospital's reporting system.</p>
 </div>
@@ -146,19 +146,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="dbDone"></div>
 <div class="row noprint" style="margin-top:14px"><button type="button" id="dbWord">Download my questions and answers</button><button type="button" id="dbCopy">Copy the questions to ask</button></div>
 <div class="panel basics" id="basic" style="margin-top:26px;max-width:860px">
-<h3 style="margin-top:0">No question is too basic</h3>
+<h3 data-cid="f5617bb8" style="margin-top:0">No question is too basic</h3>
 <p class="muted" style="margin-top:0">Every resident has a question they think they should already know the answer to. These are common ones, each with a place to start. Nobody sees which you open.</p>
 <div id="bqList"></div>
 <p class="small muted" style="margin:12px 0 0">Yours is not here? Write it in the box at the top of this page. It stays private, and it will show you where to look. Batch Circles and the Open Clinic take basic questions too.</p>
 </div>
-<h3 style="margin-top:26px" id="comeback">Come back to this</h3>
+<h3 data-cid="2e2a8e38" style="margin-top:26px" id="comeback">Come back to this</h3>
 <p class="muted" style="max-width:76ch">For a patient whose story is still unfolding. Write three lines now and choose a date; on that day this page asks what actually happened, which of your assumptions held, and what you would now do differently. Over a year it shows how your judgement is calibrating.</p>
 <div id="cbBox"></div>
 <p class="small muted">Learning from what happened later follows the idea of diagnostic calibration in AHRQ's Calibrate Dx.</p><p class="small muted">Sources: Agency for Healthcare Research and Quality. Calibrate Dx: a resource to improve diagnostic decisions. Rockville (MD): AHRQ; 2022. AHRQ Publication No. 22(23)-0047-2-EF. <a href="https://www.ahrq.gov/diagnostic-safety/tools/calibrate-dx.html" target="_blank" rel="noopener">www.ahrq.gov/diagnostic-safety/tools/calibrate-dx.html</a>.</p>
 <!-- x34:firstbatch -->
-<h3 style="margin-top:26px" id="firstbatch">The first batch <span class="clock">90 seconds</span></h3>
+<h3 data-cid="1197d5a3" style="margin-top:26px" id="firstbatch">The first batch <span class="clock">90 seconds</span></h3>
 <p class="muted" style="max-width:76ch">A fictional follow-up visit. You have time for one question before you present. Each question uncovers something different, and there is no score.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 14, "The things that only patients can teach you" by Dr Nilesh Shah (pages 50 to 52), in Perspectives in Psychiatry Training (2019). Dr Shah did not write this fictional dialogue.</p>
+<p class="small fict">Fictional, and written for teaching. Adapted from chapter 14, "The things that only patients can teach you" by Dr Nilesh Shah (pages 50 to 52), in Perspectives in Psychiatry Training (2019). Dr Shah did not write this fictional dialogue.</p>
 <div class="rx">
 <p class="said">"I sleep now, doctor. My sister has taken over the first batch."</p>
 <p>Her sister smiles. "At last she can rest."</p>
@@ -194,17 +194,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <!-- /x34:firstbatch -->
 <!-- x34:fivestates -->
-<h3 style="margin-top:26px" id="fivestates">What did you not get to ask? <span class="clock">30 seconds</span></h3>
+<h3 data-cid="a7a98eb5" style="margin-top:26px" id="fivestates">What did you not get to ask? <span class="clock">30 seconds</span></h3>
 <p class="muted" style="max-width:76ch">A gap in a history has more than one kind, and a note should say which. For one thing you did not find out today, choose the state and word the note to match.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div class="x36" data-held36><div class="wrap36"><table class="t36"><thead><tr><th scope="col">State</th><th scope="col">What it means</th><th scope="col">How a note might say it</th></tr></thead><tbody><tr><td>Not asked</td><td>The question was never put.</td><td>"Not asked today."</td></tr><tr><td>Asked, and absent</td><td>The person was asked and said no, for a stated period.</td><td>"Asked today: reports none over the past week."</td></tr><tr><td>Unclear</td><td>The question was put, and the answer could be read more than one way.</td><td>"Asked; the answer was unclear."</td></tr><tr><td>Declined</td><td>The person chose not to answer.</td><td>"Asked; preferred not to say today."</td></tr><tr><td>Not possible in this setting</td><td>It could not be assessed this way: by phone, without an interpreter, or with family in the room.</td><td>"Could not be assessed: seen with family present."</td></tr></tbody></table></div>
 <p class="small" style="max-width:76ch">Silence in a note is not a negative finding. To see how the questions you chose shaped what you heard, try <a href="cases.html#twointerviews">Two interviews</a>. Use invented wording here; a real note belongs in your hospital's record.</p>
 </div>
 <!-- /x34:fivestates -->
 <!-- x34:whatnext -->
-<h3 style="margin-top:26px" id="whatnext">Before a patient leaves your hands: four lines <span class="clock">1 min</span></h3>
+<h3 data-cid="da60780c" style="margin-top:26px" id="whatnext">Before a patient leaves your hands: four lines <span class="clock">1 min</span></h3>
 <p class="muted" style="max-width:76ch">A night admission goes to the ward. A referral goes back to medicine. A posting ends. You may never hear what happened, and a guess that is never checked teaches you nothing.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new45 class="x45">
 <p><b>Before you hand over,</b> say four things to yourself, or to the colleague who takes over:</p>
 <ol>
@@ -230,7 +228,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="feedback" hidden data-h="9d0833f392">
 <div class="grid2" style="align-items:start;margin-top:14px">
 <form class="five" id="fbForm" novalidate>
-<h3>Feedback I was given <span class="clock">about 2 min</span></h3>
+<h3 data-cid="0cd82b88">Feedback I was given <span class="clock">about 2 min</span></h3>
 <p class="small muted" style="margin:2px 0 0">Feedback is gone by the next morning unless it becomes one thing to do. Write what was said and what it was about. This page gives you places to practise, and a reminder of your own if you want one.</p>
 <div class="field" style="margin-top:12px"><label for="fbT">What was said<span class="hint">In your words or theirs. You can paste a teacher's note. No patient details.</span></label><textarea id="fbT" style="min-height:84px" placeholder="For example: the history had no timeline, and I did not ask about substance use"></textarea></div>
 <div class="fields">
@@ -252,7 +250,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <button class="primary" type="submit">Save and plan the next step</button>
 </form>
 <div class="panel" id="meet">
-<h3 style="margin-top:0">Before you meet your guide or mentor</h3>
+<h3 data-cid="d635c140" style="margin-top:0">Before you meet your guide or mentor</h3>
 <p>Ten minutes with a teacher go further when you arrive with a sheet. This one gathers what is already here: the questions you marked to ask, the feedback you are working on, your thesis stage and the dates coming up.</p>
 <div class="field"><label for="mt1">Up to three things I want from this meeting</label><input id="mt1" placeholder="For example: a decision on my sample size"></div>
 <div class="field"><input id="mt2" aria-label="A second thing I want from this meeting"></div>
@@ -270,7 +268,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row noprint" style="margin-top:14px"><button type="button" id="fbWord">Download my feedback record</button></div>
 <p class="small muted" style="margin-top:12px;max-width:76ch">Private, and saved on this device only. This is your own record for learning. It is not an assessment, and no teacher sees it unless you show it.</p>
 <!-- x34:changedplan -->
-<h3 style="margin-top:26px" id="changedplan">The consultant changed my plan <span class="clock">2 min</span></h3>
+<h3 data-cid="de194c92" style="margin-top:26px" id="changedplan">The consultant changed my plan <span class="clock">2 min</span></h3>
 <p class="muted" style="max-width:76ch">You presented a plan and it was changed. The reason is often left unsaid. Five lines turn that moment into something you can use. Say them, or write them in the feedback box above. No patient details, and do not compare consultants by name.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Ask yourself</th><th>A fictional example</th></tr></thead><tbody>
 <tr><td data-l="Ask yourself">What was my reasoning?</td><td data-l="A fictional example">I concentrated on the symptoms that had not gone.</td></tr>
@@ -280,7 +278,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <tr><td data-l="Ask yourself">What will I check next time?</td><td data-l="A fictional example">The outcome that matters most to the person.</td></tr>
 </tbody></table></div>
 <p class="small" style="max-width:76ch">If you cannot answer the third line, that is your question for the consultant: "I would like to understand what I missed when the plan changed." <a href="common.html#super">Good supervision</a> has more ways to ask.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<p class="small fict">Fictional, and written for teaching. Proposed in an outside review of this toolkit in December 2026.</p>
 <!-- /x34:changedplan -->
 </section>
 
@@ -293,7 +291,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2 style="margin-top:28px">Not logged yet</h2>
 <p class="muted" style="max-width:70ch">Common presentations you have not logged here. This is a prompt, not a score: you may have seen them before you began logging. If one has never come your way, ask for it in the right posting, or work through its loop from a kit and a reasoning case.</p>
 <div class="pick" id="lgGaps"></div>
-<h3 style="margin-top:26px" id="kinds">Beyond counting: kinds of experience</h3>
+<h3 data-cid="b193e3b0" style="margin-top:26px" id="kinds">Beyond counting: kinds of experience</h3>
 <p class="muted" style="max-width:76ch">A hundred patients with the same diagnosis can still leave gaps. For any topic you have logged, tick the kinds of experience it has given you. The ticks are kept only in this browser and go to nobody unless you send them yourself.</p>
 <div id="kdBox"></div>
 
@@ -322,9 +320,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <tr><td data-l="Subject"><b>Leave beyond the limit</b></td><td data-l="What is said">Training is extended by the same number of days. The NMC has said this applies to maternity and paternity leave and to casual leave taken in excess.</td></tr>
 <tr><td data-l="Subject"><b>Attendance</b></td><td data-l="What is said">Eighty per cent of working days is needed to sit the examination. The NMC's worked figure for a three-year course is 751 of 939 working days, after weekly days off are taken out.</td></tr>
 </tbody></table>
-<h3 style="margin-top:22px">A recommendation, not a rule</h3>
+<h3 data-cid="93b181a0" style="margin-top:22px">A recommendation, not a rule</h3>
 <p style="max-width:76ch">In 2024 the National Task Force on Mental Health and Well-being of Medical Students recommended that residents work no more than 74 hours a week and no more than 24 hours at a stretch, with one day off a week. A recommendation does not bind a college in the way a regulation does.</p>
-<h3 style="margin-top:22px">If what happens differs from what is written</h3>
+<h3 data-cid="b904539f" style="margin-top:22px">If what happens differs from what is written</h3>
 <ul><li>Keep your own simple record of duties and days off for a month. Facts are easier to discuss than feelings.</li><li>Start with your senior resident or unit head. Most roster problems are solved there.</li><li>Raise it as a batch, through your representative, and about the roster, not about a person.</li><li>If you are exhausted to the point of being unsafe with patients, say so to a senior the same day.</li></ul>
 </div>
 <p class="small muted" style="margin-top:14px">Sources: National Medical Commission. Post-Graduate Medical Education Regulations, 2023; NMC Post-Graduate Medical Education Board, answers to frequent questions on the regulations, 2024; Report of the National Task Force on Mental Health and Well-being of Medical Students. New Delhi: National Medical Commission; 2024.</p>
@@ -336,9 +334,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:74ch">The parts of residency that are learned by watching, if you are lucky: how to ask, how to disagree, what to do after a mistake. Each one has words to try and a next step.</p>
 <div id="unwOut"></div>
 <!-- x34:familymsg -->
-<h3 style="margin-top:26px" id="familymsg">The family group message <span class="clock">90 seconds</span></h3>
+<h3 data-cid="b05d95ac" style="margin-top:26px" id="familymsg">The family group message <span class="clock">90 seconds</span></h3>
 <p class="muted" style="max-width:76ch">Being the only doctor in the family is an ordinary pressure of residency. Rehearse one reply aloud. Nothing is typed and nothing is kept.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 13, "The importance of one's family" by Dr S.M. Manohari (pages 48 to 49), in Perspectives in Psychiatry Training (2019). Dr Manohari did not write this fictional exchange.</p>
+<p class="small fict">Fictional, and written for teaching. Adapted from chapter 13, "The importance of one's family" by Dr S.M. Manohari (pages 48 to 49), in Perspectives in Psychiatry Training (2019). Dr Manohari did not write this fictional exchange.</p>
 <div class="rx">
 <p class="who">A message after a night shift</p>
 <p class="said">"You are the only doctor in our family. Please just tell us whether to change Appa's tablets. His appointment is on Friday."</p>
@@ -353,38 +351,36 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <!-- /x34:familymsg -->
 <!-- x34:switchchairs -->
-<h3 style="margin-top:26px" id="switchchairs">Switch chairs at handover <span class="clock">2 min</span></h3>
+<h3 data-cid="ceeacb16" style="margin-top:26px" id="switchchairs">Switch chairs at handover <span class="clock">2 min</span></h3>
 <p class="muted" style="max-width:76ch">For a junior and a senior resident, after a handover or a call that felt awkward. Safety concerns come first and are not part of this.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div class="rx">
 <p style="max-width:76ch">The junior says: <span class="said" style="display:inline">"I went quiet because I wasn't sure what to ask."</span> The senior says: <span class="said" style="display:inline">"I rushed in because I thought you were stuck."</span></p>
 <p style="max-width:76ch">Each of you finishes the other's sentence. Then agree a signal for three things: wait, I would like help, and please take over.</p>
 <p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/academy.html#switchchairs">The other chair: the senior resident's and the teacher's side</a></p>
 </div>
-<h3 style="margin-top:26px" id="psychiatry">Ten weeks of PSYCHIATRY</h3>
+<h3 data-cid="16eb5d6c" style="margin-top:26px" id="psychiatry">Ten weeks of PSYCHIATRY</h3>
 <p class="muted" style="max-width:76ch">One letter a week, done inside ordinary work. Optional, private and unmarked. Draw a letter, or go in order.</p>
 <div class="scroll"><table class="stack psy"><thead><tr><th>Week</th><th>Attribute</th><th>This week, once</th></tr></thead><tbody><tr><td data-l="Week"><b>P</b></td><td data-l="Attribute">Patience</td><td data-l="This week, once">Notice when you interrupt a patient.</td></tr><tr><td data-l="Week"><b>S</b></td><td data-l="Attribute">Silence</td><td data-l="This week, once">Allow a pause where it fits the interview, and notice what follows.</td></tr><tr><td data-l="Week"><b>Y</b></td><td data-l="Attribute">Yearning to learn</td><td data-l="This week, once">Settle one clinical question you could not answer.</td></tr><tr><td data-l="Week"><b>C</b></td><td data-l="Attribute">Commitment and care</td><td data-l="This week, once">Find out what happened to a referral you made.</td></tr><tr><td data-l="Week"><b>H</b></td><td data-l="Attribute">Humane</td><td data-l="This week, once">Name one unnecessary indignity in routine care.</td></tr><tr><td data-l="Week"><b>I</b></td><td data-l="Attribute">Interest in the subject</td><td data-l="This week, once">Read about a topic outside the subspecialty you prefer.</td></tr><tr><td data-l="Week"><b>A</b></td><td data-l="Attribute">Awareness</td><td data-l="This week, once">Check one thing you assume about the law or about a medicine.</td></tr><tr><td data-l="Week"><b>T</b></td><td data-l="Attribute">Time</td><td data-l="This week, once">Protect one personal commitment that matters.</td></tr><tr><td data-l="Week"><b>R</b></td><td data-l="Attribute">Risks</td><td data-l="This week, once">Rehearse a situation in which you would need a senior.</td></tr><tr><td data-l="Week"><b>Y</b></td><td data-l="Attribute">Yielding to empathy</td><td data-l="This week, once">Think through one encounter from the patient's side.</td></tr></tbody></table></div>
-<p class="small muted" style="max-width:76ch">The ten attributes and the mnemonic are Dr Ajay Thomas Kurien's, from chapter 26, "Perspective of a resident" by Dr Deepali Bansal and Dr Ajay Thomas Kurien (pages 96 to 100), in Perspectives in Psychiatry Training (2019). The weekly tasks, and the two fictional sentences in Switch chairs, were written for this toolkit: Dr Bansal and Dr Kurien did not write them. Not yet checked by a teacher.</p>
+<p class="small muted" style="max-width:76ch">The ten attributes and the mnemonic are Dr Ajay Thomas Kurien's, from chapter 26, "Perspective of a resident" by Dr Deepali Bansal and Dr Ajay Thomas Kurien (pages 96 to 100), in Perspectives in Psychiatry Training (2019). The weekly tasks, and the two fictional sentences in Switch chairs, were written for this toolkit: Dr Bansal and Dr Kurien did not write them.</p>
 <!-- /x34:switchchairs -->
 <!-- x34:afraidtoask -->
-<h3 style="margin-top:26px" id="afraidtoask">The question I was afraid to ask</h3>
+<h3 data-cid="a8d8cb20" style="margin-top:26px" id="afraidtoask">The question I was afraid to ask</h3>
 <p class="muted" style="max-width:76ch">Ten things residents do not say aloud. Open the one that is yours. Each has a two-minute check, a worked example and a plan for this week.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="afBox"></div>
 <!-- /x34:afraidtoask -->
 <!-- x34:sevrel -->
-<h3 style="margin-top:26px" id="sevrel">One teacher, several relationships</h3>
+<h3 data-cid="4aee58a4" style="margin-top:26px" id="sevrel">One teacher, several relationships</h3>
 <p class="muted" style="max-width:76ch">Why disagreeing about one thing can feel as if it puts everything else at risk.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new40>
 <p>The same teacher may supervise your patients, teach you, examine you, approve your leave, guide your thesis and one day write your reference. That is why a disagreement about a diagnosis can feel as if it endangers all the rest. Usually it does not, and most teachers would rather be asked.</p>
 <p>Two things help. Say which matter you are raising: "This is about Mr K's discharge, not about my leave." And when the worry is about the teacher who also assesses you, take it first to someone who does not: another teacher, your mentor, or the person your department names for this. See <a href="#hard">When the training is the hard part</a>.</p>
 </div>
 <!-- /x34:sevrel -->
 <!-- x34:offplan -->
-<h3 style="margin-top:26px" id="offplan">When the day does not go to plan: twelve short cards <span class="clock">1 min a card</span></h3>
+<h3 data-cid="c67979ec" style="margin-top:26px" id="offplan">When the day does not go to plan: twelve short cards <span class="clock">1 min a card</span></h3>
 <p class="muted" style="max-width:76ch">For the moments nobody teaches: the file is missing, two seniors disagree, a relative starts recording. Each card says what to do, what to write, whom to tell, and one question for supervision. None of it is clinical advice. Your hospital's procedure and your senior come first.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new45 class="x45">
 <details class="rxd"><summary>The old notes are missing</summary><div><p><b>Do.</b> Say so at the start. Ask the person and the family what they understand the last plan to have been, and take it as their account. Look for what does exist: a prescription slip, a discharge summary, the ward or pharmacy register.</p>
 <p><b>Write.</b> "Old record not available at this visit. History below is from [who]." Then what you could not confirm.</p>
@@ -438,6 +434,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted">From an outside review of 31 December 2026, reworded.</p>
 </div>
 <!-- /x34:offplan -->
+<!-- x53:door -->
+<details class="in52 noprint" data-in52="unwritten-send" data-cid="d53-unwritten"><summary>Before you send: emails, groups and awkward moments</summary><p>One page each, to read aloud once before you need it.</p><ul><li><a href="sheets.html#b1"><b>B1</b>An email your teacher can answer <span class="small muted">5 min</span></a></li><li><a href="sheets.html#b2"><b>B2</b>Which group needs this? <span class="small muted">5 min</span></a></li><li><a href="sheets.html#b6"><b>B6</b>The message went to the wrong group <span class="small muted">5 min</span></a></li><li><a href="sheets.html#b9"><b>B9</b>Twenty awkward moments, one sentence each <span class="small muted">when you need one</span></a></li></ul></details>
+<!-- /x53:door -->
 </section>
 
 <section id="hard" hidden data-h="70d675b940">
@@ -445,9 +444,8 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:74ch">Some problems are not solved by studying harder: too much work, too little supervision, how people treat you, your own health. Here are first steps and who can help with each.</p>
 <div id="hardOut"></div>
 <!-- x34:comingback -->
-<h3 style="margin-top:26px" id="comingback">Coming back after time away <span class="clock">3 min</span></h3>
+<h3 data-cid="b726eea4" style="margin-top:26px" id="comingback">Coming back after time away <span class="clock">3 min</span></h3>
 <p class="muted" style="max-width:76ch">After an illness, a family need, parental leave or any long gap.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new45 class="x45">
 <ul>
 <li><b>Before the first day,</b> ask your guide for fifteen minutes. Ask what has changed: the people, the rota, the systems. Ask which posting you return to.</li>
@@ -474,24 +472,24 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.53. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.52"></script>
-<script src="core.js?v=0.52"></script>
-<script src="shell.js?v=0.52"></script>
-<script src="library.js?v=0.52"></script>
-<script src="learn.js?v=0.52"></script>
-<script src="curriculum.js?v=0.52"></script>
-<script src="clinical.js?v=0.52"></script>
-<script src="seen.js?v=0.52"></script>
-<script src="extras.js?v=0.52"></script>
-<script src="guides.js?v=0.52"></script>
-<script src="debrief.js?v=0.52"></script>
-<script src="sims35.js?v=0.52"></script>
-<script src="sims36.js?v=0.52"></script>
-<script src="notebook.js?v=0.52"></script>
+<script src="config.js?v=0.53"></script>
+<script src="core.js?v=0.53"></script>
+<script src="shell.js?v=0.53"></script>
+<script src="library.js?v=0.53"></script>
+<script src="learn.js?v=0.53"></script>
+<script src="curriculum.js?v=0.53"></script>
+<script src="clinical.js?v=0.53"></script>
+<script src="seen.js?v=0.53"></script>
+<script src="extras.js?v=0.53"></script>
+<script src="guides.js?v=0.53"></script>
+<script src="debrief.js?v=0.53"></script>
+<script src="sims35.js?v=0.53"></script>
+<script src="sims36.js?v=0.53"></script>
+<script src="notebook.js?v=0.53"></script>
 </body>
 </html>

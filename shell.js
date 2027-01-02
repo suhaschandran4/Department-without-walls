@@ -41,7 +41,7 @@
   /* The answer cards state clinical facts. With withhold on in config.js, their key points stay hidden until 'cards' has a reviewer. */
   D.held = function () { return !!CFG.withhold && !(CFG.credits.cards || {}).r; };
   D.kp = function (text, lead, extra) {
-    if (D.held()) return '<div class="kp held">The key points for this card are held back until a teacher has checked them. Say your answer aloud, then check it in a standard textbook.</div>';
+    if (D.held()) return '<div class="kp held">This copy of the toolkit holds back the key points for this card. Say your answer aloud, then check it in a standard textbook.</div>';
     return '<div class="kp">' + (lead ? '<b>Key points.</b> ' : '') + D.esc(text) + (extra || '') + '</div>';
   };
   D.credit = function (id) { var c = CFG.credits[id] || {}; return { a: c.a || CFG.team || 'Toolkit team', r: c.r || '', d: c.d || CFG.updated || '' }; };
@@ -50,8 +50,8 @@
   D.tier = function (id) { return /^(rc\.|lab\.|ph$|enc$|restart$|first$|hard$|unwritten$|post\.emer$|cm\.after$|cm\.online$|cm\.voice$|rules$|nmc$|scales$|awards$|page\.(cases|planner|thesis|practice|labs)\.html$)/.test(id) ? 1 : 2; };
   D.stamp = function (id, what) {
     var c = D.credit(id), d = D.parseD(c.d), t1 = D.tier(id) === 1;
-    return '<div class="stamp noprint"><span>Drafted by ' + D.esc(c.a) + '</span>' +
-      (c.r ? '<span class="rv">Reviewed by ' + D.esc(c.r) + '</span>' : (t1 ? '<span class="aw">Not yet checked by a teacher</span><span>Clinical facts, rules or advice: first in the review queue</span>' : '<span class="aw">Awaiting faculty review</span><span>Structure and prompts</span>')) +
+    return '<div class="stamp noprint"><span>Written by ' + D.esc(c.a) + '</span>' +
+      (c.r ? '<span class="rv">Reviewed by ' + D.esc(c.r) + '</span>' : '') +
       (d ? '<span>' + (c.r ? 'Reviewed ' : 'Updated ') + D.esc(D.fmtMY ? D.fmtMY(d) : D.fmt(d)) + '</span>' : '') +
       '<button type="button" class="link" data-report="' + D.esc(what || id) + '">Report an error</button></div>';
   };
@@ -90,11 +90,15 @@
   }
   footMode();
   if (D.onDevice) D.onDevice(function () { footMode(); var bar = document.querySelector('.devbar'); if (bar && D.device() !== '') { bar.remove(); document.body.classList.remove('hasdev'); } });
-  if (D.device() === '') {
+  /* 0.53 / 0.45: asked when something is first typed or chosen, and on the page about your data. Asked on opening, it stood over the first words on a small phone */
+  D.askDevice = function () {
+    if (D.device() !== '' || document.querySelector('.devbar')) return;
     var db = document.createElement('div'); db.className = 'devbar noprint'; db.setAttribute('role', 'region'); db.setAttribute('aria-label', 'Saving on this device');
     db.innerHTML = '<p><b>Is this your own phone or computer?</b> <span class="lng">Until you answer, nothing you type is kept after you close this tab.</span><span class="sht">Until you answer, nothing is kept after this tab closes.</span></p><div class="row"><button type="button" class="primary small" data-dev="own">Yes, save my work here</button><button type="button" class="small" data-dev="shared">No, it is shared</button></div>';
     document.body.appendChild(db); document.body.classList.add('hasdev');
-  }
+  };
+  function askNow() { var was = false; try { was = sessionStorage.getItem(D.prefix + 'entered') === '1'; } catch (e) {} if (D.device() === '' && (was || (D.devOther && D.devOther()) || (/about\.html$/.test(location.pathname) && location.hash === '#data'))) D.askDevice(); }
+  askNow(); window.addEventListener('hashchange', askNow);
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.devbar [data-dev]'); if (!b) return;
     var v = b.getAttribute('data-dev');
@@ -1131,7 +1135,7 @@
     };
     if (VER) { if (!UI.ver) { if (UI.last) news(); else { UI.ver = VER; D.store.set('ui', UI); } } else if (UI.ver !== VER) news(); }
     var ip = document.createElement('p'); ip.className = 'resume'; ip.id = 'installP'; ip.hidden = true;
-    ip.innerHTML = '<button type="button" class="link" id="instBtn" style="margin-left:0">Install this toolkit on this device</button> <span class="small">This edition then opens like an app, and works without a connection. Each edition is saved on its own, when you open it.</span>';
+    ip.innerHTML = '<button type="button" class="link" id="instBtn" style="margin-left:0">Install this toolkit on this device</button> <span class="small">This edition then opens like an app. Each edition is saved on its own, when you open it online: About says whether all of it was saved.</span>';
     el.parentNode.insertBefore(ip, el.nextSibling);
     var inst = null;
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); inst = e; ip.hidden = false; });
@@ -1447,7 +1451,7 @@
     var nread = R.filter(function (r) { return r[6]; }).length;
     var h = '<h2>What the papers say</h2>' +
       '<p style="max-width:80ch">' + R.length + ' papers on postgraduate psychiatry training and on developing teachers. They stand behind the notes headed <b>What the papers say</b> in the rooms. The first 65, published from 2022 to 2026, were put together on 14 December 2026 from Consensus, PubMed and Crossref, and every DOI was checked that day. Eight more (66 to 73) were added on 31 December 2026 from their full text in PubMed Central, after each DOI was checked at Crossref. Seven were read in full. The eighth, a long review (73), was read in its methods, its overview and its conclusions, and carries the mark. Two of the eight are older, from 2011 and 2021.</p>' +
-      '<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0"><b>An unreviewed summary.</b> ' + nread + ' of these papers were read in full. The others were read as abstracts and are marked <span class="evtag">not read in full</span>. Check a figure against the paper before you quote it. No teacher has yet checked the notes against the papers.</p></div>';
+      '<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">' + nread + ' of these papers were read in full. The others were read as abstracts and are marked <span class="evtag">not read in full</span>. Check a figure against the paper before you quote it.</p></div>';
     G.forEach(function (g, gi) {
       var rs = R.filter(function (r) { return r[7] === gi; }); if (!rs.length) return;
       h += '<h3>' + esc(g) + '</h3><ol class="evlist" start="' + rs[0][0] + '">' + rs.map(function (r) {
@@ -2071,7 +2075,7 @@
       'In the child psychiatry OPD: \u201cHe is better,\u201d says his mother. \u201cHe is better,\u201d says his teacher. Who has asked him?',
       'Department Without Walls. Free, for every college: three toolkits for psychiatry training in India, for residents, for teachers, and for child and adolescent psychiatry (CAP).',
       'For residents: My 36 Months, Thesis Navigator, Case Studio and the Practice toolkit. For teachers: Teaching Studio, Assessment Lab, Research Guides\u2019 Desk and Safe Learning.',
-      'No login. Each edition works offline once you have opened it. It does not rank you. Most sections have not yet been checked by a teacher, and each one says so.',
+      'No login. Open each edition online once, then check that it is saved for reading offline. It does not rank you. For learning and planning, not for decisions about a patient.',
       'Free for every psychiatry department: three editions at one address, with a QR code for the start page and the logos of St. John\u2019s Medical College and the Indian Teachers of Psychiatry: an initiative of the Department of Psychiatry, St. John\u2019s Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).'];
     var watching = null, after = null;
     function stop() {
@@ -2314,7 +2318,7 @@
       Array.prototype.forEach.call(c.querySelectorAll('p'), function (x) { if (keep && !keep(x)) x.parentNode.removeChild(x); });
       return c.innerHTML;
     }
-    var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. Not yet checked by a teacher: follow your hospital\u2019s policy.</p>';
+    var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. Follow your hospital\u2019s policy.</p>';
     var DEF = [
       ['Two-minute ward round', 'Two-minute ward round', null],
       ['Before you call the consultant', 'Before you call: SBAR', function (p) { return !/small/.test(p.className) || /Write it down/.test(p.textContent); }],
@@ -2335,7 +2339,7 @@
     });
     if (!cards.length) return;
     cards.push('<div class="pcard pcqr"><h3>The full page</h3><div id="pcQr" aria-hidden="true"></div><p>Case Studio, Presentations: the formats for presenting a case, and these lists with their sources.</p>' + foot + '</div>');
-    cards.push('<div class="pcard"><h3>About these cards</h3><p>Learning formats from Department Without Walls, printed from the page as it stood on ' + esc(now) + '. No teacher has checked them yet.</p>' +
+    cards.push('<div class="pcard"><h3>About these cards</h3><p>Learning formats from Department Without Walls, printed from the page as it stood on ' + esc(now) + '.</p>' +
       '<p>Where your hospital\u2019s policy, the Mental Healthcare Act, 2017, or your consultant\u2019s instruction says otherwise, follow them.</p><p>The cards carry no patient details. Real patient records and tasks stay in your hospital\u2019s own systems.</p>' + foot + '</div>');
     var old = document.getElementById('pcards'); if (old) old.parentNode.removeChild(old);
     var box = document.createElement('div'); box.id = 'pcards'; box.innerHTML = cards.slice(0, 8).join(''); document.body.appendChild(box);
@@ -2367,7 +2371,7 @@
       'Start from the made-up example, or from a blank page.',
       'Each person is a row, by role only: never a name and never initials. Tick Illness and say which, in a few words. The film adds depression for the mother.',
       'The drawing follows the rows. Save it as a picture for the case you present.',
-      'No teacher has checked it yet: where your department draws a symbol differently, follow your department.'] },
+      'Where your department draws a symbol differently, follow your department.'] },
     backup: { label: 'Watch how to keep a backup', title: 'Keep a backup of your work', src: 'howbackup.mp4', poster: 'howbackup.jpg', says: [
       'Your work is kept only in this browser, on this device.',
       'At the foot of any page, tap Back up your data, then Save a backup file. The file goes to your downloads.',
@@ -2666,7 +2670,7 @@
   D.pocketCards = function (defs, opt) {
     opt = opt || {};
     return pages(defs).then(function (docs) {
-      var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. Not yet checked by a teacher: follow your institution\u2019s rules.</p>', cards = [], miss = [];
+      var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. Follow your institution\u2019s rules.</p>', cards = [], miss = [];
       defs.forEach(function (d) {
         var doc = docs[d[0]], html = null;
         if (d[2].charAt(0) === '#') html = formCard(d[2].slice(1));
@@ -2704,7 +2708,7 @@
       ['exams.html', 'examiner', '#examprep:Before', 'Examining: before the day'],
       ['exams.html', 'examiner', '#examprep:During,After', 'Examining: on the day and after'],
       ['teaching.html', 'opd', 'During: a little, often', 'Teaching in a crowded OPD']
-    ], { qr: [FA_URL + 'teaching.html#chair', 'The full pages', 'Each card in full, with its sources: Teaching Studio, Assessment Lab and Examiner\u2019s Room. Printed from the pages as they stood on {date}; no reviewer has checked them yet. Where your university\u2019s regulations or your department\u2019s policy say otherwise, follow them. Write no names of residents or patients on the cards.'] })
+    ], { qr: [FA_URL + 'teaching.html#chair', 'The full pages', 'Each card in full, with its sources: Teaching Studio, Assessment Lab and Examiner\u2019s Room. Printed from the pages as they stood on {date}. Where your university\u2019s regulations or your department\u2019s policy say otherwise, follow them. Write no names of residents or patients on the cards.'] })
       .then(function (r) { tpc.disabled = false; if (r.missing.length) toast('Some cards could not be made: ' + r.missing.join(', ')); }, function () { tpc.disabled = false; });
   });
 
@@ -3185,7 +3189,7 @@
       if (CFG.withhold && k === 3 && !reviewed && direct && !own && !NOHOLD.test(key) && !sec.classList.contains('rkheld')) {
         sec.classList.add('rkheld');
         var n = document.createElement('div'); n.className = 'note warn rknote';
-        n.innerHTML = '<p><b>Held back until a teacher has checked it.</b> This part bears on safety in real care or on the law, and no reviewer has been recorded for it yet. Follow your consultant, your unit\'s protocols and the law.</p>';
+        n.innerHTML = '<p><b>Held back.</b> This part bears on safety in real care or on the law, and no reviewer has been recorded for it yet. Follow your consultant, your unit\'s protocols and the law.</p>';
         var h = sec.querySelector('h2'); if (h && h.parentNode === sec) sec.insertBefore(n, h.nextSibling); else sec.insertBefore(n, sec.firstChild);
       }
     });
@@ -4142,7 +4146,7 @@
   D.rvLine = function (id, what) {
     try {
       var c = D.credit(id); if (c && c.r) return '';
-      return '<p class="rvline small" data-rv="' + esc(id) + '"><b>Not yet checked by a teacher.</b> ' + esc(what || 'What follows is a draft. Check anything you will act on with your consultant.') + '</p>';
+      return '<p class="rvline small" data-rv="' + esc(id) + '">' + esc(what || 'Check anything you will act on with your consultant.') + '</p>';
     } catch (e) { return ''; }
   };
 
@@ -4352,7 +4356,7 @@
   };
   /* The search box: a way to the finder under it, and the nearest matches when nothing has all the words. Done from here, after the box has
      drawn its own answer, so that the search box's own lines stay as the earlier build steps expect them. */
-  function row() { var r = document.getElementById('sres'); if (r && !document.getElementById('sFinder')) r.insertAdjacentHTML('afterend', '<p class="small finderrow" id="sFinder">Not sure what to search for? <button type="button" class="link" data-finder="sit">Start from your situation</button></p>'); }
+  function row() { var r = document.getElementById('sres'); if (r && !document.getElementById('sFinder')) r.insertAdjacentHTML('afterend', '<p class="small finderrow" id="sFinder">Not sure what to search for? <button type="button" class="link" data-finder="sit">Start from your situation</button>, or <a href="ask.html">ask in your own words</a>, in English, <span lang="hi">\u0939\u093f\u0928\u094d\u0926\u0940</span> or <span lang="kn">\u0c95\u0ca8\u0ccd\u0ca8\u0ca1</span>.</p>'); }
   function nearest(e) {
     var q = e.target; if (!q || q.id !== 'sq') return; row();
     var r = document.getElementById('sres'), v = q.value.trim(); if (!r || !v || !D.runSearchNear) return;
@@ -4706,7 +4710,7 @@
     HTML.classList.remove('nav2');
     if (!s.getClientRects().length || !n.getClientRects().length) return;
     var sb = s.getBoundingClientRect(), bb = b.getBoundingClientRect();
-    if (sb.top > bb.bottom - 4) HTML.classList.add('nav2');   /* the button has left the top row, with the links or without them */
+    if ([].some.call(W.querySelectorAll('.srch, .nb51btn'), function (x) { return x.getClientRects().length && x.getBoundingClientRect().top > bb.bottom - 4; })) HTML.classList.add('nav2');   /* a button has left the top row, with the links or without them */
   }
   topRow(); window.addEventListener('load', topRow);
   window.addEventListener('resize', function () { clearTimeout(rowT); rowT = setTimeout(topRow, 120); });
@@ -4845,7 +4849,7 @@
     D.kitRisk40 = function (sid) { var t = titleOf(sid); return !!(t && G.test(t)); };
   }
   /* written blocks that are new in this version are held back, like the scripted ones, when config.js says withhold: true */
-  if (D.CFG && D.CFG.withhold) { var hold40 = function () { [].forEach.call(document.querySelectorAll('[data-new40]'), function (e) { e.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hold40); else hold40(); }
+  if (D.CFG && D.CFG.withhold) { var hold40 = function () { [].forEach.call(document.querySelectorAll('[data-new40]'), function (e) { e.innerHTML = '<p class="note">This copy of the toolkit holds this part back.</p>'; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hold40); else hold40(); }
   D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
     ['Organising a CME or a conference: a plan worked back from the day', 'academy.html#organise', 'Tool', 'organise organize organising organizing conference cme workshop webinar symposium event meeting run sheet credit hours accreditation medical council sponsorship sponsor budget treasurer organising secretary scientific chair registration venue hall speakers invite programme checklist timeline plan backwards'],
     ['What residents are told about posters and oral papers', 'academy.html#posterlink', 'Text', 'poster posters oral paper presentation e-poster judging what residents are told'],
@@ -4873,7 +4877,7 @@
   'use strict';
   var D = window.DWW; if (!D || D.t41) return; D.t41 = 1;
   var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || ''), HELD = !!(D.CFG && D.CFG.withhold);
-  if (HELD) { var hold41 = function () { [].forEach.call(document.querySelectorAll('[data-new41]'), function (e) { e.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hold41); else hold41(); }
+  if (HELD) { var hold41 = function () { [].forEach.call(document.querySelectorAll('[data-new41]'), function (e) { e.innerHTML = '<p class="note">This copy of the toolkit holds this part back.</p>'; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hold41); else hold41(); }
   if (HELD) return;   /* a part that is held back is not offered by the search either */
   D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
     ['Two sides of the same room: eleven moments from both chairs', 'supervision.html#twosides', 'Exercise', 'two sides same room both sides resident says teacher says misunderstanding expectations takes over interview night call why did you not call humiliated presentation stalled thesis guide unavailable therapy feedback nothing changed mistake leave examination ready batchmates paired'],
@@ -5204,11 +5208,11 @@
       var held = !!(CFG.withhold && sid && D.riskOf && D.riskOf(sid, room) === 3 && !((CFG.credits || {})[sid] || {}).r && !/^safe\.html#distress$/.test(room));
       var d = document.createElement('div'); d.className = 'fs45';
       d.innerHTML = '<p class="small" style="margin:0 0 6px">' + (room
-        ? 'This form belongs to a part of this edition that has guidance around it. Its review status is that part\u2019s, shown here. <a href="' + esc(room) + '">Read that part before the form is used</a>.'
-        : 'This form stands alone on the Tools desk. Its review status is shown here.') + '</p>' + (D.stamp ? D.stamp(sid || 'tools', F.t) : '') +
+        ? 'This form belongs to a part of this edition that has guidance around it. Who wrote it, and a reviewer where one has been entered, is shown here. <a href="' + esc(room) + '">Read that part before the form is used</a>.'
+        : 'This form stands alone on the Tools desk. Who wrote it, and a reviewer where one has been entered, is shown here.') + '</p>' + (D.stamp ? D.stamp(sid || 'tools', F.t) : '') +
         '<p class="small muted" style="margin:6px 0 0">A form is a prompt for your department\u2019s own decisions. Your hospital\u2019s procedures come first. It is not an assessment record and not a clinical protocol.</p>';
       var first = view.firstElementChild; view.insertBefore(d, first ? first.nextSibling : null);
-      if (held) { var f = view.querySelector('[data-form]'); if (f) f.innerHTML = '<div class="note warn"><p><b>Held back until a teacher has checked it.</b> This form belongs to a part that bears on safety in real care or on the law, and no reviewer has been recorded for that part yet. Follow your hospital\u2019s own procedure.</p></div>'; }
+      if (held) { var f = view.querySelector('[data-form]'); if (f) f.innerHTML = '<div class="note warn"><p><b>Held back.</b> This form belongs to a part that bears on safety in real care or on the law, and no reviewer has been recorded for that part yet. Follow your hospital\u2019s own procedure.</p></div>'; }
     };
     window.addEventListener('hashchange', function () { setTimeout(form45, 0); });
     setTimeout(form45, 0); setTimeout(form45, 400);
@@ -6027,4 +6031,7 @@ window.DWW_UP = 1;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('hashchange', go);
 })();
+(function () { var D = window.DWW; if (D && D.EXTRA_INDEX) [].push.apply(D.EXTRA_INDEX, [["Before you send: emails, groups, slides, AI and files", "sheets.html#all", "Sheet", "before you send email whatsapp group slides ai files teaching sheets checklist before sending"], ["An email your teacher can answer", "sheets.html#b1", "Sheet", "email mail to guide write to my guide email to professor sir subject line follow up no reply deadline missed extension"], ["Which group needs this?", "sheets.html#b2", "Sheet", "whatsapp group etiquette department group rules which group age and problem rota change pinned message mute"], ["Can you defend the slide?", "sheets.html#b3", "Sheet", "ai slides chatgpt powerpoint presentation defend a claim denominator made by ai disclosure of ai"], ["What did the AI invent?", "sheets.html#b4", "Sheet", "ai discharge summary chatgpt hallucination ai notes ai scribe documentation errors invented by ai"], ["\"Can I WhatsApp you the video?\"", "sheets.html#b5", "Sheet", "parent video whatsapp video personal number school wants diagnosis send me the video"], ["The message went to the wrong group", "sheets.html#b6", "Sheet", "wrong group sent by mistake data breach confidentiality breach deleted message wrong summary sent correct the record"], ["What else leaves the room?", "sheets.html#b7", "Sheet", "ai transcription meeting assistant recording hidden slides speaker notes metadata share slides conference photo zoom"], ["Twenty awkward moments, one sentence each", "sheets.html#b9", "Sheet", "what do i say awkward one sentence refuse politely screenshot friend request authorship leave copy forward fabricated reference handover of files"], ["The Second Question: rehearse what comes after your last slide", "second.html#rehearse", "Exercise", "second question questions after my talk q and a stage fright nervous presenting went blank conference seminar journal club thesis defence viva presentation anxiety chair hostile question senior disagrees interrupted rehearse questions poster judge"], ["Quick lines for the microphone: blank, missed, mistaken, interrupted", "second.html#lines", "Sheet", "quick lines what do i say at the microphone go blank do not know the answer mistake found ask a question at a conference nobody asks a question"]]); })();   /* 0.53: Before you send, and The Second Question */
+(function () { var D = window.DWW; if (D && D.EXTRA_INDEX) [].push.apply(D.EXTRA_INDEX, [["Ask the department: say what you need in your own words", "ask.html#ask", "Tool", "ask the department guide navigator own words question find where do i start hindi kannada tamil malayalam telugu bengali hinglish kanglish spelling assistant chat help me choose browse everything"], ["Browse the department: every part of the three editions", "ask.html#browse", "List", "browse all parts list a to z every tool catalogue everything contents index"]]); })();   /* 0.53: Ask the department */
 /* ---- INDEX52 end ---- */
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['shell.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

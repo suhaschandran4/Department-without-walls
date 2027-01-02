@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="new">
+<html data-v53="0.53" lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.52">
+<link rel="stylesheet" href="styles.css?v=0.53">
 <noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
 <script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
@@ -57,8 +57,8 @@ button.dcard span:last-child{color:var(--muted);font-size:14.5px}
 .stno{border-left:4px solid var(--accent);padding:4px 0 4px 12px;font-weight:600;margin:8px 0}
 </style>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
-(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
-addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;var n=t.src.split('/').pop().split('?')[0];if(n!=='notebook.js')M.push(n);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){if(b.hasAttribute('data-whole53')&&window.DWW)return;b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -100,7 +100,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <a href="#journal">Journals and reviewers</a><a href="#viva">Thesis viva</a></nav>
 
 <section id="feasibility" data-h="b5a55b8852">
-<h3>Will it finish in time?</h3>
+<h3 data-cid="843606bc">Will it finish in time?</h3>
 <p class="muted" style="max-width:70ch">Most theses that overrun were never feasible. Put in honest numbers from your OPD or ward registers.</p>
 <div class="calc">
 <div class="panel">
@@ -113,15 +113,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="field"><label for="fFollow">Follow-up per participant (weeks)<span class="hint">0 if you see each person once</span></label><input id="fFollow" type="number" min="0" inputmode="numeric"></div>
 <div class="field"><label for="fWin">Weeks you have for data collection<span class="hint" id="fWinHint">Recruitment and the last follow-up. From My 36 Months, if set</span></label><input id="fWin" type="number" min="1" inputmode="numeric"></div>
 </div>
-<h4 style="margin:6px 0">FINER check</h4>
+<h4 data-cid="dc61aa35" style="margin:6px 0">FINER check</h4>
 <div id="finer" class="qs"></div>
-<h4 style="margin:16px 0 6px">Does any of this apply?</h4>
+<h4 data-cid="bb11022c" style="margin:16px 0 6px">Does any of this apply?</h4>
 <div id="flags"></div>
 </div>
 <div class="out" id="feasOut" aria-live="polite"></div>
 </div>
 <div class="panel" style="margin-top:18px;max-width:900px">
-<h3 style="margin-top:0">Advice from Indian teachers</h3>
+<h3 data-cid="a906cf48" style="margin-top:0">Advice from Indian teachers</h3>
 <ul>
 <li><b>Start from what you see.</b> Choose a question from your own clinic and interests, and read the literature early (Menon, chapter 3).</li>
 <li><b>Novelty can be modest.</b> Combine ideas from two studies, or fix a limitation an earlier study named (Menon, chapter 3).</li>
@@ -134,14 +134,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </section>
 
 <section id="design" hidden data-h="5dc884f58a">
-<h3>Choose a design</h3>
+<h3 data-cid="2ed90336">Choose a design</h3>
 <p class="muted" style="max-width:70ch">Start from what you want to find out. Each design shows what it can and cannot tell you, what it needs, and how well it fits the time a thesis allows. Then take your choice to your guide.</p>
 <div class="field" style="max-width:640px"><label for="dQ">I want to find out</label><select id="dQ"></select></div>
 <div id="dOut"></div>
 </section>
 
 <section id="sample-size" hidden data-h="d3705fb33e">
-<h3>Sample size</h3>
+<h3 data-cid="c5800af5">Sample size</h3>
 <p class="muted" style="max-width:70ch">Choose your design, enter assumptions from published studies, and copy the worked sum into your protocol. Show it to a statistician before you freeze it.</p>
 <div class="calc">
 <div class="panel">
@@ -160,20 +160,20 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </section>
 
-<section id="protocol" hidden data-h="54693cb49e">
-<h3>Protocol builder</h3>
+<section id="protocol" hidden data-h="b1b9cc6acc">
+<h3 data-cid="3faf6500">Protocol builder</h3>
 <p class="muted" style="max-width:70ch">Write each section here. It saves as you type, on this device. Download a Word file (Times New Roman 12, 1.5 spacing) when you are ready to send it to your guide. Follow your university's format where it differs.</p>
 <div class="row" style="margin:8px 0 4px"><button class="primary" type="button" id="pWord">Download Word file</button><button type="button" id="pCopy">Copy all</button><button type="button" id="pSS">Insert sample size text</button><button type="button" id="pTime">Insert timeline</button><span class="small muted" id="pCount"></span></div>
 <div id="pSecs"></div>
 <details class="panel" style="margin-top:16px"><summary><b>Before you submit: six reviewers' questions</b></summary>
 <p class="small muted">Answer each aloud. If you cannot, the protocol is not ready.</p>
 <div class="grid3" id="revOut"></div>
-<div class="row"><button type="button" class="small" id="revCopy">Copy the questions</button><button type="button" class="small" id="revAI">Practise with AI</button></div>
+<div class="row"><button type="button" class="small" id="revCopy">Copy the questions</button><button type="button" class="small" id="revAI">Rehearse with an invented study</button></div>
+<p id="revAloud53" style="max-width:76ch;margin-top:10px"><b>The same rehearsal with a colleague.</b> An invented study: a fictional college plans to compare two ways of teaching literature searches. Your colleague asks two things, and waits after each. "What is your one outcome, and how will you measure it?" "Some people will not answer. What will you do about them?" Then change places.</p>
 </details>
 <!-- x34:preflight -->
-<h3 style="margin-top:26px" id="preflight">Analysis preflight: draw the empty table first <span class="clock">10 min an objective</span></h3>
+<h3 data-cid="cb8a0f70" style="margin-top:26px" id="preflight">Analysis preflight: draw the empty table first <span class="clock">10 min an objective</span></h3>
 <p class="muted" style="max-width:76ch">Before the protocol is final, draw the results table for each objective, with nothing in it. If you cannot draw it, the data you plan to collect may not answer the question.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div class="x36" data-held36><div class="wrap36"><table class="t36"><thead><tr><th scope="col">Objective</th><th scope="col">Outcome variable</th><th scope="col">Unit of analysis</th><th scope="col">Compared with</th><th scope="col">Time point</th><th scope="col">Proposed analysis</th></tr></thead><tbody><tr><td>A fictional example: to compare caregiver burden between two clinics</td><td>The score on one named burden scale</td><td>One caregiver</td><td>The other clinic</td><td>At the first visit</td><td>The difference in mean score, with its confidence interval</td></tr><tr><td>Your first objective</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 <p><b>Then ask, for each row.</b></p>
 <ol><li>Can the data you plan to collect fill this table?</li><li>Do you know the denominator?</li><li>Is the unit you observe the same as the unit you analyse? Three interviews with one family are not three families.</li><li>Is anyone measured more than once?</li><li>What will missing data do to the reading?</li><li>Does the sentence you hope to write claim a cause that this design cannot show?</li><li>Which of these needs a statistician before you begin?</li></ol>
@@ -183,13 +183,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </section>
 
 <section id="ethics" hidden data-h="267af2acf7">
-<h3>Before you submit to the ethics committee</h3>
+<h3 data-cid="cd1ed3d0">Before you submit to the ethics committee</h3>
 <p class="muted" style="max-width:70ch">Based on the ICMR National Ethical Guidelines (2017) and the Mental Healthcare Act, 2017. Your committee's own list comes first; most ask for these.</p>
 <div class="panel"><div id="iecList"></div><p class="small muted" id="iecCount" style="margin:8px 0 0"></p></div>
 </section>
 
-<section id="recruitment" hidden data-h="119512c0f5">
-<h3>Recruitment tracker</h3>
+<section id="recruitment" hidden data-h="6412d73bb1">
+<h3 data-cid="788ad418">Recruitment tracker</h3>
 <p class="muted" style="max-width:70ch">Say what you are counting, then log that number every week. The chart shows your plan, your progress and where your current pace will take you.</p>
 <div class="calc">
 <div class="panel">
@@ -199,10 +199,10 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="field"><label for="rStart">Recruitment started</label><input id="rStart" type="date"></div>
 <div class="field"><label for="rEnd">Planned end</label><input id="rEnd" type="date"></div>
 </div>
-<h4 style="margin:6px 0">Add a week</h4>
+<h4 data-cid="ed66a6fc" style="margin:6px 0">Add a week</h4>
 <div class="fields"><div class="field"><label for="rDate">Week ending<span class="hint">A week is the seven days up to this date</span></label><input id="rDate" type="date"></div><div class="field"><label for="rN">Number that week</label><input id="rN" type="number" min="0" inputmode="numeric"></div></div>
 <button type="button" class="primary" id="rAdd">Add to log</button>
-<details style="margin-top:14px"><summary>Log entries</summary><div id="rLog"></div></details>
+<details style="margin-top:14px"><summary data-cid="bd9aa728">Log entries</summary><div id="rLog"></div></details>
 </div>
 <div>
 <div class="out" id="rOut" aria-live="polite" style="margin-bottom:12px"></div>
@@ -210,22 +210,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </div>
 <!-- x34:whonever -->
-<h3 style="margin-top:26px" id="whonever">Who never made it into the dataset? <span class="clock">4 min</span></h3>
+<h3 data-cid="e7bae160" style="margin-top:26px" id="whonever">Who never made it into the dataset? <span class="clock">4 min</span></h3>
 <p class="muted" style="max-width:76ch">A result describes the people who were enrolled and measured. The people who were eligible and are not in the data can change what it means.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="wnBox"></div>
 <!-- /x34:whonever -->
 <!-- x34:denominators -->
-<h3 style="margin-top:26px" id="denominators">Six numbers that are not the same number <span class="clock">3 min</span></h3>
+<h3 data-cid="7ef0affa" style="margin-top:26px" id="denominators">Six numbers that are not the same number <span class="clock">3 min</span></h3>
 <p class="muted" style="max-width:76ch">Screened, eligible, approached, consented, with usable data, analysed. A study loses people between each pair, and a percentage means nothing until you know which of these it is a percentage of.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new45 class="x45">
 <div class="wrap36"><table class="t36"><thead><tr><th scope="col">Number</th><th scope="col">Who is in it</th><th scope="col">Where it is used in this toolkit</th></tr></thead><tbody>
 <tr><td>Screened</td><td>Everyone you looked at to see whether they could take part.</td><td>Feasibility check: "patients you can screen in a week".</td></tr>
-<tr><td>Eligible</td><td>Those who met your criteria.</td><td>Feasibility check: a percentage of those screened.</td></tr>
-<tr><td>Approached</td><td>Those you asked. In many studies this is everyone eligible.</td><td>Sample size: "plan to approach".</td></tr>
-<tr><td>Consented</td><td>Those who agreed.</td><td>Feasibility check: a percentage of those eligible.</td></tr>
-<tr><td>With usable data</td><td>Those whose forms are complete enough to analyse.</td><td>Sample size: "with complete data". Feasibility check: what you need. Recruitment tracker: one of three things it can count.</td></tr>
+<tr><td>Eligible</td><td>Those who met your criteria.</td><td>Feasibility check: a percentage of those screened. The recruitment tracker can count these.</td></tr>
+<tr><td>Approached</td><td>Those you asked. In many studies this is everyone eligible.</td><td>Sample size: "plan to approach". The recruitment tracker can count these.</td></tr>
+<tr><td>Consented</td><td>Those who agreed.</td><td>Feasibility check: a percentage of those eligible. The recruitment tracker can count these.</td></tr>
+<tr><td>With usable data</td><td>Those whose forms are complete enough to analyse.</td><td>Sample size: "with complete data". Feasibility check: what you need. Recruitment tracker: one of the five things it can count.</td></tr>
 <tr><td>Analysed</td><td>Those in the analysis you report. After follow-up this can be fewer again.</td><td>Your results table.</td></tr>
 </tbody></table></div>
 <p><b>A worked example, invented.</b> A sample-size calculation gives 97 people with complete data. In a week you can screen 10. Six in ten are eligible, seven in ten of those agree, and nine in ten of those give usable data. That is 10 x 0.60 x 0.70 x 0.90 = 3.78 people with usable data a week.</p>
@@ -242,16 +241,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </section>
 
 <section id="tests" hidden data-h="b5e71037d7">
-<h3>Which test?</h3>
+<h3 data-cid="0922fb58">Which test?</h3>
 <p class="muted" style="max-width:70ch">Answer a few questions about one objective. Repeat for each objective. This is a starting point for the conversation with your guide or statistician.</p>
 <div class="calc">
 <div class="panel qs" id="tQs"></div>
 <div class="out" id="tOut" aria-live="polite"></div>
 </div>
 <!-- x34:statmeet -->
-<h3 style="margin-top:26px" id="statmeet">Before you meet the statistician <span class="clock">5 min</span></h3>
+<h3 data-cid="0a6643aa" style="margin-top:26px" id="statmeet">Before you meet the statistician <span class="clock">5 min</span></h3>
 <p class="muted" style="max-width:76ch">Many residents put off the meeting because they do not know what to bring. Bring six things, and it takes twenty minutes.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new41>
 <ol>
 <li>Your question, in one sentence.</li>
@@ -274,7 +272,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </section>
 
 <section id="paper" hidden data-h="8881d34e9c">
-<h3>Turn the thesis into a paper</h3>
+<h3 data-cid="f58df9db">Turn the thesis into a paper</h3>
 <p class="muted" style="max-width:70ch">PGMER-2023 counts a first-author paper, published or accepted, towards exam eligibility. A thesis of 80 pages becomes a paper of about 3,000 words. Here is how the pieces map.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Thesis chapter</th><th>Becomes</th><th>Typical length</th><th>What to keep</th></tr></thead>
@@ -290,7 +288,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted">Typical figures for an original article. The journal's instructions for authors decide.</p>
 <div class="grid2" style="margin-top:16px">
 <div class="panel">
-<h4 style="margin-top:0">Reporting guideline by design</h4>
+<h4 data-cid="a27bf168" style="margin-top:0">Reporting guideline by design</h4>
 <table><tbody>
 <tr><td>Cross-sectional, cohort, case-control</td><td><b>STROBE</b></td></tr>
 <tr><td>Randomised trial</td><td><b>CONSORT</b></td></tr>
@@ -303,7 +301,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted" style="margin:8px 0 0">All are on the EQUATOR Network website. Many journals ask you to upload the completed checklist.</p>
 </div>
 <div class="panel">
-<h4 style="margin-top:0">Choosing a journal</h4>
+<h4 data-cid="fb0737d4" style="margin-top:0">Choosing a journal</h4>
 <p>Indian psychiatry journals to consider include the Indian Journal of Psychiatry, Indian Journal of Psychological Medicine, Asian Journal of Psychiatry, Indian Journal of Social Psychiatry, Industrial Psychiatry Journal, Journal of the Indian Association for Child and Adolescent Mental Health, Annals of Indian Psychiatry, Kerala Journal of Psychiatry, Archives of Mental Health and Journal of Geriatric Mental Health.</p>
 <p>Check a journal's indexing yourself in PubMed, Scopus, Web of Science or DOAJ, never only on the journal's own website.</p>
 <p><b>Warning signs of a predatory journal:</b> emails inviting your paper, acceptance promised in days, fees hidden until acceptance, indexing claims you cannot verify, and a name that copies a known journal.</p>
@@ -312,17 +310,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="grid2" style="margin-top:16px">
 <div class="panel" id="paperSteps"></div>
 <div class="panel">
-<h4 style="margin-top:0">Authorship</h4>
+<h4 data-cid="315c9afc" style="margin-top:0">Authorship</h4>
 <p>Follow the ICMJE criteria: each author contributed to the work, drafted or revised it, approved the final version and accepts responsibility for it. Agree the order with your guide before you write. For the examination, the Post-Graduate Medical Education Regulations 2023 ask for one of three: a poster, a podium presentation, or a paper published or accepted as first author (see <a href="planner.html#nmc">What the NMC asks</a>). Only if the paper is your route do you need to be its first author, and authorship is still earned by the ICMJE criteria, not by the rule. For the DNB, NBEMS sets its own rules: read them separately.</p>
-<h4>Cover letter</h4>
+<h4 data-cid="f78db133">Cover letter</h4>
 <p class="small muted">Edit the bracketed parts, then copy.</p>
 <button type="button" id="coverCopy">Copy a cover letter</button>
 </div>
 </div>
 <!-- x34:movingon -->
-<h3 style="margin-top:26px" id="movingon">Before you move on: the thesis after you leave <span class="clock">3 min</span></h3>
+<h3 data-cid="248add00" style="margin-top:26px" id="movingon">Before you move on: the thesis after you leave <span class="clock">3 min</span></h3>
 <p class="muted" style="max-width:76ch">A thesis is often submitted, and its paper lost, in the month its author changes hospital. Five things to agree with your guide in writing before you go.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new41>
 <ol>
 <li><b>Where the data stay.</b> In the place that your ethics approval and your institution allow. Ask what you may take with you. Often it is nothing that could identify a person.</li>
@@ -340,18 +337,18 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2 style="margin-top:14px">First poster, first letter, first case report</h2>
 <p class="muted" style="max-width:76ch">Small pieces teach the habits of publishing before the thesis does: one message, the journal's rules, consent, an agreed author list. Each form below is a place to draft. Nothing is sent anywhere.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">Ask your guide before you start, and agree the authors at the beginning. For a case report, get the patient's written consent for publication before you write, and remove everything that could identify them. Never type a patient's name, number or address into these forms.</p></div>
-<h3 style="margin-top:24px">A poster</h3>
+<h3 data-cid="ecf84b46" style="margin-top:24px">A poster</h3>
 <div data-form="firstposter"></div>
-<h3 style="margin-top:28px">A letter to the editor</h3>
+<h3 data-cid="4574c25e" style="margin-top:28px">A letter to the editor</h3>
 <div data-form="firstletter"></div>
-<h3 style="margin-top:28px">A case report</h3>
+<h3 data-cid="1fb40204" style="margin-top:28px">A case report</h3>
 <div data-form="casereport"></div>
 <p class="small muted" style="margin-top:14px">Source for the case report headings: Gagnier JJ, Kienle G, Altman DG, Moher D, Sox H, Riley D; CARE Group. The CARE guidelines: consensus-based clinical case report guideline development. J Clin Epidemiol. 2014;67(1):46-51.</p>
 <div data-stamp="thesis.small" data-what="First poster, letter and case report"></div>
 </section>
 
 <section id="clinic" hidden data-h="15e53a36bd">
-<h3>Thesis Clinic feedback form</h3>
+<h3 data-cid="9c60c948">Thesis Clinic feedback form</h3>
 <p class="muted" style="max-width:70ch">For your department's research forum, or the monthly IToP Thesis Clinic once IToP starts one (proposed, not yet running). The reviewer fills it in while the resident presents, then copies it to the resident.</p>
 <form class="panel" id="clinicForm" novalidate>
 <div class="fields">
@@ -373,9 +370,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2 style="margin-top:14px">Journals and reviewers</h2>
 <p class="muted" style="max-width:76ch">Two things nobody teaches: how to choose where to send a paper, and how to answer the reviewers when it comes back.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0"><b>Journals that take a fee and publish anything.</b> They often write to you first, promise acceptance in days, and name indexes they are not in. Check the index's own website, ask your guide, and use the checklist at Think. Check. Submit. The ICMJE Recommendations set out what authorship and disclosure require. Reporting guidelines for each study design are collected by the EQUATOR Network.</p></div>
-<h3 style="margin-top:24px">Choosing a journal</h3>
+<h3 data-cid="12df1b28" style="margin-top:24px">Choosing a journal</h3>
 <div data-form="journalpick"></div>
-<h3 style="margin-top:28px">Answering reviewers</h3>
+<h3 data-cid="bb4a9ec4" style="margin-top:28px">Answering reviewers</h3>
 <p class="muted" style="max-width:76ch">Most papers come back with comments. That is the usual road to publication, not a rejection. Reply to every comment in order. Thank the reviewer, change the paper where they are right, and give your reasons where you disagree.</p>
 <div data-form="revresp"></div>
 <div data-stamp="thesis.journal" data-what="Journals and reviewers"></div>
@@ -385,24 +382,27 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2>Thesis viva</h2>
 <p class="lead2" style="font-size:17px;color:var(--muted);max-width:74ch">Examiners ask about the thesis in the viva, and often begin there. Thirty questions they commonly ask, five at a time, against a two-minute clock.</p>
 <div class="panel" id="tvBox"><div class="row"><button type="button" class="primary" id="tvGo">Draw five questions</button><span class="small muted">Answer aloud. Nothing is recorded or kept.</span></div><div id="tvOut" aria-live="polite" style="margin-top:12px"></div></div>
-<h3 style="margin-top:26px">Your thesis in two minutes</h3>
+<h3 data-cid="3ad0d07d" style="margin-top:26px">Your thesis in two minutes</h3>
 <p class="muted" style="max-width:76ch">Write it once, then say it without the page.</p>
 <div data-form="thesisviva"></div>
-<h3 style="margin-top:26px">All the questions</h3>
+<h3 data-cid="a4b89cb8" style="margin-top:26px">All the questions</h3>
 <div id="tvAll"></div>
-<h3 style="margin-top:24px">On the day</h3>
+<h3 data-cid="f1e2f080" style="margin-top:24px">On the day</h3>
 <ul style="max-width:76ch"><li>Bring a copy, and know the page of your main table.</li><li>If you do not know, say so, and say how you would find out.</li><li>Name your limitations before you are pushed to. It reads as understanding.</li>
 <li>Do not defend a result more strongly than your confidence interval allows.</li><li>If the examiner is right, say "yes, that is a weakness".</li></ul>
 <p class="small muted">The questions are the toolkit's own list, not taken from any university's examination. For the numbers: <a href="academics.html#stats">The statistics in a paper</a> and <a href="#tests">Which test?</a></p>
+<!-- x53:sq -->
+<p class="sqdoor noprint"><a href="second.html#rehearse:q03"><b>Rehearse the second question</b><span>"Why didn't you sample the community?" and the one that follows your answer.</span></a></p>
+<!-- /x53:sq -->
 <div data-stamp="th.viva" data-what="Thesis viva"></div>
 </section>
 
 <section id="stuck" hidden data-h="78da616d9e">
-<h3>Troubleshooting</h3>
+<h3 data-cid="10e23b64">Troubleshooting</h3>
 <p class="muted" style="max-width:70ch">Most thesis problems are common, and most have a fix if you act early. Open the one that fits. Each ends with the one thing never to do.</p>
 <div id="stOut" style="max-width:860px"></div>
 <div class="panel" style="max-width:860px;margin-top:16px">
-<h3 style="margin-top:0">Ask your department for these</h3>
+<h3 data-cid="bb1405f4" style="margin-top:0">Ask your department for these</h3>
 <ul>
 <li>Thesis update presentations at fixed intervals, so that problems surface early.</li>
 <li>A short practical workshop on data entry, statistics software, working with a statistician and writing up.</li>
@@ -413,16 +413,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <p class="small muted" style="max-width:70ch;margin-top:12px">Not settled? Bring it to your department's research forum with the <a href="#clinic">Thesis Clinic form</a>, or make a <a href="planner.html#catchup">week-by-week plan</a>.</p>
 <!-- x34:guidecancelled -->
-<h3 style="margin-top:26px" id="guidecancelled">The guide has cancelled. Some minutes remain <span class="clock">3 to 45 min</span></h3>
+<h3 data-cid="ec04874a" style="margin-top:26px" id="guidecancelled">The guide has cancelled. Some minutes remain <span class="clock">3 to 45 min</span></h3>
 <p class="muted" style="max-width:76ch">The meeting is off. Say where your thesis is and how long you have. The page sorts the work into what is safe to do now, what is your guide's to decide, and what must not change without approval. You leave with one question that needs a decision.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="gcBox"></div>
 <p class="small muted" style="max-width:76ch">The page decides nothing. Your guide, your department's research committee and your ethics committee do.</p>
 <!-- /x34:guidecancelled -->
 <!-- x34:goeswrong -->
-<h3 style="margin-top:26px" id="goeswrong">When research goes wrong <span class="clock">5 min a situation</span></h3>
+<h3 data-cid="c759bd44" style="margin-top:26px" id="goeswrong">When research goes wrong <span class="clock">5 min a situation</span></h3>
 <p class="muted" style="max-width:76ch">Research teaching mostly shows studies that worked. Twelve short situations in which a sensible thesis ran into trouble. For each, answer the five questions before you open the reading.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div class="x36" data-held36>
 <ol><li>When could this first have been noticed?</li><li>What should have been checked?</li><li>What can still be saved?</li><li>What has to go back to the guide, the institution or the ethics committee?</li><li>How should the limitation be reported honestly?</li></ol>
 <details class="rxd"><summary>1. The sample exists on paper only</summary><div><p>The sample size of 120 was calculated correctly. In six months, 14 eligible people have attended.</p><p><b>The earliest sign.</b> A count of last year's clinic register, before the protocol was written.</p><p><b>One way through.</b> Count what the clinic really sees. With your guide, weigh wider criteria, a second site or a different design. A change to an approved protocol goes back to the committee. Report the sample you reached and how precise it is; a shortfall is not written up as the plan.</p></div></details>
@@ -444,22 +444,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.53. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.52"></script>
-<script src="core.js?v=0.52"></script>
-<script src="shell.js?v=0.52"></script>
-<script src="learn.js?v=0.52"></script>
-<script src="thesis.js?v=0.52"></script>
-<script src="thesis2.js?v=0.52"></script>
-<script src="pdata.js?v=0.52"></script>
-<script src="forms.js?v=0.52"></script>
-<script src="more19.js?v=0.52"></script>
-<script src="sims35.js?v=0.52"></script>
-<script src="sims36.js?v=0.52"></script>
-<script src="notebook.js?v=0.52"></script>
+<script src="config.js?v=0.53"></script>
+<script src="core.js?v=0.53"></script>
+<script src="shell.js?v=0.53"></script>
+<script src="learn.js?v=0.53"></script>
+<script src="thesis.js?v=0.53"></script>
+<script src="thesis2.js?v=0.53"></script>
+<script src="pdata.js?v=0.53"></script>
+<script src="forms.js?v=0.53"></script>
+<script src="more19.js?v=0.53"></script>
+<script src="sims35.js?v=0.53"></script>
+<script src="sims36.js?v=0.53"></script>
+<script src="notebook.js?v=0.53"></script>
 </body>
 </html>

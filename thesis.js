@@ -60,7 +60,7 @@
     D.saveFile0 = sf; D.docx0 = dx;   /* for tools on this page that have no example of their own */
     const EXNOTE = 'EXAMPLE. Made from the built-in example in Department Without Walls, not from a real thesis.';
     D.saveFile = (n, d, m) => sf(isExample ? String(n).replace(/(\.[A-Za-z0-9]+)$/, ' EXAMPLE$1') : n, d, m);
-    D.copy = (t) => cp(isExample && !/^Department Without Walls, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);
+    D.copy = (t) => cp(isExample && !/^Department Without Walls(: PG Edition)?, version/.test(String(t)) ? EXNOTE + '\n\n' + t : t);
     D.docx = (b) => dx(isExample ? [{ p: EXNOTE }].concat(b) : b);
     if (ic) D.ics = (ev, name) => ic(isExample ? ev.map((e) => Object.assign({}, e, { title: 'EXAMPLE: ' + e.title })) : ev, isExample ? (name || 'Residency') + ' (example)' : name);
   }
@@ -414,11 +414,24 @@
   $('iecList').addEventListener('change', (e) => { const c = e.target.closest('[data-iec]'); if (!c) return; T.iec[c.dataset.iec] = c.checked ? 1 : 0; save(); iecCount(); });
 
   /* ---------- recruitment ---------- */
+  /* 0.53: the five things this tracker can count, in one place. Every sentence here takes its words from this table, and a code that is not in it stops the total (an older copy of this file named three, and wrote "undefined" for the other two) */
+  const U53 = {
+    approach: { pick: 'people approached', col: 'Approached', did: 'approached', enter: 'number approached in that week', zero: 'in which nobody was approached', none: 'No one was approached' },
+    eligible: { pick: 'people found eligible', col: 'Found eligible', did: 'found eligible', enter: 'number found eligible in that week', zero: 'in which nobody was found eligible', none: 'No one was found eligible' },
+    consent: { pick: 'people who consented', col: 'Consented', did: 'consented', enter: 'number who consented in that week', zero: 'in which nobody consented', none: 'No one consented' },
+    retained: { pick: 'people retained to the last visit', col: 'Retained to the last visit', did: 'retained to the last visit', enter: 'number who reached the last visit in that week', zero: 'in which nobody reached the last visit', none: 'No one reached the last visit' },
+    usable: { pick: 'people with complete, usable data', col: 'With usable data', did: 'with usable data', enter: 'number of new usable records in that week', zero: 'with no new usable records', none: 'There were no new usable records' }
+  };
+  const N53 = { pick: 'what is not yet named', col: 'Number', did: 'counted', enter: 'number for that week', zero: 'in which there was nobody to count', none: 'Nobody was counted' };
+  const u53 = (k) => Object.prototype.hasOwnProperty.call(U53, k || '') ? U53[k] : N53;
+  const kOk53 = (k) => !k || Object.prototype.hasOwnProperty.call(U53, k);
+  const wk53 = (n) => n + (n === 1 ? ' week' : ' weeks');
+  const gone53 = (days) => days === 0 ? 'on the day of your planned end' : days < 7 ? 'a few days ' : wk53(Math.round(days / 7)) + ' ';
   function recInit() {
     const r = T.rec = T.rec || { log: [] };
     if (!r.start && P && P.join) { const ms = D.milestones(P); const a = ms.find((m) => m.id === 'dcstart'), b = ms.find((m) => m.id === 'dcend'); if (a) r.start = D.iso(a.d); if (b) r.end = D.iso(b.d); }
     if (!r.target && T.feas && +T.feas.n) r.target = +T.feas.n;
-    $('rTarget').value = r.target || ''; if ($('rKind')) { $('rKind').value = r.kind || ''; $('rKind').addEventListener('change', () => kindCh49()); } $('rStart').value = r.start || ''; $('rEnd').value = r.end || ''; $('rDate').value = D.iso(D.today());
+    $('rTarget').value = r.target || ''; if ($('rKind')) { $('rKind').value = kOk53(r.kind) ? r.kind || '' : ''; $('rKind').addEventListener('change', () => kindCh49()); } $('rStart').value = r.start || ''; $('rEnd').value = r.end || ''; $('rDate').value = D.iso(D.today());
     [['rTarget', 'target'], ['rStart', 'start'], ['rEnd', 'end']].forEach(([id, k]) => $(id).addEventListener('input', () => { r[k] = $(id).value; save(); recOut(); }));
     if (!$('rMsg')) { const m = document.createElement('p'); m.id = 'rMsg'; m.className = 'small'; m.setAttribute('role', 'status'); m.setAttribute('aria-live', 'polite'); m.style.margin = '8px 0 0'; ($('rAdd').closest('.row') || $('rAdd')).insertAdjacentElement('afterend', m); }
     /* 0.34: what is logged is what has happened. A decimal, a week that has not ended, or a date before the start is refused aloud;
@@ -428,9 +441,9 @@
     const rSay = (t, undo) => { $('rMsg').innerHTML = D.esc(t) + (undo ? ' <button type="button" class="small" id="rUndo" aria-label="Undo this change: ' + D.esc(t) + '">Undo this change</button>' : ''); };
     /* 0.49: a change of what is counted, with weeks already logged, changes nothing until the resident says which of three things is meant */
     function kindCh49() {
-      const sel = $('rKind'), nv = sel.value, ov = r.kind || '', KN = { usable: 'people with complete, usable data', consent: 'people who consented', approach: 'people approached' };
+      const sel = $('rKind'), nv = sel.value, ov = r.kind || '', KN = Object.keys(U53).reduce((a, k) => { a[k] = U53[k].pick; return a; }, {});
       if (nv === ov) return;
-      if (!ov || !(r.log || []).length) { r.kind = nv; delete r.agreed; save(); recOut(); return; }
+      if (!ov || !kOk53(ov) || !(r.log || []).length) { r.kind = nv; delete r.agreed; save(); recOut(); return; }
       sel.value = ov;
       if (!nv) { rSay('What is counted stays as it was: the weeks in the log were entered under it.'); return; }   /* 0.50: a new series keeps the closed one's target with it, so that Bring it back returns both */
       const tot = r.log.reduce((a, x) => a + (+x.n || 0), 0);
@@ -449,27 +462,30 @@
       if (!okT49(now)) return;
       const from = r.tNote ? String(r.tNote.from) : tOk50; tOk50 = now;
       if (!(r.log || []).length || from === null || from === now) { if (r.tNote) { delete r.tNote; save(); recOut(); } return; }
+      if (r.tNote && String(r.tNote.to) === now) return;   /* the same change, already asked about */
       r.tNote = { from: from, to: now, d: D.iso(D.today()) }; save(); recOut();
     });
     $('rOut').addEventListener('click', (e) => {
       const id = e.target && e.target.id;
       if (id === 'rAgree') { r.agreed = { t: +r.target, k: r.kind || '' }; save(); recOut(); }
       else if (id === 'rTKeep') { delete r.tNote; tOk50 = String(r.target).trim(); save(); recOut(); }
+      else if (id === 'rTPlan' && r.tNote) { r.tNote.plan = 1; save(); recOut(); }
+      else if (id === 'rTDone' && r.tNote) { r.tWas = (r.tWas || []).concat([{ from: r.tNote.from, to: String(r.target).trim(), d: D.iso(D.today()) }]); delete r.tNote; tOk50 = String(r.target).trim(); save(); recOut(); }
       else if (id === 'rTBack' && r.tNote) { r.target = r.tNote.from; $('rTarget').value = r.target; tOk50 = String(r.target).trim(); delete r.tNote; save(); recOut(); }
       else if (id === 'rSeriesBack' && !(r.log || []).length) { const o = (r.series || []).pop(); if (o) { r.kind = o.kind; r.log = o.log; $('rKind').value = r.kind || ''; const had50 = o.target !== undefined && o.target !== null && String(o.target) !== ''; if (had50) { r.target = o.target; $('rTarget').value = r.target; tOk50 = String(r.target).trim(); } delete r.tNote; delete r.agreed; if (!r.series.length) delete r.series; save(); recOut(); rSay('The earlier series is back in the log' + (had50 ? ', with the target it had (' + r.target + ').' : '.')); } }
     });
     $('rMsg').addEventListener('click', (e) => { if (e.target.id !== 'rUndo' || rPrev === null) return; r.log = JSON.parse(rPrev); rPrev = null; save(); recOut(); rSay('Undone. The log is as it was.'); });
     $('rAdd').addEventListener('click', () => {
       const d = $('rDate').value, raw = $('rN').value.trim(), n = Number(raw);
-      if (!d || raw === '') { rSay('Add the date the week ended and the number recruited in that week.'); return; }
-      if (!Number.isInteger(n) || n < 0) { rSay('The number recruited is a whole number, zero or more. "' + raw + '" was not added.'); return; }
-      if (d > D.iso(D.today())) { rSay('That week has not ended. Only people already recruited are counted, so nothing was added. To see what a future pace would do, change the planned end date and read the pace you would need.'); return; }
+      if (!d || raw === '') { rSay('Add the date the week ended and the ' + u53(r.kind).enter + '.'); return; }
+      if (!Number.isInteger(n) || n < 0) { rSay('The number is a whole number, zero or more. "' + raw + '" was not added.'); return; }
+      if (d > D.iso(D.today())) { rSay('That week has not ended. Only what has already happened is counted, so nothing was added. To see what a future pace would do, change the planned end date and read the pace you would need.'); return; }
       if (r.start && d < r.start) { rSay('That date is before recruitment started (' + D.fmt(D.parseD(r.start)) + '), so nothing was added. If the start date is wrong, correct it first.'); return; }
       r.log = r.log || []; const old = r.log.find((x) => x.d === d), wk = D.fmt(D.parseD(d));
       const put = (v, say) => { rPrev = JSON.stringify(r.log); if (old) old.n = v; else r.log.push({ d: d, n: v }); r.log.sort((a, b) => (a.d < b.d ? -1 : 1)); $('rN').value = ''; save(); recOut(); rSay(say, true); D.toast('Log changed'); };
       if (old && +old.n === n) { rSay('The week ending ' + wk + ' is already in the log with ' + n + '. Nothing was added.'); return; }
       if (old) {
-        D.modal('This week is already in the log', '<p>The week ending <b>' + D.esc(wk) + '</b> has <b>' + (+old.n || 0) + '</b> recruited. You entered <b>' + n + '</b>.</p><p class="small muted">Choose what you mean. The total and the forecast change only after you choose.</p>',
+        D.modal('This week is already in the log', '<p>The week ending <b>' + D.esc(wk) + '</b> has <b>' + (+old.n || 0) + '</b> ' + D.esc(u53(r.kind).did) + '. You entered <b>' + n + '</b>.</p><p class="small muted">Choose what you mean. The total and the forecast change only after you choose.</p>',
           [{ label: 'Cancel' }, { label: 'Add ' + n + ' more (makes ' + ((+old.n || 0) + n) + ')', fn: () => put((+old.n || 0) + n, 'Added ' + n + ' to the week ending ' + wk + ': it now has ' + ((+old.n || 0) + n) + '.') }, { label: 'Correct the week to ' + n, primary: true, fn: () => put(n, 'The week ending ' + wk + ' now has ' + n + '.') }]);
         return;
       }
@@ -488,7 +504,7 @@
       if (near) {
         const nwk = D.fmt(D.parseD(near.d)), was = +near.n || 0;
         const fix = (fn, say) => { rPrev = JSON.stringify(r.log); fn(); r.log.sort((a, b) => (a.d < b.d ? -1 : 1)); $('rN').value = ''; save(); recOut(); rSay(say, true); D.toast('Log changed'); };
-        D.modal('This week overlaps one already in the log', '<p>A week here is the seven days up to the date you enter. The week ending <b>' + D.esc(wk) + '</b> shares days with the week ending <b>' + D.esc(nwk) + '</b>, which has <b>' + was + '</b> recruited. You entered <b>' + n + '</b>.</p><p class="small muted">Choose what you mean. The total and the pace change only after you choose. Two weeks that overlap are not kept side by side, because the pace would count the same days twice.</p>',
+        D.modal('This week overlaps one already in the log', '<p>A week here is the seven days up to the date you enter. The week ending <b>' + D.esc(wk) + '</b> shares days with the week ending <b>' + D.esc(nwk) + '</b>, which has <b>' + was + '</b> ' + D.esc(u53(r.kind).did) + '. You entered <b>' + n + '</b>.</p><p class="small muted">Choose what you mean. The total and the pace change only after you choose. Two weeks that overlap are not kept side by side, because the pace would count the same days twice.</p>',
           [{ label: 'Cancel' }, { label: 'Add ' + n + ' more to the week ending ' + nwk + ' (makes ' + (was + n) + ')', fn: () => fix(() => { near.n = was + n; }, 'Added ' + n + ' to the week ending ' + nwk + ': it now has ' + (was + n) + '.') },
            { label: 'Move that week to ' + wk + ', with ' + n, primary: true, fn: () => fix(() => { near.d = d; near.n = n; }, 'The week ending ' + nwk + ' is now the week ending ' + wk + ', with ' + n + '.') }]);
         return;
@@ -510,6 +526,7 @@
     let cum = 0; const pts = log.map((x) => { cum += +x.n || 0; return { d: D.parseD(x.d), c: cum }; });
     /* 0.49: a target that is not a whole number of people (0.5, 34.5, 0, -3) gives no total, pace, verdict or chart */
     if (String(r.target === undefined || r.target === null ? '' : r.target).trim() !== '' && !(Number.isInteger(target) && target > 0 && target <= 100000)) return { badT: true, raw: String(r.target) };
+    if (!kOk53(r.kind)) return { badK: true, raw: String(r.kind) };
     if (!(target > 0) || !s) return null;
     if (e && e < s) return { bad: true, target, s, e, pts, cum, doubt, why };
     const last = pts.length ? pts[pts.length - 1].d : s;
@@ -523,7 +540,11 @@
     if (recent.length >= 2 && D.days(s, last) >= 28) { const before = pts.filter((p) => D.days(p.d, last) >= 28); const base = before.length ? before[before.length - 1].c : 0; const have = Math.min(4, recent.length); rate = (cum - base) / have; basis = have < 4 ? 'the ' + have + ' of the last four weeks that have an entry' : 'the last four weeks'; counted = cum - base; over = have; gap49 = 4 - have; }
     /* 0.50: a week with no entry is not counted as a week in which nobody was recruited, in either way of working out the pace.
        With gaps, the pace is taken over the weeks that have an entry; with more gaps than entries, no pace is worked out at all. */
-    const miss50 = Math.max(0, Math.floor(D.days(s, today) / 7) - pts.length), thin50 = pts.length > 0 && miss50 > pts.length;
+    /* 0.52: a week is the seven days that end on the date entered. The weeks since the start are counted one by one, and each is asked whether it has an entry. An entry dated on the day recruitment
+       began used to be taken for the first week, and the page then said "12 weeks have no entry" beside "13 weeks ago". */
+    const slots52 = Math.max(0, Math.floor(D.days(s, today) / 7)); let has52 = 0;
+    for (let w52 = 1; w52 <= slots52; w52++) if (pts.some((p) => { const k52 = D.days(s, p.d); return k52 > (w52 - 1) * 7 && k52 <= w52 * 7; })) has52++;
+    const miss50 = slots52 - has52, thin50 = pts.length > 0 && miss50 > pts.length;
     if (basis === 'all the weeks since the start' && miss50 > 0 && pts.length) { rate = cum / pts.length; over = pts.length; basis = 'the ' + pts.length + (pts.length === 1 ? ' week that has' : ' weeks that have') + ' an entry'; }
     const left = Math.max(0, target - cum);
     const finish = rate > 0 && !thin50 ? D.addDays(last, Math.ceil(left / rate * 7)) : null;
@@ -532,25 +553,27 @@
     const need = e && left > 0 && !past ? left / wLeft : 0;
     /* 0.49: no finish date from a log whose last entry is four weeks old or more, or while a change of target or of what is counted is unsettled */
     const stale49 = pts.length ? Math.floor(D.days(last, today) / 7) : 0, hold49v = (r.tNote && String(r.tNote.from) !== String(r.target).trim()) ? 't' : hold49(target);
-    return { target, s, e, pts, cum, rate, finish: (hold49v || stale49 >= 4) ? null : finish, need, left, last, past, basis, doubt, why, n: pts.length, counted, over, gap: gap49, stale: stale49, hold: hold49v, miss: miss50, thin: thin50 };
+    return { target, s, e, pts, cum, rate, finish: (hold49v || stale49 >= 4) ? null : finish, need, left, last, past, basis, doubt, why, n: pts.length, counted, over, gap: gap49, stale: stale49, hold: hold49v, miss: miss50, thin: thin50, slots: slots52, cut: D.addDays(s, slots52 * 7) };
   }
   /* 0.49: while the target looks like the other number of the sample-size calculation, the forecast is held back until the resident says the target has been agreed */
   function hold49(target) {
     const r = T.rec || {}, k = r.kind || ''; let sr = null; try { sr = ssCalc(); } catch (e) { sr = null; }
     if (!k || !(sr && sr.n && sr.approach && sr.approach !== sr.n)) return '';
     if (r.agreed && r.agreed.t === target && r.agreed.k === k) return '';
-    if (k !== 'approach' && target === sr.approach) return 'a';
-    if (k === 'approach' && target === sr.n) return 'n';
+    const early52 = k === 'approach' || k === 'eligible';   /* counted before consent */
+    if (!early52 && target === sr.approach) return 'a';
+    if (early52 && target === sr.n) return 'n';
     return '';
   }
   function kind49(st) {
-    const r = T.rec || {}, KN = { usable: 'people with complete, usable data', consent: 'people who consented', approach: 'people approached' }; let h = kind45(st);
+    const r = T.rec || {}, KN = Object.keys(U53).reduce((a, k) => { a[k] = U53[k].pick; return a; }, {}); let h = kind45(st);
     if (st.hold === 'a' || st.hold === 'n') h = h.replace('</p>', ' <button type="button" class="small" id="rAgree">We have agreed this target: keep ' + st.target + '</button></p>');
     else if (r.kind) h = '';
     const now50 = String(r.target === undefined || r.target === null ? '' : r.target).trim();
-    if (r.tNote && String(r.tNote.from) !== now50) h += '<p class="note warn" id="rTNote" style="margin:0 0 10px"><b>The target was changed.</b> It was ' + D.esc(String(r.tNote.from)) + ' and is now ' + D.esc(now50) + ' (changed on ' + D.esc(D.fmt(D.parseD(r.tNote.d))) + '). The weeks already logged are as they were. Say which stands, and the forecast returns. <button type="button" class="small" id="rTKeep">Keep ' + D.esc(now50) + '</button> <button type="button" class="small" id="rTBack">Put it back to ' + D.esc(String(r.tNote.from)) + '</button></p>';
+    if (r.tNote && String(r.tNote.from) !== now50) h += '<p class="note warn" id="rTNote" style="margin:0 0 10px"><b>The target was changed.</b> It was ' + D.esc(String(r.tNote.from)) + ' and is now ' + D.esc(now50) + ' (changed on ' + D.esc(D.fmt(D.parseD(r.tNote.d))) + '). The weeks already logged are as they were. No forecast is shown until this is settled. ' + (r.tNote.plan ? '</p><p class="note" id="rTPlanNote" style="margin:0 0 10px"><b>A change of the planned number is not made here.</b> Agree it with your guide. Where the protocol has been approved, it needs an amendment, approved by your ethics committee, before you act on it. This page cannot tell whether that has been done. <button type="button" class="small" id="rTDone">It is agreed, and approved where it must be: use ' + D.esc(now50) + '</button> <button type="button" class="small" id="rTBack">Not yet: put it back to ' + D.esc(String(r.tNote.from)) + '</button></p>'
+      : 'Which is it? <button type="button" class="small" id="rTKeep">I had typed it wrongly: the plan was always ' + D.esc(now50) + '</button> <button type="button" class="small" id="rTPlan">The planned number itself is changing</button> <button type="button" class="small" id="rTBack">Put it back to ' + D.esc(String(r.tNote.from)) + '</button></p>');
     if (r.kindWas) h += '<p class="small muted" id="rKindWas" style="margin:0 0 8px">What is counted was corrected on ' + D.esc(D.fmt(D.parseD(r.kindWas.d))) + '. These weeks were first labelled "' + D.esc(KN[r.kindWas.from] || 'not stated') + '". The numbers were not changed.</p>';
-    if (r.series && r.series.length) { const o = r.series[r.series.length - 1], tot = (o.log || []).reduce((a, x) => a + (+x.n || 0), 0); h += '<p class="small muted" id="rSeries" style="margin:0 0 8px">An earlier series is kept with this tracker and is not counted here: ' + (o.log || []).length + ' weeks, ' + tot + ' ' + D.esc(KN[o.kind] || 'recruited') + ', closed on ' + D.esc(D.fmt(D.parseD(o.closed))) + '.' + ((r.log || []).length ? '' : ' <button type="button" class="small" id="rSeriesBack">Bring it back</button>') + '</p>'; }
+    if (r.series && r.series.length) { const o = r.series[r.series.length - 1], tot = (o.log || []).reduce((a, x) => a + (+x.n || 0), 0); h += '<p class="small muted" id="rSeries" style="margin:0 0 8px">An earlier series is kept with this tracker and is not counted here: ' + wk53((o.log || []).length) + ', ' + tot + ' ' + D.esc(u53(o.kind).did) + ', closed on ' + D.esc(D.fmt(D.parseD(o.closed))) + '.' + ((r.log || []).length ? '' : ' <button type="button" class="small" id="rSeriesBack">Bring it back</button>') + '</p>'; }
     return h;
   }
   /* 0.45: the tracker says what it counts. A target copied from the sample-size tool can be the number with complete data or the number to approach, and they are not the same number. */
@@ -558,47 +581,51 @@
   function done50() {
     const k = (T.rec || {}).kind || '';
     if (k === 'approach') return 'You have approached the number you set out to approach. That says nothing yet about how many consented or how many records are usable: check both, and review the next step with your guide.';
+    if (k === 'eligible') return 'The number found eligible has reached the target. That says nothing yet about how many consented, stayed or gave usable records: check each, and review the next step with your guide.';
+    if (k === 'retained') return 'The number retained to the last visit has reached the target. Check how many of their records are complete and usable, and review the next step with your guide.';
     if (k === 'consent') return 'The number who consented has reached the target. Check how many of their records are complete and usable, and review the next step with your guide.';
     if (k === 'usable') return 'The number of usable records has reached the target. Check the count against your case record forms, and agree with your guide that recruitment can close before any analysis starts.';
     return 'The target is reached for what this tracker counts. Say what it counts, in the box beside the target, and agree with your guide what the number means before any analysis starts.';
   }
-  function none50(n) { const k = (T.rec || {}).kind || '', w = n === 1 ? 'that week' : 'in those weeks'; return ({ approach: 'No one was approached ' + w + '.', consent: 'No one consented ' + w + '.', usable: 'There were no new usable records ' + w + '.' })[k] || 'No one was recruited ' + w + '.'; }
-  function zero50() { return ({ approach: 'in which nobody was approached', consent: 'in which nobody consented', usable: 'with no new usable records' })[(T.rec || {}).kind || ''] || 'in which nobody was recruited'; }
-  function noun45() { return ({ usable: 'with usable data', consent: 'consented', approach: 'approached' })[(T.rec || {}).kind || ''] || 'recruited'; }
+  function none50(n) { return u53((T.rec || {}).kind).none + ' ' + (n === 1 ? 'that week' : 'in those weeks') + '.'; }
+  function zero50() { return u53((T.rec || {}).kind).zero; }
+  function noun45() { return u53((T.rec || {}).kind).did; }
   function kind45(st) {
     const k = (T.rec || {}).kind || ''; let sr = null; try { sr = ssCalc(); } catch (e) { sr = null; }
-    if (!k) return '<p class="note" id="rKindNote" style="margin:0 0 10px">Say what this tracker counts, in the box beside the target: people approached, people who consented, or people with complete data. The same log means something different for each, and so does the target.</p>';
+    if (!k) return '<p class="note" id="rKindNote" style="margin:0 0 10px">Say what this tracker counts, in the box beside the target: people approached, found eligible, who consented, retained to the last visit, or with complete data. The same log means something different for each, and so does the target.</p>';
     if (sr && sr.n && sr.approach && sr.approach !== sr.n) {
-      if (k !== 'approach' && st.target === sr.approach) return '<p class="note warn" id="rKindNote" style="margin:0 0 10px"><b>Check the target.</b> ' + st.target + ' is the number to approach in your sample-size calculation. This tracker counts people ' + noun45() + (k === 'usable' ? ', and for that the calculation gives ' + sr.n : '') + '. Agree with your guide which number your analysis needs.</p>';
-      if (k === 'approach' && st.target === sr.n) return '<p class="note warn" id="rKindNote" style="margin:0 0 10px"><b>Check the target.</b> ' + st.target + ' is the number with complete data in your sample-size calculation. This tracker counts people approached, and the calculation says to approach ' + sr.approach + '. Agree with your guide which number your analysis needs.</p>';
+      if (k !== 'approach' && k !== 'eligible' && st.target === sr.approach) return '<p class="note warn" id="rKindNote" style="margin:0 0 10px"><b>Check the target.</b> ' + st.target + ' is the number to approach in your sample-size calculation. This tracker counts people ' + noun45() + (k === 'usable' ? ', and for that the calculation gives ' + sr.n : '') + '. Agree with your guide which number your analysis needs.</p>';
+      if ((k === 'approach' || k === 'eligible') && st.target === sr.n) return '<p class="note warn" id="rKindNote" style="margin:0 0 10px"><b>Check the target.</b> ' + st.target + ' is the number with complete data in your sample-size calculation. This tracker counts people ' + noun45() + ', and the calculation says to approach ' + sr.approach + '. Agree with your guide which number your analysis needs.</p>';
     }
     return '';
   }
   function recOut() {
     const r = T.rec; const st = recStats();
     const whyX = st && st.why ? st.why : () => '';
-    $('rLog').innerHTML = (r.log || []).length ? '<table><thead><tr><th>Week ending</th><th class="num">Recruited</th><th></th></tr></thead><tbody>' + r.log.map((x, i) => '<tr><td>' + D.esc(D.fmt(D.parseD(x.d))) + (whyX(x) ? ' <span class="badge warn">Not counted: ' + D.esc(whyX(x)) + '</span>' : '') + '</td><td class="num">' + D.esc(String(x.n)) + '</td><td><button type="button" class="small" data-rdel="' + i + '">Remove</button></td></tr>').join('') + '</tbody></table>' : '<p class="muted">No entries yet.</p>';
+    $('rLog').innerHTML = (r.log || []).length ? '<table><thead><tr><th>Week ending</th><th class="num">' + D.esc(u53(r.kind).col) + '</th><th></th></tr></thead><tbody>' + r.log.map((x, i) => '<tr><td>' + D.esc(D.fmt(D.parseD(x.d))) + (whyX(x) ? ' <span class="badge warn">Not counted: ' + D.esc(whyX(x)) + '</span>' : '') + '</td><td class="num">' + D.esc(String(x.n)) + '</td><td><button type="button" class="small" data-rdel="' + i + '">Remove</button></td></tr>').join('') + '</tbody></table>' : '<p class="muted">No entries yet.</p>';
     if (st && st.badT) { $('rOut').innerHTML = '<p class="verdict r">Check the target</p><p style="margin:0">The target is a whole number of people, from 1 to 100,000. "' + D.esc(st.raw) + '" is not used, so no total, pace or finish date is worked out until it is corrected.</p>'; drawRec(); return; }
+    if (st && st.badK) { $('rOut').innerHTML = '<p class="verdict r" id="rBadKind">Say again what this tracker counts</p><p style="margin:0">The saved record names something this version does not know, so no total, pace or finish date is worked out. Choose what is counted each week, beside the target. The weeks in the log are as they were.</p>'; drawRec(); return; }
     if (!st) { $('rOut').innerHTML = '<p class="verdict">Set the target and the start date.</p>'; drawRec(); return; }
     if (st.bad) { $('rOut').innerHTML = '<p class="verdict r">Check the dates</p><p style="margin:0">The planned end (' + D.esc(D.fmt(st.e)) + ') is before the start (' + D.esc(D.fmt(st.s)) + '), so no pace and no finish date are worked out. Correct one of the two dates.</p>'; drawRec(); return; }
     let v, msg;
-    if (st.hold) { v = ['a', 'Forecast withheld']; msg = st.hold === 't' ? 'The target was changed after weeks had been logged. No verdict or finish date is shown until you say which target stands, in the note above.' : 'The target and what is counted each week may not be the same kind of number. No verdict or finish date is shown until that is settled, in the note above.'; }
+    if (st.hold) { v = ['a', 'Forecast withheld']; msg = st.hold === 't' ? 'The target was changed after weeks had been logged. No verdict or finish date is shown until you say, in the note above, whether it was a slip or a change of the plan.' : 'The target and what is counted each week may not be the same kind of number. No verdict or finish date is shown until that is settled, in the note above.'; }
     else if (st.left === 0) { v = ['g', 'Target reached']; msg = done50(); }
-    else if (st.stale >= 4 && st.n) { v = ['a', 'Log not up to date']; msg = 'The last entry is for the week ending ' + D.fmt(st.last) + ', ' + st.stale + ' weeks ago. No finish date is worked out from a log that stopped then. Enter the weeks since, with 0 for a week ' + zero50() + '.'; }
+    else if (st.stale >= 4 && st.n) { v = ['a', 'Log not up to date']; msg = 'The last entry is for the week ending ' + D.fmt(st.last) + ', ' + wk53(st.stale) + ' ago. No finish date is worked out from a log that stopped then. Enter the weeks since, with 0 for a week ' + zero50() + '.'; }
     else if (st.n && st.cum === 0) { v = ['a', st.n === 1 ? 'One week logged' : st.n + ' weeks logged']; msg = (st.n === 1 ? 'One week logged. ' : st.n + ' weeks logged. ') + none50(st.n) + ' A finish date cannot yet be estimated.'; }
-    else if (st.thin) { v = st.past ? ['r', 'Past the planned end'] : ['a', 'Too few weeks logged']; msg = (st.past ? 'The planned end, ' + D.fmt(st.e) + ', has passed with ' + st.left + ' still to recruit. ' : '') + st.cum + ' ' + noun45() + ' so far, from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + '. ' + st.miss + ' of the ' + (st.miss + st.n) + ' weeks since the start have no entry, so no pace and no finish date are worked out. Enter the missing weeks, with 0 for a week ' + zero50() + '.' + (st.past ? ' Then agree a new end date with your guide and enter it here. The date your committee approved stays as it is in your protocol.' : ''); }   /* a planned end that has gone by is said even when the log is too thin for a pace */
-    else if (!st.finish) { v = ['a', 'No recruits logged yet']; msg = 'Log your first week to see a projection.'; }
-    else if (st.past) { v = ['r', 'Past the planned end']; msg = 'The planned end, ' + D.fmt(st.e) + ', has passed with ' + st.left + ' still to recruit. At ' + st.rate.toFixed(1) + ' a week you would finish on ' + D.fmt(st.finish) + '. No weekly target is given for a date that has gone by: agree a new end date with your guide and enter it here. The date your committee approved stays as it is in your protocol.'; }
-    else if (st.e && st.finish > st.e) { v = ['r', 'Behind plan']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + Math.round(D.days(st.e, st.finish) / 7) + ' weeks after your planned end. To finish by ' + D.fmt(st.e) + ' you need ' + st.need.toFixed(1) + ' a week.'; }
+    else if (st.thin) { v = st.past ? ['r', 'Past the planned end'] : ['a', 'Too few weeks logged']; msg = (st.past ? 'The planned end, ' + D.fmt(st.e) + ', has passed with ' + st.left + ' still to go. ' : '') + st.cum + ' ' + noun45() + ' so far, from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + '. ' + st.miss + ' of the ' + wk53(st.slots) + ' since the start have no entry, so no pace and no finish date are worked out. Enter the missing weeks, with 0 for a week ' + zero50() + '.' + (st.past ? ' Then agree a new end date with your guide and enter it here. The date your committee approved stays as it is in your protocol.' : ''); }   /* a planned end that has gone by is said even when the log is too thin for a pace */
+    else if (!st.finish) { v = ['a', 'Nothing logged yet']; msg = 'Log your first week to see a projection.'; }
+    else if (st.past) { v = ['r', 'Past the planned end']; msg = 'The planned end, ' + D.fmt(st.e) + ', has passed with ' + st.left + ' still to go. At ' + st.rate.toFixed(1) + ' a week you would finish on ' + D.fmt(st.finish) + '. No weekly target is given for a date that has gone by: agree a new end date with your guide and enter it here. The date your committee approved stays as it is in your protocol.'; }
+    else if (st.e && st.finish > st.e) { v = ['r', 'Behind plan']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + gone53(D.days(st.e, st.finish)) + 'after your planned end. To finish by ' + D.fmt(st.e) + ' you need ' + st.need.toFixed(1) + ' a week.'; }
     else if (!st.e) { v = ['a', 'No planned end set']; msg = 'At ' + st.rate.toFixed(1) + ' a week you would reach the target on ' + D.fmt(st.finish) + '. No planned end is set, so this page cannot say whether that is in time: enter the date your protocol gives.'; }   /* 0.50: no verdict without a date to judge against */
-    else { v = ['g', 'On track']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + ', ' + Math.round(D.days(st.finish, st.e) / 7) + ' weeks before your planned end.'; }
+    else { v = ['g', 'On track']; msg = 'At ' + st.rate.toFixed(1) + ' a week you finish on ' + D.fmt(st.finish) + (D.days(st.finish, st.e) === 0 ? ', ' + gone53(0) + '.' : ', ' + gone53(D.days(st.finish, st.e)) + 'before your planned end.'); }
     $('rOut').innerHTML = kind49(st) + '<div class="big">' + st.cum + ' <small>of ' + st.target + ' ' + noun45() + '</small></div><div class="meter" style="margin:10px 0"><i style="width:' + Math.min(100, Math.round(st.cum / st.target * 100)) + '%"></i></div><p class="verdict ' + v[0] + '">' + v[1] + '</p><p style="margin:0">' + D.esc(msg) + '</p>' +
-      '<p class="small muted" style="margin:8px 0 0">Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '.' + ((st.thin || !st.cum) ? ' No pace is worked out from this.' : ' The pace is ' + st.counted + ' ' + noun45() + ' over ' + (Math.round(st.over * 10) / 10) + (st.over === 1 ? ' week' : ' weeks') + ' (' + st.basis + ').') + (st.gap ? ' ' + st.gap + (st.gap === 1 ? ' of the last four weeks has no entry and is' : ' of the last four weeks have no entry and are') + ' left out of the pace, not counted as zero.' : '') + (st.miss ? ' ' + st.miss + (st.miss === 1 ? ' week since the start has' : ' weeks since the start have') + ' no entry.' : '') + ' A week with no entry is read as not recorded, not as nobody recruited: enter 0 for a week in which you recruited no one.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
+      (r.tWas && r.tWas.length ? '<p class="small muted" id="rTWas" style="margin:8px 0 0">The planned number was changed from ' + D.esc(String(r.tWas[r.tWas.length - 1].from)) + ' to ' + D.esc(String(r.tWas[r.tWas.length - 1].to)) + ' on ' + D.esc(D.fmt(D.parseD(r.tWas[r.tWas.length - 1].d))) + ', marked here as agreed and approved. This page has not checked that.</p>' : '') +
+      '<p class="small muted" style="margin:8px 0 0">A week here is the seven days that end on the date you enter. Worked out from ' + st.n + (st.n === 1 ? ' entry' : ' entries') + (st.n ? ', the last for the week ending ' + D.esc(D.fmt(st.last)) : '') + '.' + ((st.thin || !st.cum) ? ' No pace is worked out from this.' : ' The pace is ' + st.counted + ' ' + noun45() + ' over ' + (Math.round(st.over * 10) / 10) + (st.over === 1 ? ' week' : ' weeks') + ' (' + st.basis + ').') + (st.gap ? ' ' + st.gap + (st.gap === 1 ? ' of the last four weeks has no entry and is' : ' of the last four weeks have no entry and are') + ' left out of the pace, not counted as zero.' : '') + (st.slots ? ' <span id="rWeeks53">From ' + D.esc(D.fmt(st.s)) + ' to ' + D.esc(D.fmt(st.cut)) + (st.slots === 1 ? ' is one full week' : ' there are ' + st.slots + ' full weeks') + (st.miss ? ', and ' + st.miss + (st.slots === 1 ? ' has' : st.miss === 1 ? ' of them has' : ' of them have') + ' no entry' : ', and each has an entry') + '. The week now running is counted when it has ended.</span>' : ' The first week has not ended yet.') + ' A week with no entry is read as not recorded, not as zero: enter 0 for a week ' + D.esc(zero50()) + '.' + (st.doubt ? ' ' + st.doubt + (st.doubt === 1 ? ' entry is' : ' entries are') + ' not counted: see the log.' : '') + ' An estimate to take to your guide.</p>';
     drawRec();
   }
   function drawRec() {
     const s = $('rSvg'); const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
-    const st = recStats(); if (!st || st.bad || st.badT) { s.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">' + (st ? (st.badT ? 'Correct the target to draw the chart' : 'Correct the dates to draw the chart') : 'Set a target and start date to draw the chart') + '</text>'; return; }
+    const st = recStats(); if (!st || st.bad || st.badT || st.badK) { s.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle">' + (st ? (st.badK ? 'Say what is counted to draw the chart' : st.badT ? 'Correct the target to draw the chart' : 'Correct the dates to draw the chart') : 'Set a target and start date to draw the chart') + '</text>'; return; }
     const m = { l: 44, r: 18, t: 18, b: 34 };
     const x0 = st.s.getTime(); let x1 = Math.max((st.e || st.last).getTime(), st.last.getTime(), D.today().getTime());
     if (st.finish && st.finish.getTime() > x1) x1 = Math.min(st.finish.getTime(), x0 + (x1 - x0) * 2.2);
@@ -746,3 +773,4 @@
   renderRoute(); renderStage(); initFeas(); ssInit(); protoInit(); iecRender(); recInit(); tRender(); paperRender(); ckInit();
   D.tabs($('tabs'), (h) => { if (h === 'recruitment') setTimeout(drawRec, 30); });
 }
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['thesis.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

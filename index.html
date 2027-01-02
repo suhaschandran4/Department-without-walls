@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-v53="0.53" lang="en">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.52">
+<link rel="stylesheet" href="styles.css?v=0.53">
 <noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
 <script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
@@ -70,8 +70,8 @@
 @media(max-width:760px){.r1,.r2,.r3{padding:16px 18px 20px}.plan{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-left:26px}.plan::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;border-left:2px dotted #ffffff59}.corridor{display:none}.room{min-height:0;margin:8px 4px}.door{display:none}.you{display:none}.sheet{grid-template-columns:minmax(0,1fr)}.mine{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
-(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
-addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;var n=t.src.split('/').pop().split('?')[0];if(n!=='notebook.js')M.push(n);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){if(b.hasAttribute('data-whole53')&&window.DWW)return;b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -107,7 +107,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li><a href="planner.html"><b>I need to check a deadline</b><span>Synopsis, thesis and examination dates for your course, to confirm with your department.</span></a></li>
 </ul>
 <p class="small" data-less43 style="margin:10px 0 0;color:inherit;opacity:.92">You are not expected to finish this toolkit. Use what helps, leave what you do not need, and come back when your work changes. It keeps no score of what you open, and it reports nothing to your department.</p>
-<p class="nowmore" id="five52"><a href="sheets.html#t1">I have five minutes to teach</a></p>
+<p class="nowmore" id="five52"><a href="ask.html">Ask in your own words: English, <span lang="hi">हिन्दी</span>, <span lang="kn">ಕನ್ನಡ</span></a> <span aria-hidden="true">·</span> <a href="sheets.html#t1">I have five minutes to teach</a></p>
 <p class="nowmore"><a href="#needs" id="nowMore">More needs, each with a first step</a> <span aria-hidden="true">·</span> <button type="button" class="link" data-finder="sit" style="color:inherit">Find a tool by situation or time of day</button></p>
 </div>
 <p class="filmrow onhero"><a class="film" href="film.mp4" data-film><img src="film.jpg" alt="" width="45" height="80" decoding="async"><span><b>Watch the 45-second film</b><small>Silent. 0.8 MB, loaded only when you tap.</small></span></a></p>
@@ -211,7 +211,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div>Drawn for</div><div>Psychiatry residents in India: MD, DNB and DPM</div>
 <div>Scale</div><div>36 months to the page</div>
 <div>An initiative of</div><div>Department of Psychiatry, St. John's Medical College, and IToP</div>
-<div>Revision</div><div>0.52</div>
+<div>Revision</div><div>0.53</div>
 </div>
 </div>
 </div>
@@ -255,11 +255,11 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2>How the department meets</h2>
 <p class="muted" style="max-width:68ch">The tools work on their own. These five meetings bring in the people: residents from different colleges and IToP teachers who give a little time each month. They are proposals, not yet running. IToP will announce dates and how to join. Until then, any group of residents can start a Batch Circle with the guide.</p>
 <div class="grid3" style="margin-top:18px">
-<div class="card"><h3>Batch Circles</h3><p>Eight to ten residents of the same year from different colleges. One hour a week online, a rotating presenter, the Seminar in a Box calendar, and one IToP mentor who joins once a month.</p><div class="meta">Weekly</div><a href="academics.html#circles">Circle guide</a></div>
-<div class="card"><h3>Thesis Clinic</h3><p>Four residents present their protocol or progress. Two IToP faculty give structured feedback and one change to make before next month.</p><div class="meta">Monthly</div><a href="thesis.html#clinic">Clinic feedback form</a></div>
-<div class="card"><h3>Open Clinic</h3><p>Once a month on video. Two residents bring a case without identifiers and one brings a thesis problem. Three teachers think aloud about each, and anyone can listen. If your department has few teachers, this is where you ask.</p><div class="meta">Monthly</div><a href="academics.html#openclinic">How to bring a case</a></div>
-<div class="card"><h3>Mock Exam Days</h3><p>An online long case and viva with examiners from another state, scored on a shared rubric, with written feedback.</p><div class="meta">Twice a year</div><a href="cases.html#mock">Mock exam rubric</a></div>
-<div class="card"><h3>Psychotherapy supervision circles</h3><p>Residents bring a de-identified therapy case to an experienced therapist from another college, as the IPS and IToP consensus suggests where a department has none. Whether these hours count towards the required supervised hours is for your department and university to decide.</p><div class="meta">Fortnightly</div><a href="cases.html#therapy">Psychotherapy log</a></div>
+<div class="card"><h3 data-cid="1c6d8ba4">Batch Circles</h3><p>Eight to ten residents of the same year from different colleges. One hour a week online, a rotating presenter, the Seminar in a Box calendar, and one IToP mentor who joins once a month.</p><div class="meta">Weekly</div><a href="academics.html#circles">Circle guide</a></div>
+<div class="card"><h3 data-cid="054a1320">Thesis Clinic</h3><p>Four residents present their protocol or progress. Two IToP faculty give structured feedback and one change to make before next month.</p><div class="meta">Monthly</div><a href="thesis.html#clinic">Clinic feedback form</a></div>
+<div class="card"><h3 data-cid="44a1da18">Open Clinic</h3><p>Once a month on video. Two residents bring a case without identifiers and one brings a thesis problem. Three teachers think aloud about each, and anyone can listen. If your department has few teachers, this is where you ask.</p><div class="meta">Monthly</div><a href="academics.html#openclinic">How to bring a case</a></div>
+<div class="card"><h3 data-cid="2f22b320">Mock Exam Days</h3><p>An online long case and viva with examiners from another state, scored on a shared rubric, with written feedback.</p><div class="meta">Twice a year</div><a href="cases.html#mock">Mock exam rubric</a></div>
+<div class="card"><h3 data-cid="34985578">Psychotherapy supervision circles</h3><p>Residents bring a de-identified therapy case to an experienced therapist from another college, as the IPS and IToP consensus suggests where a department has none. Whether these hours count towards the required supervised hours is for your department and university to decide.</p><div class="meta">Fortnightly</div><a href="cases.html#therapy">Psychotherapy log</a></div>
 </div>
 </div>
 </section>
@@ -318,16 +318,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.53. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 
-<script src="config.js?v=0.52"></script>
-<script src="core.js?v=0.52"></script>
-<script src="shell.js?v=0.52"></script>
-<script src="learn.js?v=0.52"></script>
-<script src="curriculum.js?v=0.52"></script>
-<script src="clinical.js?v=0.52"></script>
+<script src="config.js?v=0.53"></script>
+<script src="core.js?v=0.53"></script>
+<script src="shell.js?v=0.53"></script>
+<script src="learn.js?v=0.53"></script>
+<script src="curriculum.js?v=0.53"></script>
+<script src="clinical.js?v=0.53"></script>
 <script>
 {
   const D = window.DWW, X = window.DWW_DATA;
@@ -568,6 +568,6 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
   render(); arrange();
 }
 </script>
-<script src="notebook.js?v=0.52"></script>
+<script src="notebook.js?v=0.53"></script>
 </body>
 </html>

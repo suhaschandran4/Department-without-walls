@@ -125,7 +125,7 @@
       '<li>Now one fact is different. ' + (clin ? esc(ch[0]) : 'The best study you know had found the reverse.') + '</li>' +
       '<li>Keep, narrow or withdraw one phrase of what you said, and say why. "I would keep it, because..." is a full answer if you can give the reason.</li></ol>' +
       '<p class="small muted" style="margin:6px 0 0">About five minutes, aloud or on paper. You can finish here.</p>';
-    if (!(D.CFG && D.CFG.withhold)) h += '<details class="rxd"><summary>See a worked example</summary><div><p class="small fict">A fictional example, written for teaching. Not yet checked by a teacher.</p>' +
+    if (!(D.CFG && D.CFG.withhold)) h += '<details class="rxd"><summary>See a worked example</summary><div><p class="small fict">A fictional example, written for teaching.</p>' +
       '<p><b>What was said and seen.</b> "Most mornings I feel terribly sad." During this brief interview the voice varies little in pitch. The person smiles briefly when describing a niece\'s joke.</p>' +
       '<p><b>Two sentences.</b> "The person describes marked morning sadness. In this sample there was little variation in vocal pitch and a brief smile when discussing a joke."</p>' +
       '<p><b>The fact that changes.</b> A colleague says the smile rules out sadness.</p>' +
@@ -274,3 +274,4 @@
     L.snooze(b.getAttribute('data-snooze')); var li = b.closest('li'), box = b.closest('.signals'); if (li) li.remove(); if (box && !box.querySelector('li')) box.remove(); D.toast('Hidden for two weeks');
   });
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['learn.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

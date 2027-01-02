@@ -13,7 +13,7 @@
   var stopId = function (what) { return !!(D.idStop && D.idStop(what)); };
   function boxOf(id) {
     var b = $(id); if (!b) return null;
-    if (HELD) { b.innerHTML = '<p class="note">This part is new and has not yet been checked by a teacher, so this copy of the toolkit holds it back.</p>'; return null; }
+    if (HELD) { b.innerHTML = '<p class="note">This copy of the toolkit holds this part back.</p>'; return null; }
     b.classList.add('x36'); b.classList.add('x37'); b.classList.add('x38'); return b;
   }
   function printOnly(el) {
@@ -42,7 +42,7 @@
     return '<div class="sheet38"><h2>Documentation on admission: one unit\'s checklist</h2><p class="s38top"><b>' + esc(ROUTE) + '</b></p><p class="s38top">Patient\'s name ______________________ &nbsp; MRD number ____________ &nbsp; Date of admission ____________ &nbsp; Admitted under section ______</p>' +
       '<table class="t38"><thead><tr><th scope="col">No.</th><th scope="col">Documentation</th><th scope="col">Date of checking</th><th scope="col">Signature: consultant (Tuesday, Friday), senior resident (Monday, Thursday)</th></tr></thead><tbody>' +
       PAPERS.map(function (g) { return '<tr><th scope="rowgroup" colspan="4" style="text-align:left">' + esc(g[0]) + '</th></tr>' + g[1].map(function (t) { n++; return '<tr><td>' + n + '</td><td>' + esc(t) + '</td><td></td><td></td></tr>'; }).join(''); }).join('') + '</tbody></table>' +
-      '<p class="s38foot">' + FROM + ' It is one unit\'s list of papers, and not a statement of what the Act requires. Not yet checked by a teacher or by the legal cell. Use your own hospital\'s list. Fill this by hand, in the file; it is not kept on any device.</p></div>';
+      '<p class="s38foot">' + FROM + ' It is one unit\'s list of papers, and not a statement of what the Act requires. Not read by the legal cell. Use your own hospital\'s list. Fill this by hand, in the file; it is not kept on any device.</p></div>';
   }
   (function () {
     var box = boxOf('adBox38'); if (!box) return;
@@ -133,3 +133,4 @@ h += card(k === R ? 'That is the first step' : k === T ? 'That is how it is miss
     draw();
   })();
 })();
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['sims38.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

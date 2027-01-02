@@ -48,7 +48,7 @@
       var b = e.target.closest('[data-olp]'); if (!b) return; var i = +b.getAttribute('data-olp');
       if (wc($('olp' + i).value) < 8) { $('olm' + i).textContent = 'Write your own line first.'; return; }
       $('olm' + i).textContent = '';
-      $('olo' + i).innerHTML = '<div class="note" style="margin-top:10px"><p><b>One way, not yet checked by a teacher.</b> ' + esc(PR[i][2]) + '</p><p class="small" style="margin-bottom:0">' + esc(PR[i][3]) + '</p></div>';
+      $('olo' + i).innerHTML = '<div class="note" style="margin-top:10px"><p><b>One way.</b> ' + esc(PR[i][2]) + '</p><p class="small" style="margin-bottom:0">' + esc(PR[i][3]) + '</p></div>';
     });
   }
 
@@ -317,7 +317,7 @@
   function sheet(i) {
     var s = SHEETS[i];
     return '<article class="rolesheet"><p class="rs-top">The missing sentence. Department Without Walls: a psychiatry teaching exercise. Sheet ' + (i + 1) + ' of 4: ' + esc(s[0]) + '</p><h2>' + esc(s[1]) + '</h2>' + s[2] +
-      '<p class="rs-foot">Fictional. No real cases, no recording, no mark. Give the slips to the facilitator to destroy after the discussion. Not yet checked by a teacher.</p></article>';
+      '<p class="rs-foot">Fictional. No real cases, no recording, no mark. Give the slips to the facilitator to destroy after the discussion.</p></article>';
   }
   D.missingSheets = function (which) { return (which === 'all' ? [0, 1, 2, 3] : [+which]).map(sheet).join(''); };
   document.addEventListener('click', function (e) {
@@ -326,3 +326,4 @@
   });
 })();
 /* ---- MORE33 end ---- */
+;(function(w){var V='0.53',c=document.currentScript,m=/[?&]v=([\w.]+)/.exec(c&&c.src||'');(w.DWW_V53=w.DWW_V53||[]).push(['more19.js','0.53']);if(!m||m[1]===V||w.DWW_M53)return;w.DWW_M53=1;document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(document.querySelector('.mix53'))return;var K='dww.mix53.old',t='1';try{t=sessionStorage.getItem(K);var n=performance.getEntriesByType('navigation')[0];if(!n||n.type==='reload')t='1'}catch(e){t='1'}if(!t&&navigator.onLine!==false){try{sessionStorage.setItem(K,'1');location.reload();return}catch(e){}}var d=document.createElement('div');d.className='mix53 noprint';d.setAttribute('role','status');d.style.cssText='padding:10px 16px;border-bottom:2px solid #8a6a00;background:#fff;color:#1c1c1c;font:16px/1.5 sans-serif';d.textContent='This page was saved from version '+m[1]+', and a part of it is from version '+V+'. Open it again with a connection before you rely on it. What you have kept on this device is not affected.';document.body.insertBefore(d,document.body.firstChild)},50)})})(window);

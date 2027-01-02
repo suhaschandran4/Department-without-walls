@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="new">
+<html data-v53="0.53" lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=(L.getItem('dww.device')||L.getItem('dww.profile'))?L:S,u=JSON.parse(s.getItem('dww.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html|start\.html)$/.test(location.pathname))h.setAttribute('data-slim','1');if(!s.getItem('dww.profile')&&!u.all)h.setAttribute('data-first','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.52">
+<link rel="stylesheet" href="styles.css?v=0.53">
 <noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
 <script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
@@ -65,8 +65,8 @@ ul.pl li{display:flex;gap:8px;align-items:center;justify-content:space-between;p
 ul.pl li:first-child{border-top:0}
 </style>
 <script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
-(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
-addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;var n=t.src.split('/').pop().split('?')[0];if(n!=='notebook.js')M.push(n);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){if(b.hasAttribute('data-whole53')&&window.DWW)return;b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -101,7 +101,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="record" data-h="06290fac62">
 <div class="split">
 <aside class="caselist panel">
-<h3 style="margin:0">My cases</h3>
+<h3 data-cid="52083870" style="margin:0">My cases</h3>
 <ul id="cList"></ul>
 <div class="row"><button type="button" class="primary small" id="cNew">New case</button><button type="button" class="small" id="cDel">Delete</button></div>
 <p class="small muted" id="cNote" style="margin:10px 0 0"></p>
@@ -114,7 +114,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row" style="margin-top:12px"><button type="button" class="primary" id="cWord">Download Word file</button><button type="button" id="cCheck">Check my case</button><button type="button" id="cCopy">Copy case</button><button type="button" id="cPrint">Print</button><a class="btn" href="#formulation">Go to formulation</a></div>
 </div>
 </div>
-<h3 style="margin-top:26px" id="threeaccounts">Three accounts of the same story</h3>
+<h3 data-cid="aedcf1bc" style="margin-top:26px" id="threeaccounts">Three accounts of the same story</h3>
 <p class="muted" style="max-width:76ch">The patient, the family and you may each tell it differently. Write the three side by side. Where they differ, keep the difference in your formulation: it is often where the important information is. Especially useful in psychosis, addiction, adolescents and family-centred problems.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">No name, initials, hospital number or date of birth. Nothing here is kept.</p></div>
 <div id="thBox"></div>
@@ -126,23 +126,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:72ch">The diagnostic summary restates the facts. The formulation is your assessment of them: precise, brief and in technical terms. This structure follows Kuruvilla and Kuruvilla (Indian J Psychiatry 2010;52:78-82): an introduction of two or three lines, differential diagnoses with reasons, aetiology, management and prognosis.</p>
 <div class="note" style="max-width:80ch;margin:10px 0 14px"><p style="margin:0"><b>The IPS and IToP consensus (2025) in brief.</b> A formulation is not a summary. Put in the relevant phenomenology from the complaints to the MSE, a biopsychosocial explanation of how the illness developed, significant physical findings, psychometry if done, and a full provisional and differential diagnosis with any medical illness. Leave out the narrative, details that do not bear on the diagnosis, negative history and repetition. Aim for 10 to 20 sentences in precise, technical language. <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/01/Consensus-on-Psychiatry-History-and-Diagnostic-Formulation-endorsed-by-IPS-IToP.pdf" target="_blank" rel="noopener">Read the consensus</a>.</p></div>
 <p class="small" id="fFor"></p>
-<div class="sec"><h3><label for="f_intro">Introduction</label></h3><p class="g">Two or three lines: age, sex, background, the main problem, onset, course and duration.</p><textarea id="f_intro" data-f="intro" style="min-height:80px"></textarea></div>
-<div class="sec"><h3><label for="f_dd">Differential diagnoses</label></h3><p class="g">Most likely first, with the points for and against each and the codes you would use.</p><textarea id="f_dd" data-f="dd" style="min-height:160px"></textarea></div>
-<div class="sec"><h3>Aetiology</h3><p class="g">Predisposing, precipitating, perpetuating and protective factors. Leave a cell empty if nothing applies.</p>
+<div class="sec"><h3 data-cid="066a3612"><label for="f_intro">Introduction</label></h3><p class="g">Two or three lines: age, sex, background, the main problem, onset, course and duration.</p><textarea id="f_intro" data-f="intro" style="min-height:80px"></textarea></div>
+<div class="sec"><h3 data-cid="5f6e144c"><label for="f_dd">Differential diagnoses</label></h3><p class="g">Most likely first, with the points for and against each and the codes you would use.</p><textarea id="f_dd" data-f="dd" style="min-height:160px"></textarea></div>
+<div class="sec"><h3 data-cid="a7bdf32b">Aetiology</h3><p class="g">Predisposing, precipitating, perpetuating and protective factors. Leave a cell empty if nothing applies.</p>
 <div class="grid4p" id="pGrid"></div></div>
-<div class="sec"><h3><label for="f_mgmt">Management plan</label></h3><p class="g">Short term and long term; biological, psychological and social. Write each step as "We will..." and name the guideline in brackets.</p><textarea id="f_mgmt" data-f="mgmt" style="min-height:160px"></textarea></div>
-<div class="sec"><h3><label for="f_prog">Prognosis</label></h3><p class="g">Good and poor prognostic factors for this patient, short term and long term. Avoid a single word like "guarded".</p><textarea id="f_prog" data-f="prog" style="min-height:100px"></textarea></div>
+<div class="sec"><h3 data-cid="89b8374e"><label for="f_mgmt">Management plan</label></h3><p class="g">Short term and long term; biological, psychological and social. Write each step as "We will..." and name the guideline in brackets.</p><textarea id="f_mgmt" data-f="mgmt" style="min-height:160px"></textarea></div>
+<div class="sec"><h3 data-cid="89ac3fcc"><label for="f_prog">Prognosis</label></h3><p class="g">Good and poor prognostic factors for this patient, short term and long term. Avoid a single word like "guarded".</p><textarea id="f_prog" data-f="prog" style="min-height:100px"></textarea></div>
 <div class="panel" style="margin-top:12px">
-<h3 style="margin-top:0">The two-minute version</h3>
+<h3 data-cid="ed9f578e" style="margin-top:0">The two-minute version</h3>
 <p class="small muted">Examiners often ask for the formulation in two minutes, which is about 260 to 300 spoken words.</p>
 <div class="row"><button type="button" id="fBuild">Draft it from the sections above</button><span class="small" id="fWc"></span></div>
 <textarea id="f_two" data-f="two" aria-label="The two-minute version of your formulation" style="margin-top:10px;min-height:140px"></textarea>
 </div>
 <div class="note uncert" style="max-width:80ch;margin-top:16px"><p style="margin:0 0 4px"><b>Before you finish: three questions</b></p><ul><li>What remains unexplained?</li><li>What is the strongest argument against my formulation?</li><li>What would make me reconsider the diagnosis?</li></ul><p class="small muted" style="margin:4px 0 0">Optional. Answer them on paper or aloud with your senior; a formulation that names its doubts is stronger, not weaker.</p></div>
 <!-- x34:sameday -->
-<h3 style="margin-top:26px" id="sameday">The same case on a different day <span class="clock">5 min</span></h3>
+<h3 data-cid="f98d1624" style="margin-top:26px" id="sameday">The same case on a different day <span class="clock">5 min</span></h3>
 <p class="muted" style="max-width:76ch">The mind that examines is itself an instrument, and an instrument drifts. One short fictional case, five different days. Nothing is kept and nothing is scored, and you need not tell anyone what you notice about yourself.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. The idea of calibrating one's own instrument is from chapter 25, "Becoming a psychiatrist" by Dr C. Shamasundar (pages 90 to 95), in Perspectives in Psychiatry Training (2019). Dr Shamasundar did not write this exercise.</p>
+<p class="small fict">Fictional, and written for teaching. The idea of calibrating one's own instrument is from chapter 25, "Becoming a psychiatrist" by Dr C. Shamasundar (pages 90 to 95), in Perspectives in Psychiatry Training (2019). Dr Shamasundar did not write this exercise.</p>
 <div class="rx">
 <p style="max-width:76ch">A 34-year-old school teacher has had three weeks of poor sleep and irritability at work. She says, <span class="said" style="display:inline">"Everyone is against me there."</span> She answers briefly and looks at the clock twice.</p>
 <p>For each day below, say in one line what you would be inclined to write about that sentence, and what you would ask next.</p>
@@ -153,33 +153,33 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Your consultant has already said, in passing, "sounds like a personality problem".</li>
 <li>Last month she complained about one of your colleagues.</li>
 </ol>
-<details class="rxd"><summary>What to look at afterwards</summary>
+<details class="rxd"><summary data-cid="ff18eb14">What to look at afterwards</summary>
 <p style="max-width:76ch">Which of your five lines changed although nothing she said had changed? What moved them: tiredness, liking, authority or loyalty? Which one question would you want to have asked on all five days? The information was the same each time. The instrument was not.</p>
 </details>
 <p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#sameresident">The other chair: the same resident, assessed on five different days</a></p>
 </div>
 <!-- /x34:sameday -->
 <!-- x34:changemind -->
-<h3 style="margin-top:26px" id="changemind">What would make you change your mind? <span class="clock">5 min</span></h3>
+<h3 data-cid="6abdb264" style="margin-top:26px" id="changemind">What would make you change your mind? <span class="clock">5 min</span></h3>
 <p class="muted" style="max-width:76ch">A formulation is an explanation, and an explanation can be wrong. Commit to one, build a second, and say what each predicts before you read what the young person says. One case, worked in six steps. Alone, or with a batchmate who defends the explanation you did not choose.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div class="x36" data-held36>
 <div class="card36 b36"><p class="tag36">The case</p><p>An adolescent arrives at school every day but rarely joins the classroom. A parent sees distress at the school gate. The teacher reports that written work is completed elsewhere on campus.</p></div>
 <ol>
 <li><b>What matters most.</b> Which observation carries most weight for you? What is still missing?</li>
 <li><b>Two accounts.</b> Build two explanations that fit. For this exercise, take fear of being judged by classmates, and distress in a noisy place. Both could contribute, and other explanations remain possible.</li>
 <li><b>Prediction.</b> What would you expect in a quiet room with classmates present? What would you expect in a noisy room with nobody watching? These are thought experiments. Do not set out to provoke distress.</li>
-<li><b>New information.</b> <details class="rxd"><summary>Read the young person's account</summary><div><p class="said">"I can do the work with my friend in the library. Reading in front of the whole class is the part I dread."</p></div></details></li>
+<li><b>New information.</b> <details class="rxd"><summary data-cid="596046d0">Read the young person's account</summary><div><p class="said">"I can do the work with my friend in the library. Reading in front of the whole class is the part I dread."</p></div></details></li>
 <li><b>Revision.</b> Which explanation gains support? Which is still unresolved? What would you clarify with the young person before the plan changes? "Both are still plausible" and "I would keep my first view, because..." are full answers.</li>
 <li><b>Consequence.</b> Say one concrete thing you would do differently in the next conversation. A label alone is not enough.</li>
 </ol>
-<details class="rxd"><summary>Harder: a formulation without labels</summary><div><p>Explain why this particular person has these particular difficulties at this point in their life, without any of the following.</p><ul><li>A diagnostic label.</li><li>The headings predisposing, precipitating, perpetuating and protective.</li><li>A technical term you have not explained.</li><li>A general phrase such as "poor coping" or "inadequate support".</li></ul><p>Then rebuild the formal formulation, and see what the plain version made you notice.</p></div></details><details class="rxd"><summary>Harder: remove one factor</summary><div><p>Take one factor out of your formulation. If it were absent, what would you expect to be different? If removing it changes nothing in the explanation, the predictions or the plan, ask why it was there.</p></div></details><details class="rxd"><summary>With a beginner, or with two residents</summary><div><p>For a beginner, give example questions after a first attempt, not before. For an experienced resident, ask what evidence could undermine the explanation they prefer. With two residents, exchange explanations and defend the other person's view before you reopen the case.</p></div></details>
+<details class="rxd"><summary data-cid="d3b50d6d">Harder: a formulation without labels</summary><div><p>Explain why this particular person has these particular difficulties at this point in their life, without any of the following.</p><ul><li>A diagnostic label.</li><li>The headings predisposing, precipitating, perpetuating and protective.</li><li>A technical term you have not explained.</li><li>A general phrase such as "poor coping" or "inadequate support".</li></ul><p>Then rebuild the formal formulation, and see what the plain version made you notice.</p></div></details><details class="rxd"><summary data-cid="6cbbdd2a">Harder: remove one factor</summary><div><p>Take one factor out of your formulation. If it were absent, what would you expect to be different? If removing it changes nothing in the explanation, the predictions or the plan, ask why it was there.</p></div></details><details class="rxd"><summary data-cid="788e756d">With a beginner, or with two residents</summary><div><p>For a beginner, give example questions after a first attempt, not before. For an experienced resident, ask what evidence could undermine the explanation they prefer. With two residents, exchange explanations and defend the other person's view before you reopen the case.</p></div></details>
 </div>
 <!-- /x34:changemind -->
 <!-- x34:personcorrects -->
-<h3 style="margin-top:26px" id="personcorrects">The person corrects the formulation <span class="clock">8 min</span></h3>
+<h3 data-cid="f7e34fca" style="margin-top:26px" id="personcorrects">The person corrects the formulation <span class="clock">8 min</span></h3>
 <p class="muted" style="max-width:76ch">A formulation can be elegant and wrong. Build one in six steps, commit to what it predicts, and then hear the person say why that is not it. What is being practised is letting go of a good explanation when the evidence changes.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="pcBox37"></div>
 <p class="small muted" style="max-width:76ch">Sent as a working exercise by an outside reviewer on 25 December 2026, and set here from the reviewer's own data.</p>
 <!-- /x34:personcorrects -->
@@ -200,8 +200,8 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <tr><td data-l="Purpose"><b>Difficult case</b></td><td data-l="Time">15 minutes</td><td data-l="Stress">Uncertainty and the options</td><td data-l="Shape">What is known and not known, the choices, the risks of each</td></tr>
 </tbody></table></div>
 <div class="grid2" style="margin-top:18px;align-items:start">
-<div class="panel"><h3 style="margin-top:0">Practise the ladder</h3><p>Present the same case three times: in sixty seconds, in five minutes and in twenty. The short version makes you choose what matters. The long one shows whether you can keep it in order. Use the example case if you have none of your own.</p><button type="button" class="primary" id="ladderGo">Open the timer for the ladder</button></div>
-<div class="panel"><h3 style="margin-top:0">Two-minute ward round</h3><ol>
+<div class="panel"><h3 data-cid="c934f716" style="margin-top:0">Practise the ladder</h3><p>Present the same case three times: in sixty seconds, in five minutes and in twenty. The short version makes you choose what matters. The long one shows whether you can keep it in order. Use the example case if you have none of your own.</p><button type="button" class="primary" id="ladderGo">Open the timer for the ladder</button></div>
+<div class="panel"><h3 data-cid="f9bf6434" style="margin-top:0">Two-minute ward round</h3><ol>
 <li>Day of admission, and the working diagnosis</li>
 <li>Events overnight</li>
 <li>Symptoms and mental state now, compared with the last review</li>
@@ -213,16 +213,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Your question for the consultant</li>
 </ol><div class="row"><button type="button" class="small" id="wardCopy">Copy as a card</button><button type="button" class="small" id="wardGo">Two-minute timer</button></div></div>
 </div>
-<h3 style="margin-top:26px">On call</h3>
+<h3 data-cid="c9207488" style="margin-top:26px">On call</h3>
 <p class="howrow noprint" id="pcRow"><button type="button" class="small" id="pcBtn">Print as pocket cards</button> <span class="small muted">The lists in this part of the page, eight cards to an A4 sheet, to cut out and keep in a white-coat pocket. Learning formats, not hospital policy.</span></p>
 <div class="grid2" style="align-items:start">
-<div class="panel"><h3 style="margin-top:0">Before you call the consultant</h3><p>Use SBAR, so the call is short and nothing is missed.</p><ul>
+<div class="panel"><h3 data-cid="c7049b24" style="margin-top:0">Before you call the consultant</h3><p>Use SBAR, so the call is short and nothing is missed.</p><ul>
 <li><b>Situation.</b> Who you are, which patient, and what is happening now.</li>
 <li><b>Background.</b> Diagnosis, admission status under the Mental Healthcare Act, current drugs and the last doses given.</li>
 <li><b>Assessment.</b> Vital signs, mental state, risk, and what you think is going on.</li>
 <li><b>Recommendation.</b> What you suggest or need: to come in, a drug, a transfer, advice.</li>
 </ul><p class="small muted">Write it down afterwards: the time, whom you informed, and what was advised.</p></div>
-<div class="panel cu-urgent"><h3 style="margin-top:0">Call a senior at once if</h3><ul>
+<div class="panel cu-urgent"><h3 data-cid="db38595a" style="margin-top:0">Call a senior at once if</h3><ul>
 <li>a patient harms themselves or attempts suicide, or the risk rises sharply;</li>
 <li>a patient is violent, or you cannot calm them safely;</li>
 <li>restraint is being considered;</li>
@@ -234,14 +234,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </ul><p class="small">Physical restraint is lawful only as the sole way to prevent imminent and immediate harm, on the authority of the psychiatrist in charge of the patient's treatment, and for no longer than is needed. The method, the reason and the duration are recorded at once, the nominated representative is told within 24 hours, and every instance goes in the monthly report to the Board. Seclusion and solitary confinement are not permitted (Mental Healthcare Act, 2017, section 97).</p></div>
 </div>
 <div class="grid2" style="margin-top:14px;align-items:start">
-<div class="panel"><h3 style="margin-top:0">Handing over</h3><p>I-PASS gives a handover a fixed order (Starmer and colleagues, 2014):</p><ul>
+<div class="panel"><h3 data-cid="015d0618" style="margin-top:0">Handing over</h3><p>I-PASS gives a handover a fixed order (Starmer and colleagues, 2014):</p><ul>
 <li><b>Illness severity:</b> stable, watch closely, or unstable.</li>
 <li><b>Patient summary:</b> diagnosis, status under the Act, events and treatment.</li>
 <li><b>Action list:</b> what must be done, by when.</li>
 <li><b>Situation awareness and contingencies:</b> if this happens, then do that.</li>
 <li><b>Synthesis by the receiver:</b> the incoming doctor repeats it back.</li>
 </ul></div>
-<div class="panel"><h3 style="margin-top:0">Your first on-call</h3><ul>
+<div class="panel"><h3 data-cid="1bed08e0" style="margin-top:0">Your first on-call</h3><ul>
 <li>Know whom to call and how, and save the numbers before the shift.</li>
 <li>Know where the emergency drugs, the restraint policy and the Mental Healthcare Act forms are kept.</li>
 <li>Never see an agitated patient alone. Know the exits and the alarm.</li>
@@ -252,26 +252,26 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="note uncert" style="max-width:80ch;margin-top:16px"><p style="margin:0 0 4px"><b>Before you finish: three questions</b></p><ul><li>What remains unexplained?</li><li>What is the strongest argument against my formulation?</li><li>What would make me reconsider the diagnosis?</li></ul><p class="small muted" style="margin:4px 0 0">Optional. Answer them on paper or aloud with your senior; a formulation that names its doubts is stronger, not weaker.</p></div>
 <p class="small muted" style="margin-top:14px">These are learning formats. Real patient records and tasks stay in your hospital's own systems.</p>
 <!-- x34:abc -->
-<h3 style="margin-top:26px" id="abc">The ABC check <span class="clock">30 seconds</span></h3>
+<h3 data-cid="2eac9910" style="margin-top:26px" id="abc">The ABC check <span class="clock">30 seconds</span></h3>
 <p class="muted" style="max-width:76ch">Three questions before you present or close a case. Answer each in a sentence, aloud.</p>
 <div class="scroll"><table class="stack"><tbody>
 <tr><th scope="row">A. Acknowledging the person</th><td data-l="A. Acknowledging the person">What is causing this person the greatest distress?</td></tr>
 <tr><th scope="row">B. Building upon the basics</th><td data-l="A. Acknowledging the person">Which medical, psychological or social consideration might I have overlooked?</td></tr>
 <tr><th scope="row">C. Communication with compassion</th><td data-l="A. Acknowledging the person">How would I explain my understanding to this person?</td></tr>
 </tbody></table></div>
-<p class="small muted" style="max-width:76ch">The three headings are from chapter 2, "ABC of psychiatry" by Dr Kishor M (pages 5 to 7), in Perspectives in Psychiatry Training (2019). The three questions were written for this toolkit. Not yet checked by a teacher.</p>
+<p class="small muted" style="max-width:76ch">The three headings are from chapter 2, "ABC of psychiatry" by Dr Kishor M (pages 5 to 7), in Perspectives in Psychiatry Training (2019). The three questions were written for this toolkit.</p>
 <!-- /x34:abc -->
 <!-- x34:comesback -->
-<h3 style="margin-top:26px" id="comesback">The patient who comes back after you leave <span class="clock">3 min</span></h3>
+<h3 data-cid="4484d828" style="margin-top:26px" id="comesback">The patient who comes back after you leave <span class="clock">3 min</span></h3>
 <p class="muted" style="max-width:76ch">A handover is tested by the next person, on a day that goes differently. One of you writes two sentences. The other has only those sentences and a changed Monday. Then you compare. With a batchmate, or alone.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="hdBox"></div>
 <p class="small muted" style="max-width:76ch">A teaching exercise about one fictional clinic. Enter nothing about a real patient. A real handover uses your unit's own process and record.</p>
 <!-- /x34:comesback -->
 <!-- x34:stopme -->
-<h3 style="margin-top:26px" id="stopme">Where would they have stopped me? <span class="clock">5 min</span></h3>
+<h3 data-cid="b213bf94" style="margin-top:26px" id="stopme">Where would they have stopped me? <span class="clock">5 min</span></h3>
 <p class="muted" style="max-width:76ch">One invented presentation, sentence by sentence. Mark where a listener has enough, and then see where two seniors stopped.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="stopBox41"></div>
 <!-- /x34:stopme -->
 </section>
@@ -279,12 +279,12 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="reasoning" hidden data-h="4751951afc">
 <h2 style="margin-top:14px">Reasoning cases</h2>
 <p class="muted" style="max-width:76ch">Cases that unfold in stages, as they do at work. At each stage you choose what to do, then see why each choice helps or harms. They train judgement under uncertainty, and each one is built around a common thinking error.</p>
-<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These three are fictional draft cases for faculty review. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These three cases are fictional. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="rcOut"></div>
 <!-- x34:ending -->
-<h3 style="margin-top:26px" id="ending">Before you knew the ending <span class="clock">8 min, and 3 min a week later</span></h3>
+<h3 data-cid="99a61cb5" style="margin-top:26px" id="ending">Before you knew the ending <span class="clock">8 min, and 3 min a week later</span></h3>
 <p class="muted" style="max-width:76ch">Would you praise the same note if the next interview seemed to prove it right? Decide what the note can say before you know how the story ends. Alone, with a colleague, or with a teacher who does the same exercise from the other chair.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p><div class="rx">
+<p class="small fict">Fictional, and written for teaching. Proposed in an outside review of this toolkit in December 2026.</p><div class="rx">
 <p class="who">Adult psychiatry OPD: an excerpt from an interview</p>
 <p class="said">"At work, they know what I'm thinking the minute I walk in."</p>
 <p>The resident moves to another topic without asking what this means. In the mental state examination the resident writes: <i>Thought broadcasting present.</i> Nothing else is known about this experience.</p>
@@ -295,34 +295,34 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li><b>What feedback would you give the writer,</b> in one sentence?</li>
 </ol>
 <p><b>Pause here.</b> Keep your first answers. Open one ending, answer, and only then open the other.</p>
-<details class="rxd"><summary>Follow-up A: the next interview</summary>
+<details class="rxd"><summary data-cid="9d734b1c">Follow-up A: the next interview</summary>
 <p class="said">"Even when they're in another room and I say nothing, they receive my exact thoughts. I mean it literally. I don't know how it happens."</p>
 <p>What does this add today? Say one precise sentence. Then look back at the first note. Would you change your feedback to its writer? Give a reason.</p>
 </details>
-<details class="rxd"><summary>Follow-up B: the next interview</summary>
+<details class="rxd"><summary data-cid="4fa47984">Follow-up B: the next interview</summary>
 <p class="said">"I mean my face gives me away. They see me blush and guess I'm worried. They don't know the actual words I'm thinking."</p>
 <p>What does this add today? Say one precise sentence. Then look back at the first note. Would you change your feedback to its writer? Give a reason.</p>
 </details>
-<details class="rxd"><summary>After both endings</summary>
+<details class="rxd"><summary data-cid="e31d9b70">After both endings</summary>
 <p style="max-width:76ch">Which words in the first interview support your feedback, and which arrived later? If you became more generous after A, or more critical after B, what changed in your view of the first interview?</p>
 <p style="max-width:76ch"><b>One way to see it.</b> The first note was too certain in both versions. A supports exploring whether the person means that others have direct access to their thoughts. B describes other people reading visible signs. Neither excerpt establishes a diagnosis. A line you could have defended at the time: "Says colleagues know what they are thinking. What 'know' means is not yet clarified." A question that asks for the experience without supplying an answer: "Tell me about the last time that happened. How did you understand what was going on?"</p>
-</details><details class="rxd"><summary>Seven days later: a fresh task <span class="clock">3 min</span></summary>
+</details><details class="rxd"><summary data-cid="c214c505">Seven days later: a fresh task <span class="clock">3 min</span></summary>
 <p style="max-width:76ch"><b>The last minute of the OPD visit.</b> Give the colleague who takes over a one-line handover for each exchange. Imagine the colleague has heard nothing else. Work without looking back.</p>
 <p class="who">Exchange 1</p>
 <p style="max-width:76ch">The doctor says, "Please come back to this clinic in two weeks, on Monday morning. Is that clear?" The person nods and says, "Yes, doctor." The visit ends.</p>
 <p class="who">Exchange 2</p>
 <p style="max-width:76ch">After the same explanation, the person says, "I come back here on the Monday two weeks from now, in the morning. I'm on shift that day. I don't know if I can get leave."</p>
 <p style="max-width:76ch">What would you ask next in each visit? If you are the one receiving the handover, say what you believe is settled and what is still open for each person, and compare that with what the speaker meant.</p>
-<details><summary>What to listen for</summary><p style="max-width:76ch">In exchange 1 the person acknowledged the plan. Whether they understood it, and whether they can do it, are both open: ask them to say it back. In exchange 2 they restated when and where accurately, yet leave is uncertain: explore the obstacle. The strength of what you say should change when the evidence changes.</p></details>
+<details><summary data-cid="955bfbf8">What to listen for</summary><p style="max-width:76ch">In exchange 1 the person acknowledged the plan. Whether they understood it, and whether they can do it, are both open: ask them to say it back. In exchange 2 they restated when and where accurately, yet leave is uncertain: explore the obstacle. The strength of what you say should change when the evidence changes.</p></details>
 </details>
 <p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#ending">The other chair: the same exchange for the teacher who gives the feedback</a></p>
 </div>
 <p class="small muted" style="max-width:76ch">Reading behind the design. The definition of thought broadcast varies between texts and between psychiatrists: Pawar AV, Spence SA. Defining thought broadcast: semi-structured literature review. Br J Psychiatry. 2003;183:287-291. doi:10.1192/bjp.183.4.287. Clinicians judged identical care more harshly when told the patient had died than when told the patient recovered, in two of three cases: Banham-Hall E, Stevens S. Hindsight bias critically impacts on clinicians' assessment of care quality in retrospective case note review. Clin Med (Lond). 2019;19(1):16-21. doi:10.7861/clinmedicine.19-1-16. The case, the prompts and the timing are new, and have not been validated for assessment.</p>
 <!-- /x34:ending -->
 <!-- x34:twointerviews -->
-<h3 style="margin-top:26px" id="twointerviews">Two interviews: the history you did not take <span class="clock">3 min a case</span></h3>
+<h3 data-cid="4ca88424" style="margin-top:26px" id="twointerviews">Two interviews: the history you did not take <span class="clock">3 min a case</span></h3>
 <p class="muted" style="max-width:76ch">Residents are often taught to interpret a history that someone else has taken. Here you choose two questions, present what you heard, and then see what a colleague heard from the same person with two different questions. Four cases: adult, adolescent, psychotherapy and consultation-liaison.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="tiBox"></div>
 <!-- /x34:twointerviews -->
 </section>
@@ -330,7 +330,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="change" hidden data-h="f901dd187f">
 <h2 style="margin-top:14px">A case that changes</h2>
 <p class="muted" style="max-width:76ch">Four fictional cases, each with a set of single facts to change: the age, the duration, a substance, a medical clue, what a relative says. Each time, write what changes in your reasoning and what stays the same, then open the notes. It is practice in holding a diagnosis open.</p>
-<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These four cases and their notes have not yet been checked by a teacher. They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0"> They teach reasoning, not treatment protocols. Follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="mutOut"></div>
 <div data-stamp></div>
 </section>
@@ -338,17 +338,17 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="chart" hidden data-h="18bf1ee19c">
 <h2 style="margin-top:14px">The fragmented chart</h2>
 <p class="muted" style="max-width:76ch">A real file is never one story. It is an outpatient note, an old discharge summary, a nursing chart, a relative on the telephone and a reply from another department, and they do not agree. Here are two such files. Sort where each statement came from, find what does not fit, and write the story in one paragraph. Then open the draft.</p>
-<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> Both records are invented. The draft synthesis is one reading, written for teachers to correct. Nothing you type here is kept.</p></div>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0">Both records are invented. The draft synthesis is one reading, written for teachers to correct. Nothing you type here is kept.</p></div>
 <div data-held="rc.chart"><div id="chartBox"></div></div>
-<h3 style="margin-top:26px">Habits worth keeping</h3>
+<h3 data-cid="51cef8b7" style="margin-top:26px">Habits worth keeping</h3>
 <ul style="max-width:76ch"><li>Write who said it. "Husband reports no past illness" is a different sentence from "no past illness".</li><li>A dated record and the person who lives with the patient usually outweigh a general statement made at night.</li>
 <li>When two accounts differ, record both. Decide only what you have to decide today.</li><li>When the story changes, say so in your note, and say why. Do not leave two diagnoses standing side by side.</li>
 <li>End with what is not known, and who is finding out.</li></ul>
 <p class="small muted">The same skill, written as one line for a telephone call: <a href="practice.html#oneline">The one-line summary</a>. For teachers, in the Faculty Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/assessment.html#observe">observation forms</a>.</p>
 <!-- x34:origin -->
-<h3 style="margin-top:26px" id="origin">Where did this conclusion come from? <span class="clock">5 min</span></h3>
+<h3 data-cid="9586e5c9" style="margin-top:26px" id="origin">Where did this conclusion come from? <span class="clock">5 min</span></h3>
 <p class="muted" style="max-width:76ch">A phrase written once can be copied until it reads as a fact. Four entries from a fictional record. Read them in order, then answer the questions before you open the reading.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<p class="small fict">Fictional, and written for teaching. Proposed in an outside review of this toolkit in December 2026.</p>
 <div class="rx">
 <div class="scroll"><table class="stack"><thead><tr><th>When and where</th><th>What was written</th></tr></thead><tbody>
 <tr><td data-l="When and where">March, emergency, night</td><td data-l="What was written">Brought by his brother. Says he is not ill and wants to go home. <i>Poor insight.</i></td></tr>
@@ -363,47 +363,47 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Which entry fits the phrase least well?</li>
 <li>What would you need to ask today before you write it again?</li>
 </ol>
-<details class="rxd"><summary>One reading</summary>
+<details class="rxd"><summary data-cid="4f033e75">One reading</summary>
 <p style="max-width:76ch">The phrase was written once, on a night when he had been brought against his wishes, and has been copied since. The third entry records a man who comes by himself, takes the medicine and describes a side effect: that is evidence about his understanding which the phrase hides. Nothing in the four entries says what he believes about being ill. That is still to be asked. "Poor insight" is a conclusion. The record needs the words he used, and the date someone asked.</p>
 </details>
 <p style="max-width:76ch"><b>Try the same five questions</b> on other phrases that travel through notes: treatment resistant, poor adherence, unreliable historian, difficult family.</p>
 </div>
 <!-- /x34:origin -->
 <!-- x34:whosupplied -->
-<h3 style="margin-top:26px" id="whosupplied">Who supplied the answer? <span class="clock">8 min</span></h3>
+<h3 data-cid="1e822278" style="margin-top:26px" id="whosupplied">Who supplied the answer? <span class="clock">8 min</span></h3>
 <p class="muted" style="max-width:76ch">A resident gives a good answer after a senior's question. Whose thinking was it? For two residents, or a resident and a senior: read the exchange, then mark who first brought in each idea.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div id="whoBox38"></div>
 <!-- /x34:whosupplied -->
 <!-- x34:secondtry -->
-<h3 style="margin-top:26px" id="secondtry">The second attempt: the same skill, a different case <span class="clock">5 min a case</span></h3>
+<h3 data-cid="648cc240" style="margin-top:26px" id="secondtry">The second attempt: the same skill, a different case <span class="clock">5 min a case</span></h3>
 <p class="muted" style="max-width:76ch">A good answer after a senior's question may be the senior's answer. The way to find out is a second case, a week later, with the question left unasked. Three invented exchanges. Read the first with a colleague, then try the second aloud.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<p class="small fict">Fictional, and written for teaching.</p>
 <div data-new45 class="x45">
-<details class="rxd"><summary>Whose account is it?</summary><div><p><b>The first time.</b></p>
+<details class="rxd"><summary data-cid="f9bce600">Whose account is it?</summary><div><p><b>The first time.</b></p>
 <p>A resident, handing over: "She is back to normal and wants to go home."<br>The senior: "Who says she is back to normal?"<br>The resident: "Her brother. I have not asked her yet. The night nurse wrote that she was awake until four."</p>
 <p><b>What the senior supplied.</b> A pointer to a missing source. The senior did not say what the answer was. The resident then found three accounts where the handover had one.</p>
-<details class="rxd"><summary>A week later: a different case</summary><div><p>A discharge summary from another hospital says "adherent to treatment". The man in front of you says he is not sure which tablets he takes. The pharmacy's record of the last three months cannot be found. You have twenty seconds to open your presentation.</p>
+<details class="rxd"><summary data-cid="bf66ae24">A week later: a different case</summary><div><p>A discharge summary from another hospital says "adherent to treatment". The man in front of you says he is not sure which tablets he takes. The pharmacy's record of the last three months cannot be found. You have twenty seconds to open your presentation.</p>
 <p>Say your opening sentence aloud before you open the next line.</p>
-<details class="rxd"><summary>Two openings a senior could accept, and one that slips</summary><div><ul><li>"The summary calls him adherent. That is the summary's word. He is unsure what he takes and I have no refill record, so I do not yet know."</li><li>"I cannot tell you yet whether he has been taking his treatment. The summary says yes, he is unsure, and the record is missing. I would like to ask his wife and the pharmacy."</li></ul>
+<details class="rxd"><summary data-cid="43ba49f0">Two openings a senior could accept, and one that slips</summary><div><ul><li>"The summary calls him adherent. That is the summary's word. He is unsure what he takes and I have no refill record, so I do not yet know."</li><li>"I cannot tell you yet whether he has been taking his treatment. The summary says yes, he is unsure, and the record is missing. I would like to ask his wife and the pharmacy."</li></ul>
 <p><b>The slip.</b> "He has been adherent", which repeats one source as a fact; or "He is non-adherent", which turns his uncertainty into the opposite conclusion.</p>
 <p><b>What the senior listens for.</b> The source named before anyone asks. Accounts that disagree kept apart. A conclusion that stops where the evidence stops.</p></div></details></div></details>
 <p class="small muted">No decision about treatment or discharge is made in this exercise.</p></div></details>
-<details class="rxd"><summary>Whose agenda is it?</summary><div><p><b>The first time.</b></p>
+<details class="rxd"><summary data-cid="b6e2f98c">Whose agenda is it?</summary><div><p><b>The first time.</b></p>
 <p>A woman, six weeks after her husband's death: "Everyone says I should be over it by now."<br>The resident: "How has your sleep been?"<br>Afterwards, in supervision, the supervisor: "What did she say just before you asked about sleep?"<br>The resident: "That everyone thinks she should be over it. I moved on."</p>
 <p><b>What the senior supplied.</b> A pointer to the moment. The supervisor did not say what to say instead. Two next sentences with different intentions would both have stayed with her: "It sounds as if there is a deadline for grief, and you are past it. Have I understood you?" or "Before I ask anything else, what would you most like us to talk about today?"</p>
-<details class="rxd"><summary>A week later: a different case</summary><div><p>The same opening. This time she adds: "Can we please talk about my sleep first? I have not slept properly in a week."</p>
+<details class="rxd"><summary data-cid="071b0400">A week later: a different case</summary><div><p>The same opening. This time she adds: "Can we please talk about my sleep first? I have not slept properly in a week."</p>
 <p>Say your opening sentence aloud before you open the next line.</p>
-<details class="rxd"><summary>Two openings a senior could accept, and one that slips</summary><div><ul><li>"Yes. Let us start with your sleep. I would also like to come back to what people are saying to you, if you are willing."</li><li>"Sleep first, then. Tell me about last night."</li></ul>
+<details class="rxd"><summary data-cid="653cbdf0">Two openings a senior could accept, and one that slips</summary><div><ul><li>"Yes. Let us start with your sleep. I would also like to come back to what people are saying to you, if you are willing."</li><li>"Sleep first, then. Tell me about last night."</li></ul>
 <p><b>The slip.</b> Going back to the sentence about a deadline for grief because it was praised last week. That is remembering the hint. She has just said what she wants.</p>
 <p><b>What the senior listens for.</b> Whether the resident followed what this person asked for. The most empathic sentence can be the wrong one for this conversation.</p></div></details></div></details>
 <p class="small muted">A question for supervision afterwards: which words were mine, and which were my supervisor's from last week? No recording and no real transcript is used.</p></div></details>
-<details class="rxd"><summary>34 of what?</summary><div><p><b>The first time.</b></p>
+<details class="rxd"><summary data-cid="9b9539cc">34 of what?</summary><div><p><b>The first time.</b></p>
 <p>A resident, at a thesis meeting: "Recruitment is at 34 of 122."<br>The guide: "34 of what, and 122 of what?"<br>The resident: "34 have given complete data. 122 was the number to approach. The analysis needs 97 complete."</p>
 <p><b>What the senior supplied.</b> A pointer to a missing unit. The guide did not say whether the study was behind. With the units named, the resident could work that out.</p>
-<details class="rxd"><summary>A week later: a different case</summary><div><p>The weekly sheet of the same invented study now reads: ten people screened a week, as planned. Of those eligible, about four in ten consent, where it was seven in ten. Follow-up visits are being missed mostly by families in which both parents work. Open the meeting in one sentence, and name one explanation you would check.</p>
+<details class="rxd"><summary data-cid="081b0594">A week later: a different case</summary><div><p>The weekly sheet of the same invented study now reads: ten people screened a week, as planned. Of those eligible, about four in ten consent, where it was seven in ten. Follow-up visits are being missed mostly by families in which both parents work. Open the meeting in one sentence, and name one explanation you would check.</p>
 <p>Say your opening sentence aloud before you open the next line.</p>
-<details class="rxd"><summary>Two openings a senior could accept, and one that slips</summary><div><ul><li>"Screening is on plan. Consent has fallen, so we are short of people coming in, and I would like to know what changed in how we ask."</li><li>"There are two losses. Fewer people consent, and working families miss follow-up. The second could change who is left at the end, so I would look at it in the register before I suggest anything."</li></ul>
+<details class="rxd"><summary data-cid="663cbf80">Two openings a senior could accept, and one that slips</summary><div><ul><li>"Screening is on plan. Consent has fallen, so we are short of people coming in, and I would like to know what changed in how we ask."</li><li>"There are two losses. Fewer people consent, and working families miss follow-up. The second could change who is left at the end, so I would look at it in the register before I suggest anything."</li></ul>
 <p><b>The slip.</b> "We are behind, so we should extend recruitment": one number, with nothing said about which step is losing people. Or proposing a change to the protocol in the same breath.</p>
 <p><b>What the senior listens for.</b> Each number said with what it counts. Two kinds of loss kept apart. What can be checked in the study's own register today, set apart from an assumption that needs a statistician and from a change to the protocol, which needs the ethics committee before it is made.</p></div></details></div></details>
 <p class="small muted">The study and its numbers are invented. No participant's record is used.</p></div></details>
@@ -420,9 +420,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <h2 style="margin-top:14px">Genogram</h2>
 <p class="muted" style="max-width:76ch">Three generations on one page: who is in the family, who lives with the patient, who has been ill and who has died. Fill in the rows and the drawing builds itself. Use roles such as father or older sister. Never a name, and never initials.</p>
 <p class="howrow noprint"><a class="howlink" href="howgeno.mp4" data-film="genogram"><span><b>Watch how to draw a genogram</b><small>18 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
-<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> The symbols follow common usage and no teacher has checked them yet. Your department may draw some of them differently: follow your department. The example is invented.</p></div>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0">The symbols follow common usage. Your department may draw some of them differently: follow your department. The example is invented.</p></div>
 <div id="genoBox" class="noab"></div>
-<h3 style="margin-top:26px">Presenting a genogram</h3>
+<h3 data-cid="222c9108" style="margin-top:26px">Presenting a genogram</h3>
 <ul style="max-width:76ch"><li>Start with the patient, then the parents, then brothers and sisters in order of birth.</li><li>Say who lives in the home before you say who has been ill.</li>
 <li>For each illness in the family, say how you know: seen by you, told by a relative, or written in an old record.</li>
 <li>Ask about suicide, alcohol and drug use, epilepsy and intellectual disability by name. Families often leave them out unless asked.</li>
@@ -434,9 +434,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="lifechart" hidden data-h="e2af3a052b">
 <h2 style="margin-top:14px">Life chart</h2>
 <p class="muted" style="max-width:76ch">The course of a mood disorder on one line: episodes above and below, how severe, how long, which treatment was running, and what happened in the patient's life. Time is entered as the patient's age, never as dates.</p>
-<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0"><b>Not yet checked by a teacher, and first in the review queue.</b> A teaching aid for presenting a case. It is not a clinical record and not a rating scale, and it is not the NIMH Life Chart Method. The example is invented.</p></div>
+<div class="note" style="max-width:82ch;margin-bottom:14px"><p style="margin:0">A teaching aid for presenting a case. It is not a clinical record and not a rating scale, and it is not the NIMH Life Chart Method. The example is invented.</p></div>
 <div id="lifeBox" class="noab"></div>
-<h3 style="margin-top:26px">What a life chart is for</h3>
+<h3 data-cid="37bb3a30" style="margin-top:26px">What a life chart is for</h3>
 <ul style="max-width:76ch"><li>It shows the pattern that a list of admissions hides: how often, how long, and how long between.</li>
 <li>Put the treatments under the episodes and ask what happened after each change. An episode soon after a medicine was stopped deserves a second look.</li>
 <li>Mark life events, then be careful: an event before an episode is not proof that it caused the episode.</li>
@@ -471,7 +471,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 </section>
 
-<section id="viva" hidden data-h="8ce842415a">
+<section id="viva" hidden data-h="243e8eafb2">
 <h2 style="margin-top:14px">Viva practice</h2>
 <p class="small muted" id="tviva50" style="margin:-4px 0 10px">These are clinical viva questions. For the viva on your thesis, open <a href="thesis.html#viva">Thesis viva: questions examiners ask</a>.</p>
 <div class="grid2" style="align-items:start">
@@ -483,27 +483,27 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row" style="margin-top:10px"><button type="button" id="vShow">Show key points</button><button type="button" class="primary" id="vGot">I knew it</button><button type="button" id="vAgain">Ask me again</button><button type="button" id="vNext">Skip</button></div>
 <div id="vWhy"></div>
 <p class="small muted" id="vScore"></p>
-<div class="panel" id="hearBox" style="margin-top:16px"><h3 style="margin-top:0">Hear yourself</h3>
+<div class="panel" id="hearBox" style="margin-top:16px"><h3 data-cid="6de2900c" style="margin-top:0">Hear yourself</h3>
 <p class="small muted">Answer one question aloud for up to two minutes, then listen. The recording stays in this tab and is never saved or uploaded. Say nothing that could identify a patient.</p>
 <div class="row"><button type="button" class="primary" id="hearGo">Start recording</button><button type="button" id="hearStop" hidden>Stop</button><span class="small" id="hearT" role="status"></span></div>
 <div id="hearOut" style="margin-top:10px"></div></div>
 </div>
 <div class="panel">
-<h3 style="margin-top:0">Practise with an AI examiner</h3>
-<p class="small muted">Builds a prompt to paste into any AI chatbot. Use an invented or composite case, not a real patient: a rare story can identify someone even without a name. What you paste goes to that company. Check what the AI says against a textbook.</p>
-<div class="field"><label for="aiSum">Case summary (invented or composite)</label><textarea id="aiSum" style="min-height:110px" placeholder="For example: 28-year-old man, eight months of insidious psychosis with third-person hallucinations and persecutory delusions, no substance use"></textarea></div>
+<h3 data-cid="5b58aed2" style="margin-top:0">Practise with an AI examiner</h3>
+<p class="small muted">Practise the long case with a colleague, or, if your course allows it, with an AI tool that your college or hospital has approved. The case must be wholly invented: a changed or mixed story can still identify a real person. What you paste goes to that company. Check what it says against a textbook.</p>
+<div class="field"><label for="aiSum">Case summary (wholly invented)</label><textarea id="aiSum" style="min-height:110px" placeholder="For example: 28-year-old man, eight months of insidious psychosis with third-person hallucinations and persecutory delusions, no substance use"></textarea></div>
 <div class="fields"><div class="field"><label for="aiDx">Your diagnosis</label><input id="aiDx"></div><div class="field"><label for="aiYr">Your year</label><select id="aiYr"><option>first year</option><option>second year</option><option selected>third year</option></select></div><div class="field"><label for="aiFocus">Focus</label><select id="aiFocus"><option>long case discussion</option><option>short case</option><option>theory viva</option><option>drugs and dosing</option><option>Mental Healthcare Act and law</option></select></div></div>
-<label class="check" style="margin:4px 0 10px"><input type="checkbox" id="aiInv"> This case is invented or composite. It does not describe one real patient.</label>
-<button type="button" class="primary" id="aiBuild">Build the prompt</button>
+<label class="check" style="margin:4px 0 10px"><input type="checkbox" id="aiInv"> The whole case is invented. Nothing in it comes from a real patient.</label>
+<div class="row"><button type="button" class="primary" id="aiAloud">Ten questions for a colleague to ask</button><button type="button" id="aiBuild">Build a prompt for an approved AI tool</button></div>
 </div>
 </div>
-<h3 style="margin-top:26px" id="otherq">The examiner's other question</h3>
+<h3 data-cid="134ed5da" style="margin-top:26px" id="otherq">The examiner's other question</h3>
 <p class="muted" style="max-width:76ch">Behind each common question is something the examiner wants to see. Choose a question, see what it tests, answer it aloud, and then compare a weak, an adequate and a strong answer.</p>
 <div id="exqBox"></div>
 <!-- x34:vivaturn -->
-<h3 style="margin-top:26px" id="vivaturn">A viva that changes direction <span class="clock">12 min</span></h3>
+<h3 data-cid="b83126f8" style="margin-top:26px" id="vivaturn">A viva that changes direction <span class="clock">12 min</span></h3>
 <p class="muted" style="max-width:76ch">Six turns with one invented adult. Answer each aloud before you look. At the fourth turn something happens to the patient, and the right answer is to stop discussing the diagnosis.</p>
-<p class="small fict">Invented, and for rehearsal only. Its clinical points are not yet checked by a teacher or a pharmacist.</p>
+<p class="small fict">Invented, and for rehearsal only. Its clinical points have not been read by a pharmacist.</p>
 <div id="vvBox37"></div>
 <p class="small muted" style="max-width:76ch">Sent as a working exercise by an outside reviewer on 25 December 2026, and set here from the reviewer's own data. Nothing is recorded, and no mark here says that anyone is ready to work alone. What was read for it, and how, is under <a href="about.html#facts">what was read</a>.</p>
 <!-- /x34:vivaturn -->
@@ -512,7 +512,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <section id="play" hidden data-h="86dbab959e">
 <h2 style="margin-top:14px">Play the patient</h2>
 <p class="muted" style="max-width:76ch">Long-case practice needs a patient, and patients for practice are scarce. Here a batchmate plays one from a script. Three people: one takes the history, one plays the patient, one watches with a checklist. Then change places.</p>
-<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These five scripts are fictional and have not yet been checked by a teacher. A script teaches the interview. It does not replace seeing patients with a teacher, and it certifies nothing.</p></div>
+<div class="note" style="max-width:80ch;margin-bottom:14px"><p style="margin:0">These five scripts are fictional. A script teaches the interview. It does not replace seeing patients with a teacher, and it certifies nothing.</p></div>
 <div id="playOut"></div>
 <div data-stamp></div>
 </section>
@@ -530,18 +530,18 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </form>
 <div>
 <div class="out panel" id="mOut" aria-live="polite"></div>
-<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">Attempts</h3><div id="mHist"></div></div>
+<div class="panel" style="margin-top:14px"><h3 data-cid="f761c058" style="margin-top:0">Attempts</h3><div id="mHist"></div></div>
 </div>
 </div>
 <div class="panel" style="margin-top:18px;max-width:900px">
-<h3 style="margin-top:0">The final examination: what teachers have observed</h3>
+<h3 data-cid="b4c265f0" style="margin-top:0">The final examination: what teachers have observed</h3>
 <p style="margin-top:0">Most universities assess MD Psychiatry with four theory papers and a practical examination, usually held on one day, with case presentations and a viva. Teachers writing in 2024 described what this format can miss:</p>
 <ul>
 <li>The time spent, and the number of questions asked, can differ between the first candidate of the day and the last.</li>
 <li>Time on the day is short, and examiners may have to cut a presentation short. In everyday work you are told to take your time.</li>
 <li>Skills that matter in practice can go unnoticed.</li>
 </ul>
-<h4 style="margin:12px 0 4px">What helps</h4>
+<h4 data-cid="f67a0584" style="margin:12px 0 4px">What helps</h4>
 <ul>
 <li>Practise to time with the <a href="#timer">case timer</a>, and prepare a two-minute version of every presentation.</li>
 <li>Ask for mocks with two examiners, and for observed assessments during your postings, so that your everyday skills are seen and recorded in your <a href="record.html#passport">competency passport</a>.</li>
@@ -551,13 +551,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted" style="margin:8px 0 0">Serrao S, Keerthana LT, Vibha KV, Chandran S, Kishor M. Summative assessments in psychiatry postgraduation in India: a teacher's perspective. Indian J Psychol Med. 2024;46(5):485-8.</p>
 </div>
 <!-- x34:interpreter -->
-<h3 style="margin-top:26px" id="interpreter">What did the interpreter leave out? <span class="clock">4 min</span></h3>
+<h3 data-cid="b84ca548" style="margin-top:26px" id="interpreter">What did the interpreter leave out? <span class="clock">4 min</span></h3>
 <p class="muted" style="max-width:76ch">For a mock long case in any programme, or alone with a hand over the second account. The candidate hears only the first line. The second is read after the candidate's first question.</p>
-<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 22, "DNB training and DNB examinations" by Dr Priya Sreedaran (pages 80 to 83), in Perspectives in Psychiatry Training (2019). Dr Sreedaran did not write this fictional drill, and it makes no claim about the present NBEMS examination format.</p><div class="rx">
+<p class="small fict">Fictional, and written for teaching. Adapted from chapter 22, "DNB training and DNB examinations" by Dr Priya Sreedaran (pages 80 to 83), in Perspectives in Psychiatry Training (2019). Dr Sreedaran did not write this fictional drill, and it makes no claim about the present NBEMS examination format.</p><div class="rx">
 <p class="who">First interpretation</p>
 <p class="said">"She says she hears someone calling."</p>
 <p><b>Candidate.</b> Ask for clarification. What can you safely describe at this stage? What would you avoid labelling?</p>
-<details class="rxd"><summary>The fuller account, in a simulated interpretation</summary>
+<details class="rxd"><summary data-cid="493e90a0">The fuller account, in a simulated interpretation</summary>
 <p class="said">"When I'm just falling asleep, I sometimes think I hear my mother call my childhood name. I wake up and I'm not sure I heard anything."</p>
 <p><b>Candidate.</b> Revise your descriptive sentence. Ask the person one further question through the interpreter. Which medical, sleep or sensory history might change the next step?</p>
 </details>
@@ -592,9 +592,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row" style="margin-top:10px"><button type="button" id="tpCsv">Download spreadsheet (CSV)</button><button type="button" id="tpCopy">Copy summary</button></div>
 </div>
 </div>
-<details style="margin-top:16px"><summary>All entries</summary><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Activity</th><th>Therapy</th><th>Format</th><th class="num">Minutes</th><th>Case</th><th>Supervisor</th><th></th></tr></thead><tbody id="tpList"></tbody></table></div></details>
+<details style="margin-top:16px"><summary data-cid="dafa0728">All entries</summary><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Activity</th><th>Therapy</th><th>Format</th><th class="num">Minutes</th><th>Case</th><th>Supervisor</th><th></th></tr></thead><tbody id="tpList"></tbody></table></div></details>
 <div class="panel" style="margin-top:18px" id="tcForm">
-<h3 style="margin-top:0">Case formulations for the examiners</h3>
+<h3 data-cid="b7d3e564" style="margin-top:0">Case formulations for the examiners</h3>
 <p class="small muted" style="max-width:80ch">The <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/11/IPS-IToP-Consensus-on-Psychotherapy-Training-in-Undergraduate-and-Postgraduate-Psychiatry-Education-1.pdf" target="_blank" rel="noopener">IPS and IToP consensus</a> asks that each therapy case has a written formulation the external examiners can see. Write one for each case here and download them as one file. No names or identifiers.</p>
 <div class="grid2" style="align-items:start">
 <div>
@@ -615,16 +615,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="row"><button type="button" class="primary" id="tcSave">Save</button><button type="button" id="tcWord">Download this case</button><button type="button" id="tcNew">New case</button></div>
 </div>
 <div>
-<h4 style="margin:0 0 6px">Written so far</h4>
+<h4 data-cid="e3b1edc4" style="margin:0 0 6px">Written so far</h4>
 <ul class="pl" id="tcList"></ul>
 <button type="button" id="tcAll" style="margin-top:10px">Download all as one Word file</button>
 </div>
 </div>
 </div>
 <!-- x34:goodending -->
-<h3 style="margin-top:26px" id="goodending">A good ending <span class="clock">4 min</span></h3>
+<h3 data-cid="f9fb5fc4" style="margin-top:26px" id="goodending">A good ending <span class="clock">4 min</span></h3>
 <p class="muted" style="max-width:76ch">A discharge, the last session of a therapy, your own change of posting: each is a clinical event. Seven questions to ask three sessions before the end, and not at it.</p>
-<p class="small fict">New. Not yet checked by a teacher.</p>
 <div data-new41>
 <ol>
 <li>What has improved?</li>
@@ -640,15 +639,15 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <!-- /x34:goodending -->
 </section>
-<section id="rsheet" hidden data-h="3712bb4b6e">
+<section id="rsheet" hidden data-h="de5e252581">
 <h2 style="margin-top:14px">Reasoning sheet</h2>
 <p class="muted" style="max-width:76ch">One page of questions to ask of any case before you settle on a diagnosis: what fits, what does not, what else it could be, what must not be missed, and what would change your mind. Use it on a real case with your senior, or on any case in this studio. Below it are eleven ways reasoning goes wrong, each with the question that catches it.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0">No name, initials, hospital number or date of birth. Nothing here is kept. It is a teaching tool, not part of the patient's record; follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="rsBox"></div>
-<h3 style="margin-top:26px" id="missing">The missing question</h3>
+<h3 data-cid="a3a2a2b0" style="margin-top:26px" id="missing">The missing question</h3>
 <p class="muted" style="max-width:76ch">Or start from what the patient came with. You see one question from each of five angles, and five buttons for going further. Nothing is typed and nothing is kept.</p>
 <div id="mqBox"></div>
-<h3 style="margin-top:26px" id="notideal">When the ideal plan is not possible here</h3>
+<h3 data-cid="dcf62318" style="margin-top:26px" id="notideal">When the ideal plan is not possible here</h3>
 <p class="muted" style="max-width:76ch">Many hospitals lack a bed, a test, a specialist or a service that the textbook plan assumes. Five questions keep a plan honest when that happens. Ask them with your consultant.</p>
 <ol class="frame5">
 <li><b>Ideal.</b> What would the plan be, with everything available?</li>
@@ -657,62 +656,62 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li><b>Refer.</b> What must go elsewhere, to whom, how urgently, and with what information sent along?</li>
 <li><b>Beyond this place.</b> What is missing that no one here can supply? Say so in the notes, and tell the person who can act on it: the head of department, the hospital or the district programme.</li>
 </ol>
-<details class="exframe" id="districtexample"><summary><b>For example</b> (fictional): a first episode of psychosis in a district hospital with no psychiatric beds</summary><div>
-<p style="margin:6px 0"><b>Ideal:</b> admission to a psychiatric unit, a full medical work-up with brain imaging, and early intervention with the family.</p>
+<details class="exframe" id="districtexample"><summary data-cid="a822493c"><b>For example</b> (fictional): a first episode of psychosis in a district hospital with no psychiatric beds</summary><div>
+<p style="margin:6px 0"><b>Ideal:</b> a setting that is safe and that the person can accept, which may be admission; a full medical work-up, with the investigations that the findings and your guidance point to (brain imaging is considered, and guidance differs on whether everybody with a first episode needs it); and early work with the person and the family.</p>
 <p style="margin:6px 0"><b>Essential today:</b> a risk assessment, a physical examination and the blood tests the hospital can do; a plan for tonight agreed with the family; treatment started only as your consultant directs.</p>
 <p style="margin:6px 0"><b>Can wait, with a safety net:</b> imaging, if there are no red flags such as fever, confusion, a seizure or a new neurological sign; a review in two or three days, and a clear list of what should bring them back the same day.</p>
 <p style="margin:6px 0"><b>Refer:</b> to the medical college the same day if a red flag appears, with a letter and the results so far.</p>
 <p style="margin:6px 0 0"><b>Beyond this place:</b> the lack of beds is written down and raised with the district programme, not absorbed quietly by the resident on duty.</p></div></details>
-<h3 style="margin-top:22px" id="stresstest">Test this plan in another setting</h3>
+<h3 data-cid="5eb0c635" style="margin-top:22px" id="stresstest">Test this plan in another setting</h3>
 <p class="muted" style="max-width:76ch">Make your plan first. Then change the setting: each press brings one new circumstance. Change what you must, and keep what keeps the person safe. It suits DNB hospitals, district postings and any department short of something.</p>
 <div id="stBox"></div>
-<details class="stframe"><summary>All eight circumstances</summary><div><ul><li>No psychologist is available. Which part of the plan depended on one, and who else could do part of it?</li><li>The nearest psychiatrist is 150 kilometres away. What can happen by phone, through the primary care doctor or at a camp, and what cannot?</li><li>The patient cannot afford frequent visits. What is the least frequent follow-up that is safe, and what should bring the person back sooner?</li><li>Family members disagree about the plan. Whose agreement is needed, and how will you hear each of them?</li><li>The patient has limited literacy. How will the plan be explained and remembered without written instructions?</li><li>The medicine is not reliably available. What is the fallback, and how will the person know when to use it?</li><li>The patient does not accept the proposed treatment. What can you offer instead, and what must stay in place for safety?</li><li>The main caregiver is exhausted. Who else can share the care, and what help is there for the caregiver?</li></ul></div></details>
-<h3 style="margin-top:26px">Eleven ways reasoning goes wrong</h3>
+<details class="stframe"><summary data-cid="46c4603c">All eight circumstances</summary><div><ul><li>No psychologist is available. Which part of the plan depended on one, and who else could do part of it?</li><li>The nearest psychiatrist is 150 kilometres away. What can happen by phone, through the primary care doctor or at a camp, and what cannot?</li><li>The patient cannot afford frequent visits. What is the least frequent follow-up that is safe, and what should bring the person back sooner?</li><li>Family members disagree about the plan. Whose agreement is needed, and how will you hear each of them?</li><li>The patient has limited literacy. How will the plan be explained and remembered without written instructions?</li><li>The medicine is not reliably available. What is the fallback, and how will the person know when to use it?</li><li>The patient does not accept the proposed treatment. What can you offer instead, and what must stay in place for safety?</li><li>The main caregiver is exhausted. Who else can share the care, and what help is there for the caregiver?</li></ul></div></details>
+<h3 data-cid="093ff974" style="margin-top:26px">Eleven ways reasoning goes wrong</h3>
 <p class="muted" style="max-width:76ch">Everyone makes these errors, most often when tired, rushed or interrupted. Naming them helps you notice them. The examples are fictional.</p>
-<details class="errcard"><summary><b>Premature closure</b>: Accepting a diagnosis before it has been confirmed, so that the search stops.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A man of 24 with new suspiciousness and poor sleep is labelled as having a first episode of psychosis in the emergency room. Nobody asks about the headache and fever of the past week.</p><p style="margin:0"><b>The question that catches it:</b> What else could this be, and what have I not yet checked?</p></div></details>
-<details class="errcard"><summary><b>Anchoring</b>: Holding on to the first impression and adjusting too little as new facts arrive.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A woman known to have a personality disorder is brought in confused. The team treats it as behavioural, even after her sodium comes back low.</p><p style="margin:0"><b>The question that catches it:</b> If I met this person for the first time today, with today's results, what would I think?</p></div></details>
-<details class="errcard"><summary><b>Diagnostic momentum</b>: A label passed from note to note until it is treated as fact.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): "Conversion disorder", written by the referring team, is copied into every note. Nobody examines the weak arm again.</p><p style="margin:0"><b>The question that catches it:</b> Who made this diagnosis, on what evidence, and has anyone checked it since?</p></div></details>
-<details class="errcard"><summary><b>Psych-out error</b>: A physical illness explained away as psychiatric because the person has a psychiatric diagnosis.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): Restlessness and confusion in a man with schizophrenia are put down to relapse. His anticholinergic load and his urinary retention are missed.</p><p style="margin:0"><b>The question that catches it:</b> Would I accept this explanation in a person with no psychiatric history?</p></div></details>
-<details class="errcard"><summary><b>Confirmation bias</b>: Looking for what supports the favoured diagnosis and passing over what does not.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): Low mood, tiredness and poor sleep are taken as depression. The weight gain, constipation and feeling cold are not followed up, and the thyroid is never tested.</p><p style="margin:0"><b>The question that catches it:</b> What finding would argue against my diagnosis, and have I looked for it?</p></div></details>
-<details class="errcard"><summary><b>Availability</b>: Judging what is likely by what comes to mind easily, such as last week's cases.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): After several patients in alcohol withdrawal this week, a resident reads a confused older man's tremor as withdrawal. He does not drink; he has a urinary infection.</p><p style="margin:0"><b>The question that catches it:</b> Am I thinking of this because it fits, or because I saw it recently?</p></div></details>
-<details class="errcard"><summary><b>Representativeness</b>: Expecting an illness to look like its textbook picture, and missing it when it does not.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): An older woman speaks of body aches, poor appetite and poor sleep, but not of sadness. She is sent back with "somatic complaints", and her depression is missed.</p><p style="margin:0"><b>The question that catches it:</b> Does this illness look different in this age group, or in this person's words?</p></div></details>
-<details class="errcard"><summary><b>Search satisficing</b>: Stopping the search once one finding explains the picture.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A breath test shows alcohol, which explains a man's drowsiness and confusion to the team. Nobody looks for the head injury from his fall.</p><p style="margin:0"><b>The question that catches it:</b> If this finding were absent, what else would I look for? Look for it anyway.</p></div></details>
-<details class="errcard"><summary><b>Framing</b>: The way a case is presented steers how it is seen.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A referral reads "attention-seeking overdose, medically fit". Nobody checks when the paracetamol was taken, or whether the blood level was drawn at the right time.</p><p style="margin:0"><b>The question that catches it:</b> What would I think if the referral gave only what was found, without its summary?</p></div></details>
-<details class="errcard"><summary><b>Affective error</b>: Letting feelings about a person shape the judgement.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A patient who shouted at the nurses gets a shorter interview, and her saying that the voices tell her to harm herself is not explored.</p><p style="margin:0"><b>The question that catches it:</b> Am I giving this person less time, or more, because of how they make me feel?</p></div></details>
-<details class="errcard"><summary><b>Overconfidence</b>: Feeling surer than the evidence allows, so that a senior is not called or a plan is not checked.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): After a calm interview, a resident is sure that a young man is safe to go home, and does not speak to his family, who know of an attempt last month.</p><p style="margin:0"><b>The question that catches it:</b> What would I need to know to be wrong, and who would know it?</p></div></details>
+<details class="errcard"><summary data-cid="a35efb2c"><b>Premature closure</b>: Accepting a diagnosis before it has been confirmed, so that the search stops.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A man of 24 with new suspiciousness and poor sleep is labelled as having a first episode of psychosis in the emergency room. Nobody asks about the headache and fever of the past week.</p><p style="margin:0"><b>The question that catches it:</b> What else could this be, and what have I not yet checked?</p></div></details>
+<details class="errcard"><summary data-cid="b00d8368"><b>Anchoring</b>: Holding on to the first impression and adjusting too little as new facts arrive.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A woman known to have a personality disorder is brought in confused. The team treats it as behavioural, even after her sodium comes back low.</p><p style="margin:0"><b>The question that catches it:</b> If I met this person for the first time today, with today's results, what would I think?</p></div></details>
+<details class="errcard"><summary data-cid="577eddde"><b>Diagnostic momentum</b>: A label passed from note to note until it is treated as fact.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): "Conversion disorder", written by the referring team, is copied into every note. Nobody examines the weak arm again.</p><p style="margin:0"><b>The question that catches it:</b> Who made this diagnosis, on what evidence, and has anyone checked it since?</p></div></details>
+<details class="errcard"><summary data-cid="b110a490"><b>Psych-out error</b>: A physical illness explained away as psychiatric because the person has a psychiatric diagnosis.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): Restlessness and confusion in a man with schizophrenia are put down to relapse. His anticholinergic load and his urinary retention are missed.</p><p style="margin:0"><b>The question that catches it:</b> Would I accept this explanation in a person with no psychiatric history?</p></div></details>
+<details class="errcard"><summary data-cid="e0a6b814"><b>Confirmation bias</b>: Looking for what supports the favoured diagnosis and passing over what does not.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): Low mood, tiredness and poor sleep are taken as depression. The weight gain, constipation and feeling cold are not followed up, and the thyroid is never tested.</p><p style="margin:0"><b>The question that catches it:</b> What finding would argue against my diagnosis, and have I looked for it?</p></div></details>
+<details class="errcard"><summary data-cid="4a81a988"><b>Availability</b>: Judging what is likely by what comes to mind easily, such as last week's cases.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): After several patients in alcohol withdrawal this week, a resident reads a confused older man's tremor as withdrawal. He does not drink; he has a urinary infection.</p><p style="margin:0"><b>The question that catches it:</b> Am I thinking of this because it fits, or because I saw it recently?</p></div></details>
+<details class="errcard"><summary data-cid="f5cfe884"><b>Representativeness</b>: Expecting an illness to look like its textbook picture, and missing it when it does not.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): An older woman speaks of body aches, poor appetite and poor sleep, but not of sadness. She is sent back with "somatic complaints", and her depression is missed.</p><p style="margin:0"><b>The question that catches it:</b> Does this illness look different in this age group, or in this person's words?</p></div></details>
+<details class="errcard"><summary data-cid="2ee7e0a0"><b>Search satisficing</b>: Stopping the search once one finding explains the picture.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A breath test shows alcohol, which explains a man's drowsiness and confusion to the team. Nobody looks for the head injury from his fall.</p><p style="margin:0"><b>The question that catches it:</b> If this finding were absent, what else would I look for? Look for it anyway.</p></div></details>
+<details class="errcard"><summary data-cid="3b32dcd0"><b>Framing</b>: The way a case is presented steers how it is seen.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A referral reads "attention-seeking overdose, medically fit". Nobody checks when the paracetamol was taken, or whether the blood level was drawn at the right time.</p><p style="margin:0"><b>The question that catches it:</b> What would I think if the referral gave only what was found, without its summary?</p></div></details>
+<details class="errcard"><summary data-cid="22258ff0"><b>Affective error</b>: Letting feelings about a person shape the judgement.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): A patient who shouted at the nurses gets a shorter interview, and her saying that the voices tell her to harm herself is not explored.</p><p style="margin:0"><b>The question that catches it:</b> Am I giving this person less time, or more, because of how they make me feel?</p></div></details>
+<details class="errcard"><summary data-cid="ba749ec0"><b>Overconfidence</b>: Feeling surer than the evidence allows, so that a senior is not called or a plan is not checked.</summary><div><p style="margin:6px 0"><b>For example</b> (fictional): After a calm interview, a resident is sure that a young man is safe to go home, and does not speak to his family, who know of an attempt last month.</p><p style="margin:0"><b>The question that catches it:</b> What would I need to know to be wrong, and who would know it?</p></div></details>
 <p class="small muted">Source: Croskerry P. The importance of cognitive errors in diagnosis and strategies to minimize them. Acad Med. 2003;78(8):775-80. <a href="https://doi.org/10.1097/00001888-200308000-00003" target="_blank" rel="noopener">doi:10.1097/00001888-200308000-00003</a>. The examples and questions are this toolkit's own.</p>
 </section>
 <section id="onecase" hidden data-h="53047e0635">
 <h2 style="margin-top:14px">One case, three years</h2>
 <p class="muted" style="max-width:76ch">A fictional case in three parts, one for each year of training. The same young man is met three times: at the first assessment, a few weeks later when new information arrives, and a year on. Each part has the tasks for that year and what a good answer includes. Teachers have a page of their own for each year.</p>
-<div class="note" style="max-width:80ch"><p style="margin:0">Fictional, and not yet checked by a teacher. It teaches reasoning, not treatment protocols: follow your consultant and your unit's protocols with real patients.</p></div>
+<div class="note" style="max-width:80ch"><p style="margin:0">Fictional. It teaches reasoning, not treatment protocols: follow your consultant and your unit's protocols with real patients.</p></div>
 <div id="ocBox"></div>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.52. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls</b> is a psychiatry residency toolkit, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.53. For learning and planning, not for decisions about a patient. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="about.html">About, safeguards and sources</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.52"></script>
-<script src="core.js?v=0.52"></script>
-<script src="shell.js?v=0.52"></script>
-<script src="library.js?v=0.52"></script>
-<script src="learn.js?v=0.52"></script>
-<script src="clinical.js?v=0.52"></script>
-<script src="cases.js?v=0.52"></script>
-<script src="cases2.js?v=0.52"></script>
-<script src="mutate.js?v=0.52"></script>
-<script src="extras.js?v=0.52"></script>
-<script src="chart.js?v=0.52"></script>
-<script src="draw.js?v=0.52"></script>
-<script src="sims35.js?v=0.52"></script>
-<script src="sims36.js?v=0.52"></script>
-<script src="sims37.js?v=0.52"></script>
-<script src="more38.js?v=0.52"></script>
-<script src="more41.js?v=0.52"></script>
-<script src="notebook.js?v=0.52"></script>
+<script src="config.js?v=0.53"></script>
+<script src="core.js?v=0.53"></script>
+<script src="shell.js?v=0.53"></script>
+<script src="library.js?v=0.53"></script>
+<script src="learn.js?v=0.53"></script>
+<script src="clinical.js?v=0.53"></script>
+<script src="cases.js?v=0.53"></script>
+<script src="cases2.js?v=0.53"></script>
+<script src="mutate.js?v=0.53"></script>
+<script src="extras.js?v=0.53"></script>
+<script src="chart.js?v=0.53"></script>
+<script src="draw.js?v=0.53"></script>
+<script src="sims35.js?v=0.53"></script>
+<script src="sims36.js?v=0.53"></script>
+<script src="sims37.js?v=0.53"></script>
+<script src="more38.js?v=0.53"></script>
+<script src="more41.js?v=0.53"></script>
+<script src="notebook.js?v=0.53"></script>
 </body>
 </html>
